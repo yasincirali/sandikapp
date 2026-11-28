@@ -710,9 +710,14 @@ class AuthService {
       CrashReporter.arkaPlan(HuniKaydi.instance.hata('sosyal_${provider.name}', e),
           reason: 'HuniKaydi.hata');
       CrashReporter.report(e, st, reason: 'AuthService.loginWithSocial');
+      // 29 Kas 2026: Google adımı geçtikten sonra Supabase reddi bu genel
+      // metinle gizleniyordu; kurulum hatası (nonce, Client IDs) ekrandan
+      // okunsun diye GoTrue kodu + kısa açıklama eklenir. Kişisel veri taşımaz.
+      final ayrinti = '${e.code ?? e.statusCode ?? ''} · ${e.message}';
+      final kisa = ayrinti.length > 120 ? ayrinti.substring(0, 120) : ayrinti;
       throw AuthException(
           '${provider == SocialProvider.apple ? 'Apple' : 'Google'} ile giriş '
-          'yapılamadı. Biraz sonra tekrar dene.');
+          'yapılamadı ($kisa).');
     } catch (e, st) {
       CrashReporter.arkaPlan(HuniKaydi.instance.hata('sosyal_${provider.name}', e),
           reason: 'HuniKaydi.hata');
