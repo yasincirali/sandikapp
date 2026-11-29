@@ -774,6 +774,28 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                       Text(alt,
                           style: t.bodySmall
                               ?.copyWith(color: c.text58, height: 1.4)),
+                      // Aylık sekmesinde tasarruf rozeti gizleniyordu; aylığı
+                      // seçen kişi yıllığın farkını hiç görmüyordu (Premium
+                      // dengesi turu 6). Sayı yıllık rozetiyle aynı hesap
+                      // (`oran`, uydurma yok); dokununca yıllığa geçer, ödeme
+                      // başlatmaz.
+                      if (!yillik && widget.oran != null)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton(
+                            onPressed: () => widget.onPlan(true),
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(0, SandikTouch.min),
+                              padding: EdgeInsets.zero,
+                              foregroundColor: c.gain,
+                            ),
+                            child: Text(
+                              l.pwdYillikaGec('${widget.oran}'),
+                              style: t.bodySmall?.copyWith(
+                                  color: c.gain, fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ),
                       if (deneme != null) ...[
                         const SizedBox(height: SandikSpace.md2),
                         DenemeCizelgesi(gun: deneme),

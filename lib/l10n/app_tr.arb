@@ -5793,6 +5793,8 @@
   "pwdGuvenIptal": "İstediğin an iptal, dönem sonuna kadar açık",
   "pwdYillikAboneOl": "Yıllık abone ol",
   "pwdAylikAboneOl": "Aylık abone ol",
+  "pwdYillikaGec": "Yıllıkta %{oran} daha az ödersin",
+  "@pwdYillikaGec": {"placeholders": {"oran": {"type": "String"}}},
   "depositBankPick": "Bankanı seç",
   "depositBankSearchHint": "Banka ara",
   "depositBankUseTyped": "\"{ad}\" olarak kullan",

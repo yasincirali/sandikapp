@@ -540,6 +540,17 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('79,99₺/ay'), findsNWidgets(2));
       expect(find.text('Aylık abone ol'), findsOneWidget);
+
+      // Aylıkta yıllığın farkı görünür, dokununca yıllığa geçer
+      // (Premium dengesi turu 6).
+      final gec = find.text('Yıllıkta %32 daha az ödersin');
+      expect(gec, findsOneWidget);
+      t.widget<TextButton>(find.ancestor(
+              of: gec, matching: find.byType(TextButton)))
+          .onPressed!();
+      await t.pumpAndSettle();
+      expect(find.text('Yıllık abone ol'), findsOneWidget);
+      expect(find.text('Yıllıkta %32 daha az ödersin'), findsNothing);
     });
   });
 

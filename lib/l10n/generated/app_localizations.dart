@@ -13925,6 +13925,12 @@ abstract class AppLocalizations {
   /// **'Aylık abone ol'**
   String get pwdAylikAboneOl;
 
+  /// No description provided for @pwdYillikaGec.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıllıkta %{oran} daha az ödersin'**
+  String pwdYillikaGec(String oran);
+
   /// No description provided for @depositBankPick.
   ///
   /// In tr, this message translates to:
