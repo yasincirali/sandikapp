@@ -5124,6 +5124,8 @@
   "pwdGuvenIptal": "Cancel anytime, access until the period ends",
   "pwdYillikAboneOl": "Subscribe yearly",
   "pwdAylikAboneOl": "Subscribe monthly",
+  "pwdYillikaGec": "Pay {oran}% less with yearly",
+  "@pwdYillikaGec": {"placeholders": {"oran": {"type": "String"}}},
   "depositBankPick": "Choose your bank",
   "depositBankSearchHint": "Search banks",
   "depositBankUseTyped": "Use \"{ad}\"",

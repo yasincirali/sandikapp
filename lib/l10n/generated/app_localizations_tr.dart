@@ -8530,6 +8530,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pwdAylikAboneOl => 'Aylık abone ol';
 
   @override
+  String pwdYillikaGec(String oran) {
+    return 'Yıllıkta %$oran daha az ödersin';
+  }
+
+  @override
   String get depositBankPick => 'Bankanı seç';
 
   @override

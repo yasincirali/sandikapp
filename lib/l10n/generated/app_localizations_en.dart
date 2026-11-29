@@ -8659,6 +8659,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pwdAylikAboneOl => 'Subscribe monthly';
 
   @override
+  String pwdYillikaGec(String oran) {
+    return 'Pay $oran% less with yearly';
+  }
+
+  @override
   String get depositBankPick => 'Choose your bank';
 
   @override
