@@ -663,48 +663,67 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                     children: [
                       _PlanSekmeleri(yillik: yillik, onPlan: widget.onPlan),
                       const SizedBox(height: SandikSpace.md2),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              fiyat,
-                              style: t.displaySmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: c.gold,
-                                letterSpacing: -0.5,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures()
-                                ],
-                              ),
-                            ),
-                          ),
-                          // Büyük yazıda (3.1×) rozet fiyatı taşırmaz,
-                          // sığacak kadar küçülür (Ar-Ge 20 Kas #5).
-                          if (yillik && widget.oran != null)
-                            Flexible(
-                                child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: SandikSpace.sm,
-                                  vertical: SandikSpace.xxs),
-                              decoration: BoxDecoration(
-                                color: c.gain,
-                                borderRadius:
-                                    BorderRadius.circular(SandikRadius.sm),
-                              ),
+                      // Fiyat tek satır (Premium dengesi turu, 29 Kas):
+                      // rozet `Flexible`, fiyat `Expanded` iken satır ikiye
+                      // bölünüyordu, fiyat yarı genişliğe düşüp "649,99₺/"
+                      // ile alt satıra kayan "yıl"a ayrılıyor, "yıl" alt
+                      // çubuğun altında kalıyordu. Şimdi rozet satırın en
+                      // fazla üçte biri, fiyat kalanı alır; sığmazsa bölünmez,
+                      // küçülür.
+                      LayoutBuilder(
+                        builder: (context, k) => Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Text(
-                                  l.prmYillikTasarruf('${widget.oran}'),
+                                  fiyat,
                                   maxLines: 1,
-                                  style: t.labelMedium?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: 0,
-                                      color: c.onStatus),
+                                  style: t.displaySmall?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: c.gold,
+                                    letterSpacing: -0.5,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures()
+                                    ],
+                                  ),
                                 ),
                               ),
-                            )),
-                        ],
+                            ),
+                            // Büyük yazıda (3.1×) rozet fiyatı taşırmaz,
+                            // sığacak kadar küçülür (Ar-Ge 20 Kas #5).
+                            if (yillik && widget.oran != null) ...[
+                              const SizedBox(width: SandikSpace.sm),
+                              ConstrainedBox(
+                                constraints:
+                                    BoxConstraints(maxWidth: k.maxWidth / 3),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: SandikSpace.sm,
+                                      vertical: SandikSpace.xxs),
+                                  decoration: BoxDecoration(
+                                    color: c.gain,
+                                    borderRadius: BorderRadius.circular(
+                                        SandikRadius.sm),
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      l.prmYillikTasarruf('${widget.oran}'),
+                                      maxLines: 1,
+                                      style: t.labelMedium?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          letterSpacing: 0,
+                                          color: c.onStatus),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
                       const SizedBox(height: SandikSpace.xs),
                       Text(alt,
@@ -1528,7 +1547,10 @@ class _YiginGorseli extends StatelessWidget {
             borderRadius: BorderRadius.circular(SandikSpace.xs),
             child: SizedBox(
               height: SandikSpace.smd,
+              // `stretch`: çocuksuz ColoredBox gevşek yükseklikte 0 boy
+              // alıyordu; X-Ray kartının görseli hiç çizilmiyordu (29 Kas).
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var i = 0; i < paylar.length; i++)
                     Expanded(
