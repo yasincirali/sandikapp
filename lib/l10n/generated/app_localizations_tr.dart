@@ -8364,6 +8364,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pwdVarlikEtiket => 'Varlık sınırı';
 
   @override
+  String get pwdTakipEtiket => 'Takip sınırı';
+
+  @override
+  String pwdTakipBaslik(int sayi) {
+    return '$sayi takip ücretsiz. Gerisi Premium\'da.';
+  }
+
+  @override
+  String get pwdAlarmEtiket => 'Alarm sınırı';
+
+  @override
+  String pwdAlarmBaslik(int sayi) {
+    return '$sayi etkin alarm ücretsiz. Gerisi Premium\'da.';
+  }
+
+  @override
+  String pwdAlarmUcretsiz(int sayi) {
+    return '$sayi etkin alarm';
+  }
+
+  @override
   String pwdVarlikBaslik(int sayi) {
     return '$sayi varlık ücretsiz. Gerisi Premium\'da.';
   }

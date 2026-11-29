@@ -135,26 +135,66 @@ final premiumSinirSayaciProvider = Provider<SinirSayaci?>((ref) {
   if (!ref.watch(paywallVisibleProvider)) return null;
   if (ref.watch(effectivePremiumProvider)) return null;
   if (!ref.watch(premiumKilitliProvider)) return null;
-  final rc = RemoteConfigService.instance;
-  int etkin<T>(List<T>? l, bool Function(T) aktif) =>
-      (l ?? const []).where(aktif).length;
-  final alarm = etkin(ref.watch(priceAlertsProvider).valueOrNull,
-          (a) => a.isActive) +
-      etkin(ref.watch(yuzdeAlarmlariProvider).valueOrNull, (a) => a.isActive) +
-      etkin(ref.watch(gostergeAlarmlariProvider).valueOrNull,
-          (a) => a.isActive) +
-      etkin(ref.watch(cizimAlarmlariProvider).valueOrNull, (a) => a.isActive);
+  final b = ref.watch(_sinirBilgisiProvider);
   return enYakinSinir([
-    (
-      kalem: SinirKalemi.varlik,
-      sayi: ref.watch(kotaAnahtarlariProvider)?.length ?? 0,
-      sinir: rc.freeAssetLimit,
-    ),
-    (
-      kalem: SinirKalemi.takip,
-      sayi: ref.watch(watchlistProvider).valueOrNull?.length ?? 0,
-      sinir: rc.paywallWatchlistLimit,
-    ),
-    (kalem: SinirKalemi.alarm, sayi: alarm, sinir: rc.freePriceAlertLimit),
+    for (final k in SinirKalemi.values)
+      (kalem: k, sayi: b[k]?.sayi ?? 0, sinir: b[k]!.sinir),
   ]);
 });
+
+/// Her kalemin ücretsiz sınırı ve bugünkü sayısı. Sayı yüklenmemişse
+/// (oturum yok, liste gelmedi) `null`: Profil satırı bunu 0 sayar
+/// (bilinmeyen sayı satıra girmez), paywall kartı ise kesri hiç yazmaz.
+final _sinirBilgisiProvider =
+    Provider<Map<SinirKalemi, ({int? sayi, int sinir})>>((ref) {
+  final rc = RemoteConfigService.instance;
+  int? etkin<T>(List<T>? l, bool Function(T) aktif) =>
+      l?.where(aktif).length;
+  final alarmlar = [
+    etkin(ref.watch(priceAlertsProvider).valueOrNull, (a) => a.isActive),
+    etkin(ref.watch(yuzdeAlarmlariProvider).valueOrNull, (a) => a.isActive),
+    etkin(ref.watch(gostergeAlarmlariProvider).valueOrNull, (a) => a.isActive),
+    etkin(ref.watch(cizimAlarmlariProvider).valueOrNull, (a) => a.isActive),
+  ];
+  return {
+    SinirKalemi.varlik: (
+      sayi: ref.watch(kotaAnahtarlariProvider)?.length,
+      sinir: rc.freeAssetLimit,
+    ),
+    SinirKalemi.takip: (
+      sayi: ref.watch(watchlistProvider).valueOrNull?.length,
+      sinir: rc.paywallWatchlistLimit,
+    ),
+    SinirKalemi.alarm: (
+      sayi: alarmlar.contains(null)
+          ? null
+          : alarmlar.fold<int>(0, (t, n) => t + n!),
+      sinir: rc.freePriceAlertLimit,
+    ),
+  };
+});
+
+/// Paywall'ın sınır kartı (Premium dengesi turu 3, 29 Kas): kart eskiden
+/// her girişte "10 varlık ücretsiz" ve "10 / 10" yazıyordu. Takip ya da
+/// alarm sınırından gelen kişi kendi sınırını görmüyor, 3 varlığı olan
+/// kişi dolu bir sayaç görüyordu (uydurma sayı). Şimdi kart dokunulan
+/// kalemi ve kullanıcının gerçek sayısını yazar; sayı bilinmiyorsa yalnız
+/// sınırı. Kalem seçimi saf [sinirKalemi]'nde.
+final paywallSinirProvider = Provider.family<
+    ({SinirKalemi kalem, int? sayi, int sinir}), String>((ref, source) {
+  final kalem =
+      sinirKalemi(source, ref.watch(premiumSinirSayaciProvider)?.kalem);
+  final b = ref.watch(_sinirBilgisiProvider)[kalem]!;
+  return (kalem: kalem, sayi: b.sayi, sinir: b.sinir);
+});
+
+/// Saf: paywall kaynağının sınır kalemi. Profil'in sayaçlı satırı o an
+/// gösterdiği kalemi ([profilKalemi]) açar; geri kalan her giriş varlık
+/// (satın alınan asıl şey, eski davranış).
+SinirKalemi sinirKalemi(String source, SinirKalemi? profilKalemi) =>
+    switch (source) {
+      'watchlist_limit' => SinirKalemi.takip,
+      'alarm_limit' || 'alarm_sayaci' => SinirKalemi.alarm,
+      'profile_banner_sinir' => profilKalemi ?? SinirKalemi.varlik,
+      _ => SinirKalemi.varlik,
+    };

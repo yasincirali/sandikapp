@@ -13,6 +13,8 @@ import '../models/saatli_bildirim.dart' show SaatliBildirim;
 import '../providers/auth_provider.dart' show partnersProvider;
 import '../providers/portfolio_provider.dart' show portfolioProvider;
 import '../providers/premium_provider.dart' show satinAlmaServisiProvider;
+import '../providers/premium_kullanim_provider.dart'
+    show SinirKalemi, paywallSinirProvider;
 import '../providers/preferences_provider.dart'
     show effectivePremiumProvider, kKarsilastirmaEnFazla;
 import '../providers/signal_provider.dart' show activeSignalsProvider;
@@ -216,6 +218,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       portfoySayilari: widget.source == 'portfoy_limit'
           ? portfoyTesvikSayilari(lotlar)
           : null,
+      sinir: ref.watch(paywallSinirProvider(widget.source)),
     );
   }
 
@@ -319,12 +322,16 @@ class _BottomBar extends StatelessWidget {
   /// Desteli paywall geri yüklemeyi başlıkta gösterir; altta tekrar etmez.
   final bool geriYukleGoster;
 
+  /// Düğmenin altındaki tutar satırı; null ise satır yok.
+  final String? fiyatSatiri;
+
   const _BottomBar({
     required this.busy,
     required this.etiket,
     required this.onSubscribe,
     required this.onRestore,
     this.geriYukleGoster = true,
+    this.fiyatSatiri,
   });
 
   @override
@@ -377,6 +384,15 @@ class _BottomBar extends StatelessWidget {
                 ),
               ),
             )),
+            if (fiyatSatiri != null) ...[
+              const SizedBox(height: SandikSpace.sm),
+              Text(fiyatSatiri!,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.t.bodySmall
+                      ?.copyWith(color: context.c.text58)),
+            ],
             if (geriYukleGoster) ...[
               const SizedBox(height: 8),
               TextButton(

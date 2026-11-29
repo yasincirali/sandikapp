@@ -5695,6 +5695,14 @@
     }
   },
   "pwdVarlikEtiket": "Varlık sınırı",
+  "pwdTakipEtiket": "Takip sınırı",
+  "pwdTakipBaslik": "{sayi} takip ücretsiz. Gerisi Premium'da.",
+  "@pwdTakipBaslik": {"placeholders": {"sayi": {"type": "int"}}},
+  "pwdAlarmEtiket": "Alarm sınırı",
+  "pwdAlarmBaslik": "{sayi} etkin alarm ücretsiz. Gerisi Premium'da.",
+  "@pwdAlarmBaslik": {"placeholders": {"sayi": {"type": "int"}}},
+  "pwdAlarmUcretsiz": "{sayi} etkin alarm",
+  "@pwdAlarmUcretsiz": {"placeholders": {"sayi": {"type": "int"}}},
   "pwdVarlikBaslik": "{sayi} varlık ücretsiz. Gerisi Premium'da.",
   "@pwdVarlikBaslik": {
     "placeholders": {

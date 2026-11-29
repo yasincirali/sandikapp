@@ -8484,6 +8484,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pwdVarlikEtiket => 'Asset limit';
 
   @override
+  String get pwdTakipEtiket => 'Watchlist limit';
+
+  @override
+  String pwdTakipBaslik(int sayi) {
+    return '$sayi watchlist items are free. The rest is Premium.';
+  }
+
+  @override
+  String get pwdAlarmEtiket => 'Alert limit';
+
+  @override
+  String pwdAlarmBaslik(int sayi) {
+    return '$sayi active alerts are free. The rest is Premium.';
+  }
+
+  @override
+  String pwdAlarmUcretsiz(int sayi) {
+    return '$sayi active alerts';
+  }
+
+  @override
   String pwdVarlikBaslik(int sayi) {
     return '$sayi assets are free. The rest is Premium.';
   }

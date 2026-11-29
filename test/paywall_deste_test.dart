@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
+import 'package:portfoy_takip/providers/premium_kullanim_provider.dart';
 import 'package:portfoy_takip/screens/paywall_screen.dart';
 import 'package:portfoy_takip/services/remote_config_service.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
@@ -521,21 +522,23 @@ void main() {
       expect(deste.onIndeks, 0);
       expect(find.text('Karşılaştır'), findsOneWidget);
 
-      // Mağaza yanıt vermedi: RC fiyatı, deneme vaadi yok.
-      expect(find.text('649,99₺/yıl'), findsOneWidget);
+      // Mağaza yanıt vermedi: RC fiyatı, deneme vaadi yok. Tutar iki yerde:
+      // gövdede büyük, düğmenin altında küçük (Premium dengesi turu 3).
+      expect(find.text('649,99₺/yıl'), findsNWidgets(2));
       expect(find.text('Bugün'), findsNothing);
       expect(find.text('Yıllık abone ol'), findsOneWidget);
       // Geri yükle başlıkta bir kez.
       expect(find.text('Satın alımı geri yükle'), findsOneWidget);
 
-      final fiyat = t.widget<Text>(find.text('649,99₺/yıl')).style!.fontSize!;
+      final fiyat =
+          t.widget<Text>(find.text('649,99₺/yıl').first).style!.fontSize!;
       final slogan =
           t.widget<Text>(find.text('Sandığının içini aç.')).style!.fontSize!;
       expect(fiyat, greaterThan(slogan));
 
       await t.tap(find.text('Aylık'));
       await t.pumpAndSettle();
-      expect(find.text('79,99₺/ay'), findsOneWidget);
+      expect(find.text('79,99₺/ay'), findsNWidgets(2));
       expect(find.text('Aylık abone ol'), findsOneWidget);
     });
   });
@@ -560,6 +563,25 @@ void main() {
       for (final k in ['fon_xray', 'portfoy_xray', 'masraf_dokumu', 'settings']) {
         expect(xrayKonusu(k), XrayKonusu.xray, reason: k);
       }
+    });
+  });
+
+  // Premium dengesi turu 3 (29 Kas): sınır kartı dokunulan kalemi anlatır.
+  group('sinirKalemi', () {
+    test('takip ve alarm sınırları kendi kalemini açar', () {
+      expect(sinirKalemi('watchlist_limit', null), SinirKalemi.takip);
+      expect(sinirKalemi('alarm_limit', null), SinirKalemi.alarm);
+      expect(sinirKalemi('alarm_sayaci', null), SinirKalemi.alarm);
+    });
+    test('Profil sayacı o an gösterdiği kalemi açar', () {
+      expect(sinirKalemi('profile_banner_sinir', SinirKalemi.takip),
+          SinirKalemi.takip);
+      expect(sinirKalemi('profile_banner_sinir', null), SinirKalemi.varlik);
+    });
+    test('varlık sınırı ve bilinmeyen kaynak varlık kalır', () {
+      expect(sinirKalemi('asset_limit_10', SinirKalemi.alarm),
+          SinirKalemi.varlik);
+      expect(sinirKalemi('settings', null), SinirKalemi.varlik);
     });
   });
 }

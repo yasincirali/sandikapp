@@ -13655,6 +13655,36 @@ abstract class AppLocalizations {
   /// **'Varlık sınırı'**
   String get pwdVarlikEtiket;
 
+  /// No description provided for @pwdTakipEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takip sınırı'**
+  String get pwdTakipEtiket;
+
+  /// No description provided for @pwdTakipBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sayi} takip ücretsiz. Gerisi Premium\'da.'**
+  String pwdTakipBaslik(int sayi);
+
+  /// No description provided for @pwdAlarmEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarm sınırı'**
+  String get pwdAlarmEtiket;
+
+  /// No description provided for @pwdAlarmBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sayi} etkin alarm ücretsiz. Gerisi Premium\'da.'**
+  String pwdAlarmBaslik(int sayi);
+
+  /// No description provided for @pwdAlarmUcretsiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sayi} etkin alarm'**
+  String pwdAlarmUcretsiz(int sayi);
+
   /// No description provided for @pwdVarlikBaslik.
   ///
   /// In tr, this message translates to:
