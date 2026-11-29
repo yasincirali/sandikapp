@@ -203,7 +203,7 @@ Future<Portfoy?> yeniPortfoyAkisi(
   if (ref.read(portfoySiniriDoluProvider)) {
     // Paywall kapatılırsa sessiz dönmek "+ Yeni" düğmesini bozuk gösteriyordu;
     // sinirUyarisi paywall'u açar, vazgeçilirse nedenini söyler (takip/alarm/
-    // ortak ile aynı yol; premium_gate_shown logunu da paywall kendisi atar).
+    // ortak ile aynı yol; premium_gate_shown logunu da sinirUyarisi atar).
     final aldi = await sinirUyarisi(
       context,
       ref,
