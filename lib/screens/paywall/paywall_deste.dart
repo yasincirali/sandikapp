@@ -677,7 +677,11 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
 
     return Scaffold(
       backgroundColor: c.background,
+      // `expand`: içerik ekrandan kısaysa (iPad, büyük telefon) kaydırma
+      // görünümü içeriğe büzülüyor, alttaki abone ol çubuğu ekranın
+      // ortasında asılı kalıyordu (Premium dengesi turu 5).
       body: Stack(
+        fit: StackFit.expand,
         children: [
           SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 184),

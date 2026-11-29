@@ -44,6 +44,11 @@ Future<bool> sinirUyarisi(
     sandikSnack(context, urunMetni, kind: SandikSnackKind.warning);
     return false;
   }
+  // Huninin ilk adımı her sınırda aynı yerden (Premium dengesi turu 5):
+  // takip ve alarm sınırı `premium_gate_shown` yazmıyordu, GA'da paywall
+  // açılışı kilit görmeden fazla görünüyordu. Varlık sınırı kendi kapısında
+  // (portfolio_provider) yazar, bu yoldan geçmez.
+  unawaited(AnalyticsService.instance.logPremiumGateShown(feature: kaynak));
   final aldi = await PaywallScreen.show(context, source: kaynak);
   if (aldi == true) return true;
   if (context.mounted) {
@@ -101,8 +106,6 @@ void alarmSiniriUyarisi(BuildContext context, WidgetRef ref, int limit) =>
 /// üret, kod gir, daveti kabul) aynı kararı buradan alır.
 Future<bool> ortakEklenebilirMi(BuildContext context, WidgetRef ref) async {
   if (!ref.read(ortakSiniriDoluProvider)) return true;
-  unawaited(
-      AnalyticsService.instance.logPremiumGateShown(feature: 'partner_limit'));
   final limit = RemoteConfigService.instance.freePartnerLimit;
   return ortakSiniriBekle(context, ref, limit);
 }
