@@ -197,7 +197,7 @@ XrayKonusu xrayKonusu(String source) => switch (source) {
 /// aynı varsayılan sırayı görüyordu. Portföyü fon ağırlıklı olana X-Ray ve
 /// rapor, sinyal kuranla teknik analiz, ortağı olana ortak/portföy kartı
 /// önce gelir; gerisi varsayılan sırada. Saf karar [paywallPersona]'da.
-enum PaywallPersona { genel, fon, teknik, ortakli }
+enum PaywallPersona { genel, fon, hisse, teknik, ortakli }
 
 /// Saf: ne tür yatırımcı. Sinyal kurmuş olmak en güçlü işaret (bilinçli bir
 /// kurulum); sonra ortak; sonra fon ağırlığı (fon ≥ hisse ve en az bir fon).
@@ -210,6 +210,10 @@ PaywallPersona paywallPersona({
   if (sinyalVar) return PaywallPersona.teknik;
   if (ortakVar) return PaywallPersona.ortakli;
   if (fonSayisi > 0 && fonSayisi >= hisseSayisi) return PaywallPersona.fon;
+  // Hisse ağırlıklı (Premium dengesi turu 4): eskiden "genel"e düşüp
+  // varlık sınırı kartıyla açılıyordu; hisse tutan için en somut Premium
+  // işi temettü tahmini ve gerçekleşen kâr/stopaj raporu.
+  if (hisseSayisi > 0) return PaywallPersona.hisse;
   return PaywallPersona.genel;
 }
 
@@ -224,6 +228,7 @@ List<PaywallKarti> _personaOncelik(PaywallPersona p) => switch (p) {
           PaywallKarti.sinyal,
           PaywallKarti.ozelGosterge
         ],
+      PaywallPersona.hisse => const [PaywallKarti.temettu, PaywallKarti.rapor],
       PaywallPersona.ortakli => const [PaywallKarti.ortak, PaywallKarti.portfoy],
       PaywallPersona.genel => const [],
     };
@@ -248,6 +253,12 @@ List<PaywallKarti> desteSirasi(
   // kart satılmaz.
   bool zirve = false,
   PaywallPersona persona = PaywallPersona.genel,
+  // Kullanıcı bir ücretsiz sınırın %80'ine geldi mi (Profil sayacıyla aynı
+  // eşik, `premiumSinirSayaciProvider`). Değilse tetikleyicisiz girişte
+  // sınır kartı sona iner (Premium dengesi turu 4): 3 varlığı olan biri
+  // desteyi "10 varlık ücretsiz · 3 / 10" ile açıyordu, yani ilk kart ona
+  // Premium'a ihtiyacı olmadığını söylüyordu. Varsayılan eski sıra.
+  bool sinirYakin = true,
 }) {
   final bas = kaynaktanKart(source);
   final acik = [
@@ -268,7 +279,9 @@ List<PaywallKarti> desteSirasi(
   ];
   if (bas != null) return [bas, ...acik.where((k) => k != bas)];
   final once = _personaOncelik(persona).where(acik.contains).toList();
-  return [...once, ...acik.where((k) => !once.contains(k))];
+  final sira = [...once, ...acik.where((k) => !once.contains(k))];
+  if (sinirYakin || !sira.remove(PaywallKarti.varlik)) return sira;
+  return [...sira, PaywallKarti.varlik];
 }
 
 /// Portföy kartının teşvik sayıları: bugünkü mülkiyet (`aktifLotlar`,
@@ -331,6 +344,7 @@ class _DesteGovdesi extends StatefulWidget {
     this.persona = PaywallPersona.genel,
     this.portfoySayilari,
     required this.sinir,
+    this.sinirYakin = true,
   });
 
   final String source;
@@ -341,6 +355,9 @@ class _DesteGovdesi extends StatefulWidget {
 
   /// Sınır kartının kalemi ve kullanıcının sayısı (`paywallSinirProvider`).
   final ({SinirKalemi kalem, int? sayi, int sinir}) sinir;
+
+  /// Bir ücretsiz sınıra yakın mı ([desteSirasi] `sinirYakin`).
+  final bool sinirYakin;
   final bool yillik;
   final ValueChanged<bool> onPlan;
 
@@ -393,7 +410,8 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
         // Paywall yalnız `paywall_enabled` açıkken açılır; o an Zirve'nin
         // Premium kapısı da canlıdır (yeni katılım + varlık ayrıntısı).
         zirve: true,
-        persona: widget.persona);
+        persona: widget.persona,
+        sinirYakin: widget.sinirYakin);
     return _kartlar = [for (final k in sira) _kart(context, k)];
   }
 

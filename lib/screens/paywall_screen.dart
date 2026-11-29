@@ -14,7 +14,7 @@ import '../providers/auth_provider.dart' show partnersProvider;
 import '../providers/portfolio_provider.dart' show portfolioProvider;
 import '../providers/premium_provider.dart' show satinAlmaServisiProvider;
 import '../providers/premium_kullanim_provider.dart'
-    show SinirKalemi, paywallSinirProvider;
+    show SinirKalemi, paywallSinirProvider, premiumSinirSayaciProvider;
 import '../providers/preferences_provider.dart'
     show effectivePremiumProvider, kKarsilastirmaEnFazla;
 import '../providers/signal_provider.dart' show activeSignalsProvider;
@@ -219,6 +219,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           ? portfoyTesvikSayilari(lotlar)
           : null,
       sinir: ref.watch(paywallSinirProvider(widget.source)),
+      sinirYakin: ref.watch(premiumSinirSayaciProvider) != null,
     );
   }
 
