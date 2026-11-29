@@ -286,7 +286,7 @@ void main() {
 
   group('persona — tetikleyicisiz girişte deste kullanıcının işiyle açılır',
       () {
-    test('saf karar: sinyal > ortak > fon > genel', () {
+    test('saf karar: sinyal > ortak > fon > hisse > genel', () {
       expect(
           paywallPersona(
               fonSayisi: 5, hisseSayisi: 0, sinyalVar: true, ortakVar: true),
@@ -302,7 +302,7 @@ void main() {
       expect(
           paywallPersona(
               fonSayisi: 2, hisseSayisi: 3, sinyalVar: false, ortakVar: false),
-          PaywallPersona.genel);
+          PaywallPersona.hisse);
       expect(
           paywallPersona(
               fonSayisi: 0, hisseSayisi: 0, sinyalVar: false, ortakVar: false),
@@ -582,6 +582,34 @@ void main() {
       expect(sinirKalemi('asset_limit_10', SinirKalemi.alarm),
           SinirKalemi.varlik);
       expect(sinirKalemi('settings', null), SinirKalemi.varlik);
+    });
+  });
+
+  // Premium dengesi turu 4 (29 Kas): tetikleyicisiz girişte deste değerle
+  // açılır; sınır kartı yalnız sınıra yakın kullanıcıda önde.
+  group('deste sırası sınıra ve hisseye göre', () {
+    test('sınıra uzak kullanıcıda varlık kartı sona iner', () {
+      final sira = desteSirasi('profile_banner',
+          radar: false, ekstreAi: false, sinirYakin: false);
+      expect(sira.last, PaywallKarti.varlik);
+      expect(sira.first, isNot(PaywallKarti.varlik));
+    });
+    test('sınıra yakın kullanıcıda ve sınır kaynağında eski sıra', () {
+      expect(desteSirasi('profile_banner', radar: false, ekstreAi: false).first,
+          PaywallKarti.varlik);
+      expect(
+          desteSirasi('asset_limit_10',
+                  radar: false, ekstreAi: false, sinirYakin: false)
+              .first,
+          PaywallKarti.varlik);
+    });
+    test('hisse ağırlıklı kullanıcıda temettü ve rapor önde', () {
+      final sira = desteSirasi('profile_banner',
+          radar: false,
+          ekstreAi: false,
+          persona: PaywallPersona.hisse,
+          sinirYakin: false);
+      expect(sira.take(2), [PaywallKarti.temettu, PaywallKarti.rapor]);
     });
   });
 }
