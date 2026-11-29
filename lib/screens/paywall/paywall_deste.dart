@@ -330,6 +330,7 @@ class _DesteGovdesi extends StatefulWidget {
     required this.onGeriYukle,
     this.persona = PaywallPersona.genel,
     this.portfoySayilari,
+    required this.sinir,
   });
 
   final String source;
@@ -337,6 +338,9 @@ class _DesteGovdesi extends StatefulWidget {
 
   /// Kullanıcının kendi defteri ([portfoyTesvikSayilari]); `null` = veri yok.
   final ({int varlik, int tur})? portfoySayilari;
+
+  /// Sınır kartının kalemi ve kullanıcının sayısı (`paywallSinirProvider`).
+  final ({SinirKalemi kalem, int? sayi, int sinir}) sinir;
   final bool yillik;
   final ValueChanged<bool> onPlan;
 
@@ -363,6 +367,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
   List<DesteKarti>? _kartlar;
   Locale? _dil;
   ({int varlik, int tur})? _sayilar;
+  ({SinirKalemi kalem, int? sayi, int sinir})? _sinir;
 
   /// Kartlar bir kez kurulur (plan sekmesi değişince deste yeniden
   /// kurulmasın: kabuklar `RepaintBoundary`'de önbellekte kalır). Dil
@@ -373,11 +378,13 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
     // sayılar sonradan gelince kart bir kez yeniden kurulur.
     if (_kartlar != null &&
         dil == _dil &&
-        widget.portfoySayilari == _sayilar) {
+        widget.portfoySayilari == _sayilar &&
+        widget.sinir == _sinir) {
       return _kartlar!;
     }
     _dil = dil;
     _sayilar = widget.portfoySayilari;
+    _sinir = widget.sinir;
     final rc = RemoteConfigService.instance;
     final sira = desteSirasi(widget.source,
         radar: rc.balinaRadariAcik,
@@ -395,13 +402,29 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
     final rc = RemoteConfigService.instance;
     final (renk, etiket, baslik, rozet, gorsel, ucretsiz, premium) =
         switch (k) {
+      // Dokunulan kalem ve kullanıcının gerçek sayısı (`paywallSinirProvider`
+      // gerekçesi, Premium dengesi turu 3).
       PaywallKarti.varlik => (
           _KartRengi.koyu,
-          l.pwdVarlikEtiket,
-          l.pwdVarlikBaslik(rc.freeAssetLimit),
+          switch (widget.sinir.kalem) {
+            SinirKalemi.varlik => l.pwdVarlikEtiket,
+            SinirKalemi.takip => l.pwdTakipEtiket,
+            SinirKalemi.alarm => l.pwdAlarmEtiket,
+          },
+          switch (widget.sinir.kalem) {
+            SinirKalemi.varlik => l.pwdVarlikBaslik(widget.sinir.sinir),
+            SinirKalemi.takip => l.pwdTakipBaslik(widget.sinir.sinir),
+            SinirKalemi.alarm => l.pwdAlarmBaslik(widget.sinir.sinir),
+          },
           null,
-          _VarlikGorseli(sinir: rc.freeAssetLimit, renk: _KartRengi.koyu),
-          l.pwdVarlikUcretsiz(rc.freeAssetLimit, rc.paywallWatchlistLimit),
+          _VarlikGorseli(
+              sinir: widget.sinir.sinir,
+              sayi: widget.sinir.sayi,
+              renk: _KartRengi.koyu),
+          widget.sinir.kalem == SinirKalemi.alarm
+              ? l.pwdAlarmUcretsiz(widget.sinir.sinir)
+              : l.pwdVarlikUcretsiz(
+                  rc.freeAssetLimit, rc.paywallWatchlistLimit),
           l.prmSinirsiz,
         ),
       PaywallKarti.rapor => (
@@ -639,7 +662,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 160),
+            padding: const EdgeInsets.only(bottom: 184),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -783,6 +806,11 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                   : (yillik ? l.pwdYillikAboneOl : l.pwdAylikAboneOl),
               onSubscribe: widget.onSatinAl,
               onRestore: widget.onGeriYukle,
+              // Ödenecek tutar düğmenin altında hep görünür (Premium dengesi
+              // turu 3): kısa ekranlarda (SE, 667 pt) gövdedeki fiyat
+              // kaydırmadan görünmüyordu, kişi "abone ol"a fiyatı görmeden
+              // basıyordu. Denemede "N gün ücretsiz, sonra …" satırı.
+              fiyatSatiri: deneme != null ? alt : fiyat,
               // Geri yükle başlıkta; altta ikinci kez durmaz.
               geriYukleGoster: false,
             ),
@@ -866,7 +894,13 @@ class _DesteBaslik extends StatelessWidget {
                                   color: c.onAmber,
                                   fontWeight: FontWeight.w600)),
                           const SizedBox(height: SandikSpace.xs2),
+                          // Slogan süs başlığıdır: büyük yazıda sandık
+                          // çiziminin açılan kapağı metnin üstüne biniyordu
+                          // (Premium dengesi turu 3). Bilgi taşıyan metinler
+                          // ölçeklenmeye devam eder.
                           Text(l.pwdSlogan,
+                              textScaler: MediaQuery.textScalerOf(context)
+                                  .clamp(maxScaleFactor: 1.3),
                               style: t.headlineLarge?.copyWith(
                                   color: c.onAmber,
                                   fontWeight: FontWeight.w600,
@@ -1197,30 +1231,48 @@ class _Cubuklar extends StatelessWidget {
 }
 
 class _VarlikGorseli extends StatelessWidget {
-  const _VarlikGorseli({required this.sinir, required this.renk});
+  const _VarlikGorseli({required this.sinir, this.sayi, required this.renk});
 
   final int sinir;
+
+  /// Kullanıcının bugünkü sayısı; bilinmiyorsa null (kesir yazılmaz, çubuk
+  /// dolu çizilmez: eskiden herkese "10 / 10" gösteriyordu).
+  final int? sayi;
   final _KartRengi renk;
 
   @override
   Widget build(BuildContext context) {
     final stil = context.t.bodyMedium
         ?.copyWith(color: renk.metin, fontWeight: FontWeight.w700);
+    final oran = sayi == null || sinir <= 0
+        ? 1.0
+        : (sayi! / sinir).clamp(0.0, 1.0).toDouble();
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         Row(
           children: [
             Expanded(child: Text(context.l10n.pwdVarlikCubuk, style: stil)),
-            Text('$sinir / $sinir', style: stil?.copyWith(color: renk.vurgu)),
+            Text(sayi == null ? '$sinir' : '$sayi / $sinir',
+                style: stil?.copyWith(color: renk.vurgu)),
           ],
         ),
         const SizedBox(height: SandikSpace.sm),
-        Container(
-          height: 10,
-          decoration: BoxDecoration(
-            color: renk.vurgu,
-            borderRadius: BorderRadius.circular(SandikSpace.xs2),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(SandikSpace.xs2),
+          child: SizedBox(
+            height: 10,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ColoredBox(color: renk.soluk),
+                FractionallySizedBox(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: oran,
+                  child: ColoredBox(color: renk.vurgu),
+                ),
+              ],
+            ),
           ),
         ),
       ],
