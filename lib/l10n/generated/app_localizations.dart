@@ -14657,6 +14657,42 @@ abstract class AppLocalizations {
   /// **'X-Ray ve masraf dökümü'**
   String get pwdXrayPremium;
 
+  /// No description provided for @pwdAnalizEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Getiri analizi'**
+  String get pwdAnalizEtiket;
+
+  /// No description provided for @pwdAnalizBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa baş noktası, ay ay getiri, kurun payı: kârının nereden geldiğini gör.'**
+  String get pwdAnalizBaslik;
+
+  /// No description provided for @pwdAnalizPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'başa baş, aylık getiri, kur payı'**
+  String get pwdAnalizPremium;
+
+  /// No description provided for @pwdYorumEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI yorumu'**
+  String get pwdYorumEtiket;
+
+  /// No description provided for @pwdYorumBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen hafta ve geçen ay portföyünde ne olduğunu yapay zekâ sade dille anlatır.'**
+  String get pwdYorumBaslik;
+
+  /// No description provided for @pwdYorumPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'portföy ve varlık yorumu'**
+  String get pwdYorumPremium;
+
   /// No description provided for @portfoyTumu.
   ///
   /// In tr, this message translates to:

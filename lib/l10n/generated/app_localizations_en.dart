@@ -9127,6 +9127,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pwdXrayPremium => 'X-Ray and fee breakdown';
 
   @override
+  String get pwdAnalizEtiket => 'Return analysis';
+
+  @override
+  String get pwdAnalizBaslik =>
+      'Break-even point, month-by-month return, currency effect: see where your gain comes from.';
+
+  @override
+  String get pwdAnalizPremium => 'break-even, monthly return, currency share';
+
+  @override
+  String get pwdYorumEtiket => 'AI commentary';
+
+  @override
+  String get pwdYorumBaslik =>
+      'AI explains in plain words what happened in your portfolio last week and last month.';
+
+  @override
+  String get pwdYorumPremium => 'portfolio and asset commentary';
+
+  @override
   String get portfoyTumu => 'All';
 
   @override

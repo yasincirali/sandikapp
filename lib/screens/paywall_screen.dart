@@ -235,6 +235,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (!mounted) return;
       paket = _seciliPaket;
       if (paket == null) {
+        _sonucuSay('teklif_yok');
         sandikSnack(context, context.l10n.pwKullanilamaz);
         return;
       }
@@ -245,6 +246,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final isitmayiBirak = premiumAcildiIsit(ref);
     try {
       final sonuc = await ref.read(satinAlmaServisiProvider).satinAl(paket);
+      _sonucuSay(sonuc.name);
       if (!mounted) return;
       switch (sonuc) {
         case SatinAlmaSonucu.basarili:
@@ -277,6 +279,13 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  void _sonucuSay(String sonuc) =>
+      unawaited(AnalyticsService.instance.logPremiumSatinAlmaSonucu(
+        source: widget.source,
+        plan: _selected == _Plan.yearly ? 'yearly' : 'monthly',
+        sonuc: sonuc,
+      ));
 
   Future<void> _geriYukle() async {
     if (_busy) return;
