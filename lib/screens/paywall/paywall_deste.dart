@@ -166,6 +166,30 @@ PaywallKarti? kaynaktanKart(String source) {
   };
 }
 
+/// X-Ray kartının hangi işi anlattığı (Premium dengesi turu, 29 Kas).
+///
+/// Başa baş, aylık getiri, en iyi gün, kur payı ve AI yorumu kilitleri
+/// [PaywallKarti.xray]'e düşer (aynı "param ne yapıyor" sorusu), ama kart
+/// yalnız fonların içini anlatıyordu: fonu olmayan hisse yatırımcısı başa
+/// baş kilidine dokunup "Fonlarının içinde ne var" okuyordu. Yeni kart türü
+/// yok (ekstre kartındaki kaynak satırı emsali); yalnız üç satır konuya göre.
+enum XrayKonusu { xray, analiz, yorum }
+
+/// Saf: kaynağın X-Ray kartındaki konusu. Bilinmeyen kaynak ve persona
+/// sırasıyla gelen kart X-Ray'i anlatır.
+XrayKonusu xrayKonusu(String source) => switch (source) {
+      'basa_bas' ||
+      'varlik_basa_bas' ||
+      'anaparam' ||
+      'aylik_getiri' ||
+      'en_iyi_gun' ||
+      'yillik_getiri' ||
+      'kur_ayrismasi' =>
+        XrayKonusu.analiz,
+      'portfoy_yorumu' || 'varlik_yorumu' => XrayKonusu.yorum,
+      _ => XrayKonusu.xray,
+    };
+
 /// Kullanıcının paywall'a tetikleyicisiz geldiği (profil bandı, ayarlar)
 /// durumda destenin hangi işle açılacağı (paywall incelemesi, 2026-10-20).
 ///
@@ -402,15 +426,29 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
           null,
           l.pwdTemettuPremium,
         ),
-      // Fon X-Ray bütünüyle Premium: ücretsiz satırı yok.
+      // Fon X-Ray bütünüyle Premium: ücretsiz satırı yok. Aynı kart başa
+      // baş, aylık getiri ve AI yorumu kilitlerinden de açılır; kişi kendi
+      // dokunduğu işi okusun diye üç satır konuya göre ([xrayKonusu]).
       PaywallKarti.xray => (
           _KartRengi.koyu,
-          l.pwdXrayEtiket,
-          l.pwdXrayBaslik,
+          switch (xrayKonusu(widget.source)) {
+            XrayKonusu.analiz => l.pwdAnalizEtiket,
+            XrayKonusu.yorum => l.pwdYorumEtiket,
+            XrayKonusu.xray => l.pwdXrayEtiket,
+          },
+          switch (xrayKonusu(widget.source)) {
+            XrayKonusu.analiz => l.pwdAnalizBaslik,
+            XrayKonusu.yorum => l.pwdYorumBaslik,
+            XrayKonusu.xray => l.pwdXrayBaslik,
+          },
           null,
           _YiginGorseli(renk: _KartRengi.koyu),
           null,
-          l.pwdXrayPremium,
+          switch (xrayKonusu(widget.source)) {
+            XrayKonusu.analiz => l.pwdAnalizPremium,
+            XrayKonusu.yorum => l.pwdYorumPremium,
+            XrayKonusu.xray => l.pwdXrayPremium,
+          },
         ),
       // Sinyal üç katman (2026-10-10 20:38): ücretsizde üç gösterge ekranda.
       PaywallKarti.sinyal => (

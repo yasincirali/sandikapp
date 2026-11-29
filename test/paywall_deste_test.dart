@@ -539,4 +539,27 @@ void main() {
       expect(find.text('Aylık abone ol'), findsOneWidget);
     });
   });
+
+  // Premium dengesi turu (29 Kas): X-Ray kartına düşen kilitler kartta
+  // kendi işini okur.
+  group('xrayKonusu', () {
+    test('başa baş ve getiri kilitleri analiz anlatır', () {
+      for (final k in [
+        'basa_bas', 'varlik_basa_bas', 'anaparam', 'aylik_getiri',
+        'en_iyi_gun', 'yillik_getiri', 'kur_ayrismasi',
+      ]) {
+        expect(kaynaktanKart(k), PaywallKarti.xray, reason: k);
+        expect(xrayKonusu(k), XrayKonusu.analiz, reason: k);
+      }
+    });
+    test('AI yorumu kilitleri yorum anlatır', () {
+      expect(xrayKonusu('portfoy_yorumu'), XrayKonusu.yorum);
+      expect(xrayKonusu('varlik_yorumu'), XrayKonusu.yorum);
+    });
+    test('fon ve masraf kilitleri ile bilinmeyen kaynak X-Ray kalır', () {
+      for (final k in ['fon_xray', 'portfoy_xray', 'masraf_dokumu', 'settings']) {
+        expect(xrayKonusu(k), XrayKonusu.xray, reason: k);
+      }
+    });
+  });
 }

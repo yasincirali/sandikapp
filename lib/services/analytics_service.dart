@@ -211,6 +211,19 @@ class AnalyticsService {
         'deneme': deneme ? 1 : 0,
       });
 
+  /// Satın al düğmesine basıldı ve mağaza yanıt verdi (Premium dengesi
+  /// turu, 29 Kas). `premium_upgrade_started` paywall AÇILINCA atılıyor;
+  /// 30 günde 15 açılış / 2 satın alma, kişinin düğmeye hiç basmadığını mı
+  /// yoksa mağaza sayfasında mı vazgeçtiğini ayırmıyordu. `sonuc`:
+  /// basarili, vazgecti, beklemede, hata, kullanilamaz, teklif_yok.
+  Future<void> logPremiumSatinAlmaSonucu({
+    required String source,
+    required String plan,
+    required String sonuc,
+  }) =>
+      _log('premium_purchase_result',
+          {'source': source, 'plan': plan, 'sonuc': sonuc});
+
   /// Paywall satın alınmadan kapandı (huni sızıntısı, kaynak başına).
   Future<void> logPremiumPaywallKapandi({required String source}) =>
       _log('premium_paywall_closed', {'source': source});

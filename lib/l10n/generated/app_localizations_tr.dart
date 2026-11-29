@@ -8983,6 +8983,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pwdXrayPremium => 'X-Ray ve masraf dökümü';
 
   @override
+  String get pwdAnalizEtiket => 'Getiri analizi';
+
+  @override
+  String get pwdAnalizBaslik =>
+      'Başa baş noktası, ay ay getiri, kurun payı: kârının nereden geldiğini gör.';
+
+  @override
+  String get pwdAnalizPremium => 'başa baş, aylık getiri, kur payı';
+
+  @override
+  String get pwdYorumEtiket => 'AI yorumu';
+
+  @override
+  String get pwdYorumBaslik =>
+      'Geçen hafta ve geçen ay portföyünde ne olduğunu yapay zekâ sade dille anlatır.';
+
+  @override
+  String get pwdYorumPremium => 'portföy ve varlık yorumu';
+
+  @override
   String get portfoyTumu => 'Tümü';
 
   @override
