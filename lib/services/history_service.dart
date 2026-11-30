@@ -327,6 +327,19 @@ class HistoryService {
     return seri;
   }
 
+  /// [sembol]'ün bugünkü yurt içi kaydı [esikMs]'den ÖNCE başlamış mı —
+  /// yani gün içi serinin açılış slotu bu sembolde KAYITTAN mı geliyor.
+  ///
+  /// Performans › Bugün tür dökümü buna bakar (`DailySummary
+  /// .gunIciAltinUclari`): kayıt açılıştan beri varsa satır seriden okunur,
+  /// Ana sayfa, Portföy › Bugün ve varlık ekranıyla aynı gün başı. Yalnız
+  /// bellekteki kayda bakar; ağa çıkmaz, bilinmiyorsa `false`.
+  static bool yurtIciAcilistanBeri(String sembol, DateTime gun, int esikMs) {
+    final c = _yurtIciCache['$sembol|${dayKey(gun).toIso8601String()}'];
+    if (c == null || c.$2.isEmpty) return false;
+    return c.$2.first.$1 < esikMs;
+  }
+
   static const _yurtIciDiskOneki = 'yurtici|';
 
   /// Eldeki-kipte yurt içi kayıt (önce-eski-seri GÜNLÜK, 2026-10-25): ağa

@@ -160,6 +160,31 @@ void main() {
     expect(uclar(const []), isNull);
   });
 
+  // Kullanıcı bildirimi 2026-11-30: Pazartesi 22 ayar Performans'ta
+  // +%0,49, Portföy › Bugün'de +%0,16, varlık ekranında +%0,19. Kayıt
+  // açılıştan beri varsa satır seriden (gün başı = günün ilk kaydı) okunur.
+  test('tüm ayarların kaydı açılıştan beri varsa null: satır seriden', () {
+    final lotlar = [
+      lot('c', 'ALTIN_CEYREK', 10, 9000, DateTime(2026, 1, 1)),
+      lot('g', 'ALTIN_GRAM', 50, 4000, DateTime(2025, 1, 1)),
+    ];
+    ({double first, double last})? kayitla(Set<String> kayitli) =>
+        DailySummary.gunIciAltinUclari(lotlar,
+            acilisMs: acilis,
+            seansGunu: bugun,
+            now: simdi,
+            referans: ref,
+            fiyat: canli,
+            kayitAcilistanBeri: (t, esik) {
+              expect(esik, acilis + DailySummary.gunIciSlot.inMilliseconds);
+              return kayitli.contains(t);
+            });
+    expect(kayitla({'ALTIN_CEYREK', 'ALTIN_GRAM'}), isNull);
+    // Biri açılışta kayıtsız (o slot tohumdan): 2026-11-10 yolu sürer.
+    expect(kayitla({'ALTIN_GRAM'}), isNotNull);
+    expect(kayitla(const {}), isNotNull);
+  });
+
   test('kart tür ve ürün satırında aynı uçları kullanır', () {
     final kaynak = ekranKaynagiSync(
         'lib/screens/portfolio_performance_screen.dart');
