@@ -64,6 +64,8 @@ import '../providers/sembol_alarmlari_provider.dart';
 import '../models/price_alert.dart';
 import '../models/grafik_alarm_cizgisi.dart';
 import '../widgets/alarm_kur_sheet.dart';
+import '../widgets/kosul_alarmi_sheet.dart'
+    show kosulAlarmiKurAkisi, kosulAlarmiSunulur;
 import '../widgets/saatli_bildirim.dart' show saatliBildirimAkisi;
 import '../widgets/sandik_baglam_menusu.dart' show SandikBaglamEylemi, showSandikAcilirMenu;
 import '../providers/saatli_bildirim_provider.dart' show saatliBildirimDurumuProvider;

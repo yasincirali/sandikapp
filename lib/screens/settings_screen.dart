@@ -68,6 +68,7 @@ import 'saatli_bildirimler_screen.dart';
 import '../providers/saatli_bildirim_provider.dart';
 import 'signal_settings_screen.dart';
 import '../widgets/custom_loading_indicator.dart';
+import '../providers/kosul_alarmi_provider.dart';
 
 /// Ayarlar'ın alt ekranları. Hub → bölüm, en fazla bir seviye derin.
 enum SettingsBolum {
@@ -870,6 +871,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         0) +
                     (ref
                             .watch(cizimAlarmlariProvider)
+                            .valueOrNull
+                            ?.where((a) => a.isActive)
+                            .length ??
+                        0) +
+                    (ref
+                            .watch(kosulAlarmlariProvider)
                             .valueOrNull
                             ?.where((a) => a.isActive)
                             .length ??

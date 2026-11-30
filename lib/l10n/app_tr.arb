@@ -261,14 +261,11 @@
       }
     }
   },
-  "signalConfidence": "{count} gösterge · {pct} güven",
+  "signalConfidence": "{count} gösterge aynı yönde",
   "@signalConfidence": {
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "pct": {
-        "type": "String"
       }
     }
   },
@@ -2073,24 +2070,13 @@
   "@sinyalAsiriSatim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı satım bölgesinde (trend yönü değil)."},
   "sinyalAsiriAlim": "Aşırı alım",
   "@sinyalAsiriAlim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı alım bölgesinde (trend yönü değil)."},
-  "indicatorsConfidence": "{lehte}/{total} gösterge aynı yönde · güven %{pct}",
+  "indicatorsConfidence": "{lehte}/{total} gösterge aynı yönde",
   "@indicatorsConfidence": {
     "placeholders": {
       "lehte": {
         "type": "int"
       },
       "total": {
-        "type": "int"
-      },
-      "pct": {
-        "type": "int"
-      }
-    }
-  },
-  "confidenceOnly": "güven %{pct}",
-  "@confidenceOnly": {
-    "placeholders": {
-      "pct": {
         "type": "int"
       }
     }
@@ -2129,7 +2115,6 @@
       }
     }
   },
-  "confidenceWord": "güven",
   "csvImportTitle": "Ekstreden ekle",
   "csvImportBody": "Ekstreni seç ya da tabloyu yapıştır. Sembol, adet, fiyat ve tarihi biz buluruz.",
   "pasteHere": "Buraya yapıştır",
@@ -5717,7 +5702,7 @@
     }
   },
   "pwdSinyalEtiket": "Sinyal",
-  "pwdSinyalBaslik": "Sekiz gösterge, kendi periyotların ve her varlığında bildirim.",
+  "pwdSinyalBaslik": "Sekiz gösterge, kendi periyotların ve portföyündeki her varlıkta bildirim.",
   "pwdSinyalPremium": "8 gösterge, saatlik bildirim",
   "pwdKarsEtiket": "Karşılaştır",
   "pwdKarsRozet": "{ucretsiz} → {premium} seri",
@@ -7055,5 +7040,57 @@
   "yenilemeSemantik": "Yenileme sıklığı: {secenek}",
   "@yenilemeSemantik": {"placeholders": {"secenek": {"type": "String"}}},
   "widgetYenilemeDipnot": "Uygulama kapalıyken altın, döviz ve kripto widget'ı fiyatını bu sıklıkla tazeler. Portföy widget'ı uygulamayı açtığında güncellenir. Sık yenileme pili daha çok tüketebilir. Telefon, pil durumuna göre yenilemeyi geciktirebilir.",
-  "canliEtkinlikYenilemeDipnot": "Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir."
+  "canliEtkinlikYenilemeDipnot": "Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir.",
+  "kosulBaslik": "{ad} için gösterge alarmı",
+  "@kosulBaslik": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulGosterge": "Gösterge",
+  "kosulKendi": "Kendi göstergen",
+  "kosulKosul": "Koşul",
+  "kosulEsik": "Kendi eşiğin",
+  "kosulEsikIpucu": "Boş bırakırsan seçili değer",
+  "kosulAltinaIner": "{deger} altına inerse",
+  "@kosulAltinaIner": {"placeholders": {"deger": {"type": "String"}}},
+  "kosulUstuneCikar": "{deger} üstüne çıkarsa",
+  "@kosulUstuneCikar": {"placeholders": {"deger": {"type": "String"}}},
+  "kosulYukariKeser": "Sinyali yukarı keserse",
+  "kosulAsagiKeser": "Sinyali aşağı keserse",
+  "kosulEmaCifti": "Kısa / uzun EMA",
+  "kosulEmaKesisim": "EMA kesişimi",
+  "kosulBetikKosulu": "Koşul: {ad}",
+  "@kosulBetikKosulu": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulFiyatYukari": "Fiyat {ad} üstüne çıkarsa",
+  "@kosulFiyatYukari": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulFiyatAsagi": "Fiyat {ad} altına inerse",
+  "@kosulFiyatAsagi": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulSimdi": "Şu an {ad}: {deger}",
+  "@kosulSimdi": {"placeholders": {"ad": {"type": "String"}, "deger": {"type": "String"}}},
+  "kosulGecis": "{n, plural, =0{Son bir yılda bu koşul hiç oluşmadı.} other{Son bir yılda bu koşul {n} kez oluştu.}}",
+  "@kosulGecis": {"placeholders": {"n": {"type": "int"}}},
+  "kosulNot": "Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.",
+  "kosulPineYok": "Henüz kendi göstergen yok. Grafikteki ƒx düğmesiyle ekleyebilirsin.",
+  "kosulPineSecenekYok": "Bu göstergede alarm kurulacak çizgi ya da koşul bulunamadı.",
+  "kosulPineSinir": "En fazla 20 kendi gösterge alarmı kurabilirsin.",
+  "kosulTekrarAciklama": "Koşul her oluştuğunda, günde en fazla bir kez",
+  "kosulGir": "Göstergeyle kur",
+  "kosulGirAlt": "RSI, MACD ya da kendi Pine kodun",
+  "kosulCumleEsikAlti": "{ad} {esik} altına inerse",
+  "@kosulCumleEsikAlti": {"placeholders": {"ad": {"type": "String"}, "esik": {"type": "String"}}},
+  "kosulCumleEsikUstu": "{ad} {esik} üstüne çıkarsa",
+  "@kosulCumleEsikUstu": {"placeholders": {"ad": {"type": "String"}, "esik": {"type": "String"}}},
+  "kosulCumleCizgiYukari": "{ad}, {karsi} çizgisini yukarı keserse",
+  "@kosulCumleCizgiYukari": {"placeholders": {"ad": {"type": "String"}, "karsi": {"type": "String"}}},
+  "kosulCumleCizgiAsagi": "{ad}, {karsi} çizgisini aşağı keserse",
+  "@kosulCumleCizgiAsagi": {"placeholders": {"ad": {"type": "String"}, "karsi": {"type": "String"}}},
+  "kosulCumleFiyatYukari": "Fiyat {ad} üstüne çıkarsa",
+  "@kosulCumleFiyatYukari": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulCumleFiyatAsagi": "Fiyat {ad} altına inerse",
+  "@kosulCumleFiyatAsagi": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulCumleBetik": "{ad} koşulu oluşursa",
+  "@kosulCumleBetik": {"placeholders": {"ad": {"type": "String"}}},
+  "kosulBildirimKur": "Bildirim kur",
+  "kosulCaldi": "Koşul oluştu",
+  "pwdAlarmKartEtiket": "Alarm",
+  "pwdAlarmKartBaslik": "Kendi kuralın, her varlığında.",
+  "pwdAlarmKartUcretsiz": "Fiyat ve yüzde alarmı, 1 gösterge alarmı",
+  "pwdAlarmKartPremium": "Her gösterge ve kendi Pine kodun"
 }

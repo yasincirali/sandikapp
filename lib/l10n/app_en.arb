@@ -243,14 +243,11 @@
       }
     }
   },
-  "signalConfidence": "{count} indicators · {pct} confidence",
+  "signalConfidence": "{count} indicators agree",
   "@signalConfidence": {
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "pct": {
-        "type": "String"
       }
     }
   },
@@ -2006,24 +2003,13 @@
   "@sinyalAsiriSatim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı satım bölgesinde (trend yönü değil)."},
   "sinyalAsiriAlim": "Overbought",
   "@sinyalAsiriAlim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı alım bölgesinde (trend yönü değil)."},
-  "indicatorsConfidence": "{lehte}/{total} indicators agree · {pct}% confidence",
+  "indicatorsConfidence": "{lehte} of {total} indicators agree",
   "@indicatorsConfidence": {
     "placeholders": {
       "lehte": {
         "type": "int"
       },
       "total": {
-        "type": "int"
-      },
-      "pct": {
-        "type": "int"
-      }
-    }
-  },
-  "confidenceOnly": "{pct}% confidence",
-  "@confidenceOnly": {
-    "placeholders": {
-      "pct": {
         "type": "int"
       }
     }
@@ -2062,7 +2048,6 @@
       }
     }
   },
-  "confidenceWord": "confidence",
   "csvImportTitle": "Add from statement",
   "csvImportBody": "Choose your statement or paste the table. We find the symbol, quantity, price and date.",
   "pasteHere": "Paste here",
@@ -5083,7 +5068,7 @@
   "pwdVarlikCubuk": "Free limit",
   "pwdVarlikUcretsiz": "{varlik} assets, {takip} watchlist",
   "pwdSinyalEtiket": "Signals",
-  "pwdSinyalBaslik": "Eight indicators, your own periods and alerts on every asset.",
+  "pwdSinyalBaslik": "Eight indicators, your own periods and alerts on every asset in your portfolio.",
   "pwdSinyalPremium": "8 indicators, hourly alerts",
   "pwdKarsEtiket": "Compare",
   "pwdKarsRozet": "{ucretsiz} → {premium} series",
@@ -6194,5 +6179,42 @@
   "yenilemeBirSaat": "1 hour",
   "yenilemeSemantik": "Refresh rate: {secenek}",
   "widgetYenilemeDipnot": "While the app is closed, the gold, currency and crypto widget refreshes its price at this rate. The portfolio widget updates when you open the app. Frequent refreshes can use more battery. Your phone may delay refreshes depending on battery.",
-  "canliEtkinlikYenilemeDipnot": "While the app is open, figures update instantly. Frequent refreshes can use more battery. iOS may delay updates depending on battery and connection."
+  "canliEtkinlikYenilemeDipnot": "While the app is open, figures update instantly. Frequent refreshes can use more battery. iOS may delay updates depending on battery and connection.",
+  "kosulBaslik": "Indicator alert for {ad}",
+  "kosulGosterge": "Indicator",
+  "kosulKendi": "Your indicators",
+  "kosulKosul": "Condition",
+  "kosulEsik": "Your own threshold",
+  "kosulEsikIpucu": "Leave empty to use the selected value",
+  "kosulAltinaIner": "Falls below {deger}",
+  "kosulUstuneCikar": "Rises above {deger}",
+  "kosulYukariKeser": "Crosses above signal",
+  "kosulAsagiKeser": "Crosses below signal",
+  "kosulEmaCifti": "Short / long EMA",
+  "kosulEmaKesisim": "EMA cross",
+  "kosulBetikKosulu": "Condition: {ad}",
+  "kosulFiyatYukari": "Price rises above {ad}",
+  "kosulFiyatAsagi": "Price falls below {ad}",
+  "kosulSimdi": "{ad} now: {deger}",
+  "kosulGecis": "{n, plural, =0{This condition did not happen in the last year.} =1{This condition happened once in the last year.} other{This condition happened {n} times in the last year.}}",
+  "kosulNot": "Checked against daily closes and the live price. The notification only tells you that your condition happened; it is not investment advice.",
+  "kosulPineYok": "You have no indicators yet. Add one with the ƒx button on the chart.",
+  "kosulPineSecenekYok": "No line or condition to alert on was found in this indicator.",
+  "kosulPineSinir": "You can set up to 20 alerts on your own indicators.",
+  "kosulTekrarAciklama": "Every time it happens, at most once a day",
+  "kosulGir": "Use an indicator",
+  "kosulGirAlt": "RSI, MACD or your own Pine code",
+  "kosulCumleEsikAlti": "{ad} falls below {esik}",
+  "kosulCumleEsikUstu": "{ad} rises above {esik}",
+  "kosulCumleCizgiYukari": "{ad} crosses above {karsi}",
+  "kosulCumleCizgiAsagi": "{ad} crosses below {karsi}",
+  "kosulCumleFiyatYukari": "Price rises above {ad}",
+  "kosulCumleFiyatAsagi": "Price falls below {ad}",
+  "kosulCumleBetik": "When {ad} happens",
+  "kosulBildirimKur": "Set alert",
+  "kosulCaldi": "Condition met",
+  "pwdAlarmKartEtiket": "Alerts",
+  "pwdAlarmKartBaslik": "Your own rule, on every asset.",
+  "pwdAlarmKartUcretsiz": "Price and percent alerts, 1 indicator alert",
+  "pwdAlarmKartPremium": "Every indicator and your own Pine code"
 }

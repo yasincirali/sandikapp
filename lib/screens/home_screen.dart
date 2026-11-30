@@ -41,7 +41,6 @@ import '../widgets/ozellik_onerisi_karti.dart';
 import '../widgets/veri_kalitesi_seridi.dart';
 import '../widgets/ilk_varlik_vitrini.dart';
 import '../utils/sandik_snack.dart';
-import '../utils/tr_format.dart';
 import '../widgets/price_alert_tile.dart';
 import '../widgets/app_notification_tile.dart';
 import '../widgets/bildirim_satiri.dart';
@@ -1908,7 +1907,7 @@ class _SignalTile extends StatelessWidget {
       kapaliBaslikSatiri: 1,
       rozet: label,
       govde: context.l10n
-          .signalConfidence(count, fmtPct(alert.confidence, digits: 0)),
+          .signalConfidence(count),
       zaman: faded ? context.l10n.signalDeletedAt(date) : date,
       faded: faded,
       onAc: onTap,

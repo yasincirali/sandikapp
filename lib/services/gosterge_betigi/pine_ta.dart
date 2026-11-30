@@ -42,7 +42,9 @@ const Map<String, List<String>> _imzalar = {
     'display', 'top_value', 'bottom_value', 'top_color', 'bottom_color',
   ],
   // Bildirim ve no-op
-  'indicator': [], 'strategy': [], 'alertcondition': [], 'alert': [], //
+  'indicator': [], 'strategy': [], 'alert': [], //
+  // Bildirim koşulu (2026-11-30): kaydedilir, alarm sayfası seçtirir.
+  'alertcondition': ['condition', 'title', 'message'],
   'bgcolor': [], 'barcolor': [], 'plotcandle': [], 'plotbar': [],
   'max_bars_back': [],
   // Girdi
@@ -364,7 +366,7 @@ extension _Yerlesik on _Yorumlayici {
       return double.nan;
     }
     switch (ad) {
-      case 'indicator' || 'strategy' || 'alertcondition' || 'alert' ||
+      case 'indicator' || 'strategy' || 'alert' ||
             'max_bars_back':
         return double.nan;
       case 'bgcolor' || 'barcolor' || 'plotcandle' || 'plotbar':
@@ -520,6 +522,25 @@ extension _Yerlesik on _Yorumlayici {
       // ── Çıktı ──────────────────────────────────────────────────────────
       case 'plot':
         return _plot(a, c);
+      // Kendi göstergenin bildirimi (yasin 2026-11-30: "her varlık için
+      // göstergeler, kendi pine kodu dahil, ile kendine bildirim
+      // attırabilmeli"). Eskiden no-op'tu; TradingView'den gelen kodun alarm
+      // koşulu sessizce kayboluyordu. Çubuk başına 1/0 kaydı, alarm turu
+      // 0 → 1 geçişinde çalar (kosul_motoru.dart).
+      case 'alertcondition':
+        final kayit = _alarmlar.putIfAbsent(c.id, () {
+          final baslik = m(1).trim();
+          return _AlarmKaydi(n,
+              baslik.isEmpty ? 'Koşul ${_alarmlar.length + 1}' : baslik,
+              m(2));
+        });
+        final v = a.isNotEmpty ? a[0] : null;
+        kayit.degerler[_i] = v is bool
+            ? (v ? 1 : 0)
+            : (_Yorumlayici._sayi(v).isNaN
+                ? double.nan
+                : (_Yorumlayici._sayi(v) != 0 ? 1 : 0));
+        return double.nan;
       case 'hline':
         if (!_yataylar.containsKey(c.id)) {
           final v = s(0);
