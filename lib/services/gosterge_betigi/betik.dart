@@ -309,6 +309,7 @@ class BetikSonucu {
     this.dolgular = const [],
     this.notlar = const {},
     this.baslik,
+    this.alarmKosullari = const [],
   });
 
   /// Çıktı dizilerinin X'leri (girdinin son [kBetikAzamiCubuk] çubuğu).
@@ -329,10 +330,23 @@ class BetikSonucu {
 
   final Set<BetikNotu> notlar;
 
+  /// `alertcondition(...)` çağrıları: kullanıcının kendi göstergesinden
+  /// bildirim kurabileceği koşullar (2026-11-30). Grafikte çizilmez.
+  final List<BetikAlarmKosulu> alarmKosullari;
+
   bool get bos =>
       cizgiler.every((c) => c.degerler.every((v) => v.isNaN)) &&
       isaretler.every((i) => i.indeksler.isEmpty) &&
       yataylar.isEmpty;
+}
+
+/// `alertcondition(kosul, baslik, mesaj)` çıktısı. [degerler] çubuk başına
+/// 1 (koşul doğru), 0 (yanlış) ya da NaN (henüz hesaplanamadı).
+class BetikAlarmKosulu {
+  const BetikAlarmKosulu(this.baslik, this.mesaj, this.degerler);
+  final String baslik;
+  final String mesaj;
+  final List<double> degerler;
 }
 
 /// Derlenmiş betik — aynı kodu her zoom/pan'de yeniden ayrıştırmamak için.
