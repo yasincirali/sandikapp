@@ -12219,11 +12219,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Koşul her oluştuğunda, günde en fazla bir kez';
 
   @override
-  String kosulKuruldu(String ad) {
-    return '$ad için gösterge alarmı kuruldu';
-  }
-
-  @override
   String get kosulGir => 'Göstergeyle kur';
 
   @override

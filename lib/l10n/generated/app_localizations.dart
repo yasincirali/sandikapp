@@ -19432,12 +19432,6 @@ abstract class AppLocalizations {
   /// **'Koşul her oluştuğunda, günde en fazla bir kez'**
   String get kosulTekrarAciklama;
 
-  /// No description provided for @kosulKuruldu.
-  ///
-  /// In tr, this message translates to:
-  /// **'{ad} için gösterge alarmı kuruldu'**
-  String kosulKuruldu(String ad);
-
   /// No description provided for @kosulGir.
   ///
   /// In tr, this message translates to:

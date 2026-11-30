@@ -12504,11 +12504,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kosulTekrarAciklama => 'Every time it happens, at most once a day';
 
   @override
-  String kosulKuruldu(String ad) {
-    return 'Indicator alert set for $ad';
-  }
-
-  @override
   String get kosulGir => 'Use an indicator';
 
   @override

@@ -7071,8 +7071,6 @@
   "kosulPineSecenekYok": "Bu göstergede alarm kurulacak çizgi ya da koşul bulunamadı.",
   "kosulPineSinir": "En fazla 20 kendi gösterge alarmı kurabilirsin.",
   "kosulTekrarAciklama": "Koşul her oluştuğunda, günde en fazla bir kez",
-  "kosulKuruldu": "{ad} için gösterge alarmı kuruldu",
-  "@kosulKuruldu": {"placeholders": {"ad": {"type": "String"}}},
   "kosulGir": "Göstergeyle kur",
   "kosulGirAlt": "RSI, MACD ya da kendi Pine kodun",
   "kosulCumleEsikAlti": "{ad} {esik} altına inerse",

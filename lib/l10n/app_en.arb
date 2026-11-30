@@ -6202,7 +6202,6 @@
   "kosulPineSecenekYok": "No line or condition to alert on was found in this indicator.",
   "kosulPineSinir": "You can set up to 20 alerts on your own indicators.",
   "kosulTekrarAciklama": "Every time it happens, at most once a day",
-  "kosulKuruldu": "Indicator alert set for {ad}",
   "kosulGir": "Use an indicator",
   "kosulGirAlt": "RSI, MACD or your own Pine code",
   "kosulCumleEsikAlti": "{ad} falls below {esik}",
