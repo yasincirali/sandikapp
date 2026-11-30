@@ -18,6 +18,12 @@ alır).
 > iOS ters kimliği `Info.plist`te (repoda, gizli değil). Kalan: iki GitHub
 > secret'ı (`GOOGLE_WEB_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`) → ardından main'e
 > birleşme → yeni build'de düğme çıkar; bölüm 7'deki cihaz kontrolleri.
+>
+> **Durum 2026-11-29: iOS'ta çalışıyor.** yasin Google ile girdi; aynı
+> e-postalı eski hesap portföyüyle bağlandı (30 Kas doğrulandı). Yolda çıkan
+> iki kurulum hatası aşağıdaki tabloda: Web istemcisi Google Cloud'da
+> silinmişti (geri yüklendi, kimlik aynı) ve Skip nonce kapalıydı. Kalan:
+> Android'de deneme, izin ekranını "In production"a alma.
 > Izin ekranı bağlantıları şimdilik github.io; murphysoft.app/sandik sayfaları
 > hazır olunca "In production"dan önce oraya çevrilir.
 
@@ -204,6 +210,8 @@ projeyi seç.
 | Android `DEVELOPER_ERROR` / `[16] Account reauth failed` | O yüklemenin SHA-1'i Android istemcilerinde yok (en sık: Play App Signing unutulmuş) |
 | Supabase 400 `Unacceptable audience` | Token'ın `aud`'u Supabase Client IDs listesinde yok |
 | iOS `nonce mismatch` / `Passed nonce and nonce in id_token should either both exist or not` | Skip nonce check kapalı |
+| iOS `invalid_audience: Audience is not a valid client ID` (hesap seçildikten sonra) | `serverClientId` olarak verilen Web istemcisi yok: silinmiş ya da secret'taki değer yanlış. Kontrol: `curl -s -o /dev/null -w '%{redirect_url}' "https://accounts.google.com/o/oauth2/v2/auth?client_id=<WEB_ID>&redirect_uri=https://example.com&response_type=code&scope=openid"`; `authError` base64'ü `deleted_client` ise Google Auth Platform → Clients → Deleted clients'tan geri yükle (30 gün), `redirect_uri_mismatch` ise istemci var |
+| "Google ile giriş yapılamadı (kod · açıklama)" | Google adımı geçti, Supabase reddetti; parantezdeki GoTrue kodu bu tablodaki Supabase satırlarından birine denk gelir (2026-11-29'dan önce yalnız "Biraz sonra tekrar dene" yazıyordu) |
 | iOS'ta Google sayfası açılıp uygulamaya dönmüyor | Info.plist'te ters kimlik yok ya da yanlış |
 | "Bu uygulama doğrulanmadı" ekranı / yalnızca bazı hesaplar girebiliyor | OAuth izin ekranı hâlâ "Testing" durumunda |
 | Düğme hiç görünmüyor | `GOOGLE_WEB_CLIENT_ID` derlemeye verilmemiş (secret yok ya da build secret'tan önce koştu) |
