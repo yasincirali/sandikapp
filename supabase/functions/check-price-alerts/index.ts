@@ -63,6 +63,7 @@ import {
 import { takipListesiHareketleri } from '../_shared/watchlist_moves.ts';
 import { yuzdeAlarmTuruKos } from '../_shared/yuzde_alarmi.ts';
 import { seviyeAlarmTuruKos } from '../_shared/seviye_alarmi.ts';
+import { kosulAlarmTuruKos } from '../_shared/kosul_alarmi.ts';
 import {
   GUNLUK_TAVAN,
   tekrarKarari,
@@ -412,6 +413,24 @@ Deno.serve(async (request) => {
       seviye = { error: 'seviye alarm turu basarisiz' };
     }
 
+    // ── 0c) Koşul alarmları (0189) ──────────────────────────────────────────
+    // Seviye turuyla aynı sözleşme: kendi try bloğu, hata yutulur; yanıta
+    // yalnız `kosul` alanı eklenir. Pine yorumlayıcısı pahalı: tur tavanlı.
+    let kosul: Record<string, unknown>;
+    try {
+      kosul = await kosulAlarmTuruKos(admin, {
+        dryRun,
+        turaGirer: (s) => filtre === null || filtre.has(alarmTuru(s)),
+        fcm: dryRun
+          ? null
+          : { projectId: fcmProjectId, serviceAccountJson: fcmServiceAccountJson },
+        kart,
+      });
+    } catch (e) {
+      console.error('[check-price-alerts] kosul alarm turu basarisiz:', e);
+      kosul = { error: 'kosul alarm turu basarisiz' };
+    }
+
     // ── 1) Aktif alarmlar ───────────────────────────────────────────────────
     // 0171 kolonlarıyla okunur; şema henüz 0171'i almadıysa (fonksiyon
     // migration'dan önce dağıtıldı) eski kolonlarla yeniden sorulur ve
@@ -452,7 +471,7 @@ Deno.serve(async (request) => {
     }
 
     if (alerts.length === 0 && donecekler.length === 0) {
-      return jsonResponse({ ok: true, reason: 'Aktif alarm yok.', sent: 0, yuzde, seviye });
+      return jsonResponse({ ok: true, reason: 'Aktif alarm yok.', sent: 0, yuzde, seviye, kosul });
     }
 
     // ── 2) Fiyatlar ─────────────────────────────────────────────────────────
@@ -481,6 +500,7 @@ Deno.serve(async (request) => {
         kanarya,
         yuzde,
         seviye,
+        kosul,
       });
     }
 
@@ -537,6 +557,7 @@ Deno.serve(async (request) => {
         nobete_donen: nobeteDonen,
         yuzde,
         seviye,
+        kosul,
       });
     }
 
@@ -691,6 +712,7 @@ Deno.serve(async (request) => {
       failures: failures.slice(0, 5),
       yuzde,
       seviye,
+      kosul,
     });
   } catch (error) {
     // Ayrıntı yalnızca günlüğe: yanıtta `error.message` dönmek tablo/sütun
