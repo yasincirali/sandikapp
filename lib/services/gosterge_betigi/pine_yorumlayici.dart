@@ -122,6 +122,14 @@ class _YatayKaydi {
   final String? renk;
 }
 
+class _AlarmKaydi {
+  _AlarmKaydi(int n, this.baslik, this.mesaj)
+      : degerler = List<double>.filled(n, double.nan);
+  final String baslik;
+  final String mesaj;
+  final List<double> degerler;
+}
+
 class _IsaretKaydi {
   _IsaretKaydi(this.ad);
   final String ad;
@@ -169,6 +177,7 @@ class _Yorumlayici {
   final Map<int, _CizgiKaydi> _cizgiler = {};
   final Map<int, _YatayKaydi> _yataylar = {};
   final Map<int, _IsaretKaydi> _isaretler = {};
+  final Map<int, _AlarmKaydi> _alarmlar = {};
   final Map<int, _DolguKaydi> _dolgular = {};
   final Map<String, List<double>> _onHesap = {};
 
@@ -832,6 +841,10 @@ class _Yorumlayici {
       dolgular: dolgular,
       eksikVeri: _eksik,
       notlar: _notlar,
+      alarmKosullari: [
+        for (final k in _alarmlar.values)
+          BetikAlarmKosulu(k.baslik, k.mesaj, k.degerler),
+      ],
     );
   }
 

@@ -8,6 +8,7 @@ import 'price_alert_provider.dart';
 import 'seviye_alarmi_provider.dart';
 import 'watchlist_provider.dart';
 import 'yuzde_alarmi_provider.dart';
+import 'kosul_alarmi_provider.dart';
 
 /// Profil abonelik satırının altındaki "Premium'la kullandıkların" satırının
 /// kalemleri (Ar-Ge 14 Kas #2).
@@ -155,6 +156,7 @@ final _sinirBilgisiProvider =
     etkin(ref.watch(yuzdeAlarmlariProvider).valueOrNull, (a) => a.isActive),
     etkin(ref.watch(gostergeAlarmlariProvider).valueOrNull, (a) => a.isActive),
     etkin(ref.watch(cizimAlarmlariProvider).valueOrNull, (a) => a.isActive),
+    etkin(ref.watch(kosulAlarmlariProvider).valueOrNull, (a) => a.isActive),
   ];
   return {
     SinirKalemi.varlik: (

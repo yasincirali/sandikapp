@@ -323,8 +323,8 @@ class _AssetSignalCardState extends ConsumerState<AssetSignalCard> {
         ? context.l10n
             .buySellNeutralCounts(sayim.yukari, sayim.asagi, sayim.notr)
         : toplam > 0
-            ? context.l10n.indicatorsConfidence(lehte, toplam, guven.round())
-            : context.l10n.confidenceOnly(guven.round());
+            ? context.l10n.indicatorsConfidence(lehte, toplam)
+            : context.l10n.signalConfidence(lehte);
 
     // Kayıtlı bildirim, CANLI özetten ayrı bir satırda durur. İkisi
     // çeliştiğinde (bildirim "yukarı" derken göstergeler bugün "aşağı"
@@ -850,25 +850,8 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                   ],
                 ),
               ),
-              // Güven skoru
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    fmtPct(summary.confidence, digits: 0),
-                    // Güven skoru (%) — tabular figür, değişince zıplamasın.
-                    style: context.t.numLarge.copyWith(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                      color: signalColor,
-                    ),
-                  ),
-                  Text(
-                    context.l10n.confidenceWord,
-                    style: context.t.bodySmall?.copyWith(color: context.c.text36),
-                  ),
-                ],
-              ),
+              // Güven yüzdesi kaldırıldı (2026-11-30): oy oranı olasılık/başarı
+              // iddiası gibi okunuyordu (SPK dili); sayım zaten yukarıda.
             ],
           ),
         ),

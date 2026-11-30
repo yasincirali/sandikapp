@@ -97,7 +97,6 @@ function buildMessage(
   // Yön RENKLE anlatılmaz — bildirim yüzeyinde renk kontrolü yoktur.
   // Bu, uygulamadaki "kazanç/kayıp yalnızca renkle anlatılamaz" kuralının
   // aynısıdır.
-  const total2 = total > 0 ? total : 1;
 
   if (signal === 'neutral') {
     return {
@@ -109,10 +108,10 @@ function buildMessage(
 
   const isBuy = signal === 'buy';
   const lehte = isBuy ? buyCount : sellCount;
-  // Güven oranı gövdede AÇIKÇA verilir. "Çoğunluğu yukarı yönlü" ifadesi
-  // 4/6 ile 6/6 arasındaki farkı gizliyordu; kullanıcı zayıf bir sinyali
-  // güçlü sanabilirdi.
-  const yuzde = Math.round((lehte / total2) * 100);
+  // Sayım gövdede AÇIKÇA verilir ("5/8 gösterge yukarı"): "çoğunluğu yukarı"
+  // 4/6 ile 6/6 farkını gizliyordu. Eskiden yanına "güven %X" yazılıyordu;
+  // bu bir oy oranı ama olasılık/başarı iddiası gibi okunuyordu (SPK dili,
+  // 2026-11-30), o yüzden yüzde yok, yalnız sayım var.
 
   // Oyların çoğu ortalamaya dönüş göstergelerinden geliyorsa (RSI,
   // Bollinger…) "al" aşırı satım demektir: fiyat düşmüştür. Bunu "yukarı
@@ -122,14 +121,13 @@ function buildMessage(
     const bolge = isBuy ? 'aşırı satım' : 'aşırı alım';
     return {
       title: isBuy ? `▼ ${etiket} · aşırı satım bölgesinde` : `▲ ${etiket} · aşırı alım bölgesinde`,
-      body: `${lehte}/${total} gösterge ${bolge} gösteriyor · güven %${yuzde}. ${disclaimer}`,
+      body: `${lehte}/${total} gösterge ${bolge} gösteriyor. ${disclaimer}`,
     };
   }
 
   return {
     title: isBuy ? `▲ ${etiket} · yukarı yönlü` : `▼ ${etiket} · aşağı yönlü`,
-    body: `${lehte}/${total} gösterge ${isBuy ? 'yukarı' : 'aşağı'} · ` +
-      `güven %${yuzde}. ${disclaimer}`,
+    body: `${lehte}/${total} gösterge ${isBuy ? 'yukarı' : 'aşağı'}. ${disclaimer}`,
   };
 }
 

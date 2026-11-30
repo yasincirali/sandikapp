@@ -24,7 +24,12 @@ void main() {
         'asset_limit_form': PaywallKarti.varlik,
         'bulk_add_asset_limit': PaywallKarti.varlik,
         'watchlist_limit': PaywallKarti.varlik,
-        'alarm_limit': PaywallKarti.varlik,
+        // Alarm sınırı artık kural kartında (2026-11-30); sayı satan varlık
+        // kartı yalnız Profil bandında kalır.
+        'alarm_limit': PaywallKarti.alarm,
+        'profile_banner_sinir': PaywallKarti.varlik,
+        'kosul_alarmi': PaywallKarti.alarm,
+        'pine_alarmi': PaywallKarti.alarm,
         // Sinyal üç katman (2026-10-10 20:38): kilitli gösterge, paneldeki
         // "5 gösterge daha", periyot ayarı.
         'signal_settings_adx': PaywallKarti.sinyal,
@@ -244,6 +249,7 @@ void main() {
           PaywallKarti.rapor,
           PaywallKarti.temettu,
           PaywallKarti.xray,
+          PaywallKarti.alarm,
           PaywallKarti.sinyal,
           PaywallKarti.ozelGosterge,
           PaywallKarti.ortak,
@@ -319,10 +325,11 @@ void main() {
       expect(s.toSet().length, s.length);
     });
 
-    test('teknik analizci sinyal ve kendi göstergesiyle açılır', () {
+    test('teknik analizci alarm, sinyal ve kendi göstergesiyle açılır', () {
       final s = desteSirasi('profile_banner',
           radar: false, ekstreAi: false, persona: PaywallPersona.teknik);
-      expect(s.take(2), [PaywallKarti.sinyal, PaywallKarti.ozelGosterge]);
+      expect(s.take(3),
+          [PaywallKarti.alarm, PaywallKarti.sinyal, PaywallKarti.ozelGosterge]);
     });
 
     test('ortaklı: portföy kartı kapalıysa yalnız ortak öne gelir', () {

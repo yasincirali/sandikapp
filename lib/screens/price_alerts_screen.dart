@@ -19,6 +19,8 @@ import '../providers/price_alert_provider.dart';
 import '../providers/seviye_alarmi_provider.dart';
 import '../providers/sinyal_varligi_provider.dart'
     show sinyalBildirimliVarlikSayisiProvider;
+import '../models/kosul_alarmi.dart';
+import '../providers/kosul_alarmi_provider.dart';
 import '../providers/watchlist_provider.dart';
 import '../providers/yuzde_alarmi_provider.dart';
 import '../services/alarm_onbellegi.dart';
@@ -91,6 +93,7 @@ typedef _Satir = ({
   YuzdeAlarmi? y,
   GostergeAlarmi? g,
   CizimAlarmi? c,
+  KosulAlarmi? k,
 });
 
 class PriceAlertsScreen extends ConsumerStatefulWidget {
@@ -183,6 +186,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         ref.read(yuzdeAlarmlariProvider.notifier).refresh(),
         ref.read(gostergeAlarmlariProvider.notifier).refresh(),
         ref.read(cizimAlarmlariProvider.notifier).refresh(),
+        ref.read(kosulAlarmlariProvider.notifier).refresh(),
       ]);
 
   @override
@@ -198,6 +202,8 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         const <GostergeAlarmi>[];
     final cizimHepsi =
         ref.watch(cizimAlarmlariProvider).valueOrNull ?? const <CizimAlarmi>[];
+    final kosulHepsi =
+        ref.watch(kosulAlarmlariProvider).valueOrNull ?? const <KosulAlarmi>[];
     // Grup başlığındaki güncel fiyat ve satırdaki mesafe portföy/takip
     // listesinin fiyatından ([_adaylar]); fiyat tazelenince liste de.
     ref.watch(portfolioProvider);
@@ -259,15 +265,19 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
             // (`List.sort` kararlı değil; liste yenilenince zıplamasın).
             final liste = <_Satir>[
               for (final a in fiyatListe)
-                (t: a.createdAt, f: a, y: null, g: null, c: null),
+                (t: a.createdAt, f: a, y: null, g: null, c: null, k: null),
               for (final a in yuzdeListe)
-                (t: a.createdAt, f: null, y: a, g: null, c: null),
+                (t: a.createdAt, f: null, y: a, g: null, c: null, k: null),
               for (final a in gostergeHepsi)
                 if (s == null || a.symbol == s)
-                  (t: a.createdAt, f: null, y: null, g: a, c: null),
+                  (t: a.createdAt, f: null, y: null, g: a, c: null, k: null),
               for (final a in cizimHepsi)
                 if (s == null || a.symbol == s)
-                  (t: a.createdAt, f: null, y: null, g: null, c: a),
+                  (t: a.createdAt, f: null, y: null, g: null, c: a, k: null),
+              // Koşul alarmları (0189): aynı liste, aynı gerekçe.
+              for (final a in kosulHepsi)
+                if (s == null || a.symbol == s)
+                  (t: a.createdAt, f: null, y: null, g: null, c: null, k: a),
             ];
             liste.sort((a, b) {
               final z = b.t.compareTo(a.t);
@@ -402,6 +412,8 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
   static DateTime? _calmaAni(_Satir r) {
     final f = r.f;
     if (f != null) return f.sondu ? f.triggeredAt : null;
+    final k = r.k;
+    if (k != null) return k.sondu ? k.triggeredAt : null;
     return r.g?.triggeredAt ?? r.c?.triggeredAt;
   }
 
@@ -425,6 +437,8 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
             await ref.read(gostergeAlarmlariProvider.notifier).delete(r.g!.id);
           } else if (r.c != null) {
             await ref.read(cizimAlarmlariProvider.notifier).delete(r.c!.id);
+          } else if (r.k != null) {
+            await ref.read(kosulAlarmlariProvider.notifier).delete(r.k!.id);
           }
         }
       },
@@ -438,10 +452,10 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
 
   /// Satırın sembolü (tam olarak bir alan dolu).
   static String _sembol(_Satir r) =>
-      r.f?.symbol ?? r.y?.symbol ?? r.g?.symbol ?? r.c!.symbol;
+      r.f?.symbol ?? r.y?.symbol ?? r.g?.symbol ?? r.c?.symbol ?? r.k!.symbol;
 
   static String _etiket(_Satir r) =>
-      r.f?.label ?? r.y?.label ?? r.g?.label ?? r.c!.label;
+      r.f?.label ?? r.y?.label ?? r.g?.label ?? r.c?.label ?? r.k!.label;
 
   /// Aynı varlığın alarmları tek başlık altında (müşteri raporu 31 Eki
   /// 21:15, yasin "yap"). Kişi "altınım" diye düşünür, "yüzde alarmım"
@@ -711,7 +725,8 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
       {required AlarmAdayi? aday, required bool ilk, String? varlik}) {
     final l10n = context.l10n;
     final fiyat = aday?.guncelFiyat ?? 0;
-    final g = r.g, cz = r.c, yuzde = r.y;
+    final g = r.g, cz = r.c, yuzde = r.y, kosul = r.k;
+    if (kosul != null) return _kosulSatiri(context, kosul, ilk, varlik: varlik);
     if (g != null || cz != null) {
       return _seviyeSatiri(context, g, cz, fiyat, ilk, varlik: varlik);
     }
@@ -998,6 +1013,42 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
       ),
     );
   }
+  /// Koşul alarmı satırı (0189). Etiket "Varlık · koşul cümlesi"; grup
+  /// başlığı varlığı zaten yazdığı için satırda yalnız cümle. Çalmışsa tek
+  /// cümle ("… koşulu oluştu · 13 Kas 20:05"); tekrarlıda "Her seferinde".
+  /// Silmek geri alınabilir (diğer türlerle aynı 5 sn).
+  Widget _kosulSatiri(BuildContext context, KosulAlarmi k, bool ilk,
+      {String? varlik}) {
+    final l10n = context.l10n;
+    final ayrac = k.label.indexOf(' · ');
+    final cumle = ayrac < 0 ? k.label : k.label.substring(ayrac + 3);
+    final n = ref.read(kosulAlarmlariProvider.notifier);
+    final altlar = <String>[
+      if (k.tekrar) l10n.alarmHerGeciste,
+      if (k.tekrar && k.triggeredAt != null)
+        '${l10n.kosulCaldi} · ${fmtTarih(k.triggeredAt!, saat: true, kisa: true)}',
+    ];
+    return _kabuk(
+      anahtar: 'kosul_${k.id}',
+      ilk: ilk,
+      menuBasligi: k.label,
+      sil: () => n.delete(k.id),
+      geriAl: k.sondu ? null : () => n.create(k),
+      satir: (_) => _AlarmSatiri(
+        yon: switch (k.yon) {
+          SeviyeYon.yukari => _Yon.yukari,
+          SeviyeYon.asagi => _Yon.asagi,
+          SeviyeYon.herIkisi => _Yon.ikisi,
+        },
+        sonuk: k.sondu,
+        baslik: k.sondu
+            ? _caldiCumlesi(varlik, '$cumle · ${l10n.kosulCaldi}', k.triggeredAt)
+            : _onEk(varlik, cumle),
+        altlar: altlar,
+      ),
+    );
+  }
+
   /// Kilitli gösterge/çizgi alarmında düzenleme isteği: hata yerine
   /// doğrudan paywall (kaynak analitikte ayrı görünür).
   void _premiumaYonlendir() {
@@ -1377,10 +1428,10 @@ class _AdlandirDugmesi extends StatelessWidget {
 /// "Sinyal bildirimleri · N varlık ›" — Premium'un ileri sinyal
 /// bildirimleri Alarmlarım'da hiç geçmiyordu; kişi "bana neyle haber
 /// geliyor" sorusunu iki ayrı ekranda cevaplıyordu. Dokununca sinyal
-/// ayarları açılır. Premium erişimi yoksa, bildirimler kapalıysa ya da
-/// sinyal üretilen varlık yoksa hiç çizilmez
-/// ([sinyalBildirimliVarlikSayisiProvider] 0 döner): ücretsizde satış
-/// satırı DEĞİL, Premium'un çalıştığının görünür kanıtı.
+/// ayarları açılır. Bildirimler kapalıysa ya da sinyal üretilen varlık
+/// yoksa hiç çizilmez ([sinyalBildirimliVarlikSayisiProvider] 0 döner).
+/// Ücretsizde de görünür (2026-11-30): sunucu ücretsize 3 gösterge, günde 1
+/// tur gönderir; satır satış satırı değil, neyle haber geldiğinin kanıtı.
 class _SinyalSatiri extends ConsumerWidget {
   const _SinyalSatiri();
 
@@ -1461,6 +1512,7 @@ class _AlarmSayaci extends ConsumerWidget {
     ref.watch(yuzdeAlarmlariProvider);
     ref.watch(gostergeAlarmlariProvider);
     ref.watch(cizimAlarmlariProvider);
+    ref.watch(kosulAlarmlariProvider);
     if (limit >= 1 << 20) return const SizedBox.shrink();
     final sayi = bilinenEtkinAlarmSayisi(ref);
     if (sayi < alarmSayaciEsigi(limit)) return const SizedBox.shrink();

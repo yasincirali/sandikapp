@@ -178,18 +178,20 @@ Deno.test('sinyal önbelleği saatlik turda yenilenir', () => {
   if (!(SINYAL_CACHE_TTL_MS < 60 * 60 * 1000)) throw new Error('ömür ≥ 1 saat');
 });
 
-Deno.test('push metni: güven paydası tüm göstergeler, aşırılık trend diye yazılmaz', () => {
+Deno.test('push metni: sayım tüm göstergeler üstünden, yüzde/güven yok, aşırılık trend diye yazılmaz', () => {
   // 3 gösterge: 2 yukarı (RSI + Bollinger aşırı satım), 1 nötr.
   const m = buildMessage('Türk Hava Yolları', 'buy', 2, 0, 'THYAO.IS', {
     toplam: 3,
     donus: true,
   });
   assertEquals(m.title, '▼ THYAO · aşırı satım bölgesinde');
-  assertEquals(m.body.startsWith('2/3 gösterge aşırı satım gösteriyor · güven %67.'), true);
+  assertEquals(m.body.startsWith('2/3 gösterge aşırı satım gösteriyor.'), true);
   // Trend oyu çoğunluktaysa eski dil.
   const t = buildMessage('Türk Hava Yolları', 'sell', 0, 2, 'THYAO.IS', { toplam: 3 });
   assertEquals(t.title, '▼ THYAO · aşağı yönlü');
-  assertEquals(t.body.startsWith('2/3 gösterge aşağı · güven %67.'), true);
+  assertEquals(t.body.startsWith('2/3 gösterge aşağı.'), true);
+  // SPK: oy oranı olasılık/başarı iddiası gibi okunur, bildirimde yer almaz.
+  assertEquals(/güven|%/.test(m.body + t.body), false);
 });
 
 Deno.test('özet: sert düşüşte aşırı satım oyu "dönüş" diye işaretlenir', () => {

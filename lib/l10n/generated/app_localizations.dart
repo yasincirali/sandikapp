@@ -1175,8 +1175,8 @@ abstract class AppLocalizations {
   /// No description provided for @signalConfidence.
   ///
   /// In tr, this message translates to:
-  /// **'{count} gösterge · {pct} güven'**
-  String signalConfidence(int count, String pct);
+  /// **'{count} gösterge aynı yönde'**
+  String signalConfidence(int count);
 
   /// No description provided for @showBalance.
   ///
@@ -5513,14 +5513,8 @@ abstract class AppLocalizations {
   /// No description provided for @indicatorsConfidence.
   ///
   /// In tr, this message translates to:
-  /// **'{lehte}/{total} gösterge aynı yönde · güven %{pct}'**
-  String indicatorsConfidence(int lehte, int total, int pct);
-
-  /// No description provided for @confidenceOnly.
-  ///
-  /// In tr, this message translates to:
-  /// **'güven %{pct}'**
-  String confidenceOnly(int pct);
+  /// **'{lehte}/{total} gösterge aynı yönde'**
+  String indicatorsConfidence(int lehte, int total);
 
   /// No description provided for @technicalPrefix.
   ///
@@ -5587,12 +5581,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{buy} yukarı · {sell} aşağı · {neutral} nötr'**
   String buySellNeutralCounts(int buy, int sell, int neutral);
-
-  /// No description provided for @confidenceWord.
-  ///
-  /// In tr, this message translates to:
-  /// **'güven'**
-  String get confidenceWord;
 
   /// No description provided for @csvImportTitle.
   ///
@@ -13712,7 +13700,7 @@ abstract class AppLocalizations {
   /// No description provided for @pwdSinyalBaslik.
   ///
   /// In tr, this message translates to:
-  /// **'Sekiz gösterge, kendi periyotların ve her varlığında bildirim.'**
+  /// **'Sekiz gösterge, kendi periyotların ve portföyündeki her varlıkta bildirim.'**
   String get pwdSinyalBaslik;
 
   /// No description provided for @pwdSinyalPremium.
@@ -19311,6 +19299,228 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir.'**
   String get canliEtkinlikYenilemeDipnot;
+
+  /// No description provided for @kosulBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} için gösterge alarmı'**
+  String kosulBaslik(String ad);
+
+  /// No description provided for @kosulGosterge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gösterge'**
+  String get kosulGosterge;
+
+  /// No description provided for @kosulKendi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi göstergen'**
+  String get kosulKendi;
+
+  /// No description provided for @kosulKosul.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşul'**
+  String get kosulKosul;
+
+  /// No description provided for @kosulEsik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi eşiğin'**
+  String get kosulEsik;
+
+  /// No description provided for @kosulEsikIpucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş bırakırsan seçili değer'**
+  String get kosulEsikIpucu;
+
+  /// No description provided for @kosulAltinaIner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{deger} altına inerse'**
+  String kosulAltinaIner(String deger);
+
+  /// No description provided for @kosulUstuneCikar.
+  ///
+  /// In tr, this message translates to:
+  /// **'{deger} üstüne çıkarsa'**
+  String kosulUstuneCikar(String deger);
+
+  /// No description provided for @kosulYukariKeser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sinyali yukarı keserse'**
+  String get kosulYukariKeser;
+
+  /// No description provided for @kosulAsagiKeser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sinyali aşağı keserse'**
+  String get kosulAsagiKeser;
+
+  /// No description provided for @kosulEmaCifti.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa / uzun EMA'**
+  String get kosulEmaCifti;
+
+  /// No description provided for @kosulEmaKesisim.
+  ///
+  /// In tr, this message translates to:
+  /// **'EMA kesişimi'**
+  String get kosulEmaKesisim;
+
+  /// No description provided for @kosulBetikKosulu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşul: {ad}'**
+  String kosulBetikKosulu(String ad);
+
+  /// No description provided for @kosulFiyatYukari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat {ad} üstüne çıkarsa'**
+  String kosulFiyatYukari(String ad);
+
+  /// No description provided for @kosulFiyatAsagi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat {ad} altına inerse'**
+  String kosulFiyatAsagi(String ad);
+
+  /// No description provided for @kosulSimdi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an {ad}: {deger}'**
+  String kosulSimdi(String ad, String deger);
+
+  /// No description provided for @kosulGecis.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n, plural, =0{Son bir yılda bu koşul hiç oluşmadı.} other{Son bir yılda bu koşul {n} kez oluştu.}}'**
+  String kosulGecis(int n);
+
+  /// No description provided for @kosulNot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.'**
+  String get kosulNot;
+
+  /// No description provided for @kosulPineYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kendi göstergen yok. Grafikteki ƒx düğmesiyle ekleyebilirsin.'**
+  String get kosulPineYok;
+
+  /// No description provided for @kosulPineSecenekYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu göstergede alarm kurulacak çizgi ya da koşul bulunamadı.'**
+  String get kosulPineSecenekYok;
+
+  /// No description provided for @kosulPineSinir.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla 20 kendi gösterge alarmı kurabilirsin.'**
+  String get kosulPineSinir;
+
+  /// No description provided for @kosulTekrarAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşul her oluştuğunda, günde en fazla bir kez'**
+  String get kosulTekrarAciklama;
+
+  /// No description provided for @kosulGir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göstergeyle kur'**
+  String get kosulGir;
+
+  /// No description provided for @kosulGirAlt.
+  ///
+  /// In tr, this message translates to:
+  /// **'RSI, MACD ya da kendi Pine kodun'**
+  String get kosulGirAlt;
+
+  /// No description provided for @kosulCumleEsikAlti.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} {esik} altına inerse'**
+  String kosulCumleEsikAlti(String ad, String esik);
+
+  /// No description provided for @kosulCumleEsikUstu.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} {esik} üstüne çıkarsa'**
+  String kosulCumleEsikUstu(String ad, String esik);
+
+  /// No description provided for @kosulCumleCizgiYukari.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad}, {karsi} çizgisini yukarı keserse'**
+  String kosulCumleCizgiYukari(String ad, String karsi);
+
+  /// No description provided for @kosulCumleCizgiAsagi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad}, {karsi} çizgisini aşağı keserse'**
+  String kosulCumleCizgiAsagi(String ad, String karsi);
+
+  /// No description provided for @kosulCumleFiyatYukari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat {ad} üstüne çıkarsa'**
+  String kosulCumleFiyatYukari(String ad);
+
+  /// No description provided for @kosulCumleFiyatAsagi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat {ad} altına inerse'**
+  String kosulCumleFiyatAsagi(String ad);
+
+  /// No description provided for @kosulCumleBetik.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} koşulu oluşursa'**
+  String kosulCumleBetik(String ad);
+
+  /// No description provided for @kosulBildirimKur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim kur'**
+  String get kosulBildirimKur;
+
+  /// No description provided for @kosulCaldi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşul oluştu'**
+  String get kosulCaldi;
+
+  /// No description provided for @pwdAlarmKartEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarm'**
+  String get pwdAlarmKartEtiket;
+
+  /// No description provided for @pwdAlarmKartBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi kuralın, her varlığında.'**
+  String get pwdAlarmKartBaslik;
+
+  /// No description provided for @pwdAlarmKartUcretsiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat ve yüzde alarmı, 1 gösterge alarmı'**
+  String get pwdAlarmKartUcretsiz;
+
+  /// No description provided for @pwdAlarmKartPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gösterge ve kendi Pine kodun'**
+  String get pwdAlarmKartPremium;
 }
 
 class _AppLocalizationsDelegate

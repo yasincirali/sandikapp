@@ -611,8 +611,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String signalConfidence(int count, String pct) {
-    return '$count indicators · $pct confidence';
+  String signalConfidence(int count) {
+    return '$count indicators agree';
   }
 
   @override
@@ -3337,13 +3337,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sinyalAsiriAlim => 'Overbought';
 
   @override
-  String indicatorsConfidence(int lehte, int total, int pct) {
-    return '$lehte/$total indicators agree · $pct% confidence';
-  }
-
-  @override
-  String confidenceOnly(int pct) {
-    return '$pct% confidence';
+  String indicatorsConfidence(int lehte, int total) {
+    return '$lehte of $total indicators agree';
   }
 
   @override
@@ -3384,9 +3379,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String buySellNeutralCounts(int buy, int sell, int neutral) {
     return '$buy up · $sell down · $neutral neutral';
   }
-
-  @override
-  String get confidenceWord => 'confidence';
 
   @override
   String get csvImportTitle => 'Add from statement';
@@ -8522,7 +8514,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pwdSinyalBaslik =>
-      'Eight indicators, your own periods and alerts on every asset.';
+      'Eight indicators, your own periods and alerts on every asset in your portfolio.';
 
   @override
   String get pwdSinyalPremium => '8 indicators, hourly alerts';
@@ -12417,4 +12409,157 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get canliEtkinlikYenilemeDipnot =>
       'While the app is open, figures update instantly. Frequent refreshes can use more battery. iOS may delay updates depending on battery and connection.';
+
+  @override
+  String kosulBaslik(String ad) {
+    return 'Indicator alert for $ad';
+  }
+
+  @override
+  String get kosulGosterge => 'Indicator';
+
+  @override
+  String get kosulKendi => 'Your indicators';
+
+  @override
+  String get kosulKosul => 'Condition';
+
+  @override
+  String get kosulEsik => 'Your own threshold';
+
+  @override
+  String get kosulEsikIpucu => 'Leave empty to use the selected value';
+
+  @override
+  String kosulAltinaIner(String deger) {
+    return 'Falls below $deger';
+  }
+
+  @override
+  String kosulUstuneCikar(String deger) {
+    return 'Rises above $deger';
+  }
+
+  @override
+  String get kosulYukariKeser => 'Crosses above signal';
+
+  @override
+  String get kosulAsagiKeser => 'Crosses below signal';
+
+  @override
+  String get kosulEmaCifti => 'Short / long EMA';
+
+  @override
+  String get kosulEmaKesisim => 'EMA cross';
+
+  @override
+  String kosulBetikKosulu(String ad) {
+    return 'Condition: $ad';
+  }
+
+  @override
+  String kosulFiyatYukari(String ad) {
+    return 'Price rises above $ad';
+  }
+
+  @override
+  String kosulFiyatAsagi(String ad) {
+    return 'Price falls below $ad';
+  }
+
+  @override
+  String kosulSimdi(String ad, String deger) {
+    return '$ad now: $deger';
+  }
+
+  @override
+  String kosulGecis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'This condition happened $n times in the last year.',
+      one: 'This condition happened once in the last year.',
+      zero: 'This condition did not happen in the last year.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kosulNot =>
+      'Checked against daily closes and the live price. The notification only tells you that your condition happened; it is not investment advice.';
+
+  @override
+  String get kosulPineYok =>
+      'You have no indicators yet. Add one with the ƒx button on the chart.';
+
+  @override
+  String get kosulPineSecenekYok =>
+      'No line or condition to alert on was found in this indicator.';
+
+  @override
+  String get kosulPineSinir =>
+      'You can set up to 20 alerts on your own indicators.';
+
+  @override
+  String get kosulTekrarAciklama => 'Every time it happens, at most once a day';
+
+  @override
+  String get kosulGir => 'Use an indicator';
+
+  @override
+  String get kosulGirAlt => 'RSI, MACD or your own Pine code';
+
+  @override
+  String kosulCumleEsikAlti(String ad, String esik) {
+    return '$ad falls below $esik';
+  }
+
+  @override
+  String kosulCumleEsikUstu(String ad, String esik) {
+    return '$ad rises above $esik';
+  }
+
+  @override
+  String kosulCumleCizgiYukari(String ad, String karsi) {
+    return '$ad crosses above $karsi';
+  }
+
+  @override
+  String kosulCumleCizgiAsagi(String ad, String karsi) {
+    return '$ad crosses below $karsi';
+  }
+
+  @override
+  String kosulCumleFiyatYukari(String ad) {
+    return 'Price rises above $ad';
+  }
+
+  @override
+  String kosulCumleFiyatAsagi(String ad) {
+    return 'Price falls below $ad';
+  }
+
+  @override
+  String kosulCumleBetik(String ad) {
+    return 'When $ad happens';
+  }
+
+  @override
+  String get kosulBildirimKur => 'Set alert';
+
+  @override
+  String get kosulCaldi => 'Condition met';
+
+  @override
+  String get pwdAlarmKartEtiket => 'Alerts';
+
+  @override
+  String get pwdAlarmKartBaslik => 'Your own rule, on every asset.';
+
+  @override
+  String get pwdAlarmKartUcretsiz =>
+      'Price and percent alerts, 1 indicator alert';
+
+  @override
+  String get pwdAlarmKartPremium => 'Every indicator and your own Pine code';
 }

@@ -608,8 +608,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String signalConfidence(int count, String pct) {
-    return '$count gösterge · $pct güven';
+  String signalConfidence(int count) {
+    return '$count gösterge aynı yönde';
   }
 
   @override
@@ -3278,13 +3278,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sinyalAsiriAlim => 'Aşırı alım';
 
   @override
-  String indicatorsConfidence(int lehte, int total, int pct) {
-    return '$lehte/$total gösterge aynı yönde · güven %$pct';
-  }
-
-  @override
-  String confidenceOnly(int pct) {
-    return 'güven %$pct';
+  String indicatorsConfidence(int lehte, int total) {
+    return '$lehte/$total gösterge aynı yönde';
   }
 
   @override
@@ -3325,9 +3320,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String buySellNeutralCounts(int buy, int sell, int neutral) {
     return '$buy yukarı · $sell aşağı · $neutral nötr';
   }
-
-  @override
-  String get confidenceWord => 'güven';
 
   @override
   String get csvImportTitle => 'Ekstreden ekle';
@@ -8402,7 +8394,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pwdSinyalBaslik =>
-      'Sekiz gösterge, kendi periyotların ve her varlığında bildirim.';
+      'Sekiz gösterge, kendi periyotların ve portföyündeki her varlıkta bildirim.';
 
   @override
   String get pwdSinyalPremium => '8 gösterge, saatlik bildirim';
@@ -12132,4 +12124,156 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get canliEtkinlikYenilemeDipnot =>
       'Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir.';
+
+  @override
+  String kosulBaslik(String ad) {
+    return '$ad için gösterge alarmı';
+  }
+
+  @override
+  String get kosulGosterge => 'Gösterge';
+
+  @override
+  String get kosulKendi => 'Kendi göstergen';
+
+  @override
+  String get kosulKosul => 'Koşul';
+
+  @override
+  String get kosulEsik => 'Kendi eşiğin';
+
+  @override
+  String get kosulEsikIpucu => 'Boş bırakırsan seçili değer';
+
+  @override
+  String kosulAltinaIner(String deger) {
+    return '$deger altına inerse';
+  }
+
+  @override
+  String kosulUstuneCikar(String deger) {
+    return '$deger üstüne çıkarsa';
+  }
+
+  @override
+  String get kosulYukariKeser => 'Sinyali yukarı keserse';
+
+  @override
+  String get kosulAsagiKeser => 'Sinyali aşağı keserse';
+
+  @override
+  String get kosulEmaCifti => 'Kısa / uzun EMA';
+
+  @override
+  String get kosulEmaKesisim => 'EMA kesişimi';
+
+  @override
+  String kosulBetikKosulu(String ad) {
+    return 'Koşul: $ad';
+  }
+
+  @override
+  String kosulFiyatYukari(String ad) {
+    return 'Fiyat $ad üstüne çıkarsa';
+  }
+
+  @override
+  String kosulFiyatAsagi(String ad) {
+    return 'Fiyat $ad altına inerse';
+  }
+
+  @override
+  String kosulSimdi(String ad, String deger) {
+    return 'Şu an $ad: $deger';
+  }
+
+  @override
+  String kosulGecis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Son bir yılda bu koşul $n kez oluştu.',
+      zero: 'Son bir yılda bu koşul hiç oluşmadı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kosulNot =>
+      'Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.';
+
+  @override
+  String get kosulPineYok =>
+      'Henüz kendi göstergen yok. Grafikteki ƒx düğmesiyle ekleyebilirsin.';
+
+  @override
+  String get kosulPineSecenekYok =>
+      'Bu göstergede alarm kurulacak çizgi ya da koşul bulunamadı.';
+
+  @override
+  String get kosulPineSinir =>
+      'En fazla 20 kendi gösterge alarmı kurabilirsin.';
+
+  @override
+  String get kosulTekrarAciklama =>
+      'Koşul her oluştuğunda, günde en fazla bir kez';
+
+  @override
+  String get kosulGir => 'Göstergeyle kur';
+
+  @override
+  String get kosulGirAlt => 'RSI, MACD ya da kendi Pine kodun';
+
+  @override
+  String kosulCumleEsikAlti(String ad, String esik) {
+    return '$ad $esik altına inerse';
+  }
+
+  @override
+  String kosulCumleEsikUstu(String ad, String esik) {
+    return '$ad $esik üstüne çıkarsa';
+  }
+
+  @override
+  String kosulCumleCizgiYukari(String ad, String karsi) {
+    return '$ad, $karsi çizgisini yukarı keserse';
+  }
+
+  @override
+  String kosulCumleCizgiAsagi(String ad, String karsi) {
+    return '$ad, $karsi çizgisini aşağı keserse';
+  }
+
+  @override
+  String kosulCumleFiyatYukari(String ad) {
+    return 'Fiyat $ad üstüne çıkarsa';
+  }
+
+  @override
+  String kosulCumleFiyatAsagi(String ad) {
+    return 'Fiyat $ad altına inerse';
+  }
+
+  @override
+  String kosulCumleBetik(String ad) {
+    return '$ad koşulu oluşursa';
+  }
+
+  @override
+  String get kosulBildirimKur => 'Bildirim kur';
+
+  @override
+  String get kosulCaldi => 'Koşul oluştu';
+
+  @override
+  String get pwdAlarmKartEtiket => 'Alarm';
+
+  @override
+  String get pwdAlarmKartBaslik => 'Kendi kuralın, her varlığında.';
+
+  @override
+  String get pwdAlarmKartUcretsiz => 'Fiyat ve yüzde alarmı, 1 gösterge alarmı';
+
+  @override
+  String get pwdAlarmKartPremium => 'Her gösterge ve kendi Pine kodun';
 }

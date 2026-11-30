@@ -15,6 +15,9 @@ import '../models/yuzde_alarmi.dart';
 import '../providers/auth_provider.dart';
 import '../providers/preferences_provider.dart'
     show premiumKilitliProvider, priceAlertLimitProvider;
+import '../models/kosul_alarmi.dart';
+import '../providers/kosul_alarmi_provider.dart';
+import 'kosul_alarmi_sheet.dart' show kosulAlarmiKurAkisi, kosulAlarmiSunulur;
 import '../providers/premium_provider.dart'
     show premiumOzellikleriGorunurProvider;
 import '../providers/price_alert_provider.dart';
@@ -134,6 +137,12 @@ String? alarmFiyatUzakligi(AlarmAdayi aday, double? hedef) {
   if (hedef == null || aday.guncelFiyat <= 0) return null;
   if (alarmHedefiGuncelFiyatta(hedef, aday.guncelFiyat)) return null;
   return fmtPctIsaretli((hedef / aday.guncelFiyat - 1) * 100, digits: 1);
+}
+
+/// Alarm sayfasından koşul alarmı sayfasına geçiş isteği (0189).
+class KosulIstegi {
+  const KosulIstegi(this.aday);
+  final AlarmAdayi aday;
 }
 
 /// Sheet'in döndürdüğü seçim.
@@ -327,6 +336,7 @@ Future<PriceAlert?> alarmKurAkisi(
       // kapı; kilitliyken sekmeye dokunmak paywall'u açar.
       gostergeGorunur: ref.read(premiumOzellikleriGorunurProvider),
       gostergeKilitli: ref.read(premiumKilitliProvider),
+      kosulSunulur: true,
       // Satın alındı mı döner; sayfa kilidi açıp aynı işe devam eder
       // (Ar-Ge 22 Kas 12:03 #4). Sağlayıcı akıştan geç güncellenebilir:
       // `aldi` doğrudan sinyal, sağlayıcı ikincil (`sinirUyarisi` kuralı).
@@ -391,6 +401,11 @@ Future<PriceAlert?> alarmKurAkisi(
       },
     ),
   );
+  // "Göstergeyle kur" (0189): alarm sayfası kapandı, koşul sayfası açılır.
+  if (sonuc is KosulIstegi) {
+    if (context.mounted) await kosulAlarmiKurAkisi(context, ref, sonuc.aday);
+    return null;
+  }
   // Sayfa tavanı yazarken öğrendiyse kapandı; uyarı (Premium yolu dahil)
   // artık modalın altında kalmaz.
   if (sonuc is AlarmSiniriDolu) {
@@ -666,6 +681,12 @@ class AlarmKurSheet extends StatefulWidget {
   /// kalırsa bulunamaz; görünür yol burada (müşteri raporu 31 Eki 21:15).
   final VoidCallback? onSil;
 
+  /// "Göstergeyle kur" satırı (0189): koşul alarmı sayfasına geçer. Satır
+  /// kip seçicinin dışında, her kipte altta durur: ücretsiz kullanıcı da
+  /// bir RSI/MACD alarmı kurabildiği için kilitli Gösterge kipinin içine
+  /// konmadı.
+  final bool kosulSunulur;
+
   const AlarmKurSheet(
       {super.key,
       required this.adaylar,
@@ -681,6 +702,7 @@ class AlarmKurSheet extends StatefulWidget {
       this.kurGosterge,
       this.duzenle = false,
       this.baslangicTekrar = false,
+      this.kosulSunulur = false,
       this.onSil});
 
   @override
@@ -1042,6 +1064,41 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
         Text(_hata!, style: context.t.bodyMedium?.copyWith(color: c.danger)),
       ],
     ];
+  }
+
+  /// Koşul alarmı sayfasına giriş (0189). Sayfa kapanır, çağıran
+  /// ([alarmKurAkisi]) koşul sayfasını açar: iki modal üst üste binmez.
+  Widget _kosulSatiri(SandikPalette c) {
+    final l10n = context.l10n;
+    return MergeSemantics(
+      child: SandikTappable(
+        key: const ValueKey('kosulAlarmiGirisi'),
+        onTap: () => Navigator.of(context).pop(KosulIstegi(_secili)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: SandikTouch.min),
+          child: Row(
+            children: [
+              Icon(Icons.insights_rounded, size: 20, color: c.amberText),
+              const SizedBox(width: SandikSpace.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l10n.kosulGir,
+                        style: context.t.bodyMedium?.copyWith(
+                            color: c.text90, fontWeight: FontWeight.w600)),
+                    Text(l10n.kosulGirAlt,
+                        style: context.t.bodySmall?.copyWith(color: c.text58)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: c.text36),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   /// "Her geçişte haber ver" anahtarı (0171). Bütün satır dokunma alanı
@@ -1424,6 +1481,13 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
                   ),
                 ],
                 ],
+                if (widget.kosulSunulur &&
+                    !widget.duzenle &&
+                    !widget.cizgiAdi &&
+                    kosulAlarmiSunulur(_secili)) ...[
+                  const SizedBox(height: SandikSpace.sm),
+                  _kosulSatiri(c),
+                ],
                 SizedBox(height: kisa ? SandikSpace.md : SandikSpace.lg),
                 // İzin reddedilmişse alarm kurulur ama çalınca haber gelmez;
                 // bunu kurarken söylemek (Ar-Ge 16:45 #1, 2026-10-21).
@@ -1552,11 +1616,14 @@ Future<int> etkinAlarmSayisiOku(AlarmOkuyucu oku) async {
       oku(gostergeAlarmlariProvider), oku(gostergeAlarmlariProvider.future));
   final cizim = _listeyiBekle(
       oku(cizimAlarmlariProvider), oku(cizimAlarmlariProvider.future));
+  final kosul = _listeyiBekle(
+      oku(kosulAlarmlariProvider), oku(kosulAlarmlariProvider.future));
   return etkinAlarmlariSay(
     fiyat: await fiyat,
     yuzde: await yuzde,
     gosterge: await gosterge,
     cizim: await cizim,
+    kosul: await kosul,
   );
 }
 
@@ -1578,6 +1645,7 @@ int bilinenEtkinAlarmSayisi(WidgetRef ref) => etkinAlarmlariSay(
       yuzde: ref.read(yuzdeAlarmlariProvider).valueOrNull ?? const [],
       gosterge: ref.read(gostergeAlarmlariProvider).valueOrNull ?? const [],
       cizim: ref.read(cizimAlarmlariProvider).valueOrNull ?? const [],
+      kosul: ref.read(kosulAlarmlariProvider).valueOrNull ?? const [],
     );
 
 /// Saf sayım — sunucudaki 0181 `alarm_tavani_denetim` ile aynı "aktif"
@@ -1588,8 +1656,12 @@ int etkinAlarmlariSay({
   required List<YuzdeAlarmi> yuzde,
   required List<GostergeAlarmi> gosterge,
   required List<CizimAlarmi> cizim,
+  // Koşul alarmı (0189) da 0181 tavanına sayılır (sunucu aynı tetikleyiciyi
+  // o tabloya da bağlar).
+  List<KosulAlarmi> kosul = const [],
 }) =>
     fiyat.where((a) => a.isActive).length +
     yuzde.where((a) => a.isActive).length +
     gosterge.where((a) => a.isActive).length +
-    cizim.where((a) => a.isActive).length;
+    cizim.where((a) => a.isActive).length +
+    kosul.where((a) => a.isActive).length;
