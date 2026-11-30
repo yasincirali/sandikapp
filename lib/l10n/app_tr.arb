@@ -7054,7 +7054,6 @@
   "@kosulUstuneCikar": {"placeholders": {"deger": {"type": "String"}}},
   "kosulYukariKeser": "Sinyali yukarı keserse",
   "kosulAsagiKeser": "Sinyali aşağı keserse",
-  "kosulEmaCifti": "Kısa / uzun EMA",
   "kosulEmaKesisim": "EMA kesişimi",
   "kosulBetikKosulu": "Koşul: {ad}",
   "@kosulBetikKosulu": {"placeholders": {"ad": {"type": "String"}}},

@@ -19360,12 +19360,6 @@ abstract class AppLocalizations {
   /// **'Sinyali aşağı keserse'**
   String get kosulAsagiKeser;
 
-  /// No description provided for @kosulEmaCifti.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kısa / uzun EMA'**
-  String get kosulEmaCifti;
-
   /// No description provided for @kosulEmaKesisim.
   ///
   /// In tr, this message translates to:

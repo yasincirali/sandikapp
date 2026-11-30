@@ -6190,7 +6190,6 @@
   "kosulUstuneCikar": "Rises above {deger}",
   "kosulYukariKeser": "Crosses above signal",
   "kosulAsagiKeser": "Crosses below signal",
-  "kosulEmaCifti": "Short / long EMA",
   "kosulEmaKesisim": "EMA cross",
   "kosulBetikKosulu": "Condition: {ad}",
   "kosulFiyatYukari": "Price rises above {ad}",

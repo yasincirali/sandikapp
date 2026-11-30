@@ -607,6 +607,8 @@ List<_Adim> _adimlariKur() {
       // Alarmlarım satırına dokununca çizgi yatay grafikte açılır.
       // 2026-10-31: Alarmlarım varlığa göre gruplu, satırda hedefe mesafe,
       // dokununca düzenle, kaydırarak sil (`_zilBasi`).
+      // 2026-11-30 (0189): zilde "Göstergeyle kur" — RSI/MACD/… koşulu ya
+      // da kendi Pine kodu; rozet yok (Sandık'ta "Yeni" rozeti kullanılmaz).
       govde: '$_zilBasi'
           'varlığın ekranındaki zilden fiyat alarmı '
           'kurabilirsin: hedeflediğin fiyata gelince haber verir, '
@@ -616,7 +618,9 @@ List<_Adim> _adimlariKur() {
           'zile dokunursan fiyat o çizgiye gelince haber verir; istersen '
           'çizgiye "Destek 245" gibi bir ad ver, bildirimine dokununca '
           'çizgi grafikte açılır. Premium\'da '
-          '"Gösterge" ile "EMA50\'yi keserse" alarmı da var.',
+          '"Gösterge" ile "EMA50\'yi keserse" alarmı da var. Zildeki '
+          '"Göstergeyle kur" ile "RSI 30\'un altına inerse" gibi bir '
+          'koşul ya da kendi Pine kodun oluşunca da haber alırsın.',
       giris: (_) => _sekmeyeGec(0),
       dokunulabilir: false,
       // Koşul yok: zil 2026-10-04'ten beri her seviyede görünür (bayrak
