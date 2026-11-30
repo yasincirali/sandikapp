@@ -611,8 +611,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String signalConfidence(int count, String pct) {
-    return '$count indicators · $pct confidence';
+  String signalConfidence(int count) {
+    return '$count indicators agree';
   }
 
   @override
@@ -3337,13 +3337,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sinyalAsiriAlim => 'Overbought';
 
   @override
-  String indicatorsConfidence(int lehte, int total, int pct) {
-    return '$lehte/$total indicators agree · $pct% confidence';
-  }
-
-  @override
-  String confidenceOnly(int pct) {
-    return '$pct% confidence';
+  String indicatorsConfidence(int lehte, int total) {
+    return '$lehte of $total indicators agree';
   }
 
   @override
@@ -3384,9 +3379,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String buySellNeutralCounts(int buy, int sell, int neutral) {
     return '$buy up · $sell down · $neutral neutral';
   }
-
-  @override
-  String get confidenceWord => 'confidence';
 
   @override
   String get csvImportTitle => 'Add from statement';
@@ -8522,7 +8514,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pwdSinyalBaslik =>
-      'Eight indicators, your own periods and alerts on every asset.';
+      'Eight indicators, your own periods and alerts on every asset in your portfolio.';
 
   @override
   String get pwdSinyalPremium => '8 indicators, hourly alerts';
@@ -12562,4 +12554,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kosulCaldi => 'Condition met';
+
+  @override
+  String get pwdAlarmKartEtiket => 'Alerts';
+
+  @override
+  String get pwdAlarmKartBaslik => 'Your own rule, on every asset.';
+
+  @override
+  String get pwdAlarmKartUcretsiz =>
+      'Price and percent alerts, 1 indicator alert';
+
+  @override
+  String get pwdAlarmKartPremium => 'Every indicator and your own Pine code';
 }

@@ -1428,10 +1428,10 @@ class _AdlandirDugmesi extends StatelessWidget {
 /// "Sinyal bildirimleri · N varlık ›" — Premium'un ileri sinyal
 /// bildirimleri Alarmlarım'da hiç geçmiyordu; kişi "bana neyle haber
 /// geliyor" sorusunu iki ayrı ekranda cevaplıyordu. Dokununca sinyal
-/// ayarları açılır. Premium erişimi yoksa, bildirimler kapalıysa ya da
-/// sinyal üretilen varlık yoksa hiç çizilmez
-/// ([sinyalBildirimliVarlikSayisiProvider] 0 döner): ücretsizde satış
-/// satırı DEĞİL, Premium'un çalıştığının görünür kanıtı.
+/// ayarları açılır. Bildirimler kapalıysa ya da sinyal üretilen varlık
+/// yoksa hiç çizilmez ([sinyalBildirimliVarlikSayisiProvider] 0 döner).
+/// Ücretsizde de görünür (2026-11-30): sunucu ücretsize 3 gösterge, günde 1
+/// tur gönderir; satır satış satırı değil, neyle haber geldiğinin kanıtı.
 class _SinyalSatiri extends ConsumerWidget {
   const _SinyalSatiri();
 

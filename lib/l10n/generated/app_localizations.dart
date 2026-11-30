@@ -1175,8 +1175,8 @@ abstract class AppLocalizations {
   /// No description provided for @signalConfidence.
   ///
   /// In tr, this message translates to:
-  /// **'{count} gösterge · {pct} güven'**
-  String signalConfidence(int count, String pct);
+  /// **'{count} gösterge aynı yönde'**
+  String signalConfidence(int count);
 
   /// No description provided for @showBalance.
   ///
@@ -5513,14 +5513,8 @@ abstract class AppLocalizations {
   /// No description provided for @indicatorsConfidence.
   ///
   /// In tr, this message translates to:
-  /// **'{lehte}/{total} gösterge aynı yönde · güven %{pct}'**
-  String indicatorsConfidence(int lehte, int total, int pct);
-
-  /// No description provided for @confidenceOnly.
-  ///
-  /// In tr, this message translates to:
-  /// **'güven %{pct}'**
-  String confidenceOnly(int pct);
+  /// **'{lehte}/{total} gösterge aynı yönde'**
+  String indicatorsConfidence(int lehte, int total);
 
   /// No description provided for @technicalPrefix.
   ///
@@ -5587,12 +5581,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{buy} yukarı · {sell} aşağı · {neutral} nötr'**
   String buySellNeutralCounts(int buy, int sell, int neutral);
-
-  /// No description provided for @confidenceWord.
-  ///
-  /// In tr, this message translates to:
-  /// **'güven'**
-  String get confidenceWord;
 
   /// No description provided for @csvImportTitle.
   ///
@@ -13712,7 +13700,7 @@ abstract class AppLocalizations {
   /// No description provided for @pwdSinyalBaslik.
   ///
   /// In tr, this message translates to:
-  /// **'Sekiz gösterge, kendi periyotların ve her varlığında bildirim.'**
+  /// **'Sekiz gösterge, kendi periyotların ve portföyündeki her varlıkta bildirim.'**
   String get pwdSinyalBaslik;
 
   /// No description provided for @pwdSinyalPremium.
@@ -19515,6 +19503,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Koşul oluştu'**
   String get kosulCaldi;
+
+  /// No description provided for @pwdAlarmKartEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarm'**
+  String get pwdAlarmKartEtiket;
+
+  /// No description provided for @pwdAlarmKartBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi kuralın, her varlığında.'**
+  String get pwdAlarmKartBaslik;
+
+  /// No description provided for @pwdAlarmKartUcretsiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat ve yüzde alarmı, 1 gösterge alarmı'**
+  String get pwdAlarmKartUcretsiz;
+
+  /// No description provided for @pwdAlarmKartPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gösterge ve kendi Pine kodun'**
+  String get pwdAlarmKartPremium;
 }
 
 class _AppLocalizationsDelegate

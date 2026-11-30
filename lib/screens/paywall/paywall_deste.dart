@@ -36,6 +36,10 @@ enum PaywallKarti {
   rapor,
   temettu,
   xray,
+  // Koşul alarmı (2026-11-30): her gösterge ve kendi Pine kodun ile bildirim.
+  // Sinyalden ayrı kart: sinyal "sana bildirim gelir" der, bu "kuralı sen
+  // yazarsın" der; alarm kilidine dokunan ikincisini okumalı.
+  alarm,
   sinyal,
   // Kendi göstergeni yaz (0141, Pine). Eskiden "grafik" kartıydı (mum +
   // EMA, #150); yasin 2026-10-10 20:38 mum/EMA'yı ücretsiz yaptı, kart
@@ -69,14 +73,30 @@ PaywallKarti? kaynaktanKart(String source) {
   if (source.startsWith('asset_limit') ||
       source == 'bulk_add_asset_limit' ||
       source == 'watchlist_limit' ||
-      source == 'alarm_limit' ||
-      // Alarmlar ekranındaki "3/5 alarm" sayacı (Ar-Ge 22 Kas 2203 #1):
-      // alarm_limit ile aynı kapı, sınıra dokunmadan önce görünen hâli.
-      source == 'alarm_sayaci' ||
       // Profil'deki sayaçlı "Premium'a geç · 9/10 varlık" satırı (Ar-Ge 23
       // Kas 0203 #1): kalem varlık, takip ya da alarm; üçü de bu kartta.
       source == 'profile_banner_sinir') {
     return PaywallKarti.varlik;
+  }
+  // Alarm (2026-11-30): eskiden alarm sınırı ve sayacı varlık kartındaydı;
+  // o kart yalnız sayı satıyordu ("N etkin alarm"). Asıl Premium değeri kural:
+  // her gösterge ve Pine ile alarm. Sınıra ya da sayaca dokunan kişi kuralı
+  // okusun diye bu kartta. `profile_banner_sinir` varlık kartında kalır
+  // (kalem varlık, takip ya da alarm; üçünü birden anlatan kart o).
+  if (source == 'alarm_limit' ||
+      // Alarmlar ekranındaki "3/5 alarm" sayacı (Ar-Ge 22 Kas 2203 #1):
+      // alarm_limit ile aynı kapı, sınıra dokunmadan önce görünen hâli.
+      source == 'alarm_sayaci' ||
+      // Göstergeye ve çizime alarm kurmak ve gösterge alarmını düzenlemek
+      // (Ar-Ge 22 Kas 2203 #1): eskiden eşlemede yoktu, sonra sinyal
+      // kartına bağlandı; kural işi olduğu için alarm kartında.
+      source == 'gosterge_alarmi' ||
+      source == 'cizim_alarmi' ||
+      source == 'alarm_gosterge_duzenle' ||
+      // Koşul alarmı (RSI, MACD… ve Pine): ücretsizde 1, Premium'da sınırsız.
+      source == 'kosul_alarmi' ||
+      source == 'pine_alarmi') {
+    return PaywallKarti.alarm;
   }
   // Sinyal: ayarlardaki kilitli gösterge (`signal_settings_<id>`), kilitli
   // sıklık ve ön ayar (günde 1 bildirim kapısı), paneldeki "5 gösterge
@@ -85,13 +105,7 @@ PaywallKarti? kaynaktanKart(String source) {
       source == 'signal_frequency' ||
       source == 'signal_on_ayar' ||
       source == 'sinyal_gosterge' ||
-      source == 'gosterge_parametre' ||
-      // Göstergeye ve çizime alarm kurmak ve gösterge alarmını düzenlemek
-      // (Ar-Ge 22 Kas 2203 #1): aynı teknik analiz işi, eskiden eşlemede
-      // yoktu ve deste persona sırasıyla açılıyordu.
-      source == 'gosterge_alarmi' ||
-      source == 'cizim_alarmi' ||
-      source == 'alarm_gosterge_duzenle') {
+      source == 'gosterge_parametre') {
     return PaywallKarti.sinyal;
   }
   return switch (source) {
@@ -225,6 +239,7 @@ List<PaywallKarti> _personaOncelik(PaywallPersona p) => switch (p) {
           PaywallKarti.temettu
         ],
       PaywallPersona.teknik => const [
+          PaywallKarti.alarm,
           PaywallKarti.sinyal,
           PaywallKarti.ozelGosterge
         ],
@@ -490,6 +505,18 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
             XrayKonusu.yorum => l.pwdYorumPremium,
             XrayKonusu.xray => l.pwdXrayPremium,
           },
+        ),
+      // Ücretsiz satırı ücretsizde açık olanı söyler (fiyat/yüzde alarmı ve
+      // 1 gösterge alarmı); Premium satırı kuralın kendisi. Görsel temsilî
+      // mum + EMA çizgileri (sayı yok).
+      PaywallKarti.alarm => (
+          _KartRengi.koyu,
+          l.pwdAlarmKartEtiket,
+          l.pwdAlarmKartBaslik,
+          null,
+          const _MumGorseli(),
+          l.pwdAlarmKartUcretsiz,
+          l.pwdAlarmKartPremium,
         ),
       // Sinyal üç katman (2026-10-10 20:38): ücretsizde üç gösterge ekranda.
       PaywallKarti.sinyal => (

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,8 +9,6 @@ import 'package:portfoy_takip/models/asset_type.dart';
 import 'package:portfoy_takip/models/price_alert.dart';
 import 'package:portfoy_takip/models/seviye_alarmi.dart';
 import 'package:portfoy_takip/models/yuzde_alarmi.dart';
-import 'package:portfoy_takip/providers/preferences_provider.dart'
-    show premiumErisimProvider;
 import 'package:portfoy_takip/providers/price_alert_provider.dart';
 import 'package:portfoy_takip/providers/seviye_alarmi_provider.dart';
 import 'package:portfoy_takip/providers/sinyal_varligi_provider.dart';
@@ -18,7 +18,7 @@ import 'package:portfoy_takip/theme/sandik.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Alarmlarım'ın sonunda "Sinyal bildirimleri · N varlık" (Ar-Ge 14 Kas
-/// 02:03 #3): yalnız Premium'da ve sinyal bildirimi giden varlık varken.
+/// 02:03 #3): sinyal bildirimi giden varlık varken; ücretsizde de (2026-11-30).
 class _F extends PriceAlertsNotifier {
   @override
   Future<List<PriceAlert>> build() async => [
@@ -136,15 +136,19 @@ void main() {
       expect(sinyalBildirimliVarlikSayisi(lotlar, hepsi), 0);
     });
 
-    test('Premium erişimi yoksa provider 0', () {
-      final c = ProviderContainer(
-          overrides: [premiumErisimProvider.overrideWithValue(false)]);
-      addTearDown(c.dispose);
-      expect(c.read(sinyalBildirimliVarlikSayisiProvider), 0);
+    test('Premium erişimi aranmaz: ücretsiz de sinyal alır (2026-11-30)', () {
+      // Sunucu ücretsize 3 gösterge, günde 1 tur gönderir; satır Premium'a
+      // bağlanırsa ücretsiz kullanıcı neyle haber geldiğini göremez.
+      final kaynak = File('lib/providers/sinyal_varligi_provider.dart')
+          .readAsStringSync()
+          .split('\n')
+          .where((s) => !s.trimLeft().startsWith('//'))
+          .join('\n');
+      expect(kaynak, isNot(contains('premiumErisimProvider')));
     });
   });
 
-  testWidgets('Premium + sinyal açık: satır, 44 pt, düğme, ayarlara gider',
+  testWidgets('sinyal açık: satır, 44 pt, düğme, ayarlara gider',
       (tester) async {
     final h = tester.ensureSemantics();
     final gozcu = await _pump(tester, sayi: 3);
@@ -167,7 +171,7 @@ void main() {
     h.dispose();
   });
 
-  testWidgets('sinyal bildirimi yok ya da Premium değil: satır yok',
+  testWidgets('sinyal bildirimi giden varlık yok: satır yok',
       (tester) async {
     await _pump(tester, sayi: 0);
     expect(find.byKey(const ValueKey('sinyalSatiri')), findsNothing);
