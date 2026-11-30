@@ -24,10 +24,11 @@ void main() {
     test('yeni eşlemeler', () {
       const beklenen = {
         'zirve_xray': PaywallKarti.zirve,
-        'gosterge_alarmi': PaywallKarti.sinyal,
-        'cizim_alarmi': PaywallKarti.sinyal,
-        'alarm_gosterge_duzenle': PaywallKarti.sinyal,
-        'alarm_sayaci': PaywallKarti.varlik,
+        // 2026-11-30: alarm kilitleri kural kartında (eskiden sinyal/varlık).
+        'gosterge_alarmi': PaywallKarti.alarm,
+        'cizim_alarmi': PaywallKarti.alarm,
+        'alarm_gosterge_duzenle': PaywallKarti.alarm,
+        'alarm_sayaci': PaywallKarti.alarm,
         'portfoy_yorumu': PaywallKarti.xray,
         'varlik_yorumu': PaywallKarti.xray,
         // Taramada bulundu: kapanış özetindeki kilitli rapor bağlantısı.

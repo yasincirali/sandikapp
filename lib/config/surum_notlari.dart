@@ -105,6 +105,27 @@ class SurumNotu {
 /// bu yana çıkanlar"ı bu listeden baştan itibaren toplar.
 const List<SurumNotu> surumNotlari = [
   SurumNotu(
+    surum: '1.1.11',
+    tarih: 'Kasım 2026',
+    onemli: true,
+    // Sürüm kararı (2026-11-30): pubspec 1.1.11+7 (bot bump'ı). TestFlight
+    // hattı 1.1.11 trenini kapatmadıysa build yine 1.1.11 çıkar;
+    // `surum_notu_test` de pubspec sürümünün notunu ister. Tren kapanıp build
+    // 1.1.12 olursa bu satırın `surum` alanı 1.1.12'ye çevrilir (yoksa not
+    // sessizce görünmez). Yalnız koşul alarmı yazıldı; 1.1.10'dan sonra main'e
+    // giren diğer maddeler bu girişe koordinatörce eklenir.
+    baslik: 'Göstergelerinden bildirim al',
+    yenilikler: [
+      Yenilik(
+        baslik: 'Göstergelerinden bildirim al',
+        aciklama: 'Artık her varlığın için RSI, MACD gibi göstergelerle ya da '
+            'kendi Pine kodunla bildirim kurabilirsin. Varlığın sayfasındaki '
+            'zilden ya da grafikteki ƒx göstergenden kur.',
+        ikon: YenilikIkonu.bildirim,
+      ),
+    ],
+  ),
+  SurumNotu(
     surum: '1.1.10',
     tarih: 'Kasım 2026',
     // TestFlight hattı 19 Kas'ta sürümü 1.1.10'a çekti (76859d0, CI atlanarak);

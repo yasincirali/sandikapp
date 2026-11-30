@@ -261,14 +261,11 @@
       }
     }
   },
-  "signalConfidence": "{count} gösterge · {pct} güven",
+  "signalConfidence": "{count} gösterge aynı yönde",
   "@signalConfidence": {
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "pct": {
-        "type": "String"
       }
     }
   },
@@ -2073,24 +2070,13 @@
   "@sinyalAsiriSatim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı satım bölgesinde (trend yönü değil)."},
   "sinyalAsiriAlim": "Aşırı alım",
   "@sinyalAsiriAlim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı alım bölgesinde (trend yönü değil)."},
-  "indicatorsConfidence": "{lehte}/{total} gösterge aynı yönde · güven %{pct}",
+  "indicatorsConfidence": "{lehte}/{total} gösterge aynı yönde",
   "@indicatorsConfidence": {
     "placeholders": {
       "lehte": {
         "type": "int"
       },
       "total": {
-        "type": "int"
-      },
-      "pct": {
-        "type": "int"
-      }
-    }
-  },
-  "confidenceOnly": "güven %{pct}",
-  "@confidenceOnly": {
-    "placeholders": {
-      "pct": {
         "type": "int"
       }
     }
@@ -2129,7 +2115,6 @@
       }
     }
   },
-  "confidenceWord": "güven",
   "csvImportTitle": "Ekstreden ekle",
   "csvImportBody": "Ekstreni seç ya da tabloyu yapıştır. Sembol, adet, fiyat ve tarihi biz buluruz.",
   "pasteHere": "Buraya yapıştır",
@@ -5717,7 +5702,7 @@
     }
   },
   "pwdSinyalEtiket": "Sinyal",
-  "pwdSinyalBaslik": "Sekiz gösterge, kendi periyotların ve her varlığında bildirim.",
+  "pwdSinyalBaslik": "Sekiz gösterge, kendi periyotların ve portföyündeki her varlıkta bildirim.",
   "pwdSinyalPremium": "8 gösterge, saatlik bildirim",
   "pwdKarsEtiket": "Karşılaştır",
   "pwdKarsRozet": "{ucretsiz} → {premium} seri",
@@ -7055,5 +7040,9 @@
   "yenilemeSemantik": "Yenileme sıklığı: {secenek}",
   "@yenilemeSemantik": {"placeholders": {"secenek": {"type": "String"}}},
   "widgetYenilemeDipnot": "Uygulama kapalıyken altın, döviz ve kripto widget'ı fiyatını bu sıklıkla tazeler. Portföy widget'ı uygulamayı açtığında güncellenir. Sık yenileme pili daha çok tüketebilir. Telefon, pil durumuna göre yenilemeyi geciktirebilir.",
-  "canliEtkinlikYenilemeDipnot": "Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir."
+  "canliEtkinlikYenilemeDipnot": "Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir.",
+  "pwdAlarmKartEtiket": "Alarm",
+  "pwdAlarmKartBaslik": "Kendi kuralın, her varlığında.",
+  "pwdAlarmKartUcretsiz": "Fiyat ve yüzde alarmı, 1 gösterge alarmı",
+  "pwdAlarmKartPremium": "Her gösterge ve kendi Pine kodun"
 }

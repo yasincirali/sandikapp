@@ -243,14 +243,11 @@
       }
     }
   },
-  "signalConfidence": "{count} indicators · {pct} confidence",
+  "signalConfidence": "{count} indicators agree",
   "@signalConfidence": {
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "pct": {
-        "type": "String"
       }
     }
   },
@@ -2006,24 +2003,13 @@
   "@sinyalAsiriSatim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı satım bölgesinde (trend yönü değil)."},
   "sinyalAsiriAlim": "Overbought",
   "@sinyalAsiriAlim": {"description": "Teknik özet: oyların çoğu aşırılık göstergelerinden ve fiyat aşırı alım bölgesinde (trend yönü değil)."},
-  "indicatorsConfidence": "{lehte}/{total} indicators agree · {pct}% confidence",
+  "indicatorsConfidence": "{lehte} of {total} indicators agree",
   "@indicatorsConfidence": {
     "placeholders": {
       "lehte": {
         "type": "int"
       },
       "total": {
-        "type": "int"
-      },
-      "pct": {
-        "type": "int"
-      }
-    }
-  },
-  "confidenceOnly": "{pct}% confidence",
-  "@confidenceOnly": {
-    "placeholders": {
-      "pct": {
         "type": "int"
       }
     }
@@ -2062,7 +2048,6 @@
       }
     }
   },
-  "confidenceWord": "confidence",
   "csvImportTitle": "Add from statement",
   "csvImportBody": "Choose your statement or paste the table. We find the symbol, quantity, price and date.",
   "pasteHere": "Paste here",
@@ -5083,7 +5068,7 @@
   "pwdVarlikCubuk": "Free limit",
   "pwdVarlikUcretsiz": "{varlik} assets, {takip} watchlist",
   "pwdSinyalEtiket": "Signals",
-  "pwdSinyalBaslik": "Eight indicators, your own periods and alerts on every asset.",
+  "pwdSinyalBaslik": "Eight indicators, your own periods and alerts on every asset in your portfolio.",
   "pwdSinyalPremium": "8 indicators, hourly alerts",
   "pwdKarsEtiket": "Compare",
   "pwdKarsRozet": "{ucretsiz} → {premium} series",
@@ -6194,5 +6179,9 @@
   "yenilemeBirSaat": "1 hour",
   "yenilemeSemantik": "Refresh rate: {secenek}",
   "widgetYenilemeDipnot": "While the app is closed, the gold, currency and crypto widget refreshes its price at this rate. The portfolio widget updates when you open the app. Frequent refreshes can use more battery. Your phone may delay refreshes depending on battery.",
-  "canliEtkinlikYenilemeDipnot": "While the app is open, figures update instantly. Frequent refreshes can use more battery. iOS may delay updates depending on battery and connection."
+  "canliEtkinlikYenilemeDipnot": "While the app is open, figures update instantly. Frequent refreshes can use more battery. iOS may delay updates depending on battery and connection.",
+  "pwdAlarmKartEtiket": "Alerts",
+  "pwdAlarmKartBaslik": "Your own rule, on every asset.",
+  "pwdAlarmKartUcretsiz": "Price and percent alerts, 1 indicator alert",
+  "pwdAlarmKartPremium": "Every indicator and your own Pine code"
 }

@@ -608,8 +608,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String signalConfidence(int count, String pct) {
-    return '$count gösterge · $pct güven';
+  String signalConfidence(int count) {
+    return '$count gösterge aynı yönde';
   }
 
   @override
@@ -3278,13 +3278,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sinyalAsiriAlim => 'Aşırı alım';
 
   @override
-  String indicatorsConfidence(int lehte, int total, int pct) {
-    return '$lehte/$total gösterge aynı yönde · güven %$pct';
-  }
-
-  @override
-  String confidenceOnly(int pct) {
-    return 'güven %$pct';
+  String indicatorsConfidence(int lehte, int total) {
+    return '$lehte/$total gösterge aynı yönde';
   }
 
   @override
@@ -3325,9 +3320,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String buySellNeutralCounts(int buy, int sell, int neutral) {
     return '$buy yukarı · $sell aşağı · $neutral nötr';
   }
-
-  @override
-  String get confidenceWord => 'güven';
 
   @override
   String get csvImportTitle => 'Ekstreden ekle';
@@ -8402,7 +8394,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pwdSinyalBaslik =>
-      'Sekiz gösterge, kendi periyotların ve her varlığında bildirim.';
+      'Sekiz gösterge, kendi periyotların ve portföyündeki her varlıkta bildirim.';
 
   @override
   String get pwdSinyalPremium => '8 gösterge, saatlik bildirim';
@@ -12132,4 +12124,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get canliEtkinlikYenilemeDipnot =>
       'Uygulama açıkken rakamlar anında güncellenir. Sık yenileme pili daha çok tüketebilir. iOS, pil ve bağlantı durumuna göre güncellemeyi geciktirebilir.';
+
+  @override
+  String get pwdAlarmKartEtiket => 'Alarm';
+
+  @override
+  String get pwdAlarmKartBaslik => 'Kendi kuralın, her varlığında.';
+
+  @override
+  String get pwdAlarmKartUcretsiz => 'Fiyat ve yüzde alarmı, 1 gösterge alarmı';
+
+  @override
+  String get pwdAlarmKartPremium => 'Her gösterge ve kendi Pine kodun';
 }
