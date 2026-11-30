@@ -172,6 +172,17 @@ void main() {
     expect(find.text('Pozisyonuma git'), findsNothing);
   });
 
+  // yasin 2026-11-30: portföyde ya da takipte olmayan varlığa da alarm.
+  testWidgets('portföyde/takipte değil: alarm zili 44 pt, etiketli', (t) async {
+    await _kur(t);
+    final zil = find.byKey(const ValueKey('varlikSayfasiZil'));
+    expect(zil, findsOneWidget);
+    final boy = t.getSize(zil);
+    expect(boy.width, greaterThanOrEqualTo(44));
+    expect(boy.height, greaterThanOrEqualTo(44));
+    expect(find.byTooltip('Fiyat alarmı kur'), findsOneWidget);
+  });
+
   testWidgets('takipte: düğme durumu değişir', (t) async {
     await _kur(t, takip: [_thy.toWatchlistItem(userId: 'u1')]);
     expect(find.text('Takipte'), findsOneWidget);

@@ -13,6 +13,7 @@ import '../providers/auth_provider.dart';
 import '../providers/preferences_provider.dart'
     show SinyalYuzeyi, sinyalYuzeyiProvider;
 import '../providers/secili_donem_provider.dart';
+import '../providers/sembol_alarmlari_provider.dart';
 import '../providers/watchlist_provider.dart';
 import '../services/crash_reporter.dart';
 import '../services/history_service.dart';
@@ -23,6 +24,8 @@ import '../services/varlik_istatistik.dart';
 import '../theme/sandik.dart';
 import '../utils/acilis_kapisi.dart';
 import '../utils/tr_format.dart';
+import '../widgets/alarm_kur_sheet.dart'
+    show AlarmAdayi, alarmKurAkisi, alarmSembolu;
 import '../widgets/sandik_icerik_sutunu.dart';
 import '../widgets/sandik_async_button.dart';
 import '../widgets/analiz_notu_kutusu.dart';
@@ -660,6 +663,9 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
           // Başlık portföy varlık detayıyla ORTAK parça (Sadeleştirme 2
           // madde 6); burada yalnız kapatma düğmesi yanına eklenir.
           Expanded(child: _kopyalanir(VarlikBasligi(kimlik: k))),
+          // Seçici kipinde (onSec) iş "bunu seç"; zil dikkat dağıtır.
+          if (widget.onSec == null)
+            if (_alarmSembolu case final sembol?) _zil(sembol),
           IconButton(
             tooltip: context.l10n.close,
             onPressed: () => Navigator.pop(context),
@@ -669,6 +675,51 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
           ),
         ],
       ),
+    );
+  }
+
+  /// Alarm sembolü; sözleşmeli (BES vb.) ve eurobond'da zil yok — varlık
+  /// detayındaki kuralla aynı (`alarmSembolu`).
+  String? get _alarmSembolu {
+    final k = widget.kimlik;
+    return k.type.sozlesmeli ? null : alarmSembolu(k.ticker, k.subCategory);
+  }
+
+  /// Portföyde ya da takipte olmayan varlığa da alarm (yasin 2026-11-30:
+  /// "portföy ya da takipte olmayan varlıklara da alarm kurulabilsin").
+  /// Sunucu alarmı sembolüyle izler, portföy/takip listesine bakmaz; zil
+  /// varlık detayındakiyle aynı akışı açar (fiyat, yüzde, "Göstergeyle kur").
+  Widget _zil(String sembol) {
+    final k = widget.kimlik;
+    final aktif = ref.watch(sembolAlarmlariProvider(sembol)).aktif > 0;
+    return IconButton(
+      key: const ValueKey('varlikSayfasiZil'),
+      tooltip: context.l10n.setPriceAlert,
+      constraints: const BoxConstraints(
+          minWidth: SandikTouch.min, minHeight: SandikTouch.min),
+      icon: aktif
+          ? Icon(Icons.notifications_active_rounded,
+              color: context.c.amberText)
+          : Icon(Icons.add_alert_outlined, color: context.c.text90),
+      onPressed: () {
+        final cizilen = _cizilen;
+        final son = cizilen == null ? null : _istatistik[cizilen]?.son;
+        alarmKurAkisi(context, ref,
+            sabit: AlarmAdayi(
+              sembol,
+              k.name,
+              // Seri her sembolde TL ([sembolSerisiSimgesi]); alarm varlığın
+              // kendi para biriminde. Ölçek aynı değilse fiyat verilmez,
+              // sayfa fiyatsız akışa düşer (uydurma yok).
+              k.currency == 'TRY' ? (son ?? 0) : 0,
+              kimlik: VarlikKimligi(
+                  ticker: sembol,
+                  name: k.name,
+                  type: k.type,
+                  subCategory: k.subCategory,
+                  currency: k.currency),
+            ));
+      },
     );
   }
 
