@@ -192,7 +192,21 @@ extension _OzelGostergeler on _AssetDetailScreenState {
         onizleme: _ozelVeri,
         varlikAdi: _kimlik.kisaEtiket,
         kilitli: kilitli,
+        // Göstergenin satırındaki zil bu varlıkta koşul alarmı kurar (0189);
+        // alarm kurulamayan varlıkta (mevduat, BES) ya da kapsam dışında
+        // (altın ayarı, TL döviz) zil yok.
+        onBildirim: _alarmSembolu == null ||
+                !kosulAlarmiSunulur(_alarmAdayi(kendi: _kendiVarligi))
+            ? null
+            : (g) => kosulAlarmiKurAkisi(
+                context, ref, _alarmAdayi(kendi: _kendiVarligi),
+                gostergeId: g.id),
       ),
     );
   }
+
+  /// Varlık bu kullanıcının mı (zil ile aynı karar; maliyet çipleri yalnız
+  /// kendi pozisyonunda).
+  bool get _kendiVarligi =>
+      widget.asset.userId == ref.read(authProvider).valueOrNull?.id;
 }

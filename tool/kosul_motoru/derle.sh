@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Koşul motoru paketini üretir: Dart → JS, başına kaynak özeti (test bayatlığı yakalar).
 set -euo pipefail
+export LC_ALL=C
 cd "$(dirname "$0")/../.."
 cikti=supabase/functions/_shared/kosul_motoru.js
 ozet=$(cat lib/services/kosul_motoru.dart lib/services/gosterge_betigi/*.dart tool/kosul_motoru/main.dart | sha256sum | cut -c1-16)

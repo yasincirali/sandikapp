@@ -49,6 +49,7 @@ Future<void> showOzelGostergeSayfasi(
   BetikVerisi? onizleme,
   String? varlikAdi,
   bool kilitli = false,
+  void Function(OzelGosterge g)? onBildirim,
 }) =>
     showSandikSheet<void>(
       context: context,
@@ -58,15 +59,28 @@ Future<void> showOzelGostergeSayfasi(
             BorderRadius.vertical(top: Radius.circular(SandikRadius.lg)),
       ),
       builder: (_) => OzelGostergeListesi(
-          onizleme: onizleme, varlikAdi: varlikAdi, kilitli: kilitli),
+          onizleme: onizleme,
+          varlikAdi: varlikAdi,
+          kilitli: kilitli,
+          onBildirim: onBildirim),
     );
 
 class OzelGostergeListesi extends ConsumerWidget {
   const OzelGostergeListesi(
-      {super.key, this.onizleme, this.varlikAdi, this.kilitli = false});
+      {super.key,
+      this.onizleme,
+      this.varlikAdi,
+      this.kilitli = false,
+      this.onBildirim});
 
   final BetikVerisi? onizleme;
   final String? varlikAdi;
+
+  /// Satırdaki zil (0189, yasin 2026-11-30: "her varlık için göstergeler,
+  /// kendi pine kodu dahil, ile kendine bildirim attırabilmeli"): bu
+  /// varlıkta göstergenin koşul alarmını kurar. Varlıksız açılışta null,
+  /// zil görünmez.
+  final void Function(OzelGosterge g)? onBildirim;
 
   /// Ücretsiz kullanıcı: kayıtlı liste yok, düzenleyicide kaydet kilitli.
   final bool kilitli;
@@ -155,6 +169,12 @@ class OzelGostergeListesi extends ConsumerWidget {
                     gosterge: g,
                     atlama: g.grafikte ? atlanan[g.id] : null,
                     onTap: () => _ac(context, g: g),
+                    onBildirim: onBildirim == null
+                        ? null
+                        : () {
+                            Navigator.of(context).pop();
+                            onBildirim!(g);
+                          },
                   ),
               const SizedBox(height: SandikSpace.md),
               FilledButton.icon(
@@ -195,10 +215,14 @@ class OzelGostergeListesi extends ConsumerWidget {
 
 class _GostergeSatiri extends ConsumerWidget {
   const _GostergeSatiri(
-      {required this.gosterge, required this.onTap, this.atlama});
+      {required this.gosterge,
+      required this.onTap,
+      this.atlama,
+      this.onBildirim});
 
   final OzelGosterge gosterge;
   final VoidCallback onTap;
+  final VoidCallback? onBildirim;
 
   /// Açık ama bu grafikte çizilemediyse nedeni; satırın altında tek nötr
   /// satır (kırmızı değil: kod hatalı değil, veri ya da aralık uymuyor).
@@ -257,6 +281,16 @@ class _GostergeSatiri extends ConsumerWidget {
                 ],
               ),
             ),
+            if (onBildirim != null && derli != null)
+              IconButton(
+                key: ValueKey('ozgBildirim-${gosterge.id}'),
+                tooltip: l.kosulBildirimKur,
+                constraints: const BoxConstraints(
+                    minWidth: SandikTouch.min, minHeight: SandikTouch.min),
+                icon: Icon(Icons.add_alert_rounded,
+                    size: 20, color: context.c.amberText),
+                onPressed: onBildirim,
+              ),
             Semantics(
               label: l.ozgGrafikteGoster(gosterge.ad),
               child: Switch.adaptive(

@@ -6,6 +6,8 @@ import '../models/yuzde_alarmi.dart';
 import 'price_alert_provider.dart';
 import 'seviye_alarmi_provider.dart';
 import 'yuzde_alarmi_provider.dart';
+import '../models/kosul_alarmi.dart';
+import 'kosul_alarmi_provider.dart';
 
 /// Bir sembolün dört alarm türü birlikte (Ar-Ge 29 Eki 16:45 #1, yasin
 /// "yap").
@@ -24,12 +26,14 @@ class SembolAlarmlari {
   final List<YuzdeAlarmi> yuzde;
   final List<GostergeAlarmi> gosterge;
   final List<CizimAlarmi> cizim;
+  final List<KosulAlarmi> kosul;
 
   const SembolAlarmlari({
     this.fiyat = const [],
     this.yuzde = const [],
     this.gosterge = const [],
     this.cizim = const [],
+    this.kosul = const [],
   });
 
   /// Bekleyen (kurulu ve henüz sönmemiş) alarm sayısı, dört tür birlikte.
@@ -38,10 +42,15 @@ class SembolAlarmlari {
       fiyat.where((a) => a.isActive).length +
       yuzde.where((a) => a.isActive).length +
       gosterge.where((a) => a.isActive).length +
-      cizim.where((a) => a.isActive).length;
+      cizim.where((a) => a.isActive).length +
+      kosul.where((a) => a.isActive).length;
 
   bool get bos =>
-      fiyat.isEmpty && yuzde.isEmpty && gosterge.isEmpty && cizim.isEmpty;
+      fiyat.isEmpty &&
+      yuzde.isEmpty &&
+      gosterge.isEmpty &&
+      cizim.isEmpty &&
+      kosul.isEmpty;
 }
 
 final sembolAlarmlariProvider =
@@ -58,5 +67,7 @@ final sembolAlarmlariProvider =
         (GostergeAlarmi a) => a.symbol),
     cizim: suz(ref.watch(cizimAlarmlariProvider).valueOrNull,
         (CizimAlarmi a) => a.symbol),
+    kosul: suz(ref.watch(kosulAlarmlariProvider).valueOrNull,
+        (KosulAlarmi a) => a.symbol),
   );
 });
