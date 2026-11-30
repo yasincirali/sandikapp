@@ -15,6 +15,7 @@ import 'package:portfoy_takip/models/asset_type.dart';
 import 'package:portfoy_takip/models/bes_sozlesme_pozisyonu.dart';
 import 'package:portfoy_takip/models/position.dart';
 import 'package:portfoy_takip/widgets/degisim_parlamasi.dart';
+import 'package:portfoy_takip/widgets/sandik_adimlayici.dart';
 import 'package:portfoy_takip/widgets/disclaimer_widget.dart';
 import 'package:portfoy_takip/widgets/eposta_oneri_satiri.dart';
 import 'package:portfoy_takip/widgets/bes_fon_satiri.dart';
@@ -240,6 +241,16 @@ void main() {
                       onTap: () {},
                       ikon: Icons.show_chart_rounded),
                 ]),
+                const SizedBox(height: SandikSpace.md),
+                // Tam sayı ayarı (sinyal ayarları + koşul alarmı, 2026-11-30).
+                SandikAdimlayici(
+                  etiket: 'Periyot',
+                  deger: 14,
+                  varsayilan: 14,
+                  enAz: 2,
+                  enCok: 50,
+                  onDegis: (_) {},
+                ),
                 const SizedBox(height: SandikSpace.md),
                 // Varlık arama alanı (takibe alma + saatli bildirim seçicisi,
                 // 2026-11-26): tek alan, yazınca 44 pt silme düğmesi.

@@ -12162,9 +12162,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kosulAsagiKeser => 'Sinyali aşağı keserse';
 
   @override
-  String get kosulEmaCifti => 'Kısa / uzun EMA';
-
-  @override
   String get kosulEmaKesisim => 'EMA kesişimi';
 
   @override

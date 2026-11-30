@@ -18,12 +18,15 @@ import '../services/fiyat_kaynagi.dart';
 import '../services/gosterge_degeri.dart'
     show gostergeKapanislari, gostergeSerisiProvider;
 import '../services/kosul_motoru.dart';
+import '../services/technical_analysis_service.dart'
+    show GostergeParametresi, GostergeParametreleri, IndicatorId;
 import '../theme/sandik.dart';
 import '../utils/friendly_error.dart';
 import '../utils/tr_format.dart';
 import 'alarm_kur_sheet.dart'
     show AlarmAdayi, alarmSiniriDoluysaUyar, alarmYazimiTavanli;
 import 'bildirim_izni_uyarisi.dart';
+import 'sandik_adimlayici.dart';
 import 'sandik_async_button.dart';
 import 'sinir_uyarisi.dart' show alarmSiniriUyarisi;
 import 'tur_filtre_cipleri.dart' show SandikFiltreCipi;
@@ -119,7 +122,9 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
   final _esikAlani = TextEditingController();
   _Kaynak _kaynak = (yerlesik: YerlesikKosul.rsi, pine: null);
   int _secenek = 0;
-  int _emaCifti = 0;
+
+  /// Kişinin değiştirdiği pencere uzunlukları; boşsa şablon varsayılanı.
+  Map<String, int> _ayar = {};
   bool _tekrar = false;
   String? _hata;
 
@@ -128,8 +133,6 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
   String? _hesapHatasi;
   List<double>? _kapanislar;
   ({List<String> cizgiler, List<String> kosullar})? _betik;
-
-  static const _emaCiftleri = [(20, 50), (50, 200)];
 
   @override
   void initState() {
@@ -293,9 +296,37 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
   }
 
   Map<String, num> get _parametreler {
-    if (_kaynak.yerlesik != YerlesikKosul.emaKesisim) return const {};
-    final (k, u) = _emaCiftleri[_emaCifti];
-    return {'kisa': k, 'uzun': u};
+    final g = _kaynak.yerlesik;
+    if (g == null) return const {};
+    return {...YerlesikKosul.varsayilan(g), ..._ayar};
+  }
+
+  /// Adın yanında değiştirilmiş pencere: "RSI (21)". Varsayılanda yalnız ad,
+  /// ki alarm satırı ve bildirim gereksiz sayı taşımasın.
+  String _adParametreli(AppLocalizations l) {
+    final ad = _kaynakAdi(l, _kaynak);
+    final g = _kaynak.yerlesik;
+    if (g == null || _ayar.isEmpty) return ad;
+    final p = _parametreler;
+    final v = YerlesikKosul.varsayilan(g);
+    if (v.keys.every((k) => p[k] == v[k])) return ad;
+    return '$ad (${v.keys.map((k) => p[k]).join('/')})';
+  }
+
+  Future<void> _ayarDegis(String anahtar, int deger) async {
+    // Ücretsizde varsayılan sabit (yasin 2026-11-30): değiştirmek Premium.
+    if (_kilitli) {
+      await PaywallScreen.show(context, source: 'kosul_alarmi');
+      if (!mounted || ref.read(premiumKilitliProvider)) return;
+    }
+    final yeni = {..._parametreler, anahtar: deger};
+    // Kısa/hızlı pencere uzundan küçük kalır; aksi kesişim anlamsız.
+    if ((yeni['hizli'] ?? 0) >= (yeni['yavas'] ?? 1 << 30) ||
+        (yeni['kisa'] ?? 0) >= (yeni['uzun'] ?? 1 << 30)) {
+      return;
+    }
+    setState(() => _ayar = {..._ayar, anahtar: deger});
+    _hesapla();
   }
 
   KosulTanimi? _tanim(AppLocalizations l) {
@@ -342,6 +373,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
     setState(() {
       _kaynak = k;
       _secenek = 0;
+      _ayar = {};
       _hata = null;
       _esikAlani.clear();
     });
@@ -362,7 +394,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
       await PaywallScreen.show(context, source: 'kosul_alarmi');
       if (!mounted || ref.read(premiumKilitliProvider)) return;
     }
-    final kaynakAdi = _kaynakAdi(l, _kaynak);
+    final kaynakAdi = _adParametreli(l);
     final cumle = kosulCumlesi(l,
         ad: kaynakAdi,
         cizgi: t.cizgi,
@@ -493,24 +525,25 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                         ],
                       ),
                   ],
-                  if (_kaynak.yerlesik == YerlesikKosul.emaKesisim) ...[
+                  if (_kaynak.yerlesik case final g?) ...[
                     const SizedBox(height: SandikSpace.smd),
-                    baslik(l.kosulEmaCifti),
-                    Wrap(
-                      spacing: SandikSpace.xs2,
-                      runSpacing: SandikSpace.xs2,
-                      children: [
-                        for (var i = 0; i < _emaCiftleri.length; i++)
-                          SandikFiltreCipi(
-                            ad: '${_emaCiftleri[i].$1} / ${_emaCiftleri[i].$2}',
-                            secili: _emaCifti == i,
-                            onTap: () {
-                              setState(() => _emaCifti = i);
-                              _hesapla();
-                            },
-                          ),
-                      ],
-                    ),
+                    baslik(l.sgnParametreAyarla(yerlesikKosulAdi(l, g))),
+                    if (_kilitli)
+                      Text(l.sgnParametreKilitli,
+                          style:
+                              context.t.bodySmall?.copyWith(color: c.text58)),
+                    for (final t in kosulParametreTanimlari(g))
+                      SandikAdimlayici(
+                        key: ValueKey('kosulAyar_${t.anahtar}'),
+                        etiket: t.etiket,
+                        deger: _parametreler[t.anahtar]?.toInt() ?? t.enAz,
+                        varsayilan: YerlesikKosul.varsayilan(g)[t.anahtar],
+                        enAz: t.enAz,
+                        enCok: t.enCok,
+                        onDegis: (v) => CrashReporter.arkaPlan(
+                            _ayarDegis(t.anahtar, v),
+                            reason: 'kosulAlarmi.ayar'),
+                      ),
                   ],
                   const SizedBox(height: SandikSpace.smd),
                   baslik(l.kosulKosul),
@@ -567,7 +600,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                   if (etkin != null)
                     Text(
                       kosulCumlesi(l,
-                          ad: _kaynakAdi(l, _kaynak),
+                          ad: _adParametreli(l),
                           cizgi: etkin.cizgi,
                           karsi: etkin.karsi,
                           karsiCizgi: etkin.karsiCizgi,
@@ -680,6 +713,18 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
     );
   }
 }
+
+/// Alarm sayfasında ayarlanabilen pencereler: sinyal ayarlarının tanımı
+/// (etiket, alt sınır) tek kaynak. Üst sınır alarmda daha geniş: alarm bir
+/// yıllık seriyle ölçülür, sinyal panelinin ~120 günlük penceresiyle değil;
+/// EMA 50/200 kesişimi (önceki hazır çift) bu yüzden kurulabilir kalır.
+List<GostergeParametresi> kosulParametreTanimlari(String g) => [
+      for (final t in GostergeParametreleri
+              .tanimlar[g == YerlesikKosul.emaKesisim ? IndicatorId.ema : g] ??
+          const <GostergeParametresi>[])
+        GostergeParametresi(t.anahtar, t.etiket,
+            enAz: t.enAz, enCok: t.anahtar == 'uzun' ? 200 : t.enCok),
+    ];
 
 String _kaynakAdi(AppLocalizations l, _Kaynak k) =>
     k.pine?.ad ?? yerlesikKosulAdi(l, k.yerlesik ?? '');

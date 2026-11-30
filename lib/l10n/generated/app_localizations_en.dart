@@ -12447,9 +12447,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kosulAsagiKeser => 'Crosses below signal';
 
   @override
-  String get kosulEmaCifti => 'Short / long EMA';
-
-  @override
   String get kosulEmaKesisim => 'EMA cross';
 
   @override
