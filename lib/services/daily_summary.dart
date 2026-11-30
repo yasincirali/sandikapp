@@ -561,6 +561,17 @@ class DailySummary {
   /// ayarı seriden, kalanını referanstan kurmak ayrışmanın ta kendisiydi;
   /// sayı da uydurulmaz. Geçmiş seans çizilirken (hafta sonu → Cuma)
   /// bugünün referansı o seansı ölçmez, yine `null`.
+  ///
+  /// ## Kayıt açılıştan beri varsa `null` (kullanıcı bildirimi 2026-11-30)
+  /// Pazartesi 11:06'da 22 ayar Performans › Bugün'de +%0,49, Portföy ›
+  /// Bugün'de +%0,16, varlık ekranında +%0,19 görünüyordu. Seri altını
+  /// hafta içi yurt içi kayıttan kurar (2026-10-19 kararı: gün başı = bu
+  /// günün ilk kaydı); bu fonksiyon ise kotasyonun yüzdesinden türeyen
+  /// "dünkü kapanış"ı kullanıyordu. Hafta sonundan sonra ikisi açıkça
+  /// ayrışır (kapanış Cumartesi, ilk kayıt Pazartesi 00:00). Yukarıdaki
+  /// 2026-11-10 sorunu yalnız kaydı açılışta OLMAYAN ayarda doğar (o slot
+  /// tohumdan gelir); tüm ayarların kaydı açılıştan beri varsa seri zaten
+  /// tek kaynaktır ve satır seriden okunur. Biri eksikse eski yol sürer.
   static ({double first, double last})? gunIciAltinUclari(
     List<Asset> lotlar, {
     required int acilisMs,
@@ -568,12 +579,16 @@ class DailySummary {
     required DateTime now,
     double? Function(String ticker)? referans,
     double? Function(String ticker)? fiyat,
+    bool Function(String ticker, int esikMs)? kayitAcilistanBeri,
   }) {
     if (lotlar.isEmpty) return null;
     if (dayKey(seansGunu).isBefore(dayKey(now))) return null;
     final ref = referans ?? PriceService.instance.gunlukReferansFiyat;
     final canli = fiyat ?? PriceService.instance.sonBilinenFiyat;
     final esikMs = acilisMs + gunIciSlot.inMilliseconds;
+    final kayitli = kayitAcilistanBeri ??
+        (t, e) => HistoryService.yurtIciAcilistanBeri(t, now, e);
+    if (lotlar.every((a) => kayitli(a.ticker, esikMs))) return null;
     final acilisMiktari = <String, double>{};
     final simdiMiktari = <String, double>{};
     for (final a in lotlar) {
