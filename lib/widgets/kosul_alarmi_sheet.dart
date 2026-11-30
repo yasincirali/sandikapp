@@ -20,7 +20,6 @@ import '../services/gosterge_degeri.dart'
 import '../services/kosul_motoru.dart';
 import '../theme/sandik.dart';
 import '../utils/friendly_error.dart';
-import '../utils/sandik_snack.dart';
 import '../utils/tr_format.dart';
 import 'alarm_kur_sheet.dart'
     show AlarmAdayi, alarmSiniriDoluysaUyar, alarmYazimiTavanli;
@@ -62,7 +61,6 @@ Future<void> kosulAlarmiKurAkisi(
 }) async {
   if (await alarmSiniriDoluysaUyar(context, ref)) return;
   if (!context.mounted) return;
-  KosulAlarmi? kayit;
   final sonuc = await showSandikSheet<Object>(
     context: context,
     isScrollControlled: true,
@@ -71,7 +69,7 @@ Future<void> kosulAlarmiKurAkisi(
       aday: aday,
       baslangicGostergeId: gostergeId,
       kur: (a) async {
-        kayit = await alarmYazimiTavanli(
+        await alarmYazimiTavanli(
             ref, () => ref.read(kosulAlarmlariProvider.notifier).create(a));
       },
     ),
@@ -81,10 +79,8 @@ Future<void> kosulAlarmiKurAkisi(
     alarmSiniriUyarisi(context, ref, ref.read(priceAlertLimitProvider));
     return;
   }
-  if (kayit != null) {
-    sandikSnack(context, context.l10n.kosulKuruldu(aday.ad),
-        kind: SandikSnackKind.success);
-  }
+  // Başarı snack'ı yok: kaydet düğmesi SandikBasariSinyali ile onaylar ve
+  // alarm Alarmlarım'da görünür (snack_basari_kurali).
 }
 
 /// Bir seçim: yerleşik gösterge kodu ya da kullanıcının göstergesi.
