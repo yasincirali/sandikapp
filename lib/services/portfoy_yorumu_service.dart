@@ -62,10 +62,12 @@ enum YorumKapsami { portfoy, varlik }
 /// GÜNLÜK yorumlanmaz: gün içi seri saatler içinde değişir, gün başına
 /// saklanan yorum onu bayat anlatırdı (sunucu da kabul etmez).
 ///
-/// YB de yorumlanmaz (2026-11-08): sunucunun dönem tablosu
-/// (`_shared/portfoy_yorum.ts` `SECILI_DONEMLER`) onu tanımıyor ve isteği
-/// reddeder. Eklemek sunucu + kayıt anahtarı değişikliği; ayrı tur.
-bool seciliYorumlanabilir(SummaryPeriod p) => !p.intraday && !p.yilBasindan;
+/// YB 2026-11-08'den beri yorumlanmıyordu (sunucunun dönem tablosu
+/// tanımıyordu); 2026-12-01'de açıldı: sunucu `SECILI_DONEMLER` 'YB' +
+/// migration 0190 (başlangıç 1 Ocak, istemcinin `pencere`'siyle aynı).
+/// Yayın sırası: 0190 + `portfoy-yorumla` bu build'den önce canlıda; eski
+/// sunucu YB isteğini reddeder (kart hata metnini gösterir, hak yemez).
+bool seciliYorumlanabilir(SummaryPeriod p) => !p.intraday;
 
 /// [simdi]'den önceki son kapanmış dönem; uçlar yerel gün başı.
 ///

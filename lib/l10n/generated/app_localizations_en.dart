@@ -10124,10 +10124,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pyzYilBasi =>
-      'Year to date isn\'t commented on. Pick 1Y or another period in the selector above.';
-
-  @override
   String get pyzGunIci =>
       'Intraday periods aren\'t commented on. Pick a week or longer in the selector above.';
 

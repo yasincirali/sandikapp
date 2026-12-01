@@ -6256,7 +6256,6 @@
   "@seviyeSatiri": {"description": "Ekran okuyucu için bölge satırı.", "placeholders": {"ad": {"type": "String"}, "aralik": {"type": "String"}, "n": {"type": "int"}}},
   "pyzVarlikAciklama": "Seçili dönemde ({aralik}) bu varlıkta ne olduğunu; portföyündeki yeri, enflasyon, dolar, altın ve BIST 100 ile kıyaslayarak anlatır.",
   "@pyzVarlikAciklama": {"description": "Varlık detayı AI yorum kartı açıklaması. aralik: '14 Tem - 14 Eki'.", "placeholders": {"aralik": {"type": "String"}}},
-  "pyzYilBasi": "Yıl başından beri dönem yorumlanmaz. Yukarıdaki seçiciden 1 yıl ya da başka bir dönem seç.",
   "pyzGunIci": "Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.",
   "@pyzGunIci": {"description": "Seçili dönem GÜNLÜK iken AI yorum kartı."},
   "pyzSeciliMeta": "Bugün saat {saat} itibarıyla yazıldı · yarın yeni pencereyle yeniden yazılabilir",

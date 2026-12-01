@@ -16116,12 +16116,6 @@ abstract class AppLocalizations {
   /// **'Seçili dönemde ({aralik}) bu varlıkta ne olduğunu; portföyündeki yeri, enflasyon, dolar, altın ve BIST 100 ile kıyaslayarak anlatır.'**
   String pyzVarlikAciklama(String aralik);
 
-  /// No description provided for @pyzYilBasi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yıl başından beri dönem yorumlanmaz. Yukarıdaki seçiciden 1 yıl ya da başka bir dönem seç.'**
-  String get pyzYilBasi;
-
   /// Seçili dönem GÜNLÜK iken AI yorum kartı.
   ///
   /// In tr, this message translates to:

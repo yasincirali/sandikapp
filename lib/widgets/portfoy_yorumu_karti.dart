@@ -275,7 +275,7 @@ class _PortfoyYorumuKartiState extends ConsumerState<PortfoyYorumuKarti>
       );
     } else if (tur == YorumTuru.secili &&
         !seciliYorumlanabilir(widget.secili!)) {
-      govde = Text(widget.secili!.yilBasindan ? l.pyzYilBasi : l.pyzGunIci,
+      govde = Text(l.pyzGunIci,
           style: t.bodySmall?.copyWith(color: c.text58));
     } else {
       govde = _durum().when(

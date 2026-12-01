@@ -9947,10 +9947,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get pyzYilBasi =>
-      'Yıl başından beri dönem yorumlanmaz. Yukarıdaki seçiciden 1 yıl ya da başka bir dönem seç.';
-
-  @override
   String get pyzGunIci =>
       'Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.';
 
