@@ -65,7 +65,7 @@ import '../models/price_alert.dart';
 import '../models/grafik_alarm_cizgisi.dart';
 import '../widgets/alarm_kur_sheet.dart';
 import '../widgets/kosul_alarmi_sheet.dart'
-    show kosulAlarmiKurAkisi, kosulAlarmiSunulur;
+    show kosulAlarmiKurAkisi, kosulAlarmiSunulur, kosulYerlesikKarsiligi;
 import '../widgets/saatli_bildirim.dart' show saatliBildirimAkisi;
 import '../widgets/sandik_baglam_menusu.dart' show SandikBaglamEylemi, showSandikAcilirMenu;
 import '../providers/saatli_bildirim_provider.dart' show saatliBildirimDurumuProvider;
@@ -2844,7 +2844,10 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
                 if (_sinyalYuzeyleri) ...[
                   const SizedBox(height: 24),
                   TechnicalSignalPanel.forAsset(widget.asset,
-                      key: _sinyalPaneliKey),
+                      key: _sinyalPaneliKey,
+                      alarmAdayi: _alarmSembolu == null
+                          ? null
+                          : _alarmAdayi(kendi: isOwnAsset)),
                   // AL/SAT sinyali gösteren her yüzey yasal ibareyi de
                   // taşır (varlık sayfasıyla aynı). Sayfadaki TEK ibare
                   // budur — panel kendi içinde basmaz (#20: üç kez

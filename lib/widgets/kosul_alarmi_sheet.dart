@@ -61,19 +61,56 @@ Future<void> kosulAlarmiKurAkisi(
   WidgetRef ref,
   AlarmAdayi aday, {
   String? gostergeId,
+  KosulAlarmi? duzenlenen,
+  String? yerlesik,
 }) async {
-  if (await alarmSiniriDoluysaUyar(context, ref)) return;
+  // Teknik panelden kilitli göstergeyle gelen ücretsiz kullanıcı önce
+  // Premium'u görür (sayfada kilitli çip seçili açılmasın).
+  if (yerlesik != null &&
+      !YerlesikKosul.ucretsiz.contains(yerlesik) &&
+      ref.read(premiumKilitliProvider)) {
+    final aldi = await PaywallScreen.show(context, source: 'kosul_alarmi');
+    if (!context.mounted ||
+        (aldi != true && ref.read(premiumKilitliProvider))) {
+      return;
+    }
+  }
+  // Düzenleme yeni alarm açmaz (eskisinin yerine geçer): tavan sorulmaz.
+  if (duzenlenen == null && await alarmSiniriDoluysaUyar(context, ref)) {
+    return;
+  }
   if (!context.mounted) return;
+  final n = ref.read(kosulAlarmlariProvider.notifier);
   final sonuc = await showSandikSheet<Object>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     builder: (_) => KosulAlarmiSayfasi(
       aday: aday,
-      baslangicGostergeId: gostergeId,
+      baslangicGostergeId: gostergeId ?? duzenlenen?.gostergeId,
+      baslangicYerlesik: yerlesik,
+      duzenlenen: duzenlenen,
       kur: (a) async {
-        await alarmYazimiTavanli(
-            ref, () => ref.read(kosulAlarmlariProvider.notifier).create(a));
+        final eski = duzenlenen;
+        if (eski == null) {
+          await alarmYazimiTavanli(ref, () => n.create(a));
+          return;
+        }
+        // Düzenleme = eskisini sil + yenisini yaz (2026-12-01). Önce silinir:
+        // ücretsizdeki tek koşul alarmı ve genel tavan yeni satırı eskisiyle
+        // birlikte saymasın. Yazım reddedilirse eskisi geri kurulur, kişi
+        // alarmını kaybetmez.
+        await n.delete(eski.id);
+        try {
+          await n.create(a);
+        } catch (_) {
+          try {
+            await n.create(eski);
+          } catch (e, st) {
+            CrashReporter.report(e, st, reason: 'kosulAlarmi.duzenleGeriKur');
+          }
+          rethrow;
+        }
       },
     ),
   );
@@ -95,10 +132,21 @@ class KosulAlarmiSayfasi extends ConsumerStatefulWidget {
     required this.aday,
     required this.kur,
     this.baslangicGostergeId,
+    this.baslangicYerlesik,
+    this.duzenlenen,
   });
+
+  /// Teknik analiz panelinin satırından gelince seçili yerleşik gösterge
+  /// ([YerlesikKosul], 2026-12-01).
+  final String? baslangicYerlesik;
 
   final AlarmAdayi aday;
   final String? baslangicGostergeId;
+
+  /// Verilirse sayfa bu alarmın ayarlarıyla dolu açılır (Alarmlarım'da
+  /// "Düzenle", 2026-12-01): eşiği 30'dan 25'e çekmek için alarmı silip
+  /// baştan kurmak gerekiyordu.
+  final KosulAlarmi? duzenlenen;
 
   /// Sunucuya yazar; tavan doluysa [AlarmSiniriDolu] fırlatır.
   final Future<void> Function(KosulAlarmi alarm) kur;
@@ -144,8 +192,56 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
           .firstOrNull;
       if (g != null) _kaynak = (yerlesik: null, pine: g);
     }
+    final y = widget.baslangicYerlesik;
+    if (y != null && YerlesikKosul.hepsi.contains(y)) {
+      _kaynak = (yerlesik: y, pine: null);
+    }
+    final d = widget.duzenlenen;
+    if (d != null) {
+      if (!d.pine && d.gosterge != null) {
+        _kaynak = (yerlesik: d.gosterge, pine: null);
+        // Yalnız varsayılandan farklı pencereler: etiket gereksiz sayı
+        // taşımasın ([_adParametreli]).
+        final v = YerlesikKosul.varsayilan(d.gosterge!);
+        _ayar = {
+          for (final e in d.parametreler.entries)
+            if (v[e.key] != e.value.toInt()) e.key: e.value.toInt(),
+        };
+      }
+      _tekrar = d.tekrar;
+      _duzenSecimiBekliyor = true;
+    }
     _esikAlani.addListener(_hesapla);
     CrashReporter.arkaPlan(_seriYukle(), reason: 'kosulAlarmi.seri');
+  }
+
+  /// Düzenlenen alarmın koşulu seçeneklerden biriyle eşleşince bir kez
+  /// seçilir. Pine'da seçenekler betik yüklenince belli olur; o yüzden
+  /// [initState]'te değil ilk hesapta.
+  bool _duzenSecimiBekliyor = false;
+
+  void _duzenSeciminiUygula(AppLocalizations l) {
+    final d = widget.duzenlenen;
+    if (!_duzenSecimiBekliyor || d == null) return;
+    final liste = _secenekler(l);
+    if (liste.isEmpty) return;
+    _duzenSecimiBekliyor = false;
+    // Eşik karşılaştırılmaz: eşikli seçenekte çizgi + yön yeter, farklı
+    // eşik aşağıda kendi alanına yazılır.
+    final i = liste.indexWhere((s) =>
+        s.cizgi == d.cizgi &&
+        s.karsi == d.karsi &&
+        s.karsiCizgi == d.karsiCizgi &&
+        s.yon == d.yon);
+    if (i < 0) return;
+    _secenek = i;
+    final e = d.esik;
+    if (e != null &&
+        d.karsi == 'esik' &&
+        !d.cizgi.startsWith(kAlarmKosuluOneki) &&
+        liste[i].esik != e) {
+      _esikAlani.text = fmtNumFlex(e);
+    }
   }
 
   @override
@@ -345,6 +441,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
 
   void _hesapla() {
     if (!mounted) return;
+    _duzenSeciminiUygula(context.l10n);
     final k = _kapanislar;
     final t = _tanim(context.l10n);
     KosulSerisi? seri;
@@ -389,8 +486,10 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
     if (s == null || t == null || me == null) return;
     // Ücretsizde tek koşul alarmı (0189): sunucu da reddeder, ama kişi
     // formu doldurup "kaydedilemedi" görmesin; Premium yolu önce.
+    // Düzenlenen alarm sayılmaz: yerine geçecek olan o.
     if (_kilitli &&
-        (ref.read(kosulAlarmlariProvider).valueOrNull ?? const []).isNotEmpty) {
+        (ref.read(kosulAlarmlariProvider).valueOrNull ?? const [])
+            .any((a) => a.id != widget.duzenlenen?.id)) {
       await PaywallScreen.show(context, source: 'kosul_alarmi');
       if (!mounted || ref.read(premiumKilitliProvider)) return;
     }
@@ -775,5 +874,18 @@ bool _yerlesikCizgi(String c) =>
 /// Bu adaya koşul alarmı sunulur mu: 0170 gösterge alarmıyla aynı kapsam
 /// (günlük seri ve canlı fiyat aynı kaynaktan; altın ayarları ve TL döviz
 /// hariç). Sunucu `gostergeAlarmKapsamindaMi` ile aynı karar.
+/// Teknik analiz panelindeki göstergenin ([IndicatorId]) koşul alarmı
+/// karşılığı; alarmı olmayan (Bollinger fiyat alarmında, ADX) `null`.
+/// Saf (2026-12-01).
+String? kosulYerlesikKarsiligi(String? indicatorId) => switch (indicatorId) {
+      'rsi' => YerlesikKosul.rsi,
+      'macd' => YerlesikKosul.macd,
+      'stochastic' => YerlesikKosul.stochastic,
+      'williams_r' => YerlesikKosul.williamsR,
+      'cci' => YerlesikKosul.cci,
+      'ema' => YerlesikKosul.emaKesisim,
+      _ => null,
+    };
+
 bool kosulAlarmiSunulur(AlarmAdayi aday) =>
     FiyatKaynagi.gostergeAlarmiKapsamindaMi(aday.sembol);

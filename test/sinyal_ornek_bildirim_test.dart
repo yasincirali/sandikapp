@@ -42,7 +42,8 @@ void main() {
         signal: SignalType.buy,
         buyCount: 2,
         sellCount: 1,
-        toplam: 3);
+        toplam: 3,
+        adlar: const ['RSI', 'MACD']);
     expect(o.title, 'Örnek: ${g.title}');
     expect(o.body, g.body);
   });

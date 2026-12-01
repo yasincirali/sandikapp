@@ -174,6 +174,19 @@ void main() {
         expect(find.text('Bu dönemi yorumla'), findsOneWidget);
       });
 
+      // Aylık özet bildiriminden gelince (2026-12-01): kart bildirimin
+      // anlattığı kapanmış ayda açılır, kayan seçili dönemde değil.
+      testWidgets('ilk tur aylık: Geçen ay sekmesiyle açılır ($en)', (tester) async {
+        await _pump(tester,
+            durum: PortfoyYorumDurumu(paket: _paket('v1:a'), kayit: null),
+            en: en,
+            kart: const PortfoyYorumuKarti(
+                secili: SummaryPeriod.ucAy, ilkTur: YorumTuru.aylik));
+        expect(tester.takeException(), isNull);
+        expect(find.textContaining('ekonomist'), findsNothing);
+        expect(find.textContaining('kendi verinle'), findsOneWidget);
+      });
+
       testWidgets('GÜNLÜK: yorum yazılmaz, nedeni söylenir ($en)', (tester) async {
         await _pump(tester,
             durum: PortfoyYorumDurumu(paket: _paket('v1:a'), kayit: null),

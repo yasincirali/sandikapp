@@ -55,6 +55,11 @@ export const SECILI_DONEMLER: Record<string, number | null> = {
   '6A': 6,
   '1Y': 12,
   '5Y': 60,
+  // Yıl başından beri (2026-12-01, 0190): başlangıç takvim yılının 1 Ocak'ı
+  // ([seciliBaslangic] özel dalı); değer kullanılmaz. Eskiden istemci YB'yi
+  // hiç göndermiyordu ("bu dönem yorumlanmaz"); Aralık'ta en çok sorulan
+  // dönem buydu.
+  'YB': 0,
 };
 
 export type YorumOlcumu = {
@@ -114,6 +119,7 @@ export function beklenenDonem(tur: 'haftalik' | 'aylik', bugunIso: string) {
 /// ayın son günü; 31 Mart − 1 ay = 28/29 Şubat).
 export function seciliBaslangic(kod: string, bitisIso: string): string | null {
   if (!(kod in SECILI_DONEMLER)) return null;
+  if (kod === 'YB') return `${bitisIso.slice(0, 4)}-01-01`;
   const ayGeri = SECILI_DONEMLER[kod];
   if (ayGeri === null) return gunEkle(bitisIso, -7);
   const [y, a, g] = bitisIso.split('-').map(Number);
@@ -276,6 +282,7 @@ const DONEM_ADI: Record<string, string> = {
   '6A': 'son 6 ay',
   '1Y': 'son 1 yıl',
   '5Y': 'son 5 yıl',
+  'YB': 'yıl başından bu yana',
 };
 
 export function kullaniciMesaji(p: YorumPaketi): string {

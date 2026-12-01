@@ -9947,10 +9947,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get pyzYilBasi =>
-      'Yıl başından beri dönem yorumlanmaz. Yukarıdaki seçiciden 1 yıl ya da başka bir dönem seç.';
-
-  @override
   String get pyzGunIci =>
       'Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.';
 
@@ -12183,6 +12179,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String kosulSimdi(String ad, String deger) {
     return 'Şu an $ad: $deger';
   }
+
+  @override
+  String kosulOAn(String ad, String deger) {
+    return 'O an $ad: $deger';
+  }
+
+  @override
+  String get kosulGrafigiAc => 'Grafiği aç';
+
+  @override
+  String gostergeAlarmKur(String ad) {
+    return '$ad için alarm kur';
+  }
+
+  @override
+  String get bszTumu => 'Tümü';
+
+  @override
+  String get bszAlarmlar => 'Alarmlar';
+
+  @override
+  String get bszSinyaller => 'Sinyaller';
+
+  @override
+  String get bszOzetler => 'Özetler';
 
   @override
   String kosulGecis(int n) {

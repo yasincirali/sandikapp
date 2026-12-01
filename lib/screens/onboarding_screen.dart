@@ -609,6 +609,7 @@ List<_Adim> _adimlariKur() {
       // dokununca düzenle, kaydırarak sil (`_zilBasi`).
       // 2026-11-30 (0189): zilde "Göstergeyle kur" — RSI/MACD/… koşulu ya
       // da kendi Pine kodu; rozet yok (Sandık'ta "Yeni" rozeti kullanılmaz).
+      // 2026-12-01: zil listesinde tür çipleri (Alarmlar/Sinyaller/Özetler).
       govde: '$_zilBasi'
           'varlığın ekranındaki zilden fiyat alarmı '
           'kurabilirsin: hedeflediğin fiyata gelince haber verir, '
@@ -620,7 +621,9 @@ List<_Adim> _adimlariKur() {
           'çizgi grafikte açılır. Premium\'da '
           '"Gösterge" ile "EMA50\'yi keserse" alarmı da var. Zildeki '
           '"Göstergeyle kur" ile "RSI 30\'un altına inerse" gibi bir '
-          'koşul ya da kendi Pine kodun oluşunca da haber alırsın.',
+          'koşul ya da kendi Pine kodun oluşunca da haber alırsın. '
+          'Bildirimler çoğalınca listenin üstündeki çiplerle yalnız '
+          'alarmları, sinyalleri ya da özetleri görebilirsin.',
       giris: (_) => _sekmeyeGec(0),
       dokunulabilir: false,
       // Koşul yok: zil 2026-10-04'ten beri her seviyede görünür (bayrak

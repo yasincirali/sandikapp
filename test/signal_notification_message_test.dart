@@ -50,7 +50,7 @@ void main() {
   });
 
   group('bildirim metni', () {
-    test('yukarı yönlü: ok, etiket, oran ve güven', () {
+    test('yukarı yönlü: ok, etiket ve sayım; güven yüzdesi yok', () {
       final m = NotificationService.buildSignalMessage(
         assetName: 'AK PORTFÖY ALTIN FONU',
         ticker: 'TEFAS:AFO',
@@ -64,9 +64,10 @@ void main() {
       expect(m.title, startsWith('▲ '));
       expect(m.title, contains('AFO'));
       expect(m.body, contains('4/6'));
-      // Güven AÇIKÇA verilir — "çoğunluğu yukarı yönlü" 4/6 ile 6/6
-      // arasındaki farkı gizliyordu.
-      expect(m.body, contains('%67'));
+      // Sayım AÇIKÇA verilir; "güven %67" sunucuyla birlikte kalktı (SPK
+      // dili, 2026-11-30 / 2026-12-01).
+      expect(m.body, isNot(contains('güven')));
+      expect(m.body, isNot(contains('%')));
     });
 
     test('aşağı yönlü: ok ters, sayaç SELL üzerinden', () {
@@ -124,7 +125,25 @@ void main() {
         buyCount: 0,
         sellCount: 0,
       );
-      expect(m.body, contains('%0'));
+      expect(m.body, startsWith('0/0 gösterge'));
+    });
+
+    test('yöne oy veren göstergeler adıyla (sunucuyla aynı)', () {
+      final m = NotificationService.buildSignalMessage(
+        assetName: 'Türk Hava Yolları',
+        ticker: 'THYAO.IS',
+        signal: SignalType.buy,
+        buyCount: 3,
+        sellCount: 0,
+        toplam: 5,
+        adlar: const ['RSI (14)', 'MACD (12,26,9)', 'EMA Kesişim (20/50)'],
+      );
+      expect(m.body,
+          '3/5 gösterge yukarı (RSI, MACD, EMA Kesişim). Yatırım tavsiyesi değildir.');
+      expect(NotificationService.sinyalAdListesi(
+              const ['A (1)', 'B', 'C', 'D', 'E', 'F']),
+          ' (A, B, C, D +2)');
+      expect(NotificationService.sinyalAdListesi(const []), '');
     });
   });
 
@@ -142,8 +161,10 @@ void main() {
 
       expect(fn, contains('shortLabel'),
           reason: 'sunucu kısa etiket üretmiyor — uzun fon adları başlığı taşırır');
-      expect(fn, contains('güven %'),
-          reason: 'sunucu güven yüzdesini vermiyor');
+      // Güven yüzdesi iki tarafta da yok (2026-11-30); ad listesi iki
+      // tarafta aynı adla.
+      expect(fn, contains('adListesi'),
+          reason: 'sunucu gösterge adlarını yazmıyor');
 
       // `ticker` parametresi GEÇİLMELİ. Varsayılanı `''` olduğu için
       // geçilmezse kod derlenir, test geçer ve etiket sessizce hep ADA

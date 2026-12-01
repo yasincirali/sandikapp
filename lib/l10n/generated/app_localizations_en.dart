@@ -10124,10 +10124,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pyzYilBasi =>
-      'Year to date isn\'t commented on. Pick 1Y or another period in the selector above.';
-
-  @override
   String get pyzGunIci =>
       'Intraday periods aren\'t commented on. Pick a week or longer in the selector above.';
 
@@ -12468,6 +12464,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String kosulSimdi(String ad, String deger) {
     return '$ad now: $deger';
   }
+
+  @override
+  String kosulOAn(String ad, String deger) {
+    return '$ad at trigger: $deger';
+  }
+
+  @override
+  String get kosulGrafigiAc => 'Open chart';
+
+  @override
+  String gostergeAlarmKur(String ad) {
+    return 'Set an alert for $ad';
+  }
+
+  @override
+  String get bszTumu => 'All';
+
+  @override
+  String get bszAlarmlar => 'Alerts';
+
+  @override
+  String get bszSinyaller => 'Signals';
+
+  @override
+  String get bszOzetler => 'Summaries';
 
   @override
   String kosulGecis(int n) {

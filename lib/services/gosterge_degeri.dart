@@ -19,8 +19,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/kosul_alarmi.dart';
 import '../models/seviye_alarmi.dart';
 import 'history_service.dart';
+import 'kosul_motoru.dart';
 import 'technical_analysis_service.dart';
 
 /// TR günü (UTC+3, yaz saati yok): sunucunun `istanbulGunu` eşi.
@@ -110,4 +112,35 @@ final gostergeDegeriProvider = Provider.autoDispose
   final kapanislar = gostergeKapanislari(noktalar, k.canli, DateTime.now());
   if (kapanislar == null) return null;
   return gostergeSeviyesi(k.gosterge, kapanislar);
+});
+
+/// Koşul alarmı satırının (0189) "Şu an RSI: 42,3" değeri (2026-12-01).
+///
+/// Neden: gösterge alarmı satırı "EMA50 ₺4.212 · %1,4 kaldı" yazarken koşul
+/// alarmı satırı yalnız cümleydi; kişi alarmın tetiğe ne kadar yakın
+/// olduğunu görmek için grafiği açıp göstergeyi kendisi kuruyordu.
+/// Sunucunun `son_deger`'i yalnız taraf değişince yazıldığı için bayat olur;
+/// değer kurma sayfasıyla AYNI hesaptan ([kosulSerisi], aynı seri ve canlı
+/// fiyat) gelir. Sayı, sayfanın gösterdiğiyle aynı: fiyat kıyasında çizgi
+/// seviyesi, diğerlerinde göstergenin değeri.
+///
+/// `null`: Pine (kod istemcide göstergeden okunur, liste onu yüklemez),
+/// `alertcondition` (sayı yok), seri yok ya da hesap hata verdi.
+typedef KosulDegeriAnahtari = ({KosulAlarmi alarm, double canli});
+
+final kosulDegeriProvider =
+    Provider.autoDispose.family<double?, KosulDegeriAnahtari>((ref, k) {
+  final a = k.alarm;
+  if (a.pine || a.cizgi.startsWith(kAlarmKosuluOneki)) return null;
+  final noktalar = ref.watch(gostergeSerisiProvider(a.symbol)).valueOrNull;
+  if (noktalar == null || noktalar.isEmpty) return null;
+  final kapanislar = gostergeKapanislari(noktalar, k.canli, DateTime.now());
+  if (kapanislar == null) return null;
+  try {
+    final son = kosulSerisi(a.tanim(), kapanislar).son;
+    if (son == null) return null;
+    return a.karsi == 'fiyat' ? son.seviye : son.deger;
+  } on KosulHatasi {
+    return null;
+  }
 });

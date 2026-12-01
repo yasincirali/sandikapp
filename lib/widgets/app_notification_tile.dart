@@ -69,9 +69,11 @@ class AppNotificationTile extends StatelessWidget {
         ),
       // 0169: günlük yüzde alarmı — fiyat alarmıyla aynı zil ikonu.
       // 0170: gösterge ve çizgi alarmı — aynı zil ikonu.
+      // 0189: koşul alarmı (gösterge/Pine) — aynı zil ikonu.
       AppNotification.yuzdeAlarm ||
       AppNotification.gostergeAlarm ||
-      AppNotification.cizimAlarm =>
+      AppNotification.cizimAlarm ||
+      AppNotification.kosulAlarm =>
         (
           Icons.notifications_active_rounded,
           l10n.notifTypeAlarm

@@ -491,7 +491,8 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
                 if (PortfoyYorumuKarti.gorunur) ...[
                   const SizedBox(height: SandikSpace.md),
                   PortfoyYorumuKarti(
-                      secili: SummaryPeriod.fromIndex(_selectedPeriodIdx)),
+                      secili: SummaryPeriod.fromIndex(_selectedPeriodIdx),
+                      ilkTur: widget.initialYorumTuru),
                 ],
                 ..._aylikGetiriBlogu(chartAssets, targetAssets),
                 ...zirveBlogu(),
@@ -610,7 +611,8 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
                   if (PortfoyYorumuKarti.gorunur) ...[
                     const SizedBox(height: SandikSpace.md),
                     PortfoyYorumuKarti(
-                        secili: SummaryPeriod.fromIndex(_selectedPeriodIdx)),
+                        secili: SummaryPeriod.fromIndex(_selectedPeriodIdx),
+                        ilkTur: widget.initialYorumTuru),
                   ],
                   ..._aylikGetiriBlogu(chartAssets, targetAssets),
                   const SizedBox(height: SandikSpace.smd),

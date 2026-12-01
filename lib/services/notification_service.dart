@@ -21,6 +21,7 @@ import '../providers/watchlist_provider.dart' show watchlistProvider;
 import '../screens/main_navigation_screen.dart' show MainNavigationScreen;
 import '../screens/partnership_requests_screen.dart';
 import '../screens/portfolio_performance_screen.dart';
+import 'portfoy_yorumu_service.dart' show YorumTuru;
 import '../screens/asset_detail_screen.dart';
 import '../screens/hafta_ozeti_screen.dart';
 import '../screens/tam_ekran_grafik_screen.dart' show TamEkranGrafikEkrani;
@@ -453,11 +454,16 @@ class NotificationService {
   ///     şekil: finansal ciddiyeti korur, her yazı tipinde aynı görünür.
   ///   * Kısa ETİKET (ticker) kullanılır; fon adları başlığa sığmaz ve
   ///     işletim sistemi ortadan keserek ayırt edici kısmı yok eder.
-  ///   * Güven yüzdesi gövdede AÇIKÇA verilir — "çoğunluğu yukarı yönlü"
-  ///     ifadesi 4/6 ile 6/6 arasındaki farkı gizliyordu.
+  ///   * Sayım gövdede AÇIKÇA verilir ("4/6 gösterge yukarı") — "çoğunluğu
+  ///     yukarı yönlü" ifadesi 4/6 ile 6/6 arasındaki farkı gizliyordu.
+  ///     Yanındaki "güven %X" 2026-12-01'de kalktı: sunucu 2026-11-30'da
+  ///     kaldırmıştı (oy oranı olasılık/başarı iddiası gibi okunuyordu, SPK
+  ///     dili), istemci metni ve Ayarlar'daki örnek bildirim hâlâ yazıyordu.
   ///   * Yasal ibare her durumda korunur.
-  ///   * Güvenin paydası oylamaya giren TÜM göstergeler ([toplam]); verilmezse
+  ///   * Sayımın paydası oylamaya giren TÜM göstergeler ([toplam]); verilmezse
   ///     eski tanım (yukarı + aşağı). Bkz. sunucu `buildMessage` (bulgu 7).
+  ///   * [adlar] (2026-12-01): yöne oy veren göstergeler parantez içinde
+  ///     ([sinyalAdListesi], sunucu `adListesi`).
   ///   * [donus]: oyların çoğu aşırılık göstergelerinden geliyorsa yön değil
   ///     bölge yazılır ("aşırı satım bölgesinde"); sert düşüşte "▲ yukarı
   ///     yönlü" yazmamak için (denetim 2026-10-11, bulgu 1).
@@ -469,6 +475,7 @@ class NotificationService {
     required int sellCount,
     int? toplam,
     bool donus = false,
+    List<String> adlar = const [],
   }) {
     const disclaimer = 'Yatırım tavsiyesi değildir.';
     final etiket = shortAssetLabel(assetName, ticker);
@@ -484,7 +491,7 @@ class NotificationService {
 
     final isBuy = signal == SignalType.buy;
     final lehte = isBuy ? buyCount : sellCount;
-    final yuzde = total > 0 ? ((lehte / total) * 100).round() : 0;
+    final adMetni = sinyalAdListesi(adlar);
 
     if (donus) {
       final bolge = isBuy ? 'aşırı satım' : 'aşırı alım';
@@ -492,16 +499,29 @@ class NotificationService {
         title: isBuy
             ? '▼ $etiket · aşırı satım bölgesinde'
             : '▲ $etiket · aşırı alım bölgesinde',
-        body: '$lehte/$total gösterge $bolge gösteriyor · '
-            'güven %$yuzde. $disclaimer',
+        body: '$lehte/$total gösterge $bolge gösteriyor$adMetni. $disclaimer',
       );
     }
 
     return (
       title: isBuy ? '▲ $etiket · yukarı yönlü' : '▼ $etiket · aşağı yönlü',
-      body: '$lehte/$total gösterge ${isBuy ? 'yukarı' : 'aşağı'} · '
-          'güven %$yuzde. $disclaimer',
+      body: '$lehte/$total gösterge ${isBuy ? 'yukarı' : 'aşağı'}$adMetni. '
+          '$disclaimer',
     );
+  }
+
+  /// " (RSI, MACD, Bollinger)" ya da boş: parametresiz adlar, en fazla dört
+  /// + kalan sayısı. Sunucu eşi `analyze-signals` → `adListesi`.
+  static String sinyalAdListesi(List<String> adlar) {
+    final kisa = [
+      for (final a in adlar)
+        if (a.replaceAll(RegExp(r'\s*\(.*\)\s*$'), '').trim()
+            case final k when k.isNotEmpty)
+          k,
+    ];
+    if (kisa.isEmpty) return '';
+    final ilk = kisa.take(4).join(', ');
+    return kisa.length > 4 ? ' ($ilk +${kisa.length - 4})' : ' ($ilk)';
   }
 
   /// Başlıkta kullanılacak kısa varlık etiketi.
@@ -618,6 +638,8 @@ class NotificationService {
       buyCount: 2,
       sellCount: 1,
       toplam: 3,
+      // Ücretsiz üçlüden: örnek kilitli göstergeyi önermesin.
+      adlar: const ['RSI', 'MACD'],
     );
     return (title: 'Örnek: ${m.title}', body: m.body);
   }
@@ -775,9 +797,11 @@ class NotificationService {
       return;
     }
     if (type == weeklySummaryType || type == monthlySummaryType) {
+      final aylik = type == monthlySummaryType;
       _openOzet(
-          periodIdx:
-              type == monthlySummaryType ? SummaryPeriod.birAy.index : null);
+          periodIdx: aylik ? SummaryPeriod.birAy.index : null,
+          // AI kartı bildirimin anlattığı kapanmış dönemde açılır.
+          yorumTuru: aylik ? YorumTuru.aylik : YorumTuru.haftalik);
       return;
     }
     // TÜFE günü → Özet (reel getiri kartı). Takip listesi hareketi →
@@ -920,6 +944,8 @@ class NotificationService {
 
     if (payload.startsWith(_signalPayloadPrefix)) {
       final assetId = payload.substring(_signalPayloadPrefix.length);
+      // Push yolu sessiz kalır (deep_link_service_test kararı: eski
+      // bildirim → yanıltıcı hata). "Bulunamadı" yalnız zil satırında.
       if (assetId.isNotEmpty) openAssetPerformance(assetId);
       return;
     }
@@ -982,14 +1008,18 @@ class NotificationService {
         adaptiveRoute<void>(settings: const RouteSettings(name: 'hafta_ozeti'), builder: (_) => const HaftaOzetiScreen()));
   }
 
-  void _openOzet({int? periodIdx, int deneme = 0}) {
-    if (kilitKapisi.ertele(() => _openOzet(periodIdx: periodIdx))) return;
+  void _openOzet({int? periodIdx, YorumTuru? yorumTuru, int deneme = 0}) {
+    if (kilitKapisi.ertele(
+        () => _openOzet(periodIdx: periodIdx, yorumTuru: yorumTuru))) {
+      return;
+    }
     final navigator = _navigatorKey?.currentState;
     if (navigator == null) {
       if (deneme >= _yenidenDenemeSiniri) return;
       Future<void>.delayed(
         _yenidenDenemeAraligi,
-        () => _openOzet(periodIdx: periodIdx, deneme: deneme + 1),
+        () => _openOzet(
+            periodIdx: periodIdx, yorumTuru: yorumTuru, deneme: deneme + 1),
       );
       return;
     }
@@ -1000,6 +1030,7 @@ class NotificationService {
           showBackButton: true,
           initialOzet: true,
           initialPeriodIdx: periodIdx,
+          initialYorumTuru: yorumTuru,
         ),
       ),
     );

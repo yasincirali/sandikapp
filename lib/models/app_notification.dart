@@ -34,6 +34,11 @@ class AppNotification {
   /// `cizim_alarm_id`. İkisi de dokununca varlık ekranı (push'la aynı).
   static const cizimAlarm = 'cizim_alarm';
 
+  /// Koşul alarmı çaldı (0189, `_shared/kosul_alarmi.ts`); `data` `symbol` +
+  /// `kosul_alarm_id`. Eksikken zilde "Hatırlatma" görünüyor ve dokunuş
+  /// boşa düşüyordu (2026-12-01); push'la aynı varış: varlık ekranı.
+  static const kosulAlarm = 'kosul_alarm';
+
   /// Saatli fiyat bildirimi (0188, `saatli-bildirim`); `data` push'la aynı
   /// (`symbol`, `label`, `saatli`). Dokununca varlık (push'la aynı varış).
   static const saatliBildirim = 'saatli_bildirim';

@@ -180,6 +180,9 @@ Deno.test('seçili dönem başlangıcı: istemciyle aynı örnekler', () => {
   assertEquals(seciliBaslangic('5Y', '2026-10-14'), '2021-10-14');
   assertEquals(seciliBaslangic('1Y', '2028-02-29'), '2027-02-28');
   assertEquals(seciliBaslangic('GÜNLÜK', '2026-10-14'), null);
+  // YB (0190): takvim yılının ilk günü.
+  assertEquals(seciliBaslangic('YB', '2026-12-01'), '2026-01-01');
+  assertEquals(seciliBaslangic('YB', '2027-01-01'), '2027-01-01');
 });
 
 Deno.test('seçili: geçerli portföy paketi geçer, bitiş ±1 gün', () => {

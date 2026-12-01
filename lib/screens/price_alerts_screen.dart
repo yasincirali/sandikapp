@@ -26,7 +26,9 @@ import '../providers/yuzde_alarmi_provider.dart';
 import '../services/alarm_onbellegi.dart';
 import '../services/alarm_siniri.dart';
 import '../services/analytics_service.dart';
-import '../services/gosterge_degeri.dart' show gostergeDegeriProvider;
+import '../services/gosterge_degeri.dart'
+    show gostergeDegeriProvider, kosulDegeriProvider;
+import '../services/kosul_motoru.dart' show YerlesikKosul, kAlarmKosuluOneki;
 import '../services/cizim_alarmi.dart'
     show cizgiAlarmEtiketi, cizgiEtiketiniAyir, yatayAlarmCizimi;
 import '../services/notification_service.dart';
@@ -39,6 +41,7 @@ import '../theme/sandik.dart';
 import '../utils/friendly_error.dart';
 import '../widgets/kapanan_satir.dart';
 import '../widgets/alarm_kur_sheet.dart';
+import '../widgets/kosul_alarmi_sheet.dart' show kosulAlarmiKurAkisi;
 import '../widgets/saatli_bildirim.dart' show SaatliBildirimBolumu;
 import 'paywall_screen.dart' show PaywallScreen;
 import 'signal_settings_screen.dart' show SignalSettingsScreen;
@@ -726,7 +729,10 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
     final l10n = context.l10n;
     final fiyat = aday?.guncelFiyat ?? 0;
     final g = r.g, cz = r.c, yuzde = r.y, kosul = r.k;
-    if (kosul != null) return _kosulSatiri(context, kosul, ilk, varlik: varlik);
+    if (kosul != null) {
+      return _kosulSatiri(context, kosul, fiyat, ilk,
+          aday: aday, varlik: varlik);
+    }
     if (g != null || cz != null) {
       return _seviyeSatiri(context, g, cz, fiyat, ilk, varlik: varlik);
     }
@@ -991,6 +997,22 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         baslik: caldiBaslik ?? _onEk(varlik, etiket),
         altlar: altlar,
         mesafe: mesafe,
+        // Çalmış gösterge/çizgi alarmına "Yeniden kur" (2026-12-01): fiyat
+        // alarmında vardı, bu ikisinde kişi alarmı baştan kuruyordu.
+        // Kilitliyken düğme Premium'a gider (sunucu yazımı reddederdi).
+        onRearm: !calisti
+            ? null
+            : kilitli
+                ? () async => _premiumaYonlendir()
+                : () => _yenidenKur(
+                      g != null
+                          ? () => ref
+                              .read(gostergeAlarmlariProvider.notifier)
+                              .create(g)
+                          : () => ref
+                              .read(cizimAlarmlariProvider.notifier)
+                              .create(cz!),
+                      sil),
         grafikte: cz != null && !premiumIster,
         onTap: premiumIster
             ? _premiumaYonlendir
@@ -1017,23 +1039,51 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
   /// başlığı varlığı zaten yazdığı için satırda yalnız cümle. Çalmışsa tek
   /// cümle ("… koşulu oluştu · 13 Kas 20:05"); tekrarlıda "Her seferinde".
   /// Silmek geri alınabilir (diğer türlerle aynı 5 sn).
-  Widget _kosulSatiri(BuildContext context, KosulAlarmi k, bool ilk,
-      {String? varlik}) {
+  ///
+  /// Nöbetteki satır göstergenin şu anki değerini yazar ("Şu an RSI: 42,3",
+  /// 2026-12-01; eşik zaten cümlede). Çalmış satır o anki değeri yazar
+  /// (`tetik_deger`); bilinmiyorsa yazılmaz. Çalmış satıra dokununca varlık
+  /// ekranı açılır: koşulu grafikte görmek alarmın doğal sonraki adımı.
+  ///
+  /// Nöbetteki satıra dokunmak (ve bağlam menüsündeki "Düzenle") kurma
+  /// sayfasını bu alarmın ayarlarıyla açar (2026-12-01), fiyat alarmıyla
+  /// aynı davranış; çalmış satıra dokunmak grafiği açar.
+  Widget _kosulSatiri(BuildContext context, KosulAlarmi k, double fiyat,
+      bool ilk,
+      {required AlarmAdayi? aday, String? varlik}) {
     final l10n = context.l10n;
     final ayrac = k.label.indexOf(' · ');
     final cumle = ayrac < 0 ? k.label : k.label.substring(ayrac + 3);
     final n = ref.read(kosulAlarmlariProvider.notifier);
+    final kilitli = ref.watch(premiumKilitliProvider);
+    final sayili = !k.pine && !k.cizgi.startsWith(kAlarmKosuluOneki);
+    final simdi = !k.sondu && fiyat > 0
+        ? ref.watch(kosulDegeriProvider((alarm: k, canli: fiyat)))
+        : null;
+    final tetik = k.sondu && sayili && k.karsi != 'fiyat' ? k.tetikDeger : null;
+    // RSI 66,6629 gibi dört ondalık okunmuyordu; 1'in altındaki
+    // değerde (kur MACD'si 0,0012) ondalık anlam taşıdığı için kalır.
+    String sayi(double v) => fmtNumFlex(v, maxDigits: v.abs() >= 1 ? 2 : 4);
     final altlar = <String>[
+      if (simdi != null) l10n.kosulSimdi(k.cizgi, sayi(simdi)),
+      if (tetik != null) l10n.kosulOAn(k.cizgi, sayi(tetik)),
       if (k.tekrar) l10n.alarmHerGeciste,
       if (k.tekrar && k.triggeredAt != null)
         '${l10n.kosulCaldi} · ${fmtTarih(k.triggeredAt!, saat: true, kisa: true)}',
     ];
+    final duzenlenir = !k.sondu && aday != null;
+    Future<void> duzenle([VoidCallback? _]) async {
+      if (aday == null) return;
+      await kosulAlarmiKurAkisi(context, ref, aday, duzenlenen: k);
+    }
+
     return _kabuk(
       anahtar: 'kosul_${k.id}',
       ilk: ilk,
       menuBasligi: k.label,
       sil: () => n.delete(k.id),
       geriAl: k.sondu ? null : () => n.create(k),
+      duzenle: duzenlenir ? duzenle : null,
       satir: (_) => _AlarmSatiri(
         yon: switch (k.yon) {
           SeviyeYon.yukari => _Yon.yukari,
@@ -1045,8 +1095,59 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
             ? _caldiCumlesi(varlik, '$cumle · ${l10n.kosulCaldi}', k.triggeredAt)
             : _onEk(varlik, cumle),
         altlar: altlar,
+        // Çalmış tek seferlik koşul alarmı da tek dokunuşla nöbete döner
+        // (2026-12-01). Ücretsizde yalnız RSI/MACD kurulabildiği için
+        // kilitli kaynakta düğme Premium'a gider; tavanı sunucu da sayar.
+        onRearm: !k.sondu
+            ? null
+            : kilitli && (k.pine || !YerlesikKosul.ucretsiz.contains(k.gosterge))
+                ? () async {
+                    await PaywallScreen.show(context,
+                        source: k.pine ? 'pine_alarmi' : 'kosul_alarmi');
+                  }
+                : () => _yenidenKur(() => n.create(k), () => n.delete(k.id),
+                    paywallKaynagi: k.pine ? 'pine_alarmi' : 'kosul_alarmi'),
+        onTap: duzenlenir
+            ? () => CrashReporter.arkaPlan(duzenle(),
+                reason: 'alarmlarim.kosulDuzenle')
+            : () => NotificationService.instance
+                .openSaatliVarlik(k.symbol, varlik),
+        tapHint: duzenlenir ? l10n.alarmiDuzenle : l10n.kosulGrafigiAc,
       ),
     );
+  }
+
+  /// Çalmış gösterge/çizgi/koşul alarmını aynı ayarla yeniden kurar
+  /// (2026-12-01). Önce yenisi yazılır, sonra çalmış kayıt silinir: yazım
+  /// reddedilirse kişi alarmını kaybetmez. Tavan fiyat alarmının
+  /// "Yeniden kur"uyla aynı kapıdan ([alarmYazimiTavanli]). Ücretsiz koşul
+  /// tavanı (`kosul_siniri`) ya da Pine tavanı Premium'u açar.
+  Future<void> _yenidenKur(
+    Future<void> Function() kur,
+    Future<void> Function() eskiyiSil, {
+    String paywallKaynagi = 'alarm_limit',
+  }) async {
+    if (await alarmSiniriDoluysaUyar(context, ref)) return;
+    try {
+      await alarmYazimiTavanli(ref, kur);
+    } catch (e) {
+      if (!mounted) return;
+      if (alarmSiniriHatasiMi(e)) {
+        alarmSiniriUyarisi(context, ref, ref.read(priceAlertLimitProvider));
+      } else if (kosulSiniriHatasiMi(e) || pineSiniriHatasiMi(e)) {
+        await PaywallScreen.show(context, source: paywallKaynagi);
+      } else {
+        showAppError(context, e);
+      }
+      return;
+    }
+    SandikHaptic.selection.perform();
+    try {
+      await eskiyiSil();
+    } catch (e, st) {
+      // Yeni alarm kuruldu; eski çalmış satır listede kalır, kişi siler.
+      CrashReporter.report(e, st, reason: 'alarmlarim.yenidenKurEskiSil');
+    }
   }
 
   /// Kilitli gösterge/çizgi alarmında düzenleme isteği: hata yerine

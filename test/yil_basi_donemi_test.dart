@@ -189,8 +189,9 @@ void main() {
       }
     });
 
-    test('YB seçili dönem yorumu istenmez (sunucu tanımıyor)', () {
-      expect(seciliYorumlanabilir(SummaryPeriod.yilBasi), isFalse);
+    // 2026-12-01: sunucu YB'yi tanıyor (0190, `SECILI_DONEMLER` 'YB').
+    test('YB seçili dönem yorumlanır', () {
+      expect(seciliYorumlanabilir(SummaryPeriod.yilBasi), isTrue);
       expect(seciliYorumlanabilir(SummaryPeriod.birYil), isTrue);
     });
 

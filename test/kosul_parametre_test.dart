@@ -35,4 +35,18 @@ void main() {
         k);
     expect(s(14).son!.deger, isNot(closeTo(s(30).son!.deger, 1e-9)));
   });
+
+  // Teknik analiz panelinden alarm (2026-12-01): alarmı olan her panel
+  // göstergesi bir yerleşik koşula düşer; Bollinger ve ADX'in koşul alarmı yok.
+  test('panel göstergesi → yerleşik koşul', () {
+    expect(kosulYerlesikKarsiligi('rsi'), YerlesikKosul.rsi);
+    expect(kosulYerlesikKarsiligi('macd'), YerlesikKosul.macd);
+    expect(kosulYerlesikKarsiligi('stochastic'), YerlesikKosul.stochastic);
+    expect(kosulYerlesikKarsiligi('williams_r'), YerlesikKosul.williamsR);
+    expect(kosulYerlesikKarsiligi('cci'), YerlesikKosul.cci);
+    expect(kosulYerlesikKarsiligi('ema'), YerlesikKosul.emaKesisim);
+    expect(kosulYerlesikKarsiligi('bollinger'), isNull);
+    expect(kosulYerlesikKarsiligi('adx'), isNull);
+    expect(kosulYerlesikKarsiligi(null), isNull);
+  });
 }

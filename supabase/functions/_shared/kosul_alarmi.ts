@@ -43,7 +43,7 @@ import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 
 import { createAccessToken, sendFcmNotification, ServiceAccount } from './fcm.ts';
 import { fetchLivePrices } from './live_prices.ts';
-import { kotasyonSimgesi } from './fiyat_metni.ts';
+import { fiyatMetni, kotasyonSimgesi } from './fiyat_metni.ts';
 import { kartGorseli, KartAyari, KartVerisi } from './bildirim_karti.ts';
 import {
   collapseTokens,
@@ -144,10 +144,15 @@ export function esikMetni(v: number): string {
 
 /// Bildirim başlığı = kullanıcının etiketi (istemci "THYAO · RSI 30'un
 /// altına inerse" yazar); gövde OLAN şeyi söyler. Al/sat, fırsat, güven yok.
+///
+/// [fiyat] (2026-12-01): fiyat alarmının "Şu an ₺312,40" cümlesi koşul
+/// alarmında yoktu; kişi kilit ekranından karar vermek için uygulamayı
+/// açıyordu. Bilinmiyorsa (sıfır/NaN) yazılmaz, uydurma sayı yok.
 export function kosulMesaji(
   a: Pick<KosulSatiri, 'label' | 'kaynak' | 'gosterge' | 'cizgi' | 'karsi' | 'karsi_cizgi' | 'esik' | 'tekrar'>,
   taraf: Taraf,
   deger: number,
+  fiyat?: { deger: number; simge: string | null },
 ): { title: string; body: string } {
   const yon = taraf === 'ust' ? 'yukarı' : 'aşağı';
   let govde: string;
@@ -166,6 +171,9 @@ export function kosulMesaji(
     } else {
       govde = `Fiyat "${a.cizgi}" çizgisini ${yon} kesti.`;
     }
+  }
+  if (fiyat && Number.isFinite(fiyat.deger) && fiyat.deger > 0) {
+    govde += ` Fiyat şu an ${fiyatMetni(fiyat.deger, fiyat.simge)}.`;
   }
   if (!a.tekrar) govde += ' Tek seferlik alarmdı, kapatıldı.';
   return { title: a.label, body: govde };
@@ -325,7 +333,7 @@ export async function kosulAlarmTuruKos(
         deger: r.deger,
         seviye: r.seviye,
         fiyat,
-        mesaj: kosulMesaji(a, karar.taraf, r.deger),
+        mesaj: kosulMesaji(a, karar.taraf, r.deger, { deger: fiyat, simge }),
         kart: seviyeKarti(a.label, karar.taraf, fiyat, a.cizgi.startsWith(ALARM_KOSULU)
           ? 'Koşul oluştu'
           : `${a.cizgi} ${olcuMetni(r.deger)}`, simge),

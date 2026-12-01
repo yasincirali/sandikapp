@@ -85,6 +85,15 @@ Deno.test('metin: olanı söyler, tavsiye dili yok', () => {
     assert(!/\b(al|sat)\b|fırsat|güven|başarı/i.test(s), s);
   }
   assertEquals(olcuMetni(28.44), '28,4');
+  // Fiyat biliniyorsa söylenir; bilinmiyorsa (0/NaN) cümle hiç yok.
+  assertEquals(kosulMesaji(rsi, 'alt', 28.4, { deger: 312.4, simge: '₺' }).body,
+    'RSI 28,4 oldu, senin eşiğin 30. Fiyat şu an ₺312,40.');
+  assertEquals(kosulMesaji({ ...rsi, tekrar: false }, 'alt', 28.4, { deger: 312.4, simge: '₺' }).body,
+    'RSI 28,4 oldu, senin eşiğin 30. Fiyat şu an ₺312,40. Tek seferlik alarmdı, kapatıldı.');
+  assertEquals(kosulMesaji(rsi, 'alt', 28.4, { deger: 0, simge: '₺' }).body,
+    'RSI 28,4 oldu, senin eşiğin 30.');
+  assertEquals(kosulMesaji(rsi, 'alt', 28.4, { deger: NaN, simge: null }).body,
+    'RSI 28,4 oldu, senin eşiğin 30.');
 });
 
 // ── Motor uçtan uca ─────────────────────────────────────────────────────────

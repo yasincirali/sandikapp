@@ -16116,12 +16116,6 @@ abstract class AppLocalizations {
   /// **'Seçili dönemde ({aralik}) bu varlıkta ne olduğunu; portföyündeki yeri, enflasyon, dolar, altın ve BIST 100 ile kıyaslayarak anlatır.'**
   String pyzVarlikAciklama(String aralik);
 
-  /// No description provided for @pyzYilBasi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yıl başından beri dönem yorumlanmaz. Yukarıdaki seçiciden 1 yıl ya da başka bir dönem seç.'**
-  String get pyzYilBasi;
-
   /// Seçili dönem GÜNLÜK iken AI yorum kartı.
   ///
   /// In tr, this message translates to:
@@ -19389,6 +19383,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Şu an {ad}: {deger}'**
   String kosulSimdi(String ad, String deger);
+
+  /// No description provided for @kosulOAn.
+  ///
+  /// In tr, this message translates to:
+  /// **'O an {ad}: {deger}'**
+  String kosulOAn(String ad, String deger);
+
+  /// No description provided for @kosulGrafigiAc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grafiği aç'**
+  String get kosulGrafigiAc;
+
+  /// No description provided for @gostergeAlarmKur.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} için alarm kur'**
+  String gostergeAlarmKur(String ad);
+
+  /// No description provided for @bszTumu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get bszTumu;
+
+  /// No description provided for @bszAlarmlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarmlar'**
+  String get bszAlarmlar;
+
+  /// No description provided for @bszSinyaller.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sinyaller'**
+  String get bszSinyaller;
+
+  /// No description provided for @bszOzetler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özetler'**
+  String get bszOzetler;
 
   /// No description provided for @kosulGecis.
   ///
