@@ -6195,6 +6195,8 @@
   "kosulFiyatYukari": "Price rises above {ad}",
   "kosulFiyatAsagi": "Price falls below {ad}",
   "kosulSimdi": "{ad} now: {deger}",
+  "kosulOAn": "{ad} at trigger: {deger}",
+  "kosulGrafigiAc": "Open chart",
   "kosulGecis": "{n, plural, =0{This condition did not happen in the last year.} =1{This condition happened once in the last year.} other{This condition happened {n} times in the last year.}}",
   "kosulNot": "Checked against daily closes and the live price. The notification only tells you that your condition happened; it is not investment advice.",
   "kosulPineYok": "You have no indicators yet. Add one with the ƒx button on the chart.",

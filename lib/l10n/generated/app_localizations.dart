@@ -19390,6 +19390,18 @@ abstract class AppLocalizations {
   /// **'Şu an {ad}: {deger}'**
   String kosulSimdi(String ad, String deger);
 
+  /// No description provided for @kosulOAn.
+  ///
+  /// In tr, this message translates to:
+  /// **'O an {ad}: {deger}'**
+  String kosulOAn(String ad, String deger);
+
+  /// No description provided for @kosulGrafigiAc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grafiği aç'**
+  String get kosulGrafigiAc;
+
   /// No description provided for @kosulGecis.
   ///
   /// In tr, this message translates to:

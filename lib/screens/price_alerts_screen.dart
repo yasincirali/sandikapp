@@ -26,7 +26,9 @@ import '../providers/yuzde_alarmi_provider.dart';
 import '../services/alarm_onbellegi.dart';
 import '../services/alarm_siniri.dart';
 import '../services/analytics_service.dart';
-import '../services/gosterge_degeri.dart' show gostergeDegeriProvider;
+import '../services/gosterge_degeri.dart'
+    show gostergeDegeriProvider, kosulDegeriProvider;
+import '../services/kosul_motoru.dart' show kAlarmKosuluOneki;
 import '../services/cizim_alarmi.dart'
     show cizgiAlarmEtiketi, cizgiEtiketiniAyir, yatayAlarmCizimi;
 import '../services/notification_service.dart';
@@ -726,7 +728,9 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
     final l10n = context.l10n;
     final fiyat = aday?.guncelFiyat ?? 0;
     final g = r.g, cz = r.c, yuzde = r.y, kosul = r.k;
-    if (kosul != null) return _kosulSatiri(context, kosul, ilk, varlik: varlik);
+    if (kosul != null) {
+      return _kosulSatiri(context, kosul, fiyat, ilk, varlik: varlik);
+    }
     if (g != null || cz != null) {
       return _seviyeSatiri(context, g, cz, fiyat, ilk, varlik: varlik);
     }
@@ -1017,13 +1021,26 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
   /// başlığı varlığı zaten yazdığı için satırda yalnız cümle. Çalmışsa tek
   /// cümle ("… koşulu oluştu · 13 Kas 20:05"); tekrarlıda "Her seferinde".
   /// Silmek geri alınabilir (diğer türlerle aynı 5 sn).
-  Widget _kosulSatiri(BuildContext context, KosulAlarmi k, bool ilk,
+  ///
+  /// Nöbetteki satır göstergenin şu anki değerini yazar ("Şu an RSI: 42,3",
+  /// 2026-12-01; eşik zaten cümlede). Çalmış satır o anki değeri yazar
+  /// (`tetik_deger`); bilinmiyorsa yazılmaz. Dokununca varlık ekranı açılır:
+  /// koşulu grafikte görmek alarmın doğal sonraki adımı.
+  Widget _kosulSatiri(BuildContext context, KosulAlarmi k, double fiyat,
+      bool ilk,
       {String? varlik}) {
     final l10n = context.l10n;
     final ayrac = k.label.indexOf(' · ');
     final cumle = ayrac < 0 ? k.label : k.label.substring(ayrac + 3);
     final n = ref.read(kosulAlarmlariProvider.notifier);
+    final sayili = !k.pine && !k.cizgi.startsWith(kAlarmKosuluOneki);
+    final simdi = !k.sondu && fiyat > 0
+        ? ref.watch(kosulDegeriProvider((alarm: k, canli: fiyat)))
+        : null;
+    final tetik = k.sondu && sayili && k.karsi != 'fiyat' ? k.tetikDeger : null;
     final altlar = <String>[
+      if (simdi != null) l10n.kosulSimdi(k.cizgi, fmtNumFlex(simdi)),
+      if (tetik != null) l10n.kosulOAn(k.cizgi, fmtNumFlex(tetik)),
       if (k.tekrar) l10n.alarmHerGeciste,
       if (k.tekrar && k.triggeredAt != null)
         '${l10n.kosulCaldi} · ${fmtTarih(k.triggeredAt!, saat: true, kisa: true)}',
@@ -1045,6 +1062,9 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
             ? _caldiCumlesi(varlik, '$cumle · ${l10n.kosulCaldi}', k.triggeredAt)
             : _onEk(varlik, cumle),
         altlar: altlar,
+        onTap: () => NotificationService.instance
+            .openSaatliVarlik(k.symbol, varlik),
+        tapHint: l10n.kosulGrafigiAc,
       ),
     );
   }

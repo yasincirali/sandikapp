@@ -12470,6 +12470,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String kosulOAn(String ad, String deger) {
+    return '$ad at trigger: $deger';
+  }
+
+  @override
+  String get kosulGrafigiAc => 'Open chart';
+
+  @override
   String kosulGecis(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

@@ -12185,6 +12185,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String kosulOAn(String ad, String deger) {
+    return 'O an $ad: $deger';
+  }
+
+  @override
+  String get kosulGrafigiAc => 'Grafiği aç';
+
+  @override
   String kosulGecis(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
