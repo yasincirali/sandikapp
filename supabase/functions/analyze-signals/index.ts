@@ -76,7 +76,7 @@ function buildMessage(
   buyCount: number,
   sellCount: number,
   ticker = '',
-  secenek: { toplam?: number; donus?: boolean } = {},
+  secenek: { toplam?: number; donus?: boolean; adlar?: string[] } = {},
 ): { title: string; body: string } {
   // Güvenin paydası OYLAMAYA GİREN TÜM göstergeler (eşik kontrolüyle aynı
   // tanım). 2026-10-11'e kadar yukarı+aşağı kullanılıyordu: 2 yukarı 1 nötr
@@ -117,18 +117,35 @@ function buildMessage(
   // Bollinger…) "al" aşırı satım demektir: fiyat düşmüştür. Bunu "yukarı
   // yönlü" diye yazmak sert düşüşte "▲ yukarı" bildirimi gönderiyordu
   // (denetim 2026-10-11, bulgu 1). Ok, fiyatın son hareketini gösterir.
+  // Hangi göstergeler (2026-12-01): "5/8 gösterge yukarı" kişiye neyin
+  // değiştiğini söylemiyordu; kendi kurduğu RSI'ı mı, trendi mi, uygulamayı
+  // açmadan bilemiyordu. Adlar parametresiz ("RSI (14)" → "RSI"), en fazla
+  // dört + kalan sayısı: kilit ekranında gövde kısa kalır. Verilmezse metin
+  // birebir eski.
+  const adlar = adListesi(secenek.adlar);
+
   if (secenek.donus) {
     const bolge = isBuy ? 'aşırı satım' : 'aşırı alım';
     return {
       title: isBuy ? `▼ ${etiket} · aşırı satım bölgesinde` : `▲ ${etiket} · aşırı alım bölgesinde`,
-      body: `${lehte}/${total} gösterge ${bolge} gösteriyor. ${disclaimer}`,
+      body: `${lehte}/${total} gösterge ${bolge} gösteriyor${adlar}. ${disclaimer}`,
     };
   }
 
   return {
     title: isBuy ? `▲ ${etiket} · yukarı yönlü` : `▼ ${etiket} · aşağı yönlü`,
-    body: `${lehte}/${total} gösterge ${isBuy ? 'yukarı' : 'aşağı'}. ${disclaimer}`,
+    body: `${lehte}/${total} gösterge ${isBuy ? 'yukarı' : 'aşağı'}${adlar}. ${disclaimer}`,
   };
+}
+
+/// " (RSI, MACD, Bollinger)" ya da boş. İstemci eşi
+/// `NotificationService.sinyalAdListesi`.
+export function adListesi(adlar: string[] | undefined): string {
+  if (!adlar || adlar.length === 0) return '';
+  const kisa = adlar.map((a) => a.replace(/\s*\(.*\)\s*$/, '').trim()).filter((a) => a.length > 0);
+  if (kisa.length === 0) return '';
+  const ilk = kisa.slice(0, 4).join(', ');
+  return kisa.length > 4 ? ` (${ilk} +${kisa.length - 4})` : ` (${ilk})`;
 }
 
 // ── Veri tipleri ────────────────────────────────────────────────────────────
@@ -878,7 +895,18 @@ Deno.serve(async (request) => {
         summary.buyCount,
         summary.sellCount,
         asset.ticker,
-        { toplam: summary.toplam, donus: summary.donus },
+        {
+          toplam: summary.toplam,
+          donus: summary.donus,
+          // Yöne oy veren göstergeler; özetin saydığıyla aynı küme
+          // (Stokastik varken W%R çift sayılmaz).
+          adlar: inds
+            .filter((i) => i.signal === summary.signal)
+            .filter((i) =>
+              !(i.id === 'williams_r' && inds.some((x) => x.id === 'stochastic'))
+            )
+            .map((i) => i.name),
+        },
       );
 
       // dry-run: HİÇBİR yan etki bırakma.

@@ -13,7 +13,7 @@ import {
   DEFAULT_INDICATORS,
   summarize,
 } from '../functions/_shared/technical_analysis.ts';
-import { buildMessage } from '../functions/analyze-signals/index.ts';
+import { adListesi, buildMessage } from '../functions/analyze-signals/index.ts';
 import {
   ALTIN_GRAM_TL,
   altinGramTlSerisi,
@@ -209,4 +209,19 @@ Deno.test('özet: Stokastik açıkken Williams %R ikinci oy sayılmaz', () => {
   const inds = analyze(p, 'hisse', ['stochastic', 'williams_r'], true);
   assertEquals(inds.length, 2);
   assertEquals(summarize(inds).toplam, 1);
+});
+
+Deno.test('push metni: yöne oy veren göstergeler adıyla, en fazla dört', () => {
+  const m = buildMessage('Türk Hava Yolları', 'buy', 3, 0, 'THYAO.IS', {
+    toplam: 5,
+    adlar: ['RSI (14)', 'MACD (12,26,9)', 'EMA Kesişim (20/50)'],
+  });
+  assertEquals(m.body, '3/5 gösterge yukarı (RSI, MACD, EMA Kesişim). Yatırım tavsiyesi değildir.');
+  const d = buildMessage('Türk Hava Yolları', 'buy', 2, 0, 'THYAO.IS', {
+    toplam: 3, donus: true, adlar: ['RSI (14)', 'Bollinger (20, 2σ)'],
+  });
+  assertEquals(d.body, '2/3 gösterge aşırı satım gösteriyor (RSI, Bollinger). Yatırım tavsiyesi değildir.');
+  assertEquals(adListesi(['A (1)', 'B', 'C', 'D', 'E', 'F']), ' (A, B, C, D +2)');
+  assertEquals(adListesi([]), '');
+  assertEquals(adListesi(undefined), '');
 });
