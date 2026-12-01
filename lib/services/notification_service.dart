@@ -920,7 +920,11 @@ class NotificationService {
 
     if (payload.startsWith(_signalPayloadPrefix)) {
       final assetId = payload.substring(_signalPayloadPrefix.length);
-      if (assetId.isNotEmpty) openAssetPerformance(assetId);
+      // Satılmış varlığın sinyali: sessiz kalmak yerine "bulunamadı"
+      // (zil satırıyla aynı, 2026-12-01).
+      if (assetId.isNotEmpty) {
+        openAssetPerformance(assetId, onNotFound: showAssetNotFound);
+      }
       return;
     }
 

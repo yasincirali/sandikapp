@@ -60,6 +60,7 @@ String genelBildirimKanali(String? type) => switch (type) {
       'yuzde_alarm' ||
       'gosterge_alarm' ||
       'cizim_alarm' ||
+      'kosul_alarm' ||
       NotificationService.watchlistMoveType =>
         'alert_channel',
       NotificationService.weeklySummaryType ||

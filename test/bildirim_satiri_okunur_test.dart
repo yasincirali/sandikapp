@@ -56,4 +56,20 @@ void main() {
     expect(find.textContaining(saat), findsOneWidget);
     expect(find.text('Portföyünde en çok hareket eden hisse.'), findsOneWidget);
   });
+
+  // Koşul alarmı (0189) zilde "Hatırlatma" görünüyordu (2026-12-01): diğer
+  // alarm türleriyle aynı zil ikonu.
+  testWidgets('koşul alarmı alarm ikonuyla görünür', (tester) async {
+    await kur(
+        tester,
+        AppNotification(
+          id: 'k1',
+          type: AppNotification.kosulAlarm,
+          title: "THYAO · RSI 30'un altına inerse",
+          body: 'RSI 28,4 oldu, senin eşiğin 30.',
+          sentAt: dunUtc,
+        ));
+    expect(find.byIcon(Icons.notifications_active_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.event_note_rounded), findsNothing);
+  });
 }

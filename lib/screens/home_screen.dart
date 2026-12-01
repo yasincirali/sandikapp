@@ -246,6 +246,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         showBackButton: true,
                       )),
             );
+          } else {
+            // Varlık satılmış/silinmiş: sinyal kaydı 90 gün zilde kalır ve
+            // dokunuş sessizce boşa düşüyordu (2026-12-01). Alarm satırıyla
+            // aynı geri bildirim.
+            NotificationService.instance.showAssetNotFound();
           }
         },
         onAlarmDismiss: (id) =>
@@ -348,7 +353,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         MainNavigationScreen.sekmeIstegi.value = 1;
       case AppNotification.yuzdeAlarm ||
             AppNotification.gostergeAlarm ||
-            AppNotification.cizimAlarm:
+            AppNotification.cizimAlarm ||
+            AppNotification.kosulAlarm:
         // Push'la AYNI varış (`type: price_alert` + `symbol`): varlık ekranı.
         // Çizgi alarmı çizgiyi yatay grafikte açar (2026-10-29; `cizim_id`
         // yeni kayıtlarda, eskilerde `cizim_alarm_id` listeden çözülür).
