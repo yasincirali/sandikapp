@@ -1061,9 +1061,12 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         ? ref.watch(kosulDegeriProvider((alarm: k, canli: fiyat)))
         : null;
     final tetik = k.sondu && sayili && k.karsi != 'fiyat' ? k.tetikDeger : null;
+    // RSI 66,6629 gibi dört ondalık okunmuyordu; 1'in altındaki
+    // değerde (kur MACD'si 0,0012) ondalık anlam taşıdığı için kalır.
+    String sayi(double v) => fmtNumFlex(v, maxDigits: v.abs() >= 1 ? 2 : 4);
     final altlar = <String>[
-      if (simdi != null) l10n.kosulSimdi(k.cizgi, fmtNumFlex(simdi)),
-      if (tetik != null) l10n.kosulOAn(k.cizgi, fmtNumFlex(tetik)),
+      if (simdi != null) l10n.kosulSimdi(k.cizgi, sayi(simdi)),
+      if (tetik != null) l10n.kosulOAn(k.cizgi, sayi(tetik)),
       if (k.tekrar) l10n.alarmHerGeciste,
       if (k.tekrar && k.triggeredAt != null)
         '${l10n.kosulCaldi} · ${fmtTarih(k.triggeredAt!, saat: true, kisa: true)}',
