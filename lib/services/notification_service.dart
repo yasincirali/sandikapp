@@ -944,11 +944,9 @@ class NotificationService {
 
     if (payload.startsWith(_signalPayloadPrefix)) {
       final assetId = payload.substring(_signalPayloadPrefix.length);
-      // Satılmış varlığın sinyali: sessiz kalmak yerine "bulunamadı"
-      // (zil satırıyla aynı, 2026-12-01).
-      if (assetId.isNotEmpty) {
-        openAssetPerformance(assetId, onNotFound: showAssetNotFound);
-      }
+      // Push yolu sessiz kalır (deep_link_service_test kararı: eski
+      // bildirim → yanıltıcı hata). "Bulunamadı" yalnız zil satırında.
+      if (assetId.isNotEmpty) openAssetPerformance(assetId);
       return;
     }
 

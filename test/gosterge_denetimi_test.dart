@@ -112,7 +112,9 @@ void main() {
         sellCount: 0,
         toplam: 3,
       );
-      expect(m.body, startsWith('2/3 gösterge yukarı · güven %67.'));
+      // Payda tüm göstergeler (3); güven yüzdesi SPK diliyle kalktı
+      // (sunucu 2026-11-30, istemci 2026-12-01).
+      expect(m.body, startsWith('2/3 gösterge yukarı.'));
     });
 
     test('aşırılık bildirimi yön değil bölge yazar', () {
