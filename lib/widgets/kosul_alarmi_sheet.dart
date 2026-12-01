@@ -62,7 +62,19 @@ Future<void> kosulAlarmiKurAkisi(
   AlarmAdayi aday, {
   String? gostergeId,
   KosulAlarmi? duzenlenen,
+  String? yerlesik,
 }) async {
+  // Teknik panelden kilitli göstergeyle gelen ücretsiz kullanıcı önce
+  // Premium'u görür (sayfada kilitli çip seçili açılmasın).
+  if (yerlesik != null &&
+      !YerlesikKosul.ucretsiz.contains(yerlesik) &&
+      ref.read(premiumKilitliProvider)) {
+    final aldi = await PaywallScreen.show(context, source: 'kosul_alarmi');
+    if (!context.mounted ||
+        (aldi != true && ref.read(premiumKilitliProvider))) {
+      return;
+    }
+  }
   // Düzenleme yeni alarm açmaz (eskisinin yerine geçer): tavan sorulmaz.
   if (duzenlenen == null && await alarmSiniriDoluysaUyar(context, ref)) {
     return;
@@ -76,6 +88,7 @@ Future<void> kosulAlarmiKurAkisi(
     builder: (_) => KosulAlarmiSayfasi(
       aday: aday,
       baslangicGostergeId: gostergeId ?? duzenlenen?.gostergeId,
+      baslangicYerlesik: yerlesik,
       duzenlenen: duzenlenen,
       kur: (a) async {
         final eski = duzenlenen;
@@ -119,8 +132,13 @@ class KosulAlarmiSayfasi extends ConsumerStatefulWidget {
     required this.aday,
     required this.kur,
     this.baslangicGostergeId,
+    this.baslangicYerlesik,
     this.duzenlenen,
   });
+
+  /// Teknik analiz panelinin satırından gelince seçili yerleşik gösterge
+  /// ([YerlesikKosul], 2026-12-01).
+  final String? baslangicYerlesik;
 
   final AlarmAdayi aday;
   final String? baslangicGostergeId;
@@ -173,6 +191,10 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
           .where((x) => x.id == id)
           .firstOrNull;
       if (g != null) _kaynak = (yerlesik: null, pine: g);
+    }
+    final y = widget.baslangicYerlesik;
+    if (y != null && YerlesikKosul.hepsi.contains(y)) {
+      _kaynak = (yerlesik: y, pine: null);
     }
     final d = widget.duzenlenen;
     if (d != null) {
@@ -852,5 +874,18 @@ bool _yerlesikCizgi(String c) =>
 /// Bu adaya koşul alarmı sunulur mu: 0170 gösterge alarmıyla aynı kapsam
 /// (günlük seri ve canlı fiyat aynı kaynaktan; altın ayarları ve TL döviz
 /// hariç). Sunucu `gostergeAlarmKapsamindaMi` ile aynı karar.
+/// Teknik analiz panelindeki göstergenin ([IndicatorId]) koşul alarmı
+/// karşılığı; alarmı olmayan (Bollinger fiyat alarmında, ADX) `null`.
+/// Saf (2026-12-01).
+String? kosulYerlesikKarsiligi(String? indicatorId) => switch (indicatorId) {
+      'rsi' => YerlesikKosul.rsi,
+      'macd' => YerlesikKosul.macd,
+      'stochastic' => YerlesikKosul.stochastic,
+      'williams_r' => YerlesikKosul.williamsR,
+      'cci' => YerlesikKosul.cci,
+      'ema' => YerlesikKosul.emaKesisim,
+      _ => null,
+    };
+
 bool kosulAlarmiSunulur(AlarmAdayi aday) =>
     FiyatKaynagi.gostergeAlarmiKapsamindaMi(aday.sembol);

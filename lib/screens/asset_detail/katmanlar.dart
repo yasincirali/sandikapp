@@ -282,7 +282,12 @@ extension _DetayKatmanlar on _AssetDetailScreenState {
               const SizedBox(height: SandikSpace.sm),
               AssetSignalCard(asset: widget.asset, onTap: _sinyalPaneline),
               TechnicalSignalPanel.forAsset(widget.asset,
-                  key: _sinyalPaneliKey),
+                  key: _sinyalPaneliKey,
+                  alarmAdayi: _alarmSembolu == null
+                      ? null
+                      : _alarmAdayi(
+                          kendi: widget.asset.userId ==
+                              ref.read(authProvider).valueOrNull?.id)),
             ],
           ),
         ),

@@ -489,20 +489,28 @@ class TechnicalSignalPanel extends ConsumerStatefulWidget {
   final AssetType type;
   final String? subCategory;
 
+  /// Verilirse alarmı olan gösterge satırında "Alarm kur" zili durur
+  /// (2026-12-01): göstergeyi okuyan kişi aynı yerden o göstergeye koşul
+  /// alarmı kurar; eskiden grafikteki zil → "Göstergeyle kur" → göstergeyi
+  /// yeniden seç yolunu bulması gerekiyordu. `null` → eski satır.
+  final AlarmAdayi? alarmAdayi;
+
   const TechnicalSignalPanel({
     super.key,
     required this.ticker,
     required this.type,
     this.subCategory,
+    this.alarmAdayi,
   });
 
   /// Sahip olunan bir varlıktan kurar — çağrı yerlerini kısaltır.
-  TechnicalSignalPanel.forAsset(Asset asset, {Key? key})
+  TechnicalSignalPanel.forAsset(Asset asset, {Key? key, AlarmAdayi? alarmAdayi})
       : this(
           key: key,
           ticker: asset.ticker,
           type: asset.type,
           subCategory: asset.subCategory,
+          alarmAdayi: alarmAdayi,
         );
 
   @override
@@ -595,6 +603,14 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
       })(context, snap),
       ),
     );
+  }
+
+  /// Satırın koşul alarmı karşılığı; aday yoksa, varlık gösterge alarmı
+  /// kapsamında değilse ya da göstergenin alarmı yoksa `null`.
+  String? _alarmKarsiligi(TechnicalIndicator ind) {
+    final a = widget.alarmAdayi;
+    if (a == null || !kosulAlarmiSunulur(a)) return null;
+    return kosulYerlesikKarsiligi(ind.id);
   }
 
   Widget _panelShell({required Widget child}) => SandikCard(
@@ -919,7 +935,27 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        if (_alarmKarsiligi(ind) case final g?)
+                          IconButton(
+                            key: ValueKey('gostergeAlarm_${ind.id}'),
+                            tooltip: context.l10n.gostergeAlarmKur(ind.name),
+                            constraints: const BoxConstraints(
+                                minWidth: SandikTouch.min,
+                                minHeight: SandikTouch.min),
+                            icon: Icon(Icons.add_alert_outlined,
+                                size: SandikSpace.lgs,
+                                color: context.c.text58),
+                            onPressed: () {
+                              SandikHaptic.selection.perform();
+                              CrashReporter.arkaPlan(
+                                  kosulAlarmiKurAkisi(
+                                      context, ref, widget.alarmAdayi!,
+                                      yerlesik: g),
+                                  reason: 'sinyalPaneli.alarmKur');
+                            },
+                          )
+                        else
+                          const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),

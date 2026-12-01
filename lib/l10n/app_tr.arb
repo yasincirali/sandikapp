@@ -7066,6 +7066,8 @@
   "kosulOAn": "O an {ad}: {deger}",
   "@kosulOAn": {"placeholders": {"ad": {"type": "String"}, "deger": {"type": "String"}}},
   "kosulGrafigiAc": "Grafiği aç",
+  "gostergeAlarmKur": "{ad} için alarm kur",
+  "@gostergeAlarmKur": {"placeholders": {"ad": {"type": "String"}}},
   "kosulGecis": "{n, plural, =0{Son bir yılda bu koşul hiç oluşmadı.} other{Son bir yılda bu koşul {n} kez oluştu.}}",
   "@kosulGecis": {"placeholders": {"n": {"type": "int"}}},
   "kosulNot": "Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.",

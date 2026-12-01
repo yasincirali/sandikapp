@@ -19402,6 +19402,12 @@ abstract class AppLocalizations {
   /// **'Grafiği aç'**
   String get kosulGrafigiAc;
 
+  /// No description provided for @gostergeAlarmKur.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} için alarm kur'**
+  String gostergeAlarmKur(String ad);
+
   /// No description provided for @kosulGecis.
   ///
   /// In tr, this message translates to:

@@ -12478,6 +12478,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kosulGrafigiAc => 'Open chart';
 
   @override
+  String gostergeAlarmKur(String ad) {
+    return 'Set an alert for $ad';
+  }
+
+  @override
   String kosulGecis(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

@@ -12193,6 +12193,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kosulGrafigiAc => 'Grafiği aç';
 
   @override
+  String gostergeAlarmKur(String ad) {
+    return '$ad için alarm kur';
+  }
+
+  @override
   String kosulGecis(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
