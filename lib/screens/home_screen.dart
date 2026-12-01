@@ -60,6 +60,7 @@ import 'main_navigation_screen.dart' show MainNavigationScreen;
 import 'all_transactions_screen.dart';
 import 'asset_detail_screen.dart';
 import 'portfolio_performance_screen.dart';
+import '../services/portfoy_yorumu_service.dart' show YorumTuru;
 import '../widgets/sandik_async_button.dart';
 import '../widgets/piyasa_seridi.dart';
 import 'genel_arama_screen.dart';
@@ -346,6 +347,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             builder: (_) => const PortfolioPerformanceScreen(
               showBackButton: true,
               initialOzet: true,
+              initialYorumTuru: YorumTuru.haftalik,
             ),
           ),
         );
@@ -399,6 +401,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               showBackButton: true,
               initialOzet: true,
               initialPeriodIdx: 2,
+              initialYorumTuru: YorumTuru.aylik,
             ),
           ),
         );

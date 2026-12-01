@@ -21,6 +21,7 @@ import '../providers/watchlist_provider.dart' show watchlistProvider;
 import '../screens/main_navigation_screen.dart' show MainNavigationScreen;
 import '../screens/partnership_requests_screen.dart';
 import '../screens/portfolio_performance_screen.dart';
+import 'portfoy_yorumu_service.dart' show YorumTuru;
 import '../screens/asset_detail_screen.dart';
 import '../screens/hafta_ozeti_screen.dart';
 import '../screens/tam_ekran_grafik_screen.dart' show TamEkranGrafikEkrani;
@@ -796,9 +797,11 @@ class NotificationService {
       return;
     }
     if (type == weeklySummaryType || type == monthlySummaryType) {
+      final aylik = type == monthlySummaryType;
       _openOzet(
-          periodIdx:
-              type == monthlySummaryType ? SummaryPeriod.birAy.index : null);
+          periodIdx: aylik ? SummaryPeriod.birAy.index : null,
+          // AI kartı bildirimin anlattığı kapanmış dönemde açılır.
+          yorumTuru: aylik ? YorumTuru.aylik : YorumTuru.haftalik);
       return;
     }
     // TÜFE günü → Özet (reel getiri kartı). Takip listesi hareketi →
@@ -1007,14 +1010,18 @@ class NotificationService {
         adaptiveRoute<void>(settings: const RouteSettings(name: 'hafta_ozeti'), builder: (_) => const HaftaOzetiScreen()));
   }
 
-  void _openOzet({int? periodIdx, int deneme = 0}) {
-    if (kilitKapisi.ertele(() => _openOzet(periodIdx: periodIdx))) return;
+  void _openOzet({int? periodIdx, YorumTuru? yorumTuru, int deneme = 0}) {
+    if (kilitKapisi.ertele(
+        () => _openOzet(periodIdx: periodIdx, yorumTuru: yorumTuru))) {
+      return;
+    }
     final navigator = _navigatorKey?.currentState;
     if (navigator == null) {
       if (deneme >= _yenidenDenemeSiniri) return;
       Future<void>.delayed(
         _yenidenDenemeAraligi,
-        () => _openOzet(periodIdx: periodIdx, deneme: deneme + 1),
+        () => _openOzet(
+            periodIdx: periodIdx, yorumTuru: yorumTuru, deneme: deneme + 1),
       );
       return;
     }
@@ -1025,6 +1032,7 @@ class NotificationService {
           showBackButton: true,
           initialOzet: true,
           initialPeriodIdx: periodIdx,
+          initialYorumTuru: yorumTuru,
         ),
       ),
     );

@@ -76,6 +76,7 @@ import '../services/remote_config_service.dart';
 import '../providers/secili_donem_provider.dart';
 import '../widgets/period_summary_view.dart';
 import '../widgets/portfoy_yorumu_karti.dart';
+import '../services/portfoy_yorumu_service.dart' show YorumTuru;
 import '../widgets/aylik_getiri_karti.dart';
 import '../providers/aylik_getiri_provider.dart'
     show AylikGetiriIstegi, aylikGetiriProvider;
@@ -169,6 +170,12 @@ class PortfolioPerformanceScreen extends ConsumerStatefulWidget {
   /// ekran açılmalı.
   final int? initialPeriodIdx;
 
+  /// Özet bildiriminden gelince yapay zekâ kartının açılış sekmesi
+  /// (2026-12-01): "Kasım özetin hazır"a dokunan kişi kartı kayan 1A
+  /// sekmesinde buluyordu; bildirimin anlattığı kapanmış ay "Geçen ay"da.
+  /// `null` → kartın varsayılanı (seçili dönem).
+  final YorumTuru? initialYorumTuru;
+
   const PortfolioPerformanceScreen({
     super.key,
     this.initialView = '',
@@ -177,6 +184,7 @@ class PortfolioPerformanceScreen extends ConsumerStatefulWidget {
     this.showBackButton = false,
     this.initialOzet = false,
     this.initialPeriodIdx,
+    this.initialYorumTuru,
   });
 
   /// Uygulama DIŞI yüzeyden (ana ekran widget'ı, Canlı Etkinlik) gelen

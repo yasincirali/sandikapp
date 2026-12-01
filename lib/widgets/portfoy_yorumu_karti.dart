@@ -108,10 +108,14 @@ String portfoyKilitMetni(AppLocalizations l, PortfoyYorumPaketi? p) {
 /// dönemin yorumu gün başına saklanır (`portfoy_yorumu_service` notu).
 /// Varlık detayındaki kardeşi [VarlikYorumuKarti].
 class PortfoyYorumuKarti extends ConsumerStatefulWidget {
-  const PortfoyYorumuKarti({super.key, this.secili});
+  const PortfoyYorumuKarti({super.key, this.secili, this.ilkTur});
 
   /// Performans'ın seçili dönemi; `null` → yalnız geçen hafta/ay.
   final SummaryPeriod? secili;
+
+  /// Açılış sekmesi (özet bildiriminden gelince geçen hafta/ay,
+  /// 2026-12-01); `null` ya da sekmelerde yoksa ilk sekme.
+  final YorumTuru? ilkTur;
 
   static bool get gorunur => RemoteConfigService.instance.portfoyAiYorumu;
 
@@ -213,6 +217,13 @@ class _PortfoyYorumuKartiState extends ConsumerState<PortfoyYorumuKarti>
   /// 0 = seçili dönem (yalnız [PortfoyYorumuKarti.secili] varken),
   /// sonra geçen hafta, geçen ay.
   int _sekme = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final i = widget.ilkTur == null ? -1 : _sekmeler.indexOf(widget.ilkTur!);
+    if (i > 0) _sekme = i;
+  }
 
   List<YorumTuru> get _sekmeler => [
         if (widget.secili != null) YorumTuru.secili,
