@@ -41,6 +41,7 @@ import '../theme/sandik.dart';
 import '../utils/friendly_error.dart';
 import '../widgets/kapanan_satir.dart';
 import '../widgets/alarm_kur_sheet.dart';
+import '../widgets/kosul_alarmi_sheet.dart' show kosulAlarmiKurAkisi;
 import '../widgets/saatli_bildirim.dart' show SaatliBildirimBolumu;
 import 'paywall_screen.dart' show PaywallScreen;
 import 'signal_settings_screen.dart' show SignalSettingsScreen;
@@ -729,7 +730,8 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
     final fiyat = aday?.guncelFiyat ?? 0;
     final g = r.g, cz = r.c, yuzde = r.y, kosul = r.k;
     if (kosul != null) {
-      return _kosulSatiri(context, kosul, fiyat, ilk, varlik: varlik);
+      return _kosulSatiri(context, kosul, fiyat, ilk,
+          aday: aday, varlik: varlik);
     }
     if (g != null || cz != null) {
       return _seviyeSatiri(context, g, cz, fiyat, ilk, varlik: varlik);
@@ -1040,11 +1042,15 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
   ///
   /// Nöbetteki satır göstergenin şu anki değerini yazar ("Şu an RSI: 42,3",
   /// 2026-12-01; eşik zaten cümlede). Çalmış satır o anki değeri yazar
-  /// (`tetik_deger`); bilinmiyorsa yazılmaz. Dokununca varlık ekranı açılır:
-  /// koşulu grafikte görmek alarmın doğal sonraki adımı.
+  /// (`tetik_deger`); bilinmiyorsa yazılmaz. Çalmış satıra dokununca varlık
+  /// ekranı açılır: koşulu grafikte görmek alarmın doğal sonraki adımı.
+  ///
+  /// Nöbetteki satıra dokunmak (ve bağlam menüsündeki "Düzenle") kurma
+  /// sayfasını bu alarmın ayarlarıyla açar (2026-12-01), fiyat alarmıyla
+  /// aynı davranış; çalmış satıra dokunmak grafiği açar.
   Widget _kosulSatiri(BuildContext context, KosulAlarmi k, double fiyat,
       bool ilk,
-      {String? varlik}) {
+      {required AlarmAdayi? aday, String? varlik}) {
     final l10n = context.l10n;
     final ayrac = k.label.indexOf(' · ');
     final cumle = ayrac < 0 ? k.label : k.label.substring(ayrac + 3);
@@ -1062,12 +1068,19 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
       if (k.tekrar && k.triggeredAt != null)
         '${l10n.kosulCaldi} · ${fmtTarih(k.triggeredAt!, saat: true, kisa: true)}',
     ];
+    final duzenlenir = !k.sondu && aday != null;
+    Future<void> duzenle([VoidCallback? _]) async {
+      if (aday == null) return;
+      await kosulAlarmiKurAkisi(context, ref, aday, duzenlenen: k);
+    }
+
     return _kabuk(
       anahtar: 'kosul_${k.id}',
       ilk: ilk,
       menuBasligi: k.label,
       sil: () => n.delete(k.id),
       geriAl: k.sondu ? null : () => n.create(k),
+      duzenle: duzenlenir ? duzenle : null,
       satir: (_) => _AlarmSatiri(
         yon: switch (k.yon) {
           SeviyeYon.yukari => _Yon.yukari,
@@ -1091,9 +1104,12 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
                   }
                 : () => _yenidenKur(() => n.create(k), () => n.delete(k.id),
                     paywallKaynagi: k.pine ? 'pine_alarmi' : 'kosul_alarmi'),
-        onTap: () => NotificationService.instance
-            .openSaatliVarlik(k.symbol, varlik),
-        tapHint: l10n.kosulGrafigiAc,
+        onTap: duzenlenir
+            ? () => CrashReporter.arkaPlan(duzenle(),
+                reason: 'alarmlarim.kosulDuzenle')
+            : () => NotificationService.instance
+                .openSaatliVarlik(k.symbol, varlik),
+        tapHint: duzenlenir ? l10n.alarmiDuzenle : l10n.kosulGrafigiAc,
       ),
     );
   }
