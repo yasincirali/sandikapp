@@ -11,6 +11,7 @@ import '../providers/app_notification_provider.dart';
 import '../models/app_notification.dart';
 import '../models/price_alert_notification.dart';
 import '../models/bildirim_akisi.dart';
+import '../widgets/tur_filtre_cipleri.dart' show SandikFiltreCipi;
 import '../models/asset.dart';
 import '../models/ilk_varlik_secimi.dart';
 import '../models/position.dart';
@@ -1376,6 +1377,58 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 /// **`ConsumerWidget` olmak ZORUNDA.** Sheet ayrı bir route'ta yaşar; listeyi
 /// parametre olarak alsaydı (eski hâli) provider güncellemeleri ona ulaşmaz ve
 /// silinen bildirim ekranda durmaya devam ederdi.
+/// Çan sayfasının seçili tür süzgeci; sayfa kapanınca "Tümü"ne döner.
+final _bildirimSuzgeciProvider =
+    StateProvider.autoDispose<BildirimTuru?>((_) => null);
+
+/// Çan sayfasının tür çipleri (2026-12-01): Tümü · Alarmlar · Sinyaller ·
+/// Özetler. Yalnız akışta iki ya da daha çok tür varken çizilir
+/// ([suzgecTurleri]). Ortak çip bileşeni (`SandikFiltreCipi`, 44 pt).
+class _BildirimSuzgeci extends StatelessWidget {
+  const _BildirimSuzgeci(
+      {required this.turler, required this.secim, required this.onSec});
+  final List<BildirimTuru> turler;
+  final BildirimTuru? secim;
+  final ValueChanged<BildirimTuru?> onSec;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    String ad(BildirimTuru t) => switch (t) {
+          BildirimTuru.alarm => l.bszAlarmlar,
+          BildirimTuru.sinyal => l.bszSinyaller,
+          BildirimTuru.ozet => l.bszOzetler,
+          BildirimTuru.diger => l.bszTumu,
+        };
+    final h = SandikSpace.screenH(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(h, 0, h, SandikSpace.sm),
+      child: Wrap(
+        spacing: SandikSpace.sm,
+        runSpacing: SandikSpace.sm,
+        children: [
+          SandikFiltreCipi(
+            key: const ValueKey('bsz_tumu'),
+            ad: l.bszTumu,
+            secili: secim == null,
+            onTap: () => onSec(null),
+          ),
+          for (final t in turler)
+            SandikFiltreCipi(
+              key: ValueKey('bsz_${t.name}'),
+              ad: ad(t),
+              secili: secim == t,
+              onTap: () {
+                SandikHaptic.selection.perform();
+                onSec(secim == t ? null : t);
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _SignalsBottomSheet extends ConsumerWidget {
   /// Geriye `Future` döndürürler: başarısızlık çağırana ulaşmalı ki kullanıcı
   /// "silindi" sanmasın (bkz. `SignalNotifier.dismiss`).
@@ -1535,9 +1588,24 @@ class _SignalsBottomSheet extends ConsumerWidget {
     final alarmlar =
         ref.watch(priceAlertNotificationProvider).valueOrNull ?? const [];
     final genel = ref.watch(appNotificationProvider).valueOrNull ?? const [];
-    final akis = bildirimAkisi(signals, alarmlar, genel);
+    final tumAkis = bildirimAkisi(signals, alarmlar, genel);
+    // Tür süzgeci (2026-12-01): çipler yalnız iki ya da daha çok tür varken;
+    // seçili tür akışta kalmadıysa (hepsi silindi) "Tümü"ne düşülür.
+    final turler = suzgecTurleri(tumAkis);
+    final secimHam = ref.watch(_bildirimSuzgeciProvider);
+    final secim = turler.contains(secimHam) ? secimHam : null;
+    final akis = secim == null
+        ? tumAkis
+        : [
+            for (final e in tumAkis)
+              if (bildirimTuru(e) == secim) e
+          ];
     final active = akis.where((e) => !e.dismissEdilmis).toList();
     final history = akis.where((e) => e.dismissEdilmis).toList();
+    // Sayaç ve toplu eylemler süzgeçten bağımsız: "Tümünü temizle" ve
+    // "Geçmişi sil" üç kaynağın hepsine gider, metindeki sayı da hepsini sayar.
+    final tumAktif = tumAkis.where((e) => !e.dismissEdilmis).toList();
+    final tumGecmis = tumAkis.where((e) => e.dismissEdilmis).toList();
     return DefaultTextStyle(
       style: sandikFont(
           color: context.c.text90, decoration: TextDecoration.none),
@@ -1578,7 +1646,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                     // Sayaç yalnız AKTİF bildirimleri sayar: kapatılan
                     // GEÇMİŞ'e iner, sayıda kalırsa "kapattım ama
                     // azalmadı" okunur (e2e 2026-10-29).
-                    if (active.isNotEmpty)
+                    if (tumAktif.isNotEmpty)
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
@@ -1590,7 +1658,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                                   context.c.amberFill.withValues(alpha: 0.3)),
                         ),
                         child: Text(
-                          '${active.length}',
+                          '${tumAktif.length}',
                           style: context.t.titleSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: context.c.amberText,
@@ -1638,7 +1706,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                     // Aktif sinyal varsa "Temizle" (pasife al). Hepsi zaten
                     // geçmişteyse bu buton anlamsız — orada "Geçmişi Sil"
                     // devreye girer (aşağıda, GEÇMİŞ başlığının yanında).
-                    if (active.isNotEmpty)
+                    if (tumAktif.isNotEmpty)
                       SandikTappable(
                         semanticLabel: context.l10n.clearAllSignals,
                         // Toplu ve geri alınamaz bir işlem: HIG "forgiveness"
@@ -1662,7 +1730,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                             // bölümünde durur. Eski metin kullanıcıya
                             // silineceklerini söylüyordu ve bu yüzden
                             // "sildim ama duruyor" hissi doğuyordu.
-                            mesaj: context.l10n.clearAllSignalsBody(active.length),
+                            mesaj: context.l10n.clearAllSignalsBody(tumAktif.length),
                             eylem: context.l10n.clearVerb,
                             islem: () async {
                               try {
@@ -1752,7 +1820,14 @@ class _SignalsBottomSheet extends ConsumerWidget {
                     ],
                   ),
                 )
-              else
+              else ...[
+                if (turler.isNotEmpty)
+                  _BildirimSuzgeci(
+                      turler: turler,
+                      secim: secim,
+                      onSec: (t) => ref
+                          .read(_bildirimSuzgeciProvider.notifier)
+                          .state = t),
                 Flexible(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
@@ -1793,12 +1868,12 @@ class _SignalsBottomSheet extends ConsumerWidget {
                                   // ikinci dokunuş ikinci diyalog açmaz.
                                   SandikAsyncTap(
                                     semanticLabel:
-                                        context.l10n.deleteHistoryCount(history.length),
+                                        context.l10n.deleteHistoryCount(tumGecmis.length),
                                     onTap: () async {
                                       await _onayAl(
                                         context,
                                         baslik: context.l10n.deleteHistoryTitle,
-                                        mesaj: context.l10n.deleteHistoryBody(history.length),
+                                        mesaj: context.l10n.deleteHistoryBody(tumGecmis.length),
                                         eylem: context.l10n.permanentDeleteUpper,
                                         islem: () async {
                                           try {
@@ -1855,6 +1930,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                     ),
                   ),
                 ),
+              ],
               if (active.isEmpty && history.isEmpty)
                 Padding(
                   padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), 0,

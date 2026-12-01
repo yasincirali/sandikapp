@@ -12198,6 +12198,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get bszTumu => 'Tümü';
+
+  @override
+  String get bszAlarmlar => 'Alarmlar';
+
+  @override
+  String get bszSinyaller => 'Sinyaller';
+
+  @override
+  String get bszOzetler => 'Özetler';
+
+  @override
   String kosulGecis(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

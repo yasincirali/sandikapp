@@ -12483,6 +12483,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bszTumu => 'All';
+
+  @override
+  String get bszAlarmlar => 'Alerts';
+
+  @override
+  String get bszSinyaller => 'Signals';
+
+  @override
+  String get bszOzetler => 'Summaries';
+
+  @override
   String kosulGecis(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

@@ -183,4 +183,33 @@ void main() {
               'uygulama içinde iz bırakmaz');
     }
   });
+
+  // Tür süzgeci (2026-12-01).
+  group('çan süzgeci', () {
+    final t0 = DateTime(2026, 12, 1, 10);
+    AppNotification tur(String id, String type) => AppNotification(
+        id: id, type: type, title: 't', body: 'b', sentAt: t0);
+
+    test('türler doğru gruba düşer', () {
+      final akis = bildirimAkisi([sinyal('s1', t0)], [alarm('p1', t0)], [
+        tur('k', AppNotification.kosulAlarm),
+        tur('h', AppNotification.weeklySummary),
+        tur('o', AppNotification.partnerInvite),
+      ]);
+      final m = {for (final e in akis) e.kimlik: bildirimTuru(e)};
+      expect(m['s1'], BildirimTuru.sinyal);
+      expect(m['p1'], BildirimTuru.alarm);
+      expect(m['k'], BildirimTuru.alarm);
+      expect(m['h'], BildirimTuru.ozet);
+      expect(m['o'], BildirimTuru.diger);
+      expect(suzgecTurleri(akis),
+          [BildirimTuru.alarm, BildirimTuru.sinyal, BildirimTuru.ozet]);
+    });
+
+    test('tek türlü akışta çip yok', () {
+      final akis = bildirimAkisi(const [], [alarm('p1', t0)],
+          [tur('k', AppNotification.kosulAlarm), genel('g', t0)]);
+      expect(suzgecTurleri(akis), isEmpty);
+    });
+  });
 }

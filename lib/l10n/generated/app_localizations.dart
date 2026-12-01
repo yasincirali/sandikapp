@@ -19408,6 +19408,30 @@ abstract class AppLocalizations {
   /// **'{ad} için alarm kur'**
   String gostergeAlarmKur(String ad);
 
+  /// No description provided for @bszTumu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get bszTumu;
+
+  /// No description provided for @bszAlarmlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarmlar'**
+  String get bszAlarmlar;
+
+  /// No description provided for @bszSinyaller.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sinyaller'**
+  String get bszSinyaller;
+
+  /// No description provided for @bszOzetler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özetler'**
+  String get bszOzetler;
+
   /// No description provided for @kosulGecis.
   ///
   /// In tr, this message translates to:

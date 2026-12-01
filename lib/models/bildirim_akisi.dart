@@ -131,3 +131,43 @@ List<BildirimOgesi> bildirimAkisi(
   });
   return hepsi;
 }
+
+/// Çan sayfasının tür süzgeci (2026-12-01). Premium'da alarm, sinyal ve
+/// özetler sınırsız olduğu için tek akışta karışıyordu; kişi "alarmlarım ne
+/// dedi" sorusu için listeyi baştan sona tarıyordu.
+enum BildirimTuru { alarm, sinyal, ozet, diger }
+
+/// Bir satırın süzgeç türü. Saf. Alarm: fiyat/yüzde/gösterge/çizgi/koşul
+/// alarmı, saatli fiyat bildirimi ve takip listesi hareketi (hepsi kişinin
+/// kurduğu bir eşik). Özet: günlük brifing, haftalık/aylık özet, TÜFE günü.
+/// Kalanlar (ortaklık, temettü, takvim) yalnız "Tümü"nde.
+BildirimTuru bildirimTuru(BildirimOgesi e) => switch (e) {
+      FiyatAlarmiOgesi() => BildirimTuru.alarm,
+      SinyalOgesi() => BildirimTuru.sinyal,
+      GenelOgesi(:final bildirim) => switch (bildirim.type) {
+          AppNotification.yuzdeAlarm ||
+          AppNotification.gostergeAlarm ||
+          AppNotification.cizimAlarm ||
+          AppNotification.kosulAlarm ||
+          AppNotification.saatliBildirim ||
+          AppNotification.watchlistMove =>
+            BildirimTuru.alarm,
+          AppNotification.dailyBrief ||
+          AppNotification.weeklySummary ||
+          AppNotification.monthlySummary ||
+          AppNotification.inflationDay =>
+            BildirimTuru.ozet,
+          _ => BildirimTuru.diger,
+        },
+    };
+
+/// Süzgeç çipleri yalnız akışta en az iki süzülebilir tür varsa çıkar:
+/// tek türlü listede çip satırı boş yer kaplar. Sıra sabit.
+List<BildirimTuru> suzgecTurleri(Iterable<BildirimOgesi> akis) {
+  final mevcut = {for (final e in akis) bildirimTuru(e)};
+  final liste = [
+    for (final t in const [BildirimTuru.alarm, BildirimTuru.sinyal, BildirimTuru.ozet])
+      if (mevcut.contains(t)) t,
+  ];
+  return liste.length >= 2 ? liste : const [];
+}
