@@ -28,7 +28,7 @@ import '../services/alarm_siniri.dart';
 import '../services/analytics_service.dart';
 import '../services/gosterge_degeri.dart'
     show gostergeDegeriProvider, kosulDegeriProvider;
-import '../services/kosul_motoru.dart' show kAlarmKosuluOneki;
+import '../services/kosul_motoru.dart' show YerlesikKosul, kAlarmKosuluOneki;
 import '../services/cizim_alarmi.dart'
     show cizgiAlarmEtiketi, cizgiEtiketiniAyir, yatayAlarmCizimi;
 import '../services/notification_service.dart';
@@ -995,6 +995,22 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         baslik: caldiBaslik ?? _onEk(varlik, etiket),
         altlar: altlar,
         mesafe: mesafe,
+        // Çalmış gösterge/çizgi alarmına "Yeniden kur" (2026-12-01): fiyat
+        // alarmında vardı, bu ikisinde kişi alarmı baştan kuruyordu.
+        // Kilitliyken düğme Premium'a gider (sunucu yazımı reddederdi).
+        onRearm: !calisti
+            ? null
+            : kilitli
+                ? () async => _premiumaYonlendir()
+                : () => _yenidenKur(
+                      g != null
+                          ? () => ref
+                              .read(gostergeAlarmlariProvider.notifier)
+                              .create(g)
+                          : () => ref
+                              .read(cizimAlarmlariProvider.notifier)
+                              .create(cz!),
+                      sil),
         grafikte: cz != null && !premiumIster,
         onTap: premiumIster
             ? _premiumaYonlendir
@@ -1033,6 +1049,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
     final ayrac = k.label.indexOf(' · ');
     final cumle = ayrac < 0 ? k.label : k.label.substring(ayrac + 3);
     final n = ref.read(kosulAlarmlariProvider.notifier);
+    final kilitli = ref.watch(premiumKilitliProvider);
     final sayili = !k.pine && !k.cizgi.startsWith(kAlarmKosuluOneki);
     final simdi = !k.sondu && fiyat > 0
         ? ref.watch(kosulDegeriProvider((alarm: k, canli: fiyat)))
@@ -1062,11 +1079,56 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
             ? _caldiCumlesi(varlik, '$cumle · ${l10n.kosulCaldi}', k.triggeredAt)
             : _onEk(varlik, cumle),
         altlar: altlar,
+        // Çalmış tek seferlik koşul alarmı da tek dokunuşla nöbete döner
+        // (2026-12-01). Ücretsizde yalnız RSI/MACD kurulabildiği için
+        // kilitli kaynakta düğme Premium'a gider; tavanı sunucu da sayar.
+        onRearm: !k.sondu
+            ? null
+            : kilitli && (k.pine || !YerlesikKosul.ucretsiz.contains(k.gosterge))
+                ? () async {
+                    await PaywallScreen.show(context,
+                        source: k.pine ? 'pine_alarmi' : 'kosul_alarmi');
+                  }
+                : () => _yenidenKur(() => n.create(k), () => n.delete(k.id),
+                    paywallKaynagi: k.pine ? 'pine_alarmi' : 'kosul_alarmi'),
         onTap: () => NotificationService.instance
             .openSaatliVarlik(k.symbol, varlik),
         tapHint: l10n.kosulGrafigiAc,
       ),
     );
+  }
+
+  /// Çalmış gösterge/çizgi/koşul alarmını aynı ayarla yeniden kurar
+  /// (2026-12-01). Önce yenisi yazılır, sonra çalmış kayıt silinir: yazım
+  /// reddedilirse kişi alarmını kaybetmez. Tavan fiyat alarmının
+  /// "Yeniden kur"uyla aynı kapıdan ([alarmYazimiTavanli]). Ücretsiz koşul
+  /// tavanı (`kosul_siniri`) ya da Pine tavanı Premium'u açar.
+  Future<void> _yenidenKur(
+    Future<void> Function() kur,
+    Future<void> Function() eskiyiSil, {
+    String paywallKaynagi = 'alarm_limit',
+  }) async {
+    if (await alarmSiniriDoluysaUyar(context, ref)) return;
+    try {
+      await alarmYazimiTavanli(ref, kur);
+    } catch (e) {
+      if (!mounted) return;
+      if (alarmSiniriHatasiMi(e)) {
+        alarmSiniriUyarisi(context, ref, ref.read(priceAlertLimitProvider));
+      } else if (kosulSiniriHatasiMi(e) || pineSiniriHatasiMi(e)) {
+        await PaywallScreen.show(context, source: paywallKaynagi);
+      } else {
+        showAppError(context, e);
+      }
+      return;
+    }
+    SandikHaptic.selection.perform();
+    try {
+      await eskiyiSil();
+    } catch (e, st) {
+      // Yeni alarm kuruldu; eski çalmış satır listede kalır, kişi siler.
+      CrashReporter.report(e, st, reason: 'alarmlarim.yenidenKurEskiSil');
+    }
   }
 
   /// Kilitli gösterge/çizgi alarmında düzenleme isteği: hata yerine

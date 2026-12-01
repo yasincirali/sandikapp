@@ -254,6 +254,50 @@ void main() {
         findsNothing);
   });
 
+  // 2026-12-01: çalmış gösterge ve çizgi alarmında da "Yeniden kur" var
+  // (eskiden yalnız fiyat alarmında). Dokununca çalmış kayıt silinir,
+  // aynı ayarla yeni kayıt nöbete girer.
+  testWidgets('çalmış gösterge ve çizgi alarmında Yeniden kur', (tester) async {
+    final yakin = _simdi.subtract(const Duration(minutes: 30));
+    _gosterge = [
+      GostergeAlarmi(
+        id: 'g1',
+        userId: 'u1',
+        symbol: 'TUPRS.IS',
+        label: 'Tüpraş',
+        gosterge: GostergeKodu.ema50,
+        yon: SeviyeYon.yukari,
+        triggeredAt: yakin,
+        createdAt: DateTime(2026, 10, 2),
+      ),
+    ];
+    _cizim = [
+      CizimAlarmi(
+        id: 'c1',
+        userId: 'u1',
+        symbol: 'EREGL.IS',
+        label: 'Ereğli',
+        cizimId: 'z1',
+        t1: 1,
+        p1: 40,
+        t2: 2,
+        p2: 41,
+        uzanir: false,
+        yon: SeviyeYon.asagi,
+        triggeredAt: yakin,
+        createdAt: DateTime(2026, 10, 3),
+      ),
+    ];
+    await _pump(tester);
+    for (final id in ['gosterge_g1', 'cizim_c1']) {
+      expect(
+          find.descendant(
+              of: find.byKey(ValueKey(id)), matching: find.text('Yeniden kur')),
+          findsOneWidget,
+          reason: id);
+    }
+  });
+
   testWidgets('eski çalma: Çalanlar en altta ve kapalı', (tester) async {
     _fiyat = _liste(const Duration(hours: 25));
     await _pump(tester);
