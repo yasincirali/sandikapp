@@ -238,6 +238,36 @@ if command -v claude >/dev/null 2>&1; then
   done
 fi
 
+# 5d) Relay ajan köprüsü (yasin 2026-12-04: "developmenta devam eden userları"
+#    Relay ofisinde görmek). Claude oturumu açılınca/kapanınca ve alt ajan
+#    başlayınca/bitince relay.py tek olay yollar; Relay bunu repo adından
+#    projesine bağlar. RELAY_URL ve RELAY_BRIDGE_TOKEN ortam değişkeni yoksa
+#    hook hiçbir şey göndermez ve oturumu asla bozmaz (hata yutulur, 3 sn zaman
+#    aşımı). Token burada yazılmaz; Project settings › Cloud environment'tan
+#    gelir. Hook'lar user kapsamına (~/.claude/settings.json) eklenir ki hangi
+#    repoda açılırsa açılsın çalışsın; var olan hook'lar korunur, ikinci koşu
+#    tekrar eklemez. relay.py repo herkese açık olduğu için raw indirilir.
+RELAY_PY="$HOME/.claude/relay.py"
+mkdir -p "$HOME/.claude"
+if curl -fsSL -o "$RELAY_PY.yeni" https://raw.githubusercontent.com/yasincirali/relay/main/bridge/relay.py \
+   && python3 -m py_compile "$RELAY_PY.yeni"; then
+  mv "$RELAY_PY.yeni" "$RELAY_PY"
+  python3 - "$HOME/.claude/settings.json" "$RELAY_PY" <<'PY' && log "Relay hook'u hazır" || log "UYARI: Relay hook'u yazılamadı"
+import json, os, sys
+yol, betik = sys.argv[1], sys.argv[2]
+ayar = json.load(open(yol)) if os.path.exists(yol) else {}
+komut = f'python3 "{betik}" hook'
+hooks = ayar.setdefault("hooks", {})
+for olay in ("SessionStart", "SessionEnd", "SubagentStart", "SubagentStop"):
+    liste = hooks.setdefault(olay, [])
+    if not any(h.get("command") == komut for g in liste for h in g.get("hooks", [])):
+        liste.append({"hooks": [{"type": "command", "command": komut, "timeout": 5}]})
+json.dump(ayar, open(yol, "w"), indent=2)
+PY
+else
+  rm -f "$RELAY_PY.yeni"; log "UYARI: relay.py indirilemedi"
+fi
+
 # 6) Paketler — pubspec.lock'u değiştirirse geri al (yerel Flutter meta/matcher'ı kaydırır).
 if [ -f "$REPO/pubspec.yaml" ]; then
   ( cd "$REPO" && flutter pub get >/dev/null 2>&1 && git checkout -q -- pubspec.lock 2>/dev/null ) || true
