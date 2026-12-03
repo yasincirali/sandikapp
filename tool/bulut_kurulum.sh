@@ -258,10 +258,15 @@ yol, betik = sys.argv[1], sys.argv[2]
 ayar = json.load(open(yol)) if os.path.exists(yol) else {}
 komut = f'python3 "{betik}" hook'
 hooks = ayar.setdefault("hooks", {})
-for olay in ("SessionStart", "SessionEnd", "SubagentStart", "SubagentStop"):
+# PostToolUse: thread /home/user'da açılır, repo ilk Bash/Edit'te anlaşılır (2026-12-04).
+for olay, eslesme in (("SessionStart", None), ("SessionEnd", None), ("SubagentStart", None),
+                      ("SubagentStop", None), ("PostToolUse", "Bash|Edit|Write|MultiEdit|NotebookEdit")):
     liste = hooks.setdefault(olay, [])
     if not any(h.get("command") == komut for g in liste for h in g.get("hooks", [])):
-        liste.append({"hooks": [{"type": "command", "command": komut, "timeout": 5}]})
+        grup = {"hooks": [{"type": "command", "command": komut, "timeout": 5}]}
+        if eslesme:
+            grup["matcher"] = eslesme
+        liste.append(grup)
 json.dump(ayar, open(yol, "w"), indent=2)
 PY
 else
