@@ -118,7 +118,7 @@ void main() {
         ));
     expect(find.text(ZirveKiyas.kilitliYer), findsOneWidget);
     expect(find.text('%14'), findsOneWidget);
-    expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
     final kilit =
         find.bySemanticsLabel("Kilitli varlık %14. Premium'da görünür.");
     expect(kilit, findsOneWidget);

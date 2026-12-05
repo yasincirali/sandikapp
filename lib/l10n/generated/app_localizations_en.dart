@@ -7464,8 +7464,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prmBittiBaslik => 'Your Premium has ended';
 
   @override
-  String prmBittiGovde(String tarih) {
-    return 'Your Premium ended on $tarih. None of your data was deleted; the core features stay free.';
+  String prmBittiGovde(String tarih, int sayi) {
+    return 'Your Premium ended on $tarih. None of your data was deleted; $sayi assets and the core features stay free.';
   }
 
   @override

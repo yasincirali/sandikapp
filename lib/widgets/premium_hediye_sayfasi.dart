@@ -89,16 +89,23 @@ class PremiumHediyeSayfasi extends StatelessWidget {
 /// ile açar (huni analitiği); "Şimdi değil" kapatır ve aynı bitiş için bir
 /// daha sorulmaz (`premiumBittiSoylenenProvider`).
 class PremiumBittiSayfasi extends StatelessWidget {
-  const PremiumBittiSayfasi({super.key, required this.bitis});
+  const PremiumBittiSayfasi({super.key, required this.bitis, this.kullanim});
 
   final PremiumBitisi bitis;
 
-  static Future<void> goster(BuildContext context, PremiumBitisi bitis) =>
+  /// "Premium'la kullandıkların: 14 varlık · 3 gösterge alarmı" satırı
+  /// (`premiumKullanimMetni`); null → satır yok. Ücretli kişi sayfada
+  /// ücretsiz sınırı görüp kendi sayısını göremiyordu (tur 22): neyin
+  /// sınırın üstünde kaldığını bilgi olarak söyler, geri sayım/korku yok.
+  final String? kullanim;
+
+  static Future<void> goster(BuildContext context, PremiumBitisi bitis,
+          {String? kullanim}) =>
       showSandikSheet<void>(
         context: context,
         shape:
             const RoundedRectangleBorder(borderRadius: SandikRadius.sheetTop),
-        builder: (_) => PremiumBittiSayfasi(bitis: bitis),
+        builder: (_) => PremiumBittiSayfasi(bitis: bitis, kullanim: kullanim),
       );
 
   @override
@@ -130,9 +137,18 @@ class PremiumBittiSayfasi extends StatelessWidget {
                 hediye
                     ? l10n.prmBittiHediyeGovde(
                         RemoteConfigService.instance.freeAssetLimit)
-                    : l10n.prmBittiGovde(tarih),
+                    // Ücretli kişiye de sınır sayısı (tur 22): hediye metni
+                    // söylüyordu, bu söylemiyordu; "ne kalır" belirsizdi.
+                    : l10n.prmBittiGovde(
+                        tarih, RemoteConfigService.instance.freeAssetLimit),
                 textAlign: TextAlign.center,
                 style: t.bodyMedium?.copyWith(color: c.text58)),
+            if (kullanim != null) ...[
+              const SizedBox(height: SandikSpace.sm),
+              Text(kullanim!,
+                  textAlign: TextAlign.center,
+                  style: t.bodySmall?.copyWith(color: c.text58)),
+            ],
             const SizedBox(height: SandikSpace.lg),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -148,9 +164,12 @@ class PremiumBittiSayfasi extends StatelessWidget {
               child: Text(l10n.prmBittiGor),
             ),
             const SizedBox(height: SandikSpace.xs),
+            // İkincil düğme ikincil renkte (tur 22): tema varsayılanı amber,
+            // birincil "Premium'u gör" ile yarışıyordu.
             TextButton(
               style: TextButton.styleFrom(
-                  minimumSize: const Size.fromHeight(SandikTouch.min)),
+                  minimumSize: const Size.fromHeight(SandikTouch.min),
+                  foregroundColor: c.text58),
               onPressed: () => Navigator.of(context).pop(),
               child: Text(l10n.prmBittiSonra),
             ),

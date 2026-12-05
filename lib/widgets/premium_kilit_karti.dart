@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/sandik.dart';
-import 'para_akisi_karti.dart' show KilitSatiri;
+import 'para_akisi_karti.dart' show KilitSatiri, KilitliBirlesik;
 
 /// Premium'a ait bütün bir yüzeyin kilitli hâli (2026-10-10).
 ///
@@ -50,7 +50,13 @@ class PremiumKilitKarti extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return SandikCard(
+    // Kartın tamamı kilit satırıyla aynı işi yapar ve tek düğme okunur
+    // (tur 22, 2026-12-05): altı tam yüzeyde yalnız satır dokunulabilirdi,
+    // gövdeye dokunuş ölüydü; radar kartları zaten gövdeden açıyordu.
+    return KilitliBirlesik(
+      kilitli: true,
+      child: SandikCard(
+      onTap: () => KilitSatiri.ac(context, kaynak: kaynak, ozellik: kaynak),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -92,6 +98,7 @@ class PremiumKilitKarti extends StatelessWidget {
           // `premium_gate_shown` yazılmıyordu, Premium hunisi kördü.
           KilitSatiri(metin: kilitMetni, kaynak: kaynak, ozellik: kaynak),
         ],
+      ),
       ),
     );
   }

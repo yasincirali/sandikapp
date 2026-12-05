@@ -22,6 +22,7 @@ import 'models/asset.dart';
 import 'models/asset_type.dart';
 import 'models/user_model.dart';
 import 'providers/premium_provider.dart';
+import 'providers/premium_kullanim_provider.dart' show premiumSinirUstuProvider;
 import 'providers/halka_arz_provider.dart' show halkaArzGorunumuProvider;
 import 'widgets/percentile_strip.dart' show yuzdelikDilimProvider;
 import 'screens/recap_screen.dart' show yillikOzetAfisiProvider;
@@ -54,6 +55,7 @@ import 'screens/lock_screen.dart';
 import 'utils/sandik_snack.dart';
 import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'widgets/premium_abonelik_satiri.dart' show premiumKullanimMetni;
 import 'widgets/premium_hediye_sayfasi.dart';
 import 'widgets/klavye_kapatici.dart';
 import 'widgets/sayi_klavyesi_cubugu.dart';
@@ -1715,7 +1717,13 @@ class _AuthGateState extends ConsumerState<_AuthGate>
     if (ctx == null || !ctx.mounted) return;
     await ref.read(premiumBittiSoylenenProvider.notifier).set(bitis.anahtar);
     if (!ctx.mounted) return;
-    await PremiumBittiSayfasi.goster(ctx, bitis);
+    // Hediyede metin değişmez (2026-10-20 metni birebir); ücretli bitişte
+    // sınırın üstünde kalan kendi sayıları (tur 22).
+    await PremiumBittiSayfasi.goster(ctx, bitis,
+        kullanim: bitis.hediye
+            ? null
+            : premiumKullanimMetni(
+                ctx.l10n, ref.read(premiumSinirUstuProvider)));
   }
 
   /// Kutlama sheet'inin açılabileceği TEK yer: ana ekran, üstünde hiçbir

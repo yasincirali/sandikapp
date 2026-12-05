@@ -66,6 +66,14 @@ List<PremiumKullanim> premiumKullanimKalemleri({
 final premiumKullanimProvider = Provider<List<PremiumKullanim>>((ref) {
   if (!ref.watch(paywallVisibleProvider)) return const [];
   if (!ref.watch(effectivePremiumProvider)) return const [];
+  return ref.watch(premiumSinirUstuProvider);
+});
+
+/// Aynı sayım, Premium kapısı OLMADAN (tur 22, 2026-12-05): Premium bitti
+/// sayfası tam da erişimi düşmüş kişiye açılır, kapılı sağlayıcı orada hep
+/// boştu. Sayfa "N varlık ücretsiz kalır"ın yanında kişinin sınırı aşan
+/// kendi sayılarını gösterir; başka yüzey bunu doğrudan okumaz.
+final premiumSinirUstuProvider = Provider<List<PremiumKullanim>>((ref) {
   final rc = RemoteConfigService.instance;
   int etkin<T>(List<T>? l, bool Function(T) aktif) =>
       (l ?? const []).where(aktif).length;

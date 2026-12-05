@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/tefas_service.dart';
+import '../l10n/l10n.dart';
 import '../services/crash_reporter.dart';
 import '../services/zirve_kiyas.dart';
 import '../theme/sandik.dart';
@@ -199,8 +200,12 @@ class _ZirveVarlikSiralamasiState extends State<ZirveVarlikSiralamasi> {
                 Padding(
                   padding: const EdgeInsets.only(top: SandikSpace.xs2),
                   child: kilitli
-                      ? Icon(Icons.lock_rounded,
-                          size: SandikSpace.md2, color: context.c.amberText)
+                      // Premium kilidi tek biçim (tur 22): `KilitSatiri` ile
+                      // aynı dış hatlı kilit, 16 pt.
+                      ? Icon(Icons.lock_outline_rounded,
+                          size: SandikSpace.md,
+                          color: context.c.amberText,
+                          semanticLabel: context.l10n.kilitli)
                       : Container(
                           width: SandikSpace.sm2,
                           height: SandikSpace.sm2,
