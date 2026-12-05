@@ -126,7 +126,7 @@ void main() {
     for (final c in ['Mum', 'EMA50', 'EMA200', 'MA20', 'LOG']) {
       expect(find.text(c), findsOneWidget, reason: '$c çipi yok');
     }
-    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
 
     final container = ProviderScope.containerOf(
         tester.element(find.byType(AssetDetailScreen)));
@@ -147,7 +147,7 @@ void main() {
       (tester) async {
     await _pump(tester, gorunur: true, kilitli: true);
     // Tek kilit: kendi göstergeni yaz (ƒx).
-    expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
     final container = ProviderScope.containerOf(
         tester.element(find.byType(AssetDetailScreen)));
     await tester.tap(find.text('EMA50'));

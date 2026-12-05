@@ -574,7 +574,9 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
       return SandikFiltreCipi(
         key: ValueKey('kosulKaynak_${k.yerlesik ?? k.pine!.id}'),
         ad: _kaynakAdi(l, k),
-        ikon: kilit ? Icons.lock_rounded : null,
+        // Premium kilidi tek biçim (tur 22): dış hatlı kilit, `KilitSatiri`
+        // ve kilitli segmentle aynı.
+        ikon: kilit ? Icons.lock_outline_rounded : null,
         semantik:
             kilit ? '${_kaynakAdi(l, k)}, ${l.alarmPremiumGerekli}' : null,
         secili:

@@ -12086,8 +12086,8 @@ abstract class AppLocalizations {
   /// No description provided for @prmBittiGovde.
   ///
   /// In tr, this message translates to:
-  /// **'Premium\'un {tarih} tarihinde bitti. Verilerinden hiçbiri silinmedi; temel özellikler ücretsiz kalır.'**
-  String prmBittiGovde(String tarih);
+  /// **'Premium\'un {tarih} tarihinde bitti. Verilerinden hiçbiri silinmedi; {sayi} varlık ve temel özellikler ücretsiz kalır.'**
+  String prmBittiGovde(String tarih, int sayi);
 
   /// No description provided for @prmBittiGor.
   ///

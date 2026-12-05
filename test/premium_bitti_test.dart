@@ -6,6 +6,7 @@ import 'package:portfoy_takip/config/pref_keys.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
 import 'package:portfoy_takip/providers/preferences_provider.dart';
 import 'package:portfoy_takip/providers/premium_provider.dart';
+import 'package:portfoy_takip/services/remote_config_service.dart';
 import 'package:portfoy_takip/widgets/premium_hediye_sayfasi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -148,7 +149,9 @@ void main() {
       expect(find.text('Premium süren doldu'), findsOneWidget);
       expect(
           find.text("Premium'un 13 Kasım 2026 tarihinde bitti. Verilerinden "
-              'hiçbiri silinmedi; temel özellikler ücretsiz kalır.'),
+              'hiçbiri silinmedi; '
+              '${RemoteConfigService.instance.freeAssetLimit} varlık ve '
+              'temel özellikler ücretsiz kalır.'),
           findsOneWidget);
       expect(find.text("Premium'u gör"), findsOneWidget);
       expect(find.text('Şimdi değil'), findsOneWidget);

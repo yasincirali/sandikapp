@@ -1161,26 +1161,18 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
 
   /// Segmentteki kip etiketi; kilitli gösterge sekmesi kilit simgesi taşır
   /// (ƒx çipiyle aynı dil: görünür, dokununca Premium).
+  /// Kilit çizimi ortak `sandikKilitliSegmentEtiketi`'nde (tur 22): aynı
+  /// Row burada kopyaydı, kilit biçimi değişince iki yer ayrışıyordu.
   Widget _kipEtiketi(_AlarmKipi k) {
     final l10n = context.l10n;
-    final metin = Text(
+    return sandikKilitliSegmentEtiketi(
+      context,
       switch (k) {
         _AlarmKipi.fiyat => l10n.alarmModFiyat,
         _AlarmKipi.yuzde => l10n.alarmModYuzde,
         _AlarmKipi.gosterge => l10n.alarmModGosterge,
       },
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-    );
-    if (k != _AlarmKipi.gosterge || !_gostergeKilitli) return metin;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.lock_outline_rounded,
-            size: SandikSpace.md, semanticLabel: l10n.alarmPremiumGerekli),
-        const SizedBox(width: SandikSpace.xs),
-        Flexible(child: metin),
-      ],
+      kilitli: k == _AlarmKipi.gosterge && _gostergeKilitli,
     );
   }
 

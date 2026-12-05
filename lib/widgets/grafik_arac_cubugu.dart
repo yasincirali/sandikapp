@@ -601,8 +601,13 @@ class GrafikCipi extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Premium kilidi her yerde tek biçim (tur 22): `KilitSatiri`
+              // ile aynı dış hatlı kilit, 16 pt, amber, etiketli.
               if (kilitli)
-                Icon(Icons.lock_rounded, size: 12, color: context.c.text58)
+                Icon(Icons.lock_outline_rounded,
+                    size: SandikSpace.md,
+                    color: context.c.amberText,
+                    semanticLabel: context.l10n.kilitli)
               else if (active && renk != null)
                 Container(
                   width: 12,

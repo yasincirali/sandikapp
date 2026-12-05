@@ -5009,10 +5009,11 @@
     }
   },
   "prmBittiBaslik": "Premium süren doldu",
-  "prmBittiGovde": "Premium'un {tarih} tarihinde bitti. Verilerinden hiçbiri silinmedi; temel özellikler ücretsiz kalır.",
+  "prmBittiGovde": "Premium'un {tarih} tarihinde bitti. Verilerinden hiçbiri silinmedi; {sayi} varlık ve temel özellikler ücretsiz kalır.",
   "@prmBittiGovde": {
     "placeholders": {
-      "tarih": {"type": "String"}
+      "tarih": {"type": "String"},
+      "sayi": {"type": "int"}
     }
   },
   "prmBittiGor": "Premium'u gör",

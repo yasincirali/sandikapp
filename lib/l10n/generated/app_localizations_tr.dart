@@ -7356,8 +7356,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prmBittiBaslik => 'Premium süren doldu';
 
   @override
-  String prmBittiGovde(String tarih) {
-    return 'Premium\'un $tarih tarihinde bitti. Verilerinden hiçbiri silinmedi; temel özellikler ücretsiz kalır.';
+  String prmBittiGovde(String tarih, int sayi) {
+    return 'Premium\'un $tarih tarihinde bitti. Verilerinden hiçbiri silinmedi; $sayi varlık ve temel özellikler ücretsiz kalır.';
   }
 
   @override

@@ -58,6 +58,12 @@ enum ReviewAni {
   /// Yıllık özet ("sandık Özeti") kapatıldıktan sonra, yıl artıdaysa.
   ozetGoruldu,
 
+  /// Premium aylık rapor (içerikle) okunup kapatıldıktan sonra (tur 22,
+  /// 2026-12-05): ödeyen kişinin aldığı şeyi gördüğü an; yıllık özetle aynı
+  /// tetik. Kilitli görünümde hiç sorulmaz. Ayrı ad: analitikte hangi anın
+  /// puana dönüştüğü yıllık özetle karışmasın. Zarardaki kişiyi kural 3 eler.
+  aylikRaporGoruldu,
+
   /// "Tümünü sat" sonrası kapanış özeti kapatıldıktan sonra, pozisyon en az
   /// %5 kazançla kapandıysa (`kapanisDegerlendirmeEsigiPct`). Küçük kazanç
   /// ve zarar mutlu an sayılmaz; paylaşıldıysa istemi paylaşım sorar.

@@ -26,6 +26,8 @@ import '../widgets/sandik_bos_durum.dart';
 import '../widgets/sandik_cizimi.dart';
 import '../widgets/sandik_error_view.dart';
 import '../services/remote_config_service.dart';
+import '../services/review_prompt_service.dart' show ReviewAni;
+import '../widgets/review_prompt_sheet.dart';
 import '../theme/sandik.dart';
 import '../utils/tr_format.dart';
 import '../widgets/aylik_rapor_bolumleri.dart';
@@ -331,13 +333,15 @@ class AylikRaporScreen extends ConsumerWidget {
             // Bayrak `goz_alici`: ayın ilk açılışında hikâye; kapalıyken
             // birebir eski liste. Not yoksa hikâye yok (anlatacak not yok).
             if (!RemoteConfigService.instance.gozAlici || buAy.isEmpty) {
-              return liste();
+              return _DegerlendirmeTetigi(child: liste());
             }
-            return AylikHikayeKapisi(
-              donem: donem,
-              notlar: buAy,
-              hareketli: hareketli,
-              liste: liste,
+            return _DegerlendirmeTetigi(
+              child: AylikHikayeKapisi(
+                donem: donem,
+                notlar: buAy,
+                hareketli: hareketli,
+                liste: liste,
+              ),
             );
           },
         ),
@@ -774,4 +778,33 @@ class _KalemSatiri extends StatelessWidget {
       child: SandikTappable(onTap: () => ac(not, kalem.ad), child: satir),
     );
   }
+}
+
+/// Rapor içerikle çizildiyse, ekran kapanınca değerlendirme istemi
+/// (`ReviewAni.aylikRaporGoruldu`, tur 22). Yıllık özetin (`RecapScreen.show`)
+/// tetiğiyle aynı an: rapor okundu, kişi geri döndü. Yalnız içerik dalında
+/// sarılır; kilitli, boş, hata ve yükleniyor görünümleri sormaz. Sıklık
+/// kapıları servistedir, burada ek kural yok.
+class _DegerlendirmeTetigi extends StatelessWidget {
+  const _DegerlendirmeTetigi({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) return;
+          // Pop'tan sonra bu bağlam ağaçtan düşer; istem kök navigator
+          // bağlamında, geri geçişi bittikten sonra açılır (toplu ekleme
+          // deseni): kapanan ekranın üstüne sheet açılmasın.
+          final kok = Navigator.of(context, rootNavigator: true).context;
+          final bekle = SandikMotion.surfaceOf(context);
+          Future<void>.delayed(bekle, () async {
+            if (!kok.mounted) return;
+            await ReviewPromptSheet.belkiGoster(
+                kok, ReviewAni.aylikRaporGoruldu);
+          });
+        },
+        child: child,
+      );
 }

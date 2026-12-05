@@ -4524,10 +4524,11 @@
     }
   },
   "prmBittiBaslik": "Your Premium has ended",
-  "prmBittiGovde": "Your Premium ended on {tarih}. None of your data was deleted; the core features stay free.",
+  "prmBittiGovde": "Your Premium ended on {tarih}. None of your data was deleted; {sayi} assets and the core features stay free.",
   "@prmBittiGovde": {
     "placeholders": {
-      "tarih": {"type": "String"}
+      "tarih": {"type": "String"},
+      "sayi": {"type": "int"}
     }
   },
   "prmBittiGor": "See Premium",
