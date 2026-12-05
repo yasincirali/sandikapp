@@ -56,49 +56,49 @@ class PremiumKilitKarti extends StatelessWidget {
     return KilitliBirlesik(
       kilitli: true,
       child: SandikCard(
-      onTap: () => KilitSatiri.ac(context, kaynak: kaynak, ozellik: kaynak),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(ikon, color: c.amberText),
-              const SizedBox(width: SandikSpace.sm),
-              Expanded(
-                child: Text(baslik,
-                    style: context.t.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600, color: c.text90)),
-              ),
-            ],
-          ),
-          const SizedBox(height: SandikSpace.sm),
-          Text(govde,
-              style:
-                  context.t.bodySmall?.copyWith(color: c.text58, height: 1.4)),
-          AnimatedSize(
-            duration: SandikMotion.stateOf(context),
-            curve: SandikMotion.move,
-            alignment: Alignment.topCenter,
-            child: kisisel == null
-                ? const SizedBox(width: double.infinity)
-                : Padding(
-                    padding: const EdgeInsets.only(top: SandikSpace.sm),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Text(kisisel!,
-                          style: context.t.bodySmall?.copyWith(
-                              color: c.text90,
-                              fontWeight: FontWeight.w600,
-                              height: 1.4)),
+        onTap: () => KilitSatiri.ac(context, kaynak: kaynak, ozellik: kaynak),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(ikon, color: c.amberText),
+                const SizedBox(width: SandikSpace.sm),
+                Expanded(
+                  child: Text(baslik,
+                      style: context.t.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600, color: c.text90)),
+                ),
+              ],
+            ),
+            const SizedBox(height: SandikSpace.sm),
+            Text(govde,
+                style: context.t.bodySmall
+                    ?.copyWith(color: c.text58, height: 1.4)),
+            AnimatedSize(
+              duration: SandikMotion.stateOf(context),
+              curve: SandikMotion.move,
+              alignment: Alignment.topCenter,
+              child: kisisel == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.only(top: SandikSpace.sm),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Text(kisisel!,
+                            style: context.t.bodySmall?.copyWith(
+                                color: c.text90,
+                                fontWeight: FontWeight.w600,
+                                height: 1.4)),
+                      ),
                     ),
-                  ),
-          ),
-          const SizedBox(height: SandikSpace.sm),
-          // `ozellik` = kaynak (Ar-Ge 20 Kas tur 2 #4): altı tam yüzeyde
-          // `premium_gate_shown` yazılmıyordu, Premium hunisi kördü.
-          KilitSatiri(metin: kilitMetni, kaynak: kaynak, ozellik: kaynak),
-        ],
-      ),
+            ),
+            const SizedBox(height: SandikSpace.sm),
+            // `ozellik` = kaynak (Ar-Ge 20 Kas tur 2 #4): altı tam yüzeyde
+            // `premium_gate_shown` yazılmıyordu, Premium hunisi kördü.
+            KilitSatiri(metin: kilitMetni, kaynak: kaynak, ozellik: kaynak),
+          ],
+        ),
       ),
     );
   }
