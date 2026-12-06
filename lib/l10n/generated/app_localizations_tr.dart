@@ -12105,6 +12105,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get saatliSaatYok => 'Henüz saat seçmedin.';
 
   @override
+  String saatliEkleVeKaydet(String saat) {
+    return '$saat\'i ekle ve kaydet';
+  }
+
+  @override
+  String get saatliSilindi => 'Saatli bildirim silindi';
+
+  @override
   String get pwdSaatliEtiket => 'Saatli bildirim';
 
   @override

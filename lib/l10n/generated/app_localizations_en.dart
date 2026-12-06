@@ -12397,6 +12397,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saatliSaatYok => 'No times picked yet.';
 
   @override
+  String saatliEkleVeKaydet(String saat) {
+    return 'Add $saat and save';
+  }
+
+  @override
+  String get saatliSilindi => 'Scheduled price deleted';
+
+  @override
   String get pwdSaatliEtiket => 'Scheduled price';
 
   @override
