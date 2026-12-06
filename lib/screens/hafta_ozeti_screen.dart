@@ -110,7 +110,7 @@ class HaftaOzetiScreen extends ConsumerWidget {
                     ? l10n.rdrHaftaBaslikVar('$olagandisi')
                     : l10n.rdrHaftaBaslikYok,
                 style: t.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700, color: c.text90),
+                    ?.copyWith(fontWeight: FontWeight.w600, color: c.text90),
               ),
               if (aylik.isNotEmpty) ...[
                 const SizedBox(height: SandikSpace.md),
@@ -133,6 +133,25 @@ class HaftaOzetiScreen extends ConsumerWidget {
                       ],
                     ],
                   ),
+                ),
+              // Sakinler gizli ve olağandışı satır yoksa sayfa boş kalıyordu:
+              // kaç varlığın sakin olduğunu söyle, tercihi buradan aç.
+              if (satirlar.isEmpty)
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: SandikSpace.sm,
+                  children: [
+                    Text(l10n.rdrHaftaSakinGizli(tum.length),
+                        style: t.bodyMedium?.copyWith(color: c.text58)),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                          minimumSize: SandikTouch.minSize),
+                      onPressed: () => ref
+                          .read(haftaSakinGosterProvider.notifier)
+                          .set(true),
+                      child: Text(l10n.rdrHaftaSakinGoster),
+                    ),
+                  ],
                 ),
               const SizedBox(height: SandikSpace.md),
               Text(l10n.rdrHaftaKaynak,
@@ -189,16 +208,17 @@ class HaftaRozetCipi extends StatelessWidget {
   }
 }
 
-class _AylikRaporSatiri extends StatelessWidget {
+class _AylikRaporSatiri extends ConsumerWidget {
   const _AylikRaporSatiri({required this.notlar});
 
   final Map<String, AnalizOzeti> notlar;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final c = context.c;
     final t = context.t;
+    final kilitli = ref.watch(premiumKilitliProvider);
     // En yeni ay: birden çok ay dönebilir (bayatlık sınırı iki ay).
     final donem = notlar.values
         .map((n) => n.donem)
@@ -222,13 +242,25 @@ class _AylikRaporSatiri extends StatelessWidget {
                     style: t.labelSmall?.copyWith(
                         color: c.text58,
                         fontWeight: FontWeight.w600)),
-                Text(l10n.rdrAylikRaporSatir(ay),
+                // Yalnız ay: üstteki etiket zaten "Aylık rapor" diyor.
+                Text(ay,
                     style: t.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700, color: c.text90)),
+                        fontWeight: FontWeight.w600, color: c.text90)),
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: c.text36),
+          // Kilitliyken ok yerine kilit: dokunuş paywall'a gider, kişi
+          // rapora değil Premium'a gittiğini önceden görür.
+          if (kilitli) ...[
+            Icon(Icons.lock_outline_rounded,
+                size: SandikSpace.md,
+                color: c.amberText,
+                semanticLabel: l10n.kilitli),
+            const SizedBox(width: SandikSpace.xxs),
+            Text(l10n.premiumDurum,
+                style: t.labelSmall?.copyWith(color: c.amberText)),
+          ] else
+            Icon(Icons.chevron_right_rounded, color: c.text36),
         ],
       ),
     );
@@ -281,7 +313,7 @@ class _Satir extends ConsumerWidget {
                 Text(
                   kod,
                   style: t.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700, color: c.text90),
+                      ?.copyWith(fontWeight: FontWeight.w600, color: c.text90),
                 ),
                 HaftaRozetCipi(rozet: satir.rozet),
               ],
@@ -303,29 +335,43 @@ class _Satir extends ConsumerWidget {
                     child: Text(l10n.rdrSatirNot(not.baslik),
                         style: t.bodySmall?.copyWith(color: c.text58)),
                   ),
-                  TextButton(
-                    style:
-                        TextButton.styleFrom(minimumSize: SandikTouch.minSize),
-                    // Kilitliyken not ekranı yalnız kilit gösterirdi (Ar-Ge 22 Kas
-                    // 0703 #3): doğrudan paywall, bir boş ekran eksik.
-                    onPressed: notKilitli
-                        ? () => KilitSatiri.ac(context,
-                            kaynak: 'analiz_notu', ozellik: 'analiz_notu')
-                        : () => pushGuarded(
-                              context,
-                              adaptiveRoute<void>(
-                                settings:
-                                    const RouteSettings(name: 'analiz_notu'),
-                                builder: (_) => AnalizNotuScreen(
-                                  ticker: not.ticker,
-                                  tur: 'haftalik',
-                                  donem: not.donem,
-                                  kod: kod,
-                                  baslik: not.baslik,
-                                ),
+                  // Flexible: büyük yazıda kilitli düğme notun yanına sığmazsa
+                  // satırı taşırmaz, kendi içinde daralır.
+                  Flexible(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                          minimumSize: SandikTouch.minSize),
+                      // Kilitliyken not ekranı yalnız kilit gösterirdi (Ar-Ge
+                      // 22 Kas 0703 #3): doğrudan paywall, bir boş ekran eksik.
+                      // Satın alınca not kendiliğinden açılır; kişi listeye
+                      // dönüp ikinci kez "Oku"ya basmak zorunda kalmaz.
+                      onPressed: notKilitli
+                          ? () => KilitSatiri.ac(context,
+                              kaynak: 'analiz_notu',
+                              ozellik: 'analiz_notu',
+                              onAcildi: () {
+                                if (!context.mounted) return;
+                                _notuAc(context, not, kod);
+                              })
+                          : () => _notuAc(context, not, kod),
+                      child: notKilitli
+                          ? Semantics(
+                              label: l10n.rdrOkuKilitliSemantics,
+                              excludeSemantics: true,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.lock_outline_rounded,
+                                      size: SandikSpace.md,
+                                      color: c.amberText,
+                                      semanticLabel: l10n.kilitli),
+                                  const SizedBox(width: SandikSpace.xxs),
+                                  Flexible(child: Text(l10n.rdrOku)),
+                                ],
                               ),
-                            ),
-                    child: Text(l10n.rdrOku),
+                            )
+                          : Text(l10n.rdrOku),
+                    ),
                   ),
                 ],
               ),
@@ -336,6 +382,22 @@ class _Satir extends ConsumerWidget {
     );
   }
 }
+
+/// Haftalık notu açar; kilitli yolda paywall sonrası da aynı rota.
+void _notuAc(BuildContext context, AnalizOzeti not, String kod) =>
+    pushGuarded(
+      context,
+      adaptiveRoute<void>(
+        settings: const RouteSettings(name: 'analiz_notu'),
+        builder: (_) => AnalizNotuScreen(
+          ticker: not.ticker,
+          tur: 'haftalik',
+          donem: not.donem,
+          kod: kod,
+          baslik: not.baslik,
+        ),
+      ),
+    );
 
 /// Satırın sayı cümleleri — kartlarla aynı biçimleyiciler. Fon: net akış ve
 /// büyüklüğe oranı; hisse: olağandışı gün (yoksa son gün) katı ve fiyat;
