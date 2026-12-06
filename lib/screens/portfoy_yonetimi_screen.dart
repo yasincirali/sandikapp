@@ -20,6 +20,7 @@ import '../utils/sandik_snack.dart';
 import '../utils/tr_format.dart';
 import '../widgets/gorunum_cipi.dart';
 import '../widgets/ortak_paylasim_sayfasi.dart';
+import '../widgets/para_akisi_karti.dart';
 import '../widgets/portfoy_hedef_satiri.dart';
 import '../widgets/portfoy_secici.dart';
 import '../widgets/portfoy_secim_sayfasi.dart';
@@ -75,8 +76,8 @@ class PortfoyYonetimiScreen extends ConsumerWidget {
     // Premium ayrıntı (Ar-Ge 15 Kas 17:03 #2–#3): pay, kâr/zarar ve hedef.
     // Kural hedefe tarihle aynı; ücretsizde satır birebir eski. Premium
     // biterse kayıtlı hedef silinmez, yalnız burada görünmez olur.
-    final premium =
-        ref.watch(hedefTarihiDurumuProvider) == OzellikDurumu.acik;
+    final hedefDurumu = ref.watch(hedefTarihiDurumuProvider);
+    final premium = hedefDurumu == OzellikDurumu.acik;
     final gizli = ref.watch(balanceHiddenProvider);
     // Hedefler liste kurulmadan okunur: tembel `itemBuilder` içinde
     // `ref.watch` build dışına düşerdi.
@@ -85,6 +86,21 @@ class PortfoyYonetimiScreen extends ConsumerWidget {
         for (final id in <String?>[null, for (final p in liste) p.id])
           id: ref.watch(portfoyHedefDurumuProvider(id)),
     };
+    // Ar-Ge tur 24 #1: Premium bitince kayıtlı hedef iz bırakmadan
+    // kayboluyordu. Ücretsizde hedefi KAYITLI portföyde kilit satırı
+    // durduğunu söyler (Portföy sekmesindeki `PortfoyHedefSatiri` ile aynı
+    // kural: yalnız `kilitli`de; paywall kapalıyken gizli). Değer okunur,
+    // hiçbir şey silinmez; satın alınca `hedefDurumu` değişir, satır hedefe
+    // döner (ayrı `onAcildi` gerekmez).
+    final kayitliHedefler = <String?>{
+      if (hedefDurumu == OzellikDurumu.kilitli)
+        for (final id in <String?>[null, for (final p in liste) p.id])
+          if (ref.watch(kapsamHedefiProvider(portfoyHedefKapsami(id))) > 0) id,
+    };
+    // Ar-Ge tur 24 #2: düğme ücretsizde de aynı görünüp sessizce paywall
+    // açıyordu. Sınır doluyken kilit ikonu ve altında tek satır nedeni
+    // önceden söyler; akış (`yeniPortfoyAkisi` → `sinirUyarisi`) aynı.
+    final sinirDolu = ref.watch(portfoySiniriDoluProvider);
     // "Tümünde %38 · +₺4.210 (%12,4)": fark işaretli yazılır, anlam
     // yalnız renkle verilmez. Tek portföyde (yalnız Ana) pay hep %100 —
     // söylenecek şey yok, satır çizilmez. Maliyet yoksa (fiyatsız ya da
@@ -107,6 +123,36 @@ class PortfoyYonetimiScreen extends ConsumerWidget {
           final d? => portfoyHedefMetni(l, d, gizli: gizli),
           null => premium ? l.todayGoalSetAction : null,
         };
+
+    final yeniBlok = Padding(
+      padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton.icon(
+            key: const ValueKey('portfoy-yeni-dugmesi'),
+            onPressed: () => CrashReporter.arkaPlan(
+                yeniPortfoyAkisi(context, ref, sec: false),
+                reason: 'portfoyYonetimi.yeni'),
+            // Premium kilidi tek biçim (tur 22) ama renk düğmenin ön planı:
+            // `amberText` amber dolgunun üstünde okunmuyordu.
+            icon: sinirDolu
+                ? Icon(Icons.lock_outline_rounded,
+                    size: SandikSpace.md, semanticLabel: l.kilitli)
+                : const Icon(Icons.add_rounded),
+            label: Text(l.portfoyYeni),
+          ),
+          if (sinirDolu) ...[
+            const SizedBox(height: SandikSpace.xs),
+            Text(
+              l.portfoyTekUcretsizNot,
+              key: const ValueKey('portfoy-tek-ucretsiz-notu'),
+              style: context.t.bodySmall?.copyWith(color: context.c.text58),
+            ),
+          ],
+        ],
+      ),
+    );
 
     return Scaffold(
       backgroundColor: context.c.background,
@@ -139,6 +185,7 @@ class PortfoyYonetimiScreen extends ConsumerWidget {
                     ? () => portfoyHedefSayfasiniAc(context, ref,
                         id: null, ad: anaAdi)
                     : null,
+                hedefKilitli: kayitliHedefler.contains(null),
                 ortakDurumu: durum(null),
                 onYenidenAdlandir: () => showPortfoyAdiSayfasi(
                   context,
@@ -160,60 +207,67 @@ class PortfoyYonetimiScreen extends ConsumerWidget {
                   style: context.t.bodySmall?.copyWith(color: context.c.text36),
                 ),
               ),
-            Expanded(
-              child: ReorderableListView.builder(
-                padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.lg),
-                itemCount: liste.length,
-                // Sürükleme tutamacı satırın kendisi (uzun basış): ayrı bir
-                // tutamaç ikonu dar ekranda adı kısaltırdı.
-                buildDefaultDragHandles: true,
-                onReorderItem: (eski, yeni) {
-                  final ids = [for (final p in liste) p.id];
-                  ids.insert(yeni, ids.removeAt(eski));
-                  CrashReporter.arkaPlan(
-                    ref
-                        .read(portfoylerProvider.notifier)
-                        .sirala(ids)
-                        .catchError((Object e) {
-                      if (context.mounted) {
-                        sandikSnackError(context, e,
-                            prefix: l.portfoyKaydedilemedi);
-                      }
-                    }),
-                    reason: 'portfoyYonetimi.sirala',
-                  );
-                },
-                itemBuilder: (context, i) {
-                  final p = liste[i];
-                  return Padding(
-                    key: ValueKey('portfoy-satir-${p.id}'),
-                    padding: const EdgeInsets.only(bottom: SandikSpace.sm),
-                    child: _Satir(
-                      ad: p.ad,
-                      deger: baz.fmt(ozet[p.id]?.deger ?? 0),
-                      ayrinti: ayrinti(p.id),
-                      hedefMetni: hedefMetni(p.id),
-                      hedefOran: hedefler[p.id]?.oran,
-                      onHedef: premium
-                          ? () => portfoyHedefSayfasiniAc(context, ref,
-                              id: p.id, ad: p.ad)
-                          : null,
-                      ortakDurumu: durum(p.id),
-                      onYenidenAdlandir: () => showPortfoyAdiSayfasi(
-                        context,
-                        baslik: l.portfoyYenidenAdlandir,
-                        dugme: l.save,
-                        baslangic: p.ad,
-                        kaydet: (ad) => ref
-                            .read(portfoylerProvider.notifier)
-                            .yenidenAdlandir(p.id, ad),
+            // Ar-Ge tur 24 #3: boş listede `Expanded` yüksekliği doldurup
+            // düğmeyi en alta itiyor, Ana kartıyla arasında ölü boşluk
+            // kalıyordu. Liste boşken düğme Ana'nın hemen altına gelir;
+            // dolu listede yerleşim birebir eski.
+            if (liste.isEmpty) yeniBlok,
+            if (liste.isNotEmpty)
+              Expanded(
+                child: ReorderableListView.builder(
+                  padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.lg),
+                  itemCount: liste.length,
+                  // Sürükleme tutamacı satırın kendisi (uzun basış): ayrı bir
+                  // tutamaç ikonu dar ekranda adı kısaltırdı.
+                  buildDefaultDragHandles: true,
+                  onReorderItem: (eski, yeni) {
+                    final ids = [for (final p in liste) p.id];
+                    ids.insert(yeni, ids.removeAt(eski));
+                    CrashReporter.arkaPlan(
+                      ref
+                          .read(portfoylerProvider.notifier)
+                          .sirala(ids)
+                          .catchError((Object e) {
+                        if (context.mounted) {
+                          sandikSnackError(context, e,
+                              prefix: l.portfoyKaydedilemedi);
+                        }
+                      }),
+                      reason: 'portfoyYonetimi.sirala',
+                    );
+                  },
+                  itemBuilder: (context, i) {
+                    final p = liste[i];
+                    return Padding(
+                      key: ValueKey('portfoy-satir-${p.id}'),
+                      padding: const EdgeInsets.only(bottom: SandikSpace.sm),
+                      child: _Satir(
+                        ad: p.ad,
+                        deger: baz.fmt(ozet[p.id]?.deger ?? 0),
+                        ayrinti: ayrinti(p.id),
+                        hedefMetni: hedefMetni(p.id),
+                        hedefOran: hedefler[p.id]?.oran,
+                        onHedef: premium
+                            ? () => portfoyHedefSayfasiniAc(context, ref,
+                                id: p.id, ad: p.ad)
+                            : null,
+                        hedefKilitli: kayitliHedefler.contains(p.id),
+                        ortakDurumu: durum(p.id),
+                        onYenidenAdlandir: () => showPortfoyAdiSayfasi(
+                          context,
+                          baslik: l.portfoyYenidenAdlandir,
+                          dugme: l.save,
+                          baslangic: p.ad,
+                          kaydet: (ad) => ref
+                              .read(portfoylerProvider.notifier)
+                              .yenidenAdlandir(p.id, ad),
+                        ),
+                        onSil: () => _silOnayi(context, ref, p),
                       ),
-                      onSil: () => _silOnayi(context, ref, p),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-            ),
             if (ortaklar.isNotEmpty)
               Padding(
                 padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.sm),
@@ -251,17 +305,7 @@ class PortfoyYonetimiScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.md),
-              child: FilledButton.icon(
-                key: const ValueKey('portfoy-yeni-dugmesi'),
-                onPressed: () => CrashReporter.arkaPlan(
-                    yeniPortfoyAkisi(context, ref, sec: false),
-                    reason: 'portfoyYonetimi.yeni'),
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l.portfoyYeni),
-              ),
-            ),
+            if (liste.isNotEmpty) yeniBlok,
           ],
         ),
       ),
@@ -523,6 +567,7 @@ class _Satir extends StatelessWidget {
     this.hedefMetni,
     this.hedefOran,
     this.onHedef,
+    this.hedefKilitli = false,
     this.ortakDurumu,
     this.onYenidenAdlandir,
     this.onSil,
@@ -540,6 +585,10 @@ class _Satir extends StatelessWidget {
   final String? hedefMetni;
   final double? hedefOran;
   final VoidCallback? onHedef;
+
+  /// Ücretsiz: hedef kayıtlı ama Premium kapalı; hedef satırının yerine
+  /// kilit satırı (tur 24 #1). Tutar/yüzde sızmaz.
+  final bool hedefKilitli;
 
   /// Tek ortakta "Ayşe görüyor / görmüyor" (0135); yoksa satır yok.
   final ({String metin, bool gizli})? ortakDurumu;
@@ -567,12 +616,55 @@ class _Satir extends StatelessWidget {
                   style:
                       context.t.bodyMedium?.copyWith(color: context.c.text58),
                 ),
+                // Tur 24 #4: açıklama değerin hemen altında, dokunulan hedef
+                // satırı en sonda; ekran okuyucu açıklamayı eylemden önce okur.
+                if (alt != null) ...[
+                  const SizedBox(height: SandikSpace.xxs),
+                  Text(
+                    alt!,
+                    style:
+                        context.t.bodySmall?.copyWith(color: context.c.text36),
+                  ),
+                ],
                 if (ayrinti != null) ...[
                   const SizedBox(height: SandikSpace.xxs),
                   Text(
                     ayrinti!,
                     style:
                         context.t.bodySmall?.copyWith(color: context.c.text58),
+                  ),
+                ],
+                if (ortakDurumu case final d?) ...[
+                  const SizedBox(height: SandikSpace.sm),
+                  // Hap: gördüğü portföy sakin, gizlenen amber — liste
+                  // taranınca "neyi gizliyorum" tek bakışta okunur.
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+                    decoration: context.chip(
+                        selected: d.gizli, radius: SandikRadius.sm),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          d.gizli
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          size: 14,
+                          color:
+                              d.gizli ? context.c.amberText : context.c.text58,
+                        ),
+                        const SizedBox(width: SandikSpace.xs),
+                        Text(
+                          d.metin,
+                          style: context.t.labelMedium?.copyWith(
+                              color: d.gizli
+                                  ? context.c.amberText
+                                  : context.c.text58,
+                              fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
                 if (hedefMetni != null)
@@ -610,47 +702,13 @@ class _Satir extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (alt != null) ...[
-                  const SizedBox(height: SandikSpace.xxs),
-                  Text(
-                    alt!,
-                    style:
-                        context.t.bodySmall?.copyWith(color: context.c.text36),
+                if (hedefKilitli && hedefMetni == null)
+                  KilitSatiri(
+                    metin: l.portfoyHedefKayitliPremium,
+                    kaynak: 'portfoy_hedef',
+                    ozellik: 'hedef_tarihi',
+                    kilitEtiketi: l.goalDateLockedLabel,
                   ),
-                ],
-                if (ortakDurumu case final d?) ...[
-                  const SizedBox(height: SandikSpace.sm),
-                  // Hap: gördüğü portföy sakin, gizlenen amber — liste
-                  // taranınca "neyi gizliyorum" tek bakışta okunur.
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
-                    decoration: context.chip(
-                        selected: d.gizli, radius: SandikRadius.sm),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          d.gizli
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          size: 14,
-                          color:
-                              d.gizli ? context.c.amberText : context.c.text58,
-                        ),
-                        const SizedBox(width: SandikSpace.xs),
-                        Text(
-                          d.metin,
-                          style: context.t.labelMedium?.copyWith(
-                              color: d.gizli
-                                  ? context.c.amberText
-                                  : context.c.text58,
-                              fontWeight: FontWeight.w600),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
               ],
             ),
           ),

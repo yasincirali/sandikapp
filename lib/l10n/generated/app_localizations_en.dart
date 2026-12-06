@@ -9177,6 +9177,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portfoyYeni => 'New portfolio';
 
   @override
+  String get portfoyHedefKayitliPremium =>
+      'Your goal is saved; it shows with Premium.';
+
+  @override
+  String get portfoyTekUcretsizNot =>
+      'The free plan has one portfolio (Main). Premium has as many as you like.';
+
+  @override
   String get portfoyYonet => 'Manage portfolios';
 
   @override

@@ -102,7 +102,9 @@ void main() {
     test('koddaki her paywall kaynağı bir karta düşer ya da bilinçli null', () {
       // Yeni bir kilit eklenip burada eşlenmezse deste varlık kartıyla
       // açılır: kullanıcı neden paywall'da olduğunu göremez.
-      const bilerekGenel = {'profile_banner'};
+      // `portfoy_hedef` bilerek eşlemesiz (`kaynaktanKart` yorumu, Ar-Ge
+      // 22 Kas 2203 #1); yönetim ekranındaki kilit satırı (tur 24) onu taşır.
+      const bilerekGenel = {'profile_banner', 'portfoy_hedef'};
       final kaynaklar = <String>{};
       for (final yol in [
         'lib/screens/add_asset_screen.dart',

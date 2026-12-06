@@ -5270,6 +5270,8 @@
   "portfoyAna": "Main",
   "portfoyAnaUzun": "Main portfolio",
   "portfoyYeni": "New portfolio",
+  "portfoyHedefKayitliPremium": "Your goal is saved; it shows with Premium.",
+  "portfoyTekUcretsizNot": "The free plan has one portfolio (Main). Premium has as many as you like.",
   "portfoyYonet": "Manage portfolios",
   "portfoySeciciEtiketi": "Portfolio",
   "portfoyAdi": "Portfolio name",
