@@ -15,6 +15,7 @@ import 'package:flutter/material.dart'
         Scaffold,
         TextFormField;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/auth_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/auth_service.dart';
 import '../theme/sandik.dart';
@@ -28,7 +29,8 @@ import '../l10n/l10n.dart';
 ///
 /// Adım 1: kullanıcı email girer → sendPasswordResetOtp
 /// Adım 2: kod + yeni şifre girer → verifyPasswordResetOtp
-///   → başarılıysa Supabase otomatik login yapar, LoginScreen'e döner.
+///   → başarılıysa Supabase otomatik login yapar; `authProvider` yenilenir,
+///     kök ana ekrana geçer.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key, this.initialEmail});
 
@@ -51,6 +53,20 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   bool _loading = false;
   bool _codeSent = false;
 
+  /// Doğrulamadan geçmiş bir kod isteği yapıldı (sonucu ne olursa olsun).
+  /// Yapılmadan kapanırsa `sifre_sifirlama_vazgecti` (GA4 turu, 6 Ara):
+  /// hata alan `kod_hatasi`'nda sayılır, ikisi karışmasın.
+  bool _kodIstendi = false;
+
+  /// "Yeniden gönder" bekleme süresi. Supabase aynı adrese 60 sn içinde
+  /// ikinci kurtarma e-postasını reddediyor ve o yanıt `AuthService`'te
+  /// "kod gönderdik" hatasına dönüyor; düğme o pencereyi hiç açmaz.
+  /// Kayıt OTP ekranıyla aynı süre/desen (`otp_verification_screen`).
+  static const _yenidenGonderSn = 60;
+  int _cooldown = 0;
+  Timer? _cooldownTimer;
+  bool _yenidenGonderiliyor = false;
+
   @override
   void initState() {
     super.initState();
@@ -61,6 +77,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   @override
   void dispose() {
+    _cooldownTimer?.cancel();
+    if (!_kodIstendi) {
+      unawaited(AnalyticsService.instance.logSifreSifirlamaVazgecti());
+    }
     _emailCtrl.dispose();
     _otpCtrl.dispose();
     _passCtrl.dispose();
@@ -70,6 +90,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   Future<void> _sendCode() async {
     if (!_emailFormKey.currentState!.validate()) return;
+    _kodIstendi = true;
     setState(() => _loading = true);
     try {
       await AuthService.instance.sendPasswordResetOtp(_emailCtrl.text);
@@ -79,11 +100,49 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         _loading = false;
         _codeSent = true;
       });
+      _beklemeyiBaslat();
     } catch (e) {
       unawaited(AnalyticsService.instance.logSifreSifirlama('kod_hatasi'));
       if (!mounted) return;
       setState(() => _loading = false);
       showAppError(context, e);
+    }
+  }
+
+  void _beklemeyiBaslat() {
+    _cooldownTimer?.cancel();
+    setState(() => _cooldown = _yenidenGonderSn);
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      setState(() {
+        _cooldown = _cooldown - 1;
+        if (_cooldown <= 0) _cooldownTimer?.cancel();
+      });
+    });
+  }
+
+  /// Aynı adrese kodu yeniden ister. Eskiden tek yol "Farklı bir e-posta
+  /// ile tekrar dene"ydi: kod gelmeyen kişi geri dönüp aynı adresi yeniden
+  /// yazıyordu (GA4: 30 günde 5 kod gönderimi, 0 giriş).
+  Future<void> _yenidenGonder() async {
+    if (_cooldown > 0) return;
+    setState(() => _yenidenGonderiliyor = true);
+    try {
+      await AuthService.instance.sendPasswordResetOtp(_emailCtrl.text);
+      unawaited(AnalyticsService.instance.logSifreSifirlama('kod_gonderildi'));
+      if (!mounted) return;
+      _beklemeyiBaslat();
+      unawaited(showAppSuccess(
+        context,
+        title: context.l10n.otpSentTitle,
+        message: context.l10n.otpSentMessage,
+      ));
+    } catch (e) {
+      unawaited(AnalyticsService.instance.logSifreSifirlama('kod_hatasi'));
+      if (!mounted) return;
+      showAppError(context, e);
+    } finally {
+      if (mounted) setState(() => _yenidenGonderiliyor = false);
     }
   }
 
@@ -105,9 +164,17 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             context.l10n.passwordUpdatedMessage,
       );
       if (!mounted) return;
-      // Supabase verifyOTP başarılıyla session açtı — AuthGate otomatik
-      // olarak MainNavigationScreen'e alacak. LoginScreen'i temizleyip
-      // kök'e dönmek yeterli.
+      // Supabase verifyOTP başarılıyla session açtı. AuthGate bunu KENDİ
+      // görmez: `authProvider` oturum değişimini dinlemiyor, girişte `null`
+      // çözülmüş hâliyle kalıyordu; kişi "ana ekrana yönlendirileceksin"
+      // dedikten sonra yine giriş ekranına düşüyordu (GA4 6 Ara: kod alan
+      // 5 kişiden 0 giriş). Kayıt OTP ekranıyla aynı: provider yenilenir,
+      // kök ana ekrana geçer (cihaz kapısı ve kilit kapısı yine işler).
+      ref.invalidate(authProvider);
+      // `login` olayı yalnız şifreyle/sosyal girişte atılıyordu; sıfırlama
+      // ile açılan oturum GA'da "giriş" sayılmıyordu.
+      unawaited(
+          AnalyticsService.instance.logLogin(method: 'sifre_sifirlama'));
       Navigator.of(context).popUntil((route) => route.isFirst);
     } catch (e) {
       unawaited(AnalyticsService.instance.logSifreSifirlama('dogrulama_hatasi'));
@@ -159,6 +226,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
             autofillHints: const [AutofillHints.email],
+            // Giriş ekranından adres taşındıysa klavye açılıp düğmeyi
+            // örtmesin; boşsa doğrudan yazmaya başlansın.
+            autofocus: widget.initialEmail == null,
             autocorrect: false,
             textCapitalization: TextCapitalization.none,
             onFieldSubmitted: (_) => _loading ? null : _sendCode(),
@@ -199,6 +269,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               color: context.c.text58,
               height: 1.4,
             ),
+          ),
+          const SizedBox(height: 8),
+          // Kod nereye bakılacağı söylenmeden gelmiyordu: sıfırlama postası
+          // sık sık Gereksiz klasörüne düşüyor (kayıt OTP ekranıyla aynı ipucu).
+          Text(
+            context.l10n.otpSpamIpucu,
+            style: context.t.bodyMedium?.copyWith(color: context.c.text58),
           ),
           const SizedBox(height: 24),
 
@@ -307,6 +384,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             onTap: _verifyAndUpdate,
           ),
           const SizedBox(height: 12),
+          _yenidenGonderSatiri(),
           CupertinoButton(
             onPressed: _loading
                 ? null
@@ -323,6 +401,36 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  /// "Kodu almadın mı? Yeniden gönder (43s)" — kayıt OTP ekranının
+  /// deseni; Wrap dar ekranda büyük yazıyla taşmasın diye.
+  Widget _yenidenGonderSatiri() {
+    final gonderebilir = !_loading && !_yenidenGonderiliyor && _cooldown <= 0;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          context.l10n.otpNotReceived,
+          style: context.t.bodyMedium?.copyWith(color: context.c.text58),
+        ),
+        SandikAsyncTap(
+          onTap: gonderebilir ? _yenidenGonder : null,
+          child: Text(
+            _yenidenGonderiliyor
+                ? context.l10n.sending
+                : _cooldown > 0
+                    ? context.l10n.resendIn(_cooldown)
+                    : context.l10n.resend,
+            style: context.t.bodyMedium?.copyWith(
+              color: gonderebilir ? context.c.amberText : context.c.text36,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
