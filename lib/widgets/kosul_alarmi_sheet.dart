@@ -26,6 +26,7 @@ import '../utils/tr_format.dart';
 import 'alarm_kur_sheet.dart'
     show AlarmAdayi, alarmSiniriDoluysaUyar, alarmYazimiTavanli;
 import 'bildirim_izni_uyarisi.dart';
+import 'para_akisi_karti.dart' show KilitSatiri;
 import 'sandik_adimlayici.dart';
 import 'sandik_async_button.dart';
 import 'sinir_uyarisi.dart' show alarmSiniriUyarisi;
@@ -600,6 +601,21 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SandikSheetBasligi(l.kosulBaslik(widget.aday.ad)),
+                  // Ücretsizdeki tek koşul alarmı doluysa kişi bunu formu
+                  // doldurup Kaydet'te öğrenmesin (tur 23); Kaydet kapısı
+                  // savunma olarak kalır. Düzenlenen alarm sayılmaz.
+                  if (_kilitli &&
+                      (ref.watch(kosulAlarmlariProvider).valueOrNull ??
+                              const [])
+                          .any((a) => a.id != widget.duzenlenen?.id)) ...[
+                    const SizedBox(height: SandikSpace.xs),
+                    KilitSatiri(
+                      key: const ValueKey('kosulTekAlarmKilidi'),
+                      metin: l.kosulUcretsizTekAlarm,
+                      kaynak: 'kosul_alarmi',
+                      ozellik: 'kosul_alarmi',
+                    ),
+                  ],
                   const SizedBox(height: SandikSpace.md),
                   baslik(l.kosulGosterge),
                   Wrap(
@@ -629,10 +645,15 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                   if (_kaynak.yerlesik case final g?) ...[
                     const SizedBox(height: SandikSpace.smd),
                     baslik(l.sgnParametreAyarla(yerlesikKosulAdi(l, g))),
+                    // Düz gri metin dokunulmaz ve ekran okuyucuya kilidi
+                    // söylemiyordu (tur 23); tek kilit biçimi KilitSatiri.
                     if (_kilitli)
-                      Text(l.sgnParametreKilitli,
-                          style:
-                              context.t.bodySmall?.copyWith(color: c.text58)),
+                      KilitSatiri(
+                        key: const ValueKey('kosulAyarKilidi'),
+                        metin: l.sgnParametreKilitli,
+                        kaynak: 'kosul_alarmi',
+                        ozellik: 'kosul_parametre',
+                      ),
                     for (final t in kosulParametreTanimlari(g))
                       SandikAdimlayici(
                         key: ValueKey('kosulAyar_${t.anahtar}'),
@@ -641,9 +662,14 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                         varsayilan: YerlesikKosul.varsayilan(g)[t.anahtar],
                         enAz: t.enAz,
                         enCok: t.enCok,
-                        onDegis: (v) => CrashReporter.arkaPlan(
-                            _ayarDegis(t.anahtar, v),
-                            reason: 'kosulAlarmi.ayar'),
+                        // Kilitliyken soluk; Premium alınınca izlenen
+                        // kilit sağlayıcısı yeniden çizer ve açılır.
+                        onDegis: _kilitli
+                            ? null
+                            : (v) => CrashReporter.arkaPlan(
+                                _ayarDegis(t.anahtar, v),
+                                reason: 'kosulAlarmi.ayar'),
+                        ipucu: _kilitli ? l.alarmPremiumGerekli : null,
                       ),
                   ],
                   const SizedBox(height: SandikSpace.smd),

@@ -12221,6 +12221,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.';
 
   @override
+  String get kosulUcretsizTekAlarm =>
+      'Ücretsizde bir koşul alarmı kurulu. İkincisi Premium\'da.';
+
+  @override
   String get kosulPineYok =>
       'Henüz kendi göstergen yok. Grafikteki ƒx düğmesiyle ekleyebilirsin.';
 

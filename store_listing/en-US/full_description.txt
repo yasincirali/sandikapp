@@ -19,6 +19,7 @@ CORE FEATURES
 • Time deposits and private pension (BES): interest and contributions shown separately
 • Watchlist: follow stocks, funds and currencies you don't own
 • Price alerts at your target, and daily percentage alerts for gold, currencies and crypto
+• Indicator alerts: RSI and MACD are free; other indicators and your own Pine code are in Premium
 • IPO calendar for Borsa Istanbul
 • Home screen widget and single-holding widget
 • Prices update automatically; manual price entry supported

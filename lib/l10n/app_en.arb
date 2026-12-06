@@ -6204,6 +6204,7 @@
   "bszOzetler": "Summaries",
   "kosulGecis": "{n, plural, =0{This condition did not happen in the last year.} =1{This condition happened once in the last year.} other{This condition happened {n} times in the last year.}}",
   "kosulNot": "Checked against daily closes and the live price. The notification only tells you that your condition happened; it is not investment advice.",
+  "kosulUcretsizTekAlarm": "One condition alarm is set on the free plan. A second one is in Premium.",
   "kosulPineYok": "You have no indicators yet. Add one with the ƒx button on the chart.",
   "kosulPineSecenekYok": "No line or condition to alert on was found in this indicator.",
   "kosulPineSinir": "You can set up to 20 alerts on your own indicators.",

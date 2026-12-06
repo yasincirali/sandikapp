@@ -19438,6 +19438,12 @@ abstract class AppLocalizations {
   /// **'Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.'**
   String get kosulNot;
 
+  /// No description provided for @kosulUcretsizTekAlarm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsizde bir koşul alarmı kurulu. İkincisi Premium\'da.'**
+  String get kosulUcretsizTekAlarm;
+
   /// No description provided for @kosulPineYok.
   ///
   /// In tr, this message translates to:
