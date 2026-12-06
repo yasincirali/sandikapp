@@ -216,7 +216,7 @@ void main() {
         (tester) async {
       await ac(tester, durum: OzellikDurumu.acik);
       expect(find.text('Ne zamana kadar?'), findsOneWidget);
-      for (final s in ['Yok', '1 yıl', 'Yıl sonu', 'Tarih seç']) {
+      for (final s in ['Tarihsiz', '1 yıl', 'Yıl sonu', 'Tarih seç']) {
         expect(find.text(s), findsOneWidget);
       }
       await hedefYaz(tester, '1.000.000');
@@ -264,7 +264,7 @@ void main() {
     testWidgets('dokunma alanı ≥ 44 pt (çipler ve kilit satırı)',
         (tester) async {
       await ac(tester, durum: OzellikDurumu.acik);
-      for (final s in ['Yok', '1 yıl', 'Yıl sonu', 'Tarih seç']) {
+      for (final s in ['Tarihsiz', '1 yıl', 'Yıl sonu', 'Tarih seç']) {
         final cip = find.ancestor(
             of: find.text(s), matching: find.byType(SandikFiltreCipi));
         expect(
@@ -300,7 +300,7 @@ void main() {
     testWidgets('İngilizce metin', (tester) async {
       await ac(tester, durum: OzellikDurumu.acik, dil: const Locale('en'));
       expect(find.text('When by?'), findsOneWidget);
-      for (final s in ['None', '1 year', 'Year end', 'Pick a date']) {
+      for (final s in ['No date', '1 year', 'Year end', 'Pick a date']) {
         expect(find.text(s), findsOneWidget);
       }
       await hedefYaz(tester, '1.000.000');

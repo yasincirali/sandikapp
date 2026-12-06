@@ -17854,7 +17854,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalDateNone.
   ///
   /// In tr, this message translates to:
-  /// **'Yok'**
+  /// **'Tarihsiz'**
   String get goalDateNone;
 
   /// No description provided for @goalDateOneYear.
@@ -17886,6 +17886,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kilitli'**
   String get goalDateLockedLabel;
+
+  /// No description provided for @goalDateLockedSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef günün kayıtlı · Premium\'la görünür'**
+  String get goalDateLockedSaved;
+
+  /// No description provided for @goalDateLockedRemaining.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan {kalan} için ayda ne kadar gerektiğini gör'**
+  String goalDateLockedRemaining(String kalan);
+
+  /// No description provided for @goalDateLockedHidden.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefine ayda ne kadar gerektiğini gör'**
+  String get goalDateLockedHidden;
+
+  /// No description provided for @goalRemovedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef kaldırıldı'**
+  String get goalRemovedSnack;
 
   /// No description provided for @goalDateMonthly.
   ///

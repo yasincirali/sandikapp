@@ -11272,7 +11272,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalDateTitle => 'When by?';
 
   @override
-  String get goalDateNone => 'None';
+  String get goalDateNone => 'No date';
 
   @override
   String get goalDateOneYear => '1 year';
@@ -11288,6 +11288,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalDateLockedLabel => 'Locked';
+
+  @override
+  String get goalDateLockedSaved =>
+      'Your target date is saved · visible with Premium';
+
+  @override
+  String goalDateLockedRemaining(String kalan) {
+    return 'See how much a month you need for the remaining $kalan';
+  }
+
+  @override
+  String get goalDateLockedHidden => 'See how much a month your goal needs';
+
+  @override
+  String get goalRemovedSnack => 'Goal removed';
 
   @override
   String goalDateMonthly(String tutar) {
