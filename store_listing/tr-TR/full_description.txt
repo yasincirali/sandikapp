@@ -83,10 +83,10 @@ Takip ücretsiz. Premium, rakamların arkasındaki ayrıntıyı açar:
 • Başa baş fiyatı, en iyi ve en zor gün
 • Sattıkların: kapattığın pozisyonların gerçekleşen kârı
 • "Anaparam" ile maliyetini geri alacak adedi tek dokunuşla bul
-• Birden fazla portföy: emeklilik, çocuğun için, deneme; her birine hedef koy
+• Emeklilik, çocuğun için ayrı portföyler; her birine hedef koy
 • Daha fazla varlık, takip listesi ve alarm
 • Her gösterge ve kendi Pine kodunla alarm
-• Yıllık planda 7 gün ücretsiz deneme; aboneliği Google Play'den istediğin an iptal et
+• Yıllık planda 7 gün ücretsiz deneme; aboneliği Google Play'den istediğin an iptal edebilirsin
 
 GİZLİLİK
 
