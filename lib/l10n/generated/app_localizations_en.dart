@@ -12507,6 +12507,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Checked against daily closes and the live price. The notification only tells you that your condition happened; it is not investment advice.';
 
   @override
+  String get kosulUcretsizTekAlarm =>
+      'One condition alarm is set on the free plan. A second one is in Premium.';
+
+  @override
   String get kosulPineYok =>
       'You have no indicators yet. Add one with the ƒx button on the chart.';
 

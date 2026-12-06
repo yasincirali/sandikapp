@@ -34,6 +34,7 @@ TAKİP LİSTESİ, ALARM VE WIDGET
 • Takip listesi: almadığın hisse, fon ve kurları izle
 • Fiyat alarmı: hedef fiyata gelince bildirim
 • Altın, döviz ve kriptoda günlük yüzde alarmı
+• Gösterge alarmı: RSI ve MACD ücretsiz; diğer göstergeler ve kendi Pine kodun Premium'da
 • Halka arz takvimi
 • Ana ekran widget'ı ve tek varlık widget'ı: altın, dolar ya da istediğin fon
 
@@ -83,6 +84,7 @@ Takip ücretsiz. Premium, rakamların arkasındaki ayrıntıyı açar:
 • Sattıkların: kapattığın pozisyonların gerçekleşen kârı
 • "Anaparam" ile maliyetini geri alacak adedi tek dokunuşla bul
 • Daha fazla varlık, takip listesi ve alarm
+• Her gösterge ve kendi Pine kodunla alarm
 • Yıllık planda 7 gün ücretsiz deneme; aboneliği Google Play'den istediğin an iptal edebilirsin
 
 GİZLİLİK

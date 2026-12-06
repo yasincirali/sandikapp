@@ -1102,8 +1102,18 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
             ? null
             : kilitli && (k.pine || !YerlesikKosul.ucretsiz.contains(k.gosterge))
                 ? () async {
-                    await PaywallScreen.show(context,
-                        source: k.pine ? 'pine_alarmi' : 'kosul_alarmi');
+                    final kaynak = k.pine ? 'pine_alarmi' : 'kosul_alarmi';
+                    final aldi =
+                        await PaywallScreen.show(context, source: kaynak);
+                    // Satın alıp dönen kişi ikinci kez dokunmasın (tur 23):
+                    // kilit kalktıysa aynı yeniden kurma yolu çalışır.
+                    if (!mounted ||
+                        (aldi != true && ref.read(premiumKilitliProvider))) {
+                      return;
+                    }
+                    await _yenidenKur(
+                        () => n.create(k), () => n.delete(k.id),
+                        paywallKaynagi: kaynak);
                   }
                 : () => _yenidenKur(() => n.create(k), () => n.delete(k.id),
                     paywallKaynagi: k.pine ? 'pine_alarmi' : 'kosul_alarmi'),

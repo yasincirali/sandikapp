@@ -7075,6 +7075,7 @@
   "kosulGecis": "{n, plural, =0{Son bir yılda bu koşul hiç oluşmadı.} other{Son bir yılda bu koşul {n} kez oluştu.}}",
   "@kosulGecis": {"placeholders": {"n": {"type": "int"}}},
   "kosulNot": "Günlük kapanışlar ve anlık fiyatla değerlendirilir. Bildirim yalnız senin kurduğun koşulu söyler; yatırım tavsiyesi değildir.",
+  "kosulUcretsizTekAlarm": "Ücretsizde bir koşul alarmı kurulu. İkincisi Premium'da.",
   "kosulPineYok": "Henüz kendi göstergen yok. Grafikteki ƒx düğmesiyle ekleyebilirsin.",
   "kosulPineSecenekYok": "Bu göstergede alarm kurulacak çizgi ya da koşul bulunamadı.",
   "kosulPineSinir": "En fazla 20 kendi gösterge alarmı kurabilirsin.",

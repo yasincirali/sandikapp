@@ -15,6 +15,7 @@ class SandikAdimlayici extends StatelessWidget {
     required this.enAz,
     required this.enCok,
     required this.onDegis,
+    this.ipucu,
   });
 
   final String etiket;
@@ -22,19 +23,30 @@ class SandikAdimlayici extends StatelessWidget {
   final int? varsayilan;
   final int enAz;
   final int enCok;
-  final ValueChanged<int> onDegis;
+
+  /// `null` = kilitli: − / + soluk ve ekran okuyucu artır/azalt duymaz
+  /// (tur 23: koşul alarmında ücretsiz kullanıcı etkin görünen düğmeye
+  /// basıp her seferinde paywall görüyordu). Değer yine görünür.
+  final ValueChanged<int>? onDegis;
+
+  /// Ekran okuyucuya neden kilitli olduğu (ör. "Premium gerekir").
+  final String? ipucu;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final l = context.l10n;
+    final f = onDegis;
+    final artir = f != null && deger < enCok ? () => f(deger + 1) : null;
+    final azalt = f != null && deger > enAz ? () => f(deger - 1) : null;
     return Semantics(
       label: etiket,
       value: '$deger',
-      increasedValue: deger < enCok ? '${deger + 1}' : null,
-      decreasedValue: deger > enAz ? '${deger - 1}' : null,
-      onIncrease: deger < enCok ? () => onDegis(deger + 1) : null,
-      onDecrease: deger > enAz ? () => onDegis(deger - 1) : null,
+      increasedValue: artir != null ? '${deger + 1}' : null,
+      decreasedValue: azalt != null ? '${deger - 1}' : null,
+      hint: ipucu,
+      onIncrease: artir,
+      onDecrease: azalt,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs),
         child: Row(
@@ -57,7 +69,7 @@ class SandikAdimlayici extends StatelessWidget {
                 tooltip: l.sgnParametreAzalt,
                 constraints: const BoxConstraints(
                     minWidth: SandikTouch.min, minHeight: SandikTouch.min),
-                onPressed: deger > enAz ? () => onDegis(deger - 1) : null,
+                onPressed: azalt,
                 icon: const Icon(Icons.remove_rounded),
               ),
             ),
@@ -77,7 +89,7 @@ class SandikAdimlayici extends StatelessWidget {
                 tooltip: l.sgnParametreArtir,
                 constraints: const BoxConstraints(
                     minWidth: SandikTouch.min, minHeight: SandikTouch.min),
-                onPressed: deger < enCok ? () => onDegis(deger + 1) : null,
+                onPressed: artir,
                 icon: const Icon(Icons.add_rounded),
               ),
             ),
