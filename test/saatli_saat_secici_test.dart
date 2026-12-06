@@ -116,14 +116,21 @@ void main() {
     expect(find.text('THYAO · Hisse'), findsOneWidget);
   });
 
-  testWidgets('yeni kayıt: saat yok cümlesi, Kaydet pasif, sayaç 0/5',
+  // Tur 0627 #2: liste boşken Kaydet pasif değil; çarktaki saati ekleyip
+  // kaydeder (ilk saat tek dokunuş).
+  testWidgets('yeni kayıt: saat yok cümlesi, sayaç 0/5, Kaydet çarktakini ekler',
       (tester) async {
     await _pump(tester);
     expect(find.byKey(const ValueKey('saatliSaatYok')), findsOneWidget);
     expect(_sayac(tester), '0/${SaatliBildirim.enFazlaSaat}');
+    expect(find.text("09:00'i ekle ve kaydet"), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('saatliKaydet')));
     await tester.tap(find.byKey(const ValueKey('saatliKaydet')));
+    await tester.pump();
+    expect(_kaydedilen, [
+      [540]
+    ]);
     await tester.pumpAndSettle();
-    expect(_kaydedilen, isEmpty);
   });
 
   testWidgets(

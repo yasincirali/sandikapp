@@ -82,7 +82,7 @@ Future<void> saatliBildirimAkisi(
       ?.kimlik;
   // Başlık sayfanın içinde (rozet + ad + "sembol · tür"; bkz.
   // [SaatSecimSayfasi]); kabuk yalnız tutamacı çizer.
-  await showSandikSheet<void>(
+  final kilitlendi = await showSandikSheet<bool>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
@@ -93,6 +93,12 @@ Future<void> saatliBildirimAkisi(
       mevcut: mevcut,
     ),
   );
+  // Sayfa `true` ile kapandıysa sunucu "Premium yok" dedi (hak bitti ya da
+  // henüz düşmedi): kullanıcının "kaydet" dediği an paywall açılır. Eskiden
+  // sayfa sessizce kapanıyordu; kayıt da açıklama da yoktu (Tur 0627 #1).
+  if (kilitlendi == true && context.mounted) {
+    KilitSatiri.ac(context, kaynak: saatliKaynak, ozellik: saatliKaynak);
+  }
 }
 
 /// Sunucu reddini (`saatli_siniri`) kullanıcı diline çevirir. Kilit yoksa
@@ -244,11 +250,13 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
     final c = context.c;
     final l = context.l10n;
     final hp = SandikSpace.screenH(context);
-    final saatSayisi = {
-      for (final b in ref.watch(saatliBildirimlerProvider).valueOrNull ??
-          const <SaatliBildirim>[])
-        b.symbol: b.saatler.length,
-    };
+    final liste = ref.watch(saatliBildirimlerProvider).valueOrNull ??
+        const <SaatliBildirim>[];
+    final saatSayisi = {for (final b in liste) b.symbol: b.saatler.length};
+    // Beş varlık doluyken sınır seçimden ÖNCE söylenir (apple-design:
+    // "validate inline, not on submit"; Tur 0627 #5): yeni varlık satırları
+    // soluk ve dokunulmaz, üstte tek cümle. Saatlisi olan satır düzenlenir.
+    final dolu = !saatliYeniVarlikEklenebilir(liste, '');
     final bos = _sorgu.isEmpty;
     final List<AramaGrubu> gruplar;
     if (bos) {
@@ -272,6 +280,27 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
             placeholder: l.saatliAra,
           ),
         ),
+        if (dolu)
+          Padding(
+            key: const ValueKey('saatliSeciciDolu'),
+            padding: EdgeInsets.fromLTRB(hp, SandikSpace.sm, hp, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(
+                  child: Icon(Icons.info_outline_rounded,
+                      size: SandikSpace.md, color: c.text58),
+                ),
+                const SizedBox(width: SandikSpace.sm),
+                Expanded(
+                  child: Text(
+                      l.saatliSinir(SaatliBildirim.enFazlaVarlik,
+                          SaatliBildirim.enFazlaSaat),
+                      style: context.t.bodySmall?.copyWith(color: c.text58)),
+                ),
+              ],
+            ),
+          ),
         if (_araniyor)
           Padding(
             padding: const EdgeInsets.only(top: SandikSpace.xs2),
@@ -300,7 +329,10 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
                         minHeight: SandikTouch.min,
                         title: g.tur.labelOf(l),
                       ),
-                      for (final k in g.ogeler) _satir(k, saatSayisi[k.ticker]),
+                      for (final k in g.ogeler)
+                        _satir(k, saatSayisi[k.ticker],
+                            secilebilir:
+                                !dolu || saatSayisi.containsKey(k.ticker)),
                       const SizedBox(height: SandikSpace.sm),
                     ],
                   ],
@@ -313,7 +345,7 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
   /// Satır: dokunmak varlığı seçer. Ekran okuyucu tek cümle duyar (ad,
   /// sembol, fiyat, kurulu bildirim); satırın kendi metinleri tekrar
   /// okunmasın diye dışlanır.
-  Widget _satir(VarlikKimligi k, int? saat) {
+  Widget _satir(VarlikKimligi k, int? saat, {bool secilebilir = true}) {
     final c = context.c;
     final l = context.l10n;
     final kotasyon = _kotasyon[k.ticker.toUpperCase()];
@@ -323,11 +355,13 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
       if (aramaFiyatMetni(k, kotasyon) case final f?) f,
       if (saat != null) l.saatliKuruluEtiket(saat),
     ].join(', ');
-    return Padding(
+    final satir = Padding(
       padding: const EdgeInsets.only(bottom: SandikSpace.sm),
       child: SandikTappable(
-        onTap: () => Navigator.pop<SaatliSecim>(
-            context, (sembol: k.ticker, ad: k.name)),
+        onTap: secilebilir
+            ? () => Navigator.pop<SaatliSecim>(
+                context, (sembol: k.ticker, ad: k.name))
+            : null,
         semanticLabel: etiket,
         child: ExcludeSemantics(
           child: AramaSatirKutusu(
@@ -353,6 +387,9 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
         ),
       ),
     );
+    // Soluk: dokunulmadığı yalnız renkle değil, üstteki sınır cümlesiyle de
+    // söylenir (transaction_row'un seçilemez satırıyla aynı saydamlık).
+    return secilebilir ? satir : Opacity(opacity: 0.55, child: satir);
   }
 }
 
@@ -417,6 +454,9 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
   // listede varsa ondan sonraki ilk boş 15 dakika. Düzenlemede sayfa
   // "09:00 listede" pasif düğmesiyle açılmasın, ilk dokunuş ekleyebilsin.
   late int _cark = SaatliBildirim.ilkBosSaat(_saatler, 9 * 60);
+  // Çarka dokunuldu mu: düzenlemede sayfa açılır açılmaz Kaydet'in
+  // dokunulmamış çarktaki saati (ilk boş adım) sessizce eklemesini önler.
+  bool _carkDegisti = false;
   String? _hata;
   final _basari = SandikBasariSinyali();
 
@@ -433,6 +473,15 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
     });
   }
 
+  /// Kaydet çarktaki saati de ekleyecek mi (Tur 0627 #2): kullanıcı çarkı
+  /// çevirip "Saat ekle" demeden Kaydet'e basınca seçtiği saat kaybolmasın;
+  /// liste boşken de ilk saat tek dokunuş olsun. Listede varsa ya da yer
+  /// yoksa eklenmez; düğme metni ne olacağını söyler.
+  bool get _kaydetEkler =>
+      (_saatler.isEmpty || _carkDegisti) &&
+      !_saatler.contains(_cark) &&
+      _saatler.length < SaatliBildirim.enFazlaSaat;
+
   void _kaldir(int s) => setState(() {
         _saatler.remove(s);
         _hata = null;
@@ -440,7 +489,9 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
 
   Future<void> _kaydet() async {
     final me = ref.read(authProvider).valueOrNull;
-    if (me == null || !SaatliBildirim.saatlerGecerli(_saatler)) return;
+    if (me == null) return;
+    if (_kaydetEkler) _ekle();
+    if (!SaatliBildirim.saatlerGecerli(_saatler)) return;
     try {
       await ref.read(saatliBildirimlerProvider.notifier).kaydet(
             userId: me.id,
@@ -451,10 +502,12 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
     } catch (e) {
       if (!mounted) return;
       // Sunucu Premium yok dediyse (hak sunucuya henüz düşmedi ya da bitti)
-      // paywall; sınırsa kullanıcı dilinde sınır cümlesi.
+      // sayfa `true` ile kapanır, paywall'u çağıran açar
+      // ([saatliBildirimAkisi]; sayfanın bağlamı kapanışta ölür). Sınırsa
+      // kullanıcı dilinde sınır cümlesi, sayfa açık kalır.
       if (saatliSiniriHatasiMi(e) &&
           ref.read(saatliBildirimDurumuProvider) == OzellikDurumu.kilitli) {
-        Navigator.pop(context);
+        Navigator.pop(context, true);
         return;
       }
       setState(() => _hata = saatliHataMetni(context, e));
@@ -467,16 +520,34 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
     if (mounted) Navigator.pop(context);
   }
 
+  /// Onaysız sil + 5 sn "Geri al" (Tur 0627 #3; apple-design: geri al >
+  /// onay, hedef kaldırmayla aynı kalıp). Geri al aynı sembol/etiket/saatleri
+  /// yeniden yazar; `ref` yerine kapsayıcı, çünkü sayfa o an kapanmıştır.
   Future<void> _sil() async {
-    final id = widget.mevcut?.id;
-    if (id == null) return;
+    final m = widget.mevcut;
+    if (m == null) return;
     try {
-      await ref.read(saatliBildirimlerProvider.notifier).sil(id);
+      await ref.read(saatliBildirimlerProvider.notifier).sil(m.id);
     } catch (e) {
       if (mounted) setState(() => _hata = friendlyError(e));
       return;
     }
-    if (mounted) Navigator.pop(context);
+    if (!mounted) return;
+    final kap = ProviderScope.containerOf(context, listen: false);
+    sandikSnack(
+      context,
+      context.l10n.saatliSilindi,
+      duration: const Duration(seconds: 5),
+      onUndo: () => CrashReporter.arkaPlan(
+          kap.read(saatliBildirimlerProvider.notifier).kaydet(
+                userId: m.userId,
+                symbol: m.symbol,
+                label: m.label,
+                saatler: m.saatler,
+              ),
+          reason: 'saatli.silGeriAl'),
+    );
+    Navigator.pop(context);
   }
 
   @override
@@ -578,24 +649,57 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
               ),
             ),
           const SizedBox(height: SandikSpace.lg),
-          SandikAsyncButton(
-            key: const ValueKey('saatliKaydet'),
-            basari: _basari,
-            onPressed: _saatler.isEmpty ? null : _kaydet,
-            child: Text(l10n.save),
+          // Boy asgari (sabit 52 değil): "09:15'i ekle ve kaydet" büyük
+          // yazıda satır kırar, kırpılmaz.
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: SandikAsyncButton(
+              key: const ValueKey('saatliKaydet'),
+              basari: _basari,
+              height: null,
+              onPressed:
+                  _saatler.isEmpty && !_kaydetEkler ? null : _kaydet,
+              child: Text(
+                  _kaydetEkler
+                      ? l10n.saatliEkleVeKaydet(SaatliBildirim.saatMetni(_cark))
+                      : l10n.save,
+                  textAlign: TextAlign.center),
+            ),
           ),
+          // Hata: ikon + cümle (yalnız kırmızı değil) ve ekran okuyucuya
+          // duyurulur; öteki bilgi satırlarıyla aynı kalıp (Tur 0627 #4).
           if (_hata != null)
             Padding(
               padding: const EdgeInsets.only(top: SandikSpace.sm),
-              child: Text(_hata!,
-                  key: const ValueKey('saatliHata'),
-                  style: context.t.bodySmall?.copyWith(color: c.loss)),
+              child: Semantics(
+                liveRegion: true,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ExcludeSemantics(
+                      child: Icon(Icons.error_outline,
+                          key: const ValueKey('saatliHataIkon'),
+                          size: SandikSpace.md,
+                          color: c.loss),
+                    ),
+                    const SizedBox(width: SandikSpace.sm),
+                    Expanded(
+                      child: Text(_hata!,
+                          key: const ValueKey('saatliHata'),
+                          style: context.t.bodySmall?.copyWith(color: c.loss)),
+                    ),
+                  ],
+                ),
+              ),
             ),
           if (widget.mevcut != null) ...[
             const SizedBox(height: SandikSpace.xs),
+            // Yıkıcı eylem yıkıcı görünür: kayıp rengi + çöp simgesi.
             SandikAsyncButton(
               key: const ValueKey('saatliSil'),
               tur: SandikAsyncTur.metin,
+              style: TextButton.styleFrom(foregroundColor: c.loss),
+              icon: const Icon(Icons.delete_outline_rounded),
               onPressed: _sil,
               child: Text(l10n.delete),
             ),
@@ -665,8 +769,10 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
                   itemExtent: SandikTouch.min,
                   initialDateTime: DateTime(simdi.year, simdi.month, simdi.day,
                       _cark ~/ 60, _cark % 60),
-                  onDateTimeChanged: (d) =>
-                      setState(() => _cark = d.hour * 60 + d.minute),
+                  onDateTimeChanged: (d) => setState(() {
+                    _cark = d.hour * 60 + d.minute;
+                    _carkDegisti = true;
+                  }),
                 ),
               ),
             ),
@@ -788,7 +894,26 @@ class SaatliBildirimBolumu extends ConsumerWidget {
                   icon: Icon(Icons.add_rounded, color: c.amberText),
                   onPressed: () => saatliBildirimAkisi(context, ref),
                 )
-              : null,
+              // Dolu: "+" sessizce kaybolmasın, saat sayfasındaki "3/5"
+              // diliyle sınır görünür (Tur 0627 #5).
+              : kilitli
+                  ? null
+                  : Semantics(
+                      label: '${l10n.saatliAktifSayi(liste.length)}, '
+                          '${l10n.saatliSinir(SaatliBildirim.enFazlaVarlik, SaatliBildirim.enFazlaSaat)}',
+                      child: ExcludeSemantics(
+                        child: Text(
+                          l10n.saatliSayac(
+                              liste.length, SaatliBildirim.enFazlaVarlik),
+                          key: const ValueKey('saatliVarlikSayac'),
+                          style: context.t.labelLarge?.copyWith(
+                              color: c.text58,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures()
+                              ]),
+                        ),
+                      ),
+                    ),
         ),
         SandikCard(
           padding: const EdgeInsets.symmetric(

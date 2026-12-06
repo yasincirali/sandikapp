@@ -19270,6 +19270,18 @@ abstract class AppLocalizations {
   /// **'Henüz saat seçmedin.'**
   String get saatliSaatYok;
 
+  /// No description provided for @saatliEkleVeKaydet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{saat}\'i ekle ve kaydet'**
+  String saatliEkleVeKaydet(String saat);
+
+  /// No description provided for @saatliSilindi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatli bildirim silindi'**
+  String get saatliSilindi;
+
   /// No description provided for @pwdSaatliEtiket.
   ///
   /// In tr, this message translates to:
