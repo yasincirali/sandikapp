@@ -55,7 +55,13 @@ class AnalyticsService {
     } catch (_) {}
   }
 
+  /// Testte atılan olayı görmek için (Firebase'siz). Üretimde hep null.
+  @visibleForTesting
+  static void Function(String ad, Map<String, Object>? parametreler)?
+      testDinleyici;
+
   Future<void> _log(String name, [Map<String, Object>? params]) async {
+    testDinleyici?.call(name, params);
     if (_analytics == null) return;
     try {
       await _analytics!.logEvent(name: name, parameters: params);
@@ -223,6 +229,16 @@ class AnalyticsService {
   }) =>
       _log('premium_purchase_result',
           {'source': source, 'plan': plan, 'sonuc': sonuc});
+
+  /// Satın al düğmesine basıldı, mağaza çağrısından ÖNCE (GA4 turu,
+  /// 6 Ara). `premium_purchase_result` mağaza yanıt verince gider; teklif
+  /// okunamazsa ya da mağaza diyaloğu hiç açılmazsa basış görünmüyordu.
+  /// `plan`: aylik / yillik.
+  Future<void> logPremiumSatinAlBasildi({
+    required String source,
+    required String plan,
+  }) =>
+      _log('premium_satin_al_basildi', {'source': source, 'plan': plan});
 
   /// Paywall satın alınmadan kapandı (huni sızıntısı, kaynak başına).
   Future<void> logPremiumPaywallKapandi({required String source}) =>
@@ -474,7 +490,12 @@ class AnalyticsService {
 
   /// Şifremi unuttum akışı: `kod_gonderildi`, `kod_hatasi`, `yenilendi`,
   /// `dogrulama_hatasi`. 90 kişi ekranı açtı ama sonucunu bilmiyorduk.
+  /// `vazgecti`: ekran kod İSTENMEDEN kapandı (GA4 turu, 6 Ara: 30 günde
+  /// 69 açılış / 5 kod; açıp hiç istemeyenle isteyip hata alanı ayırır).
   Future<void> logSifreSifirlama(String adim) => _log('sifre_sifirlama_$adim');
+
+  /// Ekran kod istenmeden kapandı. Ayrı metot: çağıran adım adını yazmasın.
+  Future<void> logSifreSifirlamaVazgecti() => logSifreSifirlama('vazgecti');
 
   Future<void> logDemoOpened() => _log('demo_opened');
 

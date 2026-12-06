@@ -225,6 +225,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   Future<void> _satinAl() async {
     if (_busy) return;
+    // Basış, teklif/mağaza ne derse desin sayılır (GA4 turu, 6 Ara):
+    // `premium_purchase_result` yalnız sonuç gelince gider.
+    unawaited(AnalyticsService.instance.logPremiumSatinAlBasildi(
+      source: widget.source,
+      plan: _selected == _Plan.yearly ? 'yillik' : 'aylik',
+    ));
     var paket = _seciliPaket;
     if (paket == null) {
       // Açılıştaki teklif okuması düşmüş olabilir (ağ, mağaza geç yanıt):

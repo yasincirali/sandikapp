@@ -760,6 +760,15 @@ class AuthService {
           'Çok fazla deneme. Birkaç dakika bekleyip tekrar dene.',
         );
       }
+      // Supabase 60 sn bekleme yanıtı ("For security purposes, you can only
+      // request this after N seconds"): az önce kod GİTTİ demektir. Hata
+      // atınca ekran "kod gönderdik"i hata diye gösterip kod adımına
+      // geçmiyordu (GA4 6 Ara: 5 kod → 0 giriş). Başarı say; enumeration
+      // açısından eşdeğer (aynı yanıt).
+      if (msg.contains('for security purposes') ||
+          msg.contains('only request this after')) {
+        return;
+      }
       // H2: kullanıcı yok/var enumeration — genel mesaj
       throw const AuthException(
         'İstek alındı. E-posta adresine kod gönderdik.',
