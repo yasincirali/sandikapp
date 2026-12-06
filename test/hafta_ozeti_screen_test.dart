@@ -239,7 +239,7 @@ void main() {
         findsOneWidget);
     expect(find.text('Oku'), findsOneWidget);
     expect(find.text('Aylık rapor'), findsOneWidget);
-    expect(find.text('Eylül 2026 raporu'), findsOneWidget);
+    expect(find.text('Eylül 2026'), findsOneWidget);
   });
 
   testWidgets('boş liste: açıklayıcı boş durum, kart yok', (t) async {

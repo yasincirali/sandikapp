@@ -11891,17 +11891,29 @@ abstract class AppLocalizations {
   /// **'Fon akışı TEFAS · hacim Yahoo Finance · kripto Binance · tavsiye değildir'**
   String get rdrHaftaKaynak;
 
-  /// No description provided for @rdrAylikRaporSatir.
-  ///
-  /// In tr, this message translates to:
-  /// **'{ay} raporu'**
-  String rdrAylikRaporSatir(String ay);
-
   /// No description provided for @rdrOku.
   ///
   /// In tr, this message translates to:
   /// **'Oku'**
   String get rdrOku;
+
+  /// No description provided for @rdrOkuKilitliSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oku, Premium'**
+  String get rdrOkuKilitliSemantics;
+
+  /// No description provided for @rdrHaftaSakinGizli.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sayi} varlık bu hafta sakin'**
+  String rdrHaftaSakinGizli(int sayi);
+
+  /// No description provided for @rdrHaftaSakinGoster.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göster'**
+  String get rdrHaftaSakinGoster;
 
   /// No description provided for @rdrSeritSayi.
   ///

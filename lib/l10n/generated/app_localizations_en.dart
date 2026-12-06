@@ -7347,12 +7347,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fund flow TEFAS · volume Yahoo Finance · crypto Binance · not advice';
 
   @override
-  String rdrAylikRaporSatir(String ay) {
-    return '$ay report';
+  String get rdrOku => 'Read';
+
+  @override
+  String get rdrOkuKilitliSemantics => 'Read, Premium';
+
+  @override
+  String rdrHaftaSakinGizli(int sayi) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sayi,
+      locale: localeName,
+      other: '$sayi assets were calm this week',
+      one: '1 asset was calm this week',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get rdrOku => 'Read';
+  String get rdrHaftaSakinGoster => 'Show';
 
   @override
   String rdrSeritSayi(String sayi) {

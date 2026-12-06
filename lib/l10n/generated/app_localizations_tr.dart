@@ -7238,12 +7238,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Fon akışı TEFAS · hacim Yahoo Finance · kripto Binance · tavsiye değildir';
 
   @override
-  String rdrAylikRaporSatir(String ay) {
-    return '$ay raporu';
+  String get rdrOku => 'Oku';
+
+  @override
+  String get rdrOkuKilitliSemantics => 'Oku, Premium';
+
+  @override
+  String rdrHaftaSakinGizli(int sayi) {
+    return '$sayi varlık bu hafta sakin';
   }
 
   @override
-  String get rdrOku => 'Oku';
+  String get rdrHaftaSakinGoster => 'Göster';
 
   @override
   String rdrSeritSayi(String sayi) {

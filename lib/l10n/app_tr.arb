@@ -4937,13 +4937,15 @@
     }
   },
   "rdrHaftaKaynak": "Fon akışı TEFAS · hacim Yahoo Finance · kripto Binance · tavsiye değildir",
-  "rdrAylikRaporSatir": "{ay} raporu",
-  "@rdrAylikRaporSatir": {
+  "rdrOku": "Oku",
+  "rdrOkuKilitliSemantics": "Oku, Premium",
+  "rdrHaftaSakinGizli": "{sayi} varlık bu hafta sakin",
+  "@rdrHaftaSakinGizli": {
     "placeholders": {
-      "ay": {"type": "String"}
+      "sayi": {"type": "int"}
     }
   },
-  "rdrOku": "Oku",
+  "rdrHaftaSakinGoster": "Göster",
   "rdrSeritSayi": "{sayi} varlığında son haftada olağandışı hareket var",
   "@rdrSeritSayi": {
     "placeholders": {

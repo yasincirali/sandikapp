@@ -4452,13 +4452,15 @@
     }
   },
   "rdrHaftaKaynak": "Fund flow TEFAS · volume Yahoo Finance · crypto Binance · not advice",
-  "rdrAylikRaporSatir": "{ay} report",
-  "@rdrAylikRaporSatir": {
+  "rdrOku": "Read",
+  "rdrOkuKilitliSemantics": "Read, Premium",
+  "rdrHaftaSakinGizli": "{sayi, plural, =1{1 asset was calm this week} other{{sayi} assets were calm this week}}",
+  "@rdrHaftaSakinGizli": {
     "placeholders": {
-      "ay": {"type": "String"}
+      "sayi": {"type": "int"}
     }
   },
-  "rdrOku": "Read",
+  "rdrHaftaSakinGoster": "Show",
   "rdrSeritSayi": "{sayi} of your assets had unusual moves in the last week",
   "@rdrSeritSayi": {
     "placeholders": {
