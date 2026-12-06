@@ -9033,6 +9033,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get portfoyYeni => 'Yeni portföy';
 
   @override
+  String get portfoyHedefKayitliPremium =>
+      'Hedefin kayıtlı, Premium\'la görünür.';
+
+  @override
+  String get portfoyTekUcretsizNot =>
+      'Ücretsiz planda tek portföy (Ana) var. Premium\'da istediğin kadar.';
+
+  @override
   String get portfoyYonet => 'Portföyleri yönet';
 
   @override

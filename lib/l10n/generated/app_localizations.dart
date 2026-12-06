@@ -14741,6 +14741,18 @@ abstract class AppLocalizations {
   /// **'Yeni portföy'**
   String get portfoyYeni;
 
+  /// Portföy yönetimi kartı, ücretsiz planda: Premium bitince kayıtlı hedef silinmez; kilit satırı durduğunu söyler. Tutar ya da yüzde içermez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefin kayıtlı, Premium\'la görünür.'**
+  String get portfoyHedefKayitliPremium;
+
+  /// Portföy yönetimi, Yeni portföy düğmesinin altı: ücretsiz sınır doluyken düğmenin paywall açacağını önceden söyler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz planda tek portföy (Ana) var. Premium\'da istediğin kadar.'**
+  String get portfoyTekUcretsizNot;
+
   /// No description provided for @portfoyYonet.
   ///
   /// In tr, this message translates to:
