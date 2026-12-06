@@ -11058,7 +11058,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get goalDateTitle => 'Ne zamana kadar?';
 
   @override
-  String get goalDateNone => 'Yok';
+  String get goalDateNone => 'Tarihsiz';
 
   @override
   String get goalDateOneYear => '1 yıl';
@@ -11074,6 +11074,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get goalDateLockedLabel => 'Kilitli';
+
+  @override
+  String get goalDateLockedSaved => 'Hedef günün kayıtlı · Premium\'la görünür';
+
+  @override
+  String goalDateLockedRemaining(String kalan) {
+    return 'Kalan $kalan için ayda ne kadar gerektiğini gör';
+  }
+
+  @override
+  String get goalDateLockedHidden => 'Hedefine ayda ne kadar gerektiğini gör';
+
+  @override
+  String get goalRemovedSnack => 'Hedef kaldırıldı';
 
   @override
   String goalDateMonthly(String tutar) {

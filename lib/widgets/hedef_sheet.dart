@@ -27,6 +27,7 @@ import '../models/hedef_tarihi.dart';
 import '../providers/preferences_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/bugun_service.dart' show HedefSatiri;
+import '../services/crash_reporter.dart';
 import '../services/hedef_ritmi.dart';
 import '../services/review_prompt_service.dart';
 import '../theme/sandik.dart';
@@ -34,6 +35,7 @@ import 'para_akisi_karti.dart' show KilitSatiri;
 import 'review_prompt_sheet.dart';
 import 'sandik_async_button.dart';
 import 'tur_filtre_cipleri.dart' show SandikFiltreCipi;
+import '../utils/sandik_snack.dart';
 import '../utils/tr_format.dart';
 import '../services/ozellik_olcumu.dart';
 
@@ -111,6 +113,25 @@ Future<void> showHedefSheet(BuildContext context, WidgetRef ref,
         gizli: gizli),
   );
   if (sonuc == null) return;
+  // "Hedefi kaldır" onaysız (silmek zorlaşmasın, Tur 0625); yanlış dokunuşun
+  // karşılığı "Geri al". Snack yazımdan ÖNCE: hedef 0 olunca çağıran satır
+  // (Bugün kartının hedef satırı) ağaçtan düşer, sonra `context` ölü olur.
+  // Geri al `ref` yerine kapsayıcıyı kullanır: 5 sn sonra widget gitmiş
+  // olabilir; kapsayıcı ve kök ScaffoldMessenger sheet'ten de karttan da uzun
+  // yaşar.
+  if (sonuc.hedef <= 0 && mevcut > 0 && context.mounted) {
+    final kap = ProviderScope.containerOf(context, listen: false);
+    final eskiTarih = ref.read(tarihSaglayici);
+    sandikSnack(
+      context,
+      context.l10n.goalRemovedSnack,
+      duration: const Duration(seconds: 5),
+      onUndo: () => CrashReporter.arkaPlan(() async {
+        await kap.read(saglayici.notifier).set(mevcut);
+        await kap.read(tarihSaglayici.notifier).set(eskiTarih);
+      }(), reason: 'hedef.kaldirGeriAl'),
+    );
+  }
   await ref.read(saglayici.notifier).set(sonuc.hedef);
   // Tarih yalnız Premium'da yazılır (sheet ücretsizde `tarihDegisti` false
   // döner; kayıtlı gün olduğu gibi kalır). Hedef kaldırılınca günü de gider:
@@ -231,6 +252,13 @@ class _HedefSheetState extends ConsumerState<_HedefSheet> {
     final yazilan = parseTrNumber(_ctrl.text);
     final tarihDurumu = ref.watch(hedefTarihiDurumuProvider);
     if (tarihDurumu == OzellikDurumu.acik) OzellikOlcumu.say(Ozellik.hedefTarihi);
+    final kilitMetni = tarihDurumu == OzellikDurumu.kilitli
+        ? hedefTarihKilitMetni(l10n,
+            kayitliTarih: widget.mevcutTarih != null,
+            deger: widget.deger,
+            yazilan: yazilan,
+            gizli: widget.gizli)
+        : null;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         SandikSpace.screenH(context),
@@ -300,11 +328,11 @@ class _HedefSheetState extends ConsumerState<_HedefSheet> {
             if (widget.deger != null && yazilan != null && yazilan > 0)
               _Onizleme(
                   deger: widget.deger!, hedef: yazilan, gizli: widget.gizli),
-            if (tarihDurumu == OzellikDurumu.kilitli)
+            if (kilitMetni != null)
               Padding(
                 padding: const EdgeInsets.only(top: SandikSpace.sm),
                 child: KilitSatiri(
-                  metin: l10n.goalDateLocked,
+                  metin: kilitMetni,
                   kaynak: 'hedef_tarihi',
                   ozellik: 'hedef_tarihi',
                   kilitEtiketi: l10n.goalDateLockedLabel,
@@ -331,7 +359,7 @@ class _HedefSheetState extends ConsumerState<_HedefSheet> {
               ),
               onPressed: _kaydet,
               child: Text(l10n.save,
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
             ),
             if (widget.mevcut > 0)
               TextButton(
@@ -345,6 +373,33 @@ class _HedefSheetState extends ConsumerState<_HedefSheet> {
       ),
     );
   }
+}
+
+/// Ücretsizdeki kilitli tarih satırının metni; `null` = satır yok (Tur 0625).
+///
+/// - Kayıtlı gün varsa (Premium bitmiş ya da başka cihazda kurulmuş) "Hedef
+///   günün kayıtlı": eskiden "Hedefine tarih koy" diyordu, kullanıcı günü
+///   kaybettiğini sanıyordu. Gün ve tutar yazılmaz (kilitli içerik).
+/// - Yazılan hedef bugünkü değerin üstündeyse kalan tutar ([HedefSatiri.kalan],
+///   önizlemeyle aynı sayı) teşvik olur; bakiye gizliyken tutarsız cümle.
+/// - Hedef zaten geçilmişse aylık tutarın söyleyeceği bir şey yok: satır yok.
+/// - Hedef yazılmamışsa (ya da değer bilinmiyorsa) eski genel cümle.
+String? hedefTarihKilitMetni(
+  AppLocalizations l10n, {
+  required bool kayitliTarih,
+  required double? deger,
+  required double? yazilan,
+  required bool gizli,
+}) {
+  if (kayitliTarih) return l10n.goalDateLockedSaved;
+  if (deger == null || yazilan == null || yazilan <= 0) {
+    return l10n.goalDateLocked;
+  }
+  final s = HedefSatiri(hedefTRY: yazilan.round(), deger: deger);
+  if (s.ulasildi) return null;
+  return gizli
+      ? l10n.goalDateLockedHidden
+      : l10n.goalDateLockedRemaining(fmtTRY(s.kalan));
 }
 
 /// Günü geçmiş, ulaşılmamış hedefin satırı — uzundan kısaya
@@ -510,18 +565,30 @@ class _TarihBolumu extends StatelessWidget {
           ],
           if (aylik != null) ...[
             const SizedBox(height: SandikSpace.sm),
-            Text(
-              l10n.goalDateMonthly(gizli ? '••••' : fmtTRY(aylik.toDouble())),
-              style: context.t.bodyMedium?.copyWith(color: context.c.text90),
-            ),
-            if (ritim != null) ...[
-              const SizedBox(height: SandikSpace.xs),
-              Text(
-                hedefRitmiMetinleri(l10n, ritim, gizli: gizli).tam,
-                style:
-                    context.t.bodyMedium?.copyWith(color: context.c.text90),
+            // Çip ya da tutar değişince cümle yerinde değişir; ekran okuyucu
+            // yeni sonucu odak taşımadan okusun (Tur 0625).
+            Semantics(
+              liveRegion: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.goalDateMonthly(
+                        gizli ? '••••' : fmtTRY(aylik.toDouble())),
+                    style: context.t.bodyMedium
+                        ?.copyWith(color: context.c.text90),
+                  ),
+                  if (ritim != null) ...[
+                    const SizedBox(height: SandikSpace.xs),
+                    Text(
+                      hedefRitmiMetinleri(l10n, ritim, gizli: gizli).tam,
+                      style: context.t.bodyMedium
+                          ?.copyWith(color: context.c.text90),
+                    ),
+                  ],
+                ],
               ),
-            ],
+            ),
           ],
         ],
       ),
