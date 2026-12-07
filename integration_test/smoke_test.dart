@@ -22,7 +22,7 @@
 // Tohum kullanıcı onboarding'i tamamlamış ama yasal uyarıyı ve yasal
 // belgeleri ONAYLAMAMIŞ durumda (bkz. seed.sql — sürüm/hash bayatlamasın
 // diye). Test hepsini gerçek kullanıcı gibi geçer: girişten önceki
-// tanıtımı "Atla" ile, yeniden onay kapısını adım adım (okuma + kutu),
+// tanıtımı "Atla" ile, yeniden onay kapısını kutularını işaretleyerek,
 // yalnız uyarı eksikse eski uyarı ekranını onay satırı + "Kabul" ile.
 //
 // Çalıştırma (yerel):
@@ -111,8 +111,9 @@ void main() {
 
     // ── 2) Yasal onay kapısı (ilk girişte) ──────────────────────────────────
     // Tohum kullanıcının yasal onay kaydı yok: kapı (bayrağı 2026-10-05'te
-    // kalktı, koşulsuz) yatırım uyarısını da içine alarak gelir — adımlar
-    // uyarı → Açık Rıza (ikisi sonuna kadar okunur) → kutu. Test gerçek
+    // kalktı, koşulsuz) yatırım uyarısını da içine alarak gelir — üç kutu
+    // (uyarı, Açık Rıza, Koşullar) tek kartta baştan görünür (sade düzen
+    // 2026-12-07; okuma şartı 2026-11-20'de kalktı). Test gerçek
     // kullanıcı gibi geçer. Kapı gelmezse (sunucu durumu okunamadı → kapı
     // açık geçer) eski yasal uyarı ekranı ya da ana ekran gelir.
     final kapi = find.byType(YasalOnayKapisiScreen);
@@ -294,18 +295,24 @@ void main() {
 /// değişir; döngü ekrandakini okur.
 Future<void> _yasalKapiyiGec(WidgetTester tester, AppLocalizationsTr tr) async {
   final kapi = find.byType(YasalOnayKapisiScreen);
-  // Kayıt kutusu da YasalIsaretSatiri'dır ama bağlantılı cümlesi (span) var.
+  // Sade düzen (2026-12-07): üç satır da bağlantılı cümleli
+  // YasalIsaretSatiri; uyarı/rıza satırı anahtarından ayrılır, kutu satırı
+  // `yasal-satir-kutu`. Dokunuş satırın ortasına değil karesine: ortada
+  // belge bağlantısı olabilir.
   final adimKutusu = find.descendant(
-      of: kapi,
-      matching: find.byWidgetPredicate(
-          (w) => w is YasalIsaretSatiri && !w.isaretli && w.span == null));
+      of: find.descendant(
+          of: kapi,
+          matching: find.byWidgetPredicate((w) =>
+              w is YasalIsaretSatiri &&
+              !w.isaretli &&
+              w.key != const ValueKey('yasal-satir-kutu'))),
+      matching: find.byType(AnimatedContainer));
 
   for (var adim = 0; adim < 5 && adimKutusu.evaluate().isNotEmpty; adim++) {
     await tester.ensureVisible(adimKutusu.first);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(adimKutusu.first);
-    // Sıradaki adım açılır ve liste ona kayar (AnimatedSize + kaydırma).
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 500));
   }
 
   final kutu = find.descendant(

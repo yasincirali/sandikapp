@@ -4230,8 +4230,8 @@
   "@yasalKapiBaslikIlk": {
     "description": "Yeniden onay kapısı başlığı: hiç onay kaydı olmayan kullanıcı (Apple/Google ile ilk giriş ya da onay kaydından önceki hesap)."
   },
-  "yasalKapiAciklamaGuncel": "Yasal belgelerimizi güncelledik. Devam etmek için aşağıdaki adımları tamamla.",
-  "yasalKapiAciklamaIlk": "Uygulamayı kullanmaya başlamadan önce aşağıdaki adımları tamamla.",
+  "yasalKapiAciklamaGuncel": "Yasal belgelerimizi güncelledik. Devam etmek için aşağıdaki kutuları işaretle.",
+  "yasalKapiAciklamaIlk": "Uygulamayı kullanmaya başlamadan önce aşağıdaki kutuları işaretle.",
   "yasalKapiNelerDegisti": "Neler değişti",
   "yasalKapiDegisiklikNotu": "Sürüm 1.15: Açık rıza ve yatırım uyarısı artık metnin sonunda değil, her birine ait ayrı onay kutusuyla veriliyor; verilerinin işlenişinde bir şey değişmedi.",
   "@yasalKapiDegisiklikNotu": {
@@ -4433,16 +4433,16 @@
   "@yasalBelgeAcildi": {
     "description": "Bilgilendirme belgesinin (Koşullar, Gizlilik, KVKK) satırında hafif iz: belge en az bir kez açıldı. Onay DEĞİL — onay işareti yalnız sonuna kadar okunan metinlerde."
   },
-  "yasalAdimKayitBaslik": "Kayıt için {sayi} adım",
+  "yasalAdimKayitBaslik": "Kayıt için {sayi} onay",
   "@yasalAdimKayitBaslik": {
-    "description": "Kayıt ekranındaki adım kartının başlığı (kullanıcı kararı 2026-10-05, seçenek C).",
+    "description": "Kayıt ekranındaki onay kartının başlığı (sade düzen 2026-12-07).",
     "placeholders": {
       "sayi": {
         "type": "int"
       }
     }
   },
-  "yasalAdimKapiBaslik": "{sayi} adım",
+  "yasalAdimKapiBaslik": "{sayi} onay",
   "@yasalAdimKapiBaslik": {
     "description": "Yeniden onay kapısındaki adım kartının başlığı.",
     "placeholders": {
@@ -4451,8 +4451,6 @@
       }
     }
   },
-  "yasalAdimUyariAciklama": "Uygulamanın yatırım tavsiyesi olmadığını anlatan kısa metin.",
-  "yasalAdimRizaAciklama": "Verilerinin yurt dışına aktarılmasına açık rıza. Rıza yalnız bu kutuyla verilir.",
   "yasalAdimKutuBaslik": "Kullanım Koşulları'nı kabul et",
   "yasalAdimGuncellendi": "{belgeler} güncellendi",
   "@yasalAdimGuncellendi": {
@@ -4476,29 +4474,6 @@
   },
   "yasalAdimKosulGuncelAciklama": "Değişiklikleri belgeden okuyabilirsin; okuman zorunlu değil. Devam etmek için kutuyu işaretle.",
   "yasalAdimBilgiGuncelAciklama": "Bilgilendirme amaçlıdır; okuman zorunlu değil. Kutuyu işaretleyerek bilgilendirildiğini belirt.",
-  "yasalAdimMetniOku": "Metni oku",
-  "yasalAdimOkunduOnaylandi": "Onaylandı",
-  "yasalAdimSemantik": "Adım {sira}/{toplam}, {ad}, {durum}",
-  "@yasalAdimSemantik": {
-    "description": "Ekran okuyucu: adımlar sırayla okunur (\"Adım 2/3, Açık Rıza Metni, bekliyor\").",
-    "placeholders": {
-      "sira": {
-        "type": "int"
-      },
-      "toplam": {
-        "type": "int"
-      },
-      "ad": {
-        "type": "String"
-      },
-      "durum": {
-        "type": "String"
-      }
-    }
-  },
-  "yasalAdimDurumTamam": "tamamlandı",
-  "yasalAdimDurumBekliyor": "bekliyor",
-  "yasalAdimDurumSonra": "sırası gelecek",
   "yasalAdimDigerBelgeler": "Diğer belgeler (bilgi amaçlı) · {sayi}",
   "@yasalAdimDigerBelgeler": {
     "placeholders": {
@@ -4507,7 +4482,25 @@
       }
     }
   },
-  "yasalAdimSayac": "{tamam}/{toplam} adım tamamlandı",
+  "yasalSadeUyariCumle": "{belge}'nı okudum ve onaylıyorum.",
+  "@yasalSadeUyariCumle": {
+    "description": "Kayıt/kapı sade düzeni (2026-12-07): yatırım uyarısı kutusunun cümlesi; {belge} bağlantıdır.",
+    "placeholders": {
+      "belge": {
+        "type": "String"
+      }
+    }
+  },
+  "yasalSadeRizaCumle": "{belge}'ni okudum, verilerimin yurt dışına aktarılmasına açık rıza veriyorum.",
+  "@yasalSadeRizaCumle": {
+    "description": "Kayıt/kapı sade düzeni (2026-12-07): Açık Rıza kutusunun cümlesi; {belge} bağlantıdır. Rıza yalnız bu kutuyla verilir.",
+    "placeholders": {
+      "belge": {
+        "type": "String"
+      }
+    }
+  },
+  "yasalAdimSayac": "{tamam}/{toplam} onay verildi",
   "@yasalAdimSayac": {
     "placeholders": {
       "tamam": {
