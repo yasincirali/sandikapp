@@ -48,3 +48,26 @@ jobs:
           # Toplu rapor kovası (pubsite_prod_…); yoksa kurulum bölümü atlanır.
           PLAY_GCS_BUCKET: ${{ secrets.PLAY_GCS_BUCKET }}
         run: python tool/play_istatistik.py
+
+  # Görünürlük hunisi (gösterim → sayfa → indirme, kampanya kırılımı;
+  # görünürlük turu 2026-12-07). Anahtar rolü yetmezse "HUNI|yetki" basar,
+  # iş yeşil biter. İlk koşu Apple'da rapor isteğini açar (veri 1-2 gün sonra).
+  huni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyjwt cryptography
+      - run: python -m unittest tool/asc_gorunurluk_hunisi_test.py
+      - name: Huni
+        env:
+          ASC_SATIS_KEY_ID: ${{ secrets.ASC_SATIS_KEY_ID }}
+          ASC_SATIS_ISSUER_ID: ${{ secrets.ASC_SATIS_ISSUER_ID }}
+          ASC_SATIS_KEY_CONTENT: ${{ secrets.ASC_SATIS_KEY_CONTENT }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+        run: python tool/asc_gorunurluk_hunisi.py

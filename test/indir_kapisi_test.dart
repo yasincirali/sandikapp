@@ -22,24 +22,31 @@ void main() {
   final node = Process.runSync('node', ['--version'], runInShell: true);
   final nodeVar = node.exitCode == 0;
 
-  /// Betiği [arama] ile koşar, iOS düğmesinin son href'ini döner.
-  String iosHref(String arama, {String pt = ''}) {
+  /// Betiği [arama] ile koşar, [dugme] düğmesinin son durumunu döner
+  /// (href, hidden, className, yönlendirme hedefi).
+  Map<String, dynamic> kos(String arama,
+      {String pt = '', String ua = 'Mozilla/5.0 (Macintosh)'}) {
     final kod = betik.replaceFirst(ptSatiri, 'var PT = ${jsonEncode(pt)};');
     final r = Process.runSync('node', [
       '-e',
       'const el={};'
-          'function e(id){return el[id]||(el[id]={href:id==="ios"?'
-          '"https://apps.apple.com/tr/app/id6786837699":"#",style:{},hidden:true,textContent:""});}'
+          'const H={ios:"https://apps.apple.com/tr/app/id6786837699",'
+          'android:"https://play.google.com/store/apps/details?id=com.sandik.app"};'
+          'function e(id){return el[id]||(el[id]={href:H[id]||"#",style:{},hidden:false,className:"",textContent:""});}'
+          'let git=null;'
           'globalThis.document={getElementById:e};'
-          'globalThis.location={search:${jsonEncode(arama)},replace(){}};'
-          'Object.defineProperty(globalThis,"navigator",{value:{userAgent:"Mozilla/5.0 (Macintosh)"}});'
-          'globalThis.setTimeout=function(){};'
+          'globalThis.location={search:${jsonEncode(arama)},replace(u){git=u;}};'
+          'Object.defineProperty(globalThis,"navigator",{value:{userAgent:${jsonEncode(ua)}}});'
+          'globalThis.setTimeout=function(f){f();};'
           'eval(${jsonEncode(kod)});'
-          'process.stdout.write(e("ios").href);',
+          'process.stdout.write(JSON.stringify({ios:e("ios"),android:e("android"),git}));',
     ]);
     expect(r.exitCode, 0, reason: '${r.stderr}');
-    return r.stdout as String;
+    return jsonDecode(r.stdout as String) as Map<String, dynamic>;
   }
+
+  String iosHref(String arama, {String pt = ''}) =>
+      (kos(arama, pt: pt)['ios'] as Map)['href'] as String;
 
   test('PT sabiti betiğin başında ve bugün boş', () {
     expect(betik, contains(ptSatiri));
@@ -76,7 +83,36 @@ void main() {
     expect(kaynaksiz.contains('pt='), isFalse);
   }, skip: nodeVar ? false : 'node yok');
 
-  test('Android dalı dokunulmadı: bekleme listesi', () {
-    expect(betik, contains('sandık Android bekleme listesi'));
+  // 2026-12-07: Play herkese açık; bekleme listesi kalktı, Android Play'e gider.
+  const android = 'Mozilla/5.0 (Linux; Android 14; Pixel 7)';
+  test('Bekleme listesi yok, Play düğmesi HTML\'de görünür', () {
+    expect(html, isNot(contains('bekleme listesi')));
+    expect(html, contains('id="android" href="https://play.google.com/store/apps/details?id=com.sandik.app"'));
   });
+
+  test('utm Play referrer\'ına kodlanır; ct/pt referrer\'a girmez', () {
+    final s = kos('?utm_source=grafik_paylas&utm_campaign=grafik', pt: '123');
+    final u = Uri.parse((s['android'] as Map)['href'] as String);
+    expect(u.queryParameters['id'], 'com.sandik.app');
+    expect(u.queryParameters['referrer'],
+        'utm_source=grafik_paylas&utm_campaign=grafik');
+  }, skip: nodeVar ? false : 'node yok');
+
+  test('Android cihaz: Play birincil, iOS gizli, kodsuzsa Play\'e geçer', () {
+    final s = kos('?utm_source=web', ua: android);
+    expect((s['android'] as Map)['className'], 'btn');
+    expect((s['ios'] as Map)['hidden'], isTrue);
+    expect(s['git'], startsWith('https://play.google.com/'));
+    final kodlu = kos('?kod=AB12', ua: android);
+    expect(kodlu['git'], isNull);
+  }, skip: nodeVar ? false : 'node yok');
+
+  test('Masaüstü: iki düğme de görünür, yönlendirme yok', () {
+    final s = kos('');
+    expect((s['ios'] as Map)['hidden'], isFalse);
+    expect((s['android'] as Map)['className'], '');
+    expect(s['git'], isNull);
+    expect((s['android'] as Map)['href'],
+        'https://play.google.com/store/apps/details?id=com.sandik.app');
+  }, skip: nodeVar ? false : 'node yok');
 }

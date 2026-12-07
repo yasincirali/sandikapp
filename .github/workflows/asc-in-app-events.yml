@@ -21,7 +21,9 @@ on:
 
 jobs:
   etkinlikler:
-    runs-on: ubuntu-latest
+    # ubuntu-latest 26.04 oldu, playwright 1.56 orada Chromium kuramıyor
+    # (koşu 47781320323, 2026-12-07). Sürüm sabitlenene kadar 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

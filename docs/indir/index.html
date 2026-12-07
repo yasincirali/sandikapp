@@ -26,7 +26,12 @@
     yapıştırır. PT boşken ya da utm_source yokken bağlantı eskisinin
     birebir aynısıdır (utm_source'suz ziyaretçiye uydurma kampanya adı
     yazılmaz). Kilit: test/indir_kapisi_test.dart.
-  Play henüz yayında değil: Android'e "yakında" + iOS bağlantısı.
+  Play herkese açık (2026-11-20'den beri): Android düğmesi Play'e gider,
+    utm_* Play `referrer` parametresine kodlanır (Play Console › Kullanıcı
+    edinme kaynağı okur). Eskiden Play yerine e-postayla sıraya yazılmayı öneriyordu ve
+    her Android paylaşım/web ziyaretçisi kayboluyordu (görünürlük turu
+    2026-12-07). Android cihazda Play birincil düğme olur; kodsuz ziyaretçi
+    iOS'taki gibi bekletilmeden mağazaya geçer.
 -->
 <style>
 :root { --bg:#0A1E15; --surface:#10281E; --border:rgba(255,255,255,0.06); --text:rgba(255,255,255,0.90); --text-58:rgba(255,255,255,0.58); --amber:#F5A623; --gold:#F5C842; }
@@ -57,7 +62,7 @@ a.geri { color:var(--text-58); }
   </div>
 
   <a class="btn" id="ios" href="https://apps.apple.com/tr/app/id6786837699">App Store'dan indir</a>
-  <a class="btn ikincil" id="android" href="#" hidden>Android sürümü yakında — bekleme listesine yaz</a>
+  <a class="btn ikincil" id="android" href="https://play.google.com/store/apps/details?id=com.sandik.app">Google Play'den indir</a>
 
   <p class="not"><a class="geri" href="../">sandık hakkında</a> · Ücretsiz · Yatırım tavsiyesi değildir</p>
 </div>
@@ -86,11 +91,13 @@ a.geri { color:var(--text-58); }
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua);
   var iosCihaz = /iPhone|iPad|iPod/i.test(ua);
+  var a = document.getElementById('android');
+  // Play utm'i referrer içinde ister: referrer=utm_source%3D...%26utm_campaign%3D...
+  if (utm) a.href += '&referrer=' + encodeURIComponent(utm.slice(1).split('&').filter(function (p) { return p.indexOf('utm_') === 0; }).join('&'));
   if (android) {
-    // Play yayını başlayınca: href = play.google.com/store/apps/details?id=com.sandik.app + utm
-    var a = document.getElementById('android');
-    a.hidden = false;
-    a.href = 'mailto:support@murphysoft.app?subject=' + encodeURIComponent('sandık Android bekleme listesi');
+    a.className = 'btn';
+    ios.hidden = true;
+    if (!kod) setTimeout(function () { location.replace(a.href); }, 600);
   } else if (iosCihaz && !kod) {
     // Kodsuz iOS ziyaretçisini bekletmeden mağazaya geçir; kodlu ziyaretçi
     // önce kodu görsün (mağazadan dönünce sayfa kapanmış olabilir).

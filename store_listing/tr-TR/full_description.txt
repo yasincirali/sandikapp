@@ -1,8 +1,8 @@
+sandık; hisse takibi, fon takibi (TEFAS), altın takibi, döviz takibi ve temettü takibini tek uygulamada toplayan ücretsiz portföy takip uygulaması. Borsa İstanbul hisselerin, fonların, gram altının ve dolarınla toplam portföyünü tek ekranda gör.
+
 Paran arttı mı, yoksa sadece eridi mi?
 
 Portföyün %40 kazandırdı ama enflasyon %45 olduysa, alım gücün AZALDI. Çoğu takip uygulaması bunu söylemez — sandık söyler.
-
-Hisse ve fon takibi, altın ve döviz takibi, temettü takibi tek uygulamada, tek toplamda: portföy takip etmenin sade yolu.
 
 sandık, portföyünü TÜİK'in açıkladığı TÜFE ile yan yana koyar: nominal getirin, dönem enflasyonu ve aradaki puan farkı ayrı ayrı görünür. Enflasyonu geçtiysen yeşil, geçemediysen kırmızı.
 
@@ -73,7 +73,6 @@ YARIŞ (isteğe bağlı)
 • Ortaklarınla getiri sıralamasında yarış
 • Anonim genel sıralamada yerini gör
 • Kimlik, tutar ve TL bilgisi asla paylaşılmaz
-• Tamamen opt-in — istediğin zaman kapat
 
 PREMIUM (isteğe bağlı abonelik)
 
@@ -91,12 +90,9 @@ Takip ücretsiz. Premium, rakamların arkasındaki ayrıntıyı açar:
 GİZLİLİK
 
 • Verilerin şifreli olarak saklanır
-• Uygulama görev yöneticisinde otomatik gizlenir
 • Bakiyeni tek dokunuşla gizle
 • Hesabını ve tüm verini istediğin an sil
 • KVKK ve GDPR uyumlu
-
-Sandığını aç, ne kazandığını gör.
 
 Uygulamayı ararken "sandik" veya "sandık" — ikisi de bizi bulur.
 
