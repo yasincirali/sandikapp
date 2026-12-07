@@ -13,6 +13,31 @@
 > yeni rehber geçerlidir.
 
 
+## ⏳ 2026-12-07 Görünürlük paketi: mağazada senin dört adımın (yasin "hepsini yap")
+
+Görünürlük turu sabah özeti (`/mnt/project-files/sandik-gorunurluk/sabah/2026-12-07.md`).
+Kod/metin tarafı bu PR'da; mağaza alanlarına yalnız sen yazarsın.
+
+1. **İngilizce (Birleşik Krallık) yerelleştirmesi (ASC, sonraki sürümle).** App Store Connect >
+   Uygulama > sağ üstte dil > "English (U.K.)" ekle. Alanlar `store_listing/ios/en-GB/`:
+   Ad = en-US ile aynı; Alt başlık `subtitle.txt`; Anahtar kelimeler `keywords.txt` (100 bayt);
+   açıklama ve tanıtım metni `store_listing/ios/en/`'den kopya. Neden: Türkiye vitrini bu dili de
+   arıyor; 30 Kasım'da çıkan mevduat, bes, birikim, gümüş, çeyrek geri gelir, mevcut alanlar değişmez.
+2. **Yeni ekran görüntüleri (ASC, sürümsüz değişebilir).** İlk üç karenin alt satırı "portföy takibi",
+   "hisse takibi" taşıyor. Dosyalar `/mnt/project-files/sandik-gorunurluk/ekran-goruntuleri/`
+   (6.9" ve 6.5"). Sıra aynı, yalnız alt satırlar değişti.
+3. **Play tam açıklaması (Play Console > Mağaza girişi).** `store_listing/tr-TR/full_description.txt`
+   (3.991/4.000 karakter): ilk paragraf "hisse takibi, fon takibi, altın takibi…" ile başlıyor.
+4. **ASC kampanya jetonu (`pt`) — tek seferlik.** ASC > Uygulama Analizi > Kampanyalar > "Kampanya
+   bağlantısı oluştur"; çıkan bağlantıdaki `pt=` sayısını bana yaz (gizli değil). `docs/indir/`
+   kapısı onu boşken iOS kampanyasını saymıyor: paylaşım ve web'in getirdiği iOS indirmesi bugün görünmüyor.
+5. **Görünürlük hunisi anahtarı (gerekirse).** "Mağaza özeti" iş akışının `huni` işi Pazartesi
+   "HUNI|yetki" basarsa: ASC > Kullanıcılar ve Erişim > Entegrasyonlar > Admin rollü yeni anahtar,
+   `ASC_SATIS_*` yerine ya da yeni secret olarak. Apple Analytics raporu için istenen rol bu.
+
+Bilgi: web sitesi ve `/indir/` kapısı Android ziyaretçiye artık Play'i açıyor (eskiden "yakında,
+bekleme listesi" yazıyordu). Yıl sonu etkinliği görselleri `/mnt/project-files/sandik-gorunurluk/in-app-event/`.
+
 ## ⏳ 2026-11-26 Saatli fiyat bildirimi (0188 + `saatli-bildirim`) — dağıtım sırası
 Premium "Saatli bildirim": kullanıcının seçtiği saatlerde (varlık başına 5 saat, en çok 5 varlık) fiyat push'u.
 1. **Migration 0188** Frankfurt'a (`supabase-deploy.yml`). Yalnız ekler: iki tablo, kapı fonksiyonları, tetikleyici, `app_notifications` CHECK genişlemesi, `saatli-bildirim` cron'u (`*/15 * * * *`).
