@@ -156,8 +156,18 @@ class DonemGunu {
   final String? etkileyen;
   final double? etkileyenTRY;
 
+  /// O günün akıştan arındırılmış TL hareketi (Ar-Ge 7 Ara 22:06 #3):
+  /// birikimci "−%4,2"yi değil "o gün ₺3.420 eridi"yi hisseder. Servis bu
+  /// sayıyı yüzdeyle aynı adımda zaten hesaplıyordu, yalnız saklanır.
+  /// İsteğe bağlı (ekleyerek): elle kurulan eski nesnelerde `null`, satır
+  /// çizilmez.
+  final double? piyasaTRY;
+
   const DonemGunu(this.gun, this.pct,
-      {this.oGundenBeriPct, this.etkileyen, this.etkileyenTRY});
+      {this.oGundenBeriPct,
+      this.etkileyen,
+      this.etkileyenTRY,
+      this.piyasaTRY});
 }
 
 /// Bir dönemin özeti.
@@ -872,7 +882,7 @@ class PeriodSummaryService {
       final oran = (simdi.v - akis) / onceki.v;
       if (oran <= 0) continue;
       final g = DateTime.fromMillisecondsSinceEpoch(gun);
-      olculen.add(DonemGunu(g, (oran - 1) * 100));
+      olculen.add(DonemGunu(g, (oran - 1) * 100, piyasaTRY: piyasa));
       damgalar[g] = (onceki: onceki.ts, simdi: simdi.ts);
     }
     if (olculen.length < enIyiGunAsgari) return null;
@@ -898,7 +908,9 @@ class PeriodSummaryService {
 
     final iyiEtki = etkileyen(enIyi);
     final enIyiSonuc = DonemGunu(enIyi.gun, enIyi.pct,
-        etkileyen: iyiEtki?.ad, etkileyenTRY: iyiEtki?.tl);
+        etkileyen: iyiEtki?.ad,
+        etkileyenTRY: iyiEtki?.tl,
+        piyasaTRY: enIyi.piyasaTRY);
     if (identical(enIyi, enZor) || enZor.pct == enIyi.pct) {
       return (enIyi: enIyiSonuc, enZor: null);
     }
@@ -909,7 +921,8 @@ class PeriodSummaryService {
           oGundenBeriPct: oGundenBeriPct(total,
               lotlar: lotlar, gun: enZor.gun, fromMs: fromMs, toMs: toMs),
           etkileyen: zorEtki?.ad,
-          etkileyenTRY: zorEtki?.tl),
+          etkileyenTRY: zorEtki?.tl,
+          piyasaTRY: enZor.piyasaTRY),
     );
   }
 

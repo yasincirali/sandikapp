@@ -1181,10 +1181,11 @@ class _VarlikSatiri extends StatelessWidget {
 ///
 /// Kilitliyken kart yarı açıktır (2026-11-12): en iyi günün TARİHİ aynı
 /// hesaptan ([PeriodSummaryService.enIyiEnZorGun], Premium'un okuduğu
-/// alan) ücretsiz yazılır, yüzde ve en zor gün kilitli kalır. Etiket
-/// açık hâldeki dürüstlük kuralıyla aynı: en iyi gün de ekside ise "en az
-/// düşen gün". Kart ancak hesap varken kurulur; tarihsiz eski cümleye
-/// düşülecek bir yol yok.
+/// alan) ücretsiz yazılır, yüzde kilitli kalır (23 Kas'tan beri en zor
+/// günün tarihi de açık; 7 Ara'dan beri açık hâlin iki satırı aynen
+/// çizilir, yüzdenin yerinde kilit). Etiket açık hâldeki dürüstlük
+/// kuralıyla aynı: en iyi gün de ekside ise "en az düşen gün". Kart ancak
+/// hesap varken kurulur; tarihsiz eski cümleye düşülecek bir yol yok.
 ///
 /// Grafikte o güne gitme bağlanmadı: grafiğin artı imleci yalnız dokunuşla
 /// kurulan iç durum (`ZoomableChart._crosshairX`), dışarıdan seçim API'si
@@ -1213,49 +1214,60 @@ class _EnIyiGunKarti extends StatelessWidget {
     final enIyi = gunler.enIyi;
     final enZor = gunler.enZor;
     if (!kilitli) OzellikOlcumu.say(Ozellik.enIyiGun);
+    // Başlık satırlarla AYNI kuraldan (Ar-Ge 7 Ara 22:06 #1): kayıptaki gün
+    // "en iyi" diye kutlanmıyorsa başlık da kutlamaz. Tek gün → o günün adı;
+    // iki gün ama dönemde hiç artı ya da hiç eksi gün yoksa "en iyi ve en
+    // zor" vaadi tutmaz → nötr "uç günler". Kilitli ve açık hâl aynı başlık.
+    final baslik = enZor == null
+        ? (enIyi.pct < 0 ? l.leastDownDayTitle : l.bestDayTitle)
+        : (enIyi.pct < 0 || enZor.pct > 0)
+            ? l.extremeDaysTitle
+            : l.bestToughestDayTitle;
+    final iyiMetin = enIyi.pct < 0
+        ? l.leastDownDayRow(tarih(enIyi))
+        : l.bestDayRow(tarih(enIyi));
+    final zorMetin = enZor == null
+        ? null
+        : enZor.pct > 0
+            ? l.leastUpDayRow(tarih(enZor))
+            : l.toughestDayRow(tarih(enZor));
     if (kilitli) {
-      // Başlık iki gün vaat ediyor; en zor gün ölçüldüyse kilit iki tarihi
-      // de söyler (Ar-Ge 23 Kas 17:05 #4), yüzdeler kilitli kalır. Ad açık
-      // görünümle aynı kuraldan: hiç artı gün yoksa "en az düşen" (o
-      // durumda tek tarihli eski metin, en zor gün de eksi), hiç eksi gün
-      // yoksa en zor gün "en az yükselen".
+      // Kilitli önizleme açık hâlin düzenini çizer (Ar-Ge 7 Ara 22:06 #2):
+      // aynı iki satır, tarih açık; yüzdenin yerinde kilit, yön oku yerine
+      // nötr nokta (renk/yön sızmaz). Eski tek zincir cümle 3,1×'te 4-5
+      // satıra yayılıyordu. Kilit satırı nedenin VAR olduğunu söyler (#4);
+      // etkileyen ölçülmediyse yalnız tutar vaat edilir (uydurma vaat yok).
+      final etkiVar = enIyi.etkileyen != null || enZor?.etkileyen != null;
       return _BaglamKarti(
-        baslik: l.bestToughestDayTitle,
-        child: KilitSatiri(
-          metin: enIyi.pct < 0
-              ? l.leastDownDayLocked(tarih(enIyi))
-              : enZor == null
-                  ? l.bestDayLocked(tarih(enIyi))
-                  : enZor.pct > 0
-                      ? l.bestLeastUpDayLocked(tarih(enIyi), tarih(enZor))
-                      : l.bestToughestDayLocked(tarih(enIyi), tarih(enZor)),
-          kaynak: 'en_iyi_gun',
-          ozellik: 'en_iyi_gun',
-          kilitEtiketi: l.goalDateLockedLabel,
+        baslik: baslik,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _GunSatiri(gun: enIyi, baz: baz, metin: iyiMetin, kilitli: true),
+            if (enZor != null && zorMetin != null) ...[
+              const SizedBox(height: SandikSpace.sm),
+              _GunSatiri(
+                  gun: enZor, baz: baz, metin: zorMetin, kilitli: true),
+            ],
+            const SizedBox(height: SandikSpace.sm),
+            KilitSatiri(
+              metin: etkiVar ? l.bestDayMoverLocked : l.bestDayLockedHint,
+              kaynak: 'en_iyi_gun',
+              ozellik: 'en_iyi_gun',
+            ),
+          ],
         ),
       );
     }
     return _BaglamKarti(
-      baslik: l.bestToughestDayTitle,
+      baslik: baslik,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _GunSatiri(
-            gun: enIyi,
-            baz: baz,
-            metin: enIyi.pct < 0
-                ? l.leastDownDayRow(tarih(enIyi))
-                : l.bestDayRow(tarih(enIyi)),
-          ),
-          if (enZor != null) ...[
+          _GunSatiri(gun: enIyi, baz: baz, metin: iyiMetin),
+          if (enZor != null && zorMetin != null) ...[
             const SizedBox(height: SandikSpace.sm),
-            _GunSatiri(
-              gun: enZor,
-              baz: baz,
-              metin: enZor.pct > 0
-                  ? l.leastUpDayRow(tarih(enZor))
-                  : l.toughestDayRow(tarih(enZor)),
-            ),
+            _GunSatiri(gun: enZor, baz: baz, metin: zorMetin),
           ],
           const SizedBox(height: SandikSpace.smd),
           Text(
@@ -1282,21 +1294,49 @@ class _EnIyiGunKarti extends StatelessWidget {
 /// satırla birlikte tek cümle okur.
 class _GunSatiri extends StatelessWidget {
   const _GunSatiri(
-      {required this.gun, required this.metin, required this.baz});
+      {required this.gun,
+      required this.metin,
+      required this.baz,
+      this.kilitli = false});
 
   final DonemGunu gun;
   final String metin;
   final BazPara baz;
 
+  /// Kilitli önizleme (Ar-Ge 7 Ara 22:06 #2): etiket + tarih açık; yön
+  /// oku yerine nötr nokta, yüzde yerine kilit. Alt satırlar (o günden
+  /// beri, etkileyen, TL) hiç kurulmaz — sayı da yön de sızmaz.
+  final bool kilitli;
+
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    if (kilitli) {
+      return _satir(
+        context,
+        Icon(Icons.circle, size: SandikSpace.sm, color: context.c.text58),
+        Icon(Icons.lock_outline_rounded,
+            size: SandikSpace.md,
+            color: context.c.amberText,
+            semanticLabel: l.kilitli),
+        const [],
+      );
+    }
     // Renk ve ok YÖNDEN gelir (etiketten değil): "en iyi gün" ekside ise
     // kırmızı aşağı ok + "−" — üç işaret aynı şeyi söyler.
     final yukari = gun.pct >= 0;
     final renk = yukari ? context.c.gain : context.c.loss;
     final pct = fmtPctIsaretli(gun.pct, digits: 1);
     final beri = gun.oGundenBeriPct;
-    final l = context.l10n;
+    // Günün TL hareketi (Ar-Ge 7 Ara 22:06 #3): yüzdenin altında küçük
+    // gri; baz biriminde, bakiye gizliyken [BazPara] maskeler. İşaret
+    // etkileyen satırıyla aynı kural. Ölçülmediyse satır yok.
+    final piyasa = gun.piyasaTRY;
+    final tutar = piyasa == null
+        ? null
+        : '${piyasa > 0 ? '+' : '\u2212'}${baz.fmt(piyasa.abs())}';
+    // Ekran okuyucu tutarı yüzdenin hemen ardından okur.
+    final pctOkunus = tutar == null ? pct : '$pct, $tutar';
     // En çok etkileyen pozisyon (Ar-Ge 15 Kas #2): yön GÜNÜN yönünden —
     // düşen günde "düşüren", yükselen günde "taşıyan". Hesap serviste
     // ([PeriodSummaryService.gunEnCokEtkileyen]); yoksa satır yok.
@@ -1310,30 +1350,42 @@ class _GunSatiri extends StatelessWidget {
     final String okunus;
     if (beri == null) {
       beriSatiri = null;
-      okunus = l.dayRowA11y(metin, pct);
+      okunus = l.dayRowA11y(metin, pctOkunus);
     } else {
       // |x| < 0,05 "+%0,0" değil düz "%0,0" (elde tutma satırının kuralı).
       final degisim = beri.abs() < 0.05
           ? fmtPct(0, digits: 1)
           : fmtPctIsaretli(beri, digits: 1);
       beriSatiri = l.toughestDaySince(degisim);
-      okunus = l.toughestDaySinceA11y(metin, pct, degisim);
+      okunus = l.toughestDaySinceA11y(metin, pctOkunus, degisim);
     }
     final altlar = [
       if (beriSatiri != null) beriSatiri,
       if (etkiSatiri != null) etkiSatiri,
     ];
-    if (altlar.isEmpty) return _satir(context, renk, yukari, pct, altlar);
+    final ok = Icon(
+      yukari ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
+      size: SandikSpace.md2,
+      color: renk,
+    );
+    final yuzde = Text(
+      pct,
+      style: context.t.numSmall.copyWith(color: renk),
+    );
+    final satir = _satir(context, ok, yuzde, altlar, tutar: tutar);
+    if (altlar.isEmpty && tutar == null) return satir;
     return Semantics(
       container: true,
       label: etkiSatiri == null ? okunus : '$okunus $etkiSatiri',
       excludeSemantics: true,
-      child: _satir(context, renk, yukari, pct, altlar),
+      child: satir,
     );
   }
 
-  Widget _satir(BuildContext context, Color renk, bool yukari, String pct,
-      List<String> altlar) {
+  Widget _satir(
+      BuildContext context, Widget isaret, Widget sag, List<String> altlar,
+      {String? tutar}) {
+    final ikincil = context.t.bodySmall?.copyWith(color: context.c.text58);
     final etiket = Text(
       metin,
       style: context.t.bodyMedium?.copyWith(color: context.c.text90),
@@ -1341,34 +1393,39 @@ class _GunSatiri extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          yukari ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-          size: SandikSpace.md2,
-          color: renk,
-        ),
+        // Nokta da ok kadar yer tutar: kilitli ve açık hâlde etiket aynı
+        // hizada başlar.
+        SizedBox(width: SandikSpace.md2, child: Center(child: isaret)),
         const SizedBox(width: SandikSpace.sm),
         Expanded(
-          child: altlar.isEmpty
-              ? etiket
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    etiket,
-                    for (final alt in altlar) ...[
-                      const SizedBox(height: SandikSpace.xs),
-                      Text(
-                        alt,
-                        style: context.t.bodySmall
-                            ?.copyWith(color: context.c.text58),
-                      ),
-                    ],
-                  ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: etiket),
+                  const SizedBox(width: SandikSpace.sm),
+                  sag,
+                ],
+              ),
+              // Tutar yüzdenin altında, sağa yaslı ama kendi satırında:
+              // etiketle aynı satırda yarışsaydı 3,1×'te altı haneli tutar
+              // satırı taşırırdı; burada tüm genişliği kullanır, gerekirse
+              // kırılır.
+              if (tutar != null) ...[
+                const SizedBox(height: SandikSpace.xs),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(tutar, style: ikincil, textAlign: TextAlign.end),
                 ),
-        ),
-        const SizedBox(width: SandikSpace.sm),
-        Text(
-          pct,
-          style: context.t.numSmall.copyWith(color: renk),
+              ],
+              for (final alt in altlar) ...[
+                const SizedBox(height: SandikSpace.xs),
+                Text(alt, style: ikincil),
+              ],
+            ],
+          ),
         ),
       ],
     );
