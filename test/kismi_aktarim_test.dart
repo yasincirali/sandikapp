@@ -189,7 +189,7 @@ void main() {
   testWidgets('Premium yokken Bir kısmı kilitli, Tamamı çalışır', (t) async {
     final d = await _ac(t, _sise, premium: false);
     expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
-    expect(find.text("Bir kısmını aktarmak Premium'a özel."), findsOneWidget);
+    expect(find.text('Premium ile.'), findsOneWidget);
     await _aktar(t);
     expect(d.tamami.single.$1, ['4']);
     expect(d.tamami.single.$2, _b);

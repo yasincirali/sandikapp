@@ -15092,8 +15092,8 @@ abstract class AppLocalizations {
   /// No description provided for @portfoyAktarAciklama.
   ///
   /// In tr, this message translates to:
-  /// **'{hedef} portföyüne. Bu portföyde {miktar} var.'**
-  String portfoyAktarAciklama(String hedef, String miktar);
+  /// **'{varlik} · {hedef} portföyüne. Bu portföyde {miktar} var.'**
+  String portfoyAktarAciklama(String varlik, String hedef, String miktar);
 
   /// No description provided for @portfoyAktarTamami.
   ///
@@ -15131,10 +15131,22 @@ abstract class AppLocalizations {
   /// **'Aktar'**
   String get portfoyAktarDugme;
 
+  /// No description provided for @portfoyAktarTamaminiDugme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamını aktar'**
+  String get portfoyAktarTamaminiDugme;
+
+  /// No description provided for @portfoyAktarMiktarDugme.
+  ///
+  /// In tr, this message translates to:
+  /// **'{miktar} aktar'**
+  String portfoyAktarMiktarDugme(String miktar);
+
   /// No description provided for @portfoyAktarPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Bir kısmını aktarmak Premium\'a özel.'**
+  /// **'Premium ile.'**
   String get portfoyAktarPremium;
 
   /// No description provided for @portfoyAktarildi.

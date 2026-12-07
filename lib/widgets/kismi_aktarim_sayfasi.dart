@@ -137,7 +137,14 @@ class _KismiAktarimIcerikState extends ConsumerState<KismiAktarimIcerik> {
             SandikSheetBasligi(l.portfoyAktarBaslik),
             const SizedBox(height: SandikSpace.xs),
             Text(
-              l.portfoyAktarAciklama(widget.hedefAdi, _miktar(widget.toplam)),
+              // Varlığın kısa adı başta (Ar-Ge 7 Ara 12:05 #1): uzun basıp
+              // taşıyan kullanıcı sayfada neyi taşıdığını görsün.
+              l.portfoyAktarAciklama(
+                  widget.gorunum.showTicker
+                      ? widget.gorunum.displayTicker!
+                      : widget.gorunum.name,
+                  widget.hedefAdi,
+                  _miktar(widget.toplam)),
               style: context.t.bodyMedium?.copyWith(color: context.c.text58),
             ),
             const SizedBox(height: SandikSpace.md),
@@ -189,7 +196,11 @@ class _KismiAktarimIcerikState extends ConsumerState<KismiAktarimIcerik> {
                               size: 14, color: context.c.text36),
                           const SizedBox(width: SandikSpace.xs),
                         ],
-                        Text(l.portfoyAktarBirKismi),
+                        // 3.1× yazıda kilit + metin yarım segmenti aşıyordu.
+                        Flexible(
+                          child: Text(l.portfoyAktarBirKismi,
+                              maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
                       ],
                     ),
             ),
@@ -202,7 +213,14 @@ class _KismiAktarimIcerikState extends ConsumerState<KismiAktarimIcerik> {
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
                 style: TextStyle(color: context.c.text90),
-                onChanged: (_) => setState(() => _hata = null),
+                // Toplamı aşan sayı hemen söylenir (önizleme 0'a düşüyordu,
+                // kullanıcı nedenini göremiyordu); boş/0 düğmede denetlenir.
+                onChanged: (t) {
+                  final v = parseTrNumber(t);
+                  setState(() => _hata = v != null && v > widget.toplam
+                      ? l.portfoyAktarGecersiz(_miktar(widget.toplam))
+                      : null);
+                },
                 decoration: InputDecoration(
                   labelText: l.portfoyAktarMiktar,
                   hintText: _miktar(widget.toplam / 2),
@@ -244,11 +262,18 @@ class _KismiAktarimIcerikState extends ConsumerState<KismiAktarimIcerik> {
                 l.portfoyAktarNot,
                 style: context.t.bodySmall?.copyWith(color: context.c.text36),
               ),
-            ] else if (kilitli)
+            ] else if (kilitli) ...[
+              // Kilitliyken de değer cümlesi görünür (Ar-Ge 7 Ara 12:05 #6):
+              // önce ne kazandırdığı, sonra kısa "Premium ile.".
+              Text(
+                l.portfoyAktarNot,
+                style: context.t.bodySmall?.copyWith(color: context.c.text36),
+              ),
               Text(
                 l.portfoyAktarPremium,
                 style: context.t.bodySmall?.copyWith(color: context.c.text36),
               ),
+            ],
             const SizedBox(height: SandikSpace.md),
             SandikAsyncButton(
               key: const ValueKey('kismi-aktarim-dugme'),
@@ -258,7 +283,13 @@ class _KismiAktarimIcerikState extends ConsumerState<KismiAktarimIcerik> {
                 final tamam = await widget.aktar(miktar);
                 if (tamam && context.mounted) Navigator.pop(context);
               },
-              child: Text(l.portfoyAktarDugme),
+              // Düğme ne yapacağını söyler (Ar-Ge 7 Ara 12:05 #3); önizlemeyle
+              // aynı sayı. Geçersiz miktarda düz "Aktar".
+              child: Text(!_kismi
+                  ? l.portfoyAktarTamaminiDugme
+                  : _giden > 0
+                      ? l.portfoyAktarMiktarDugme(_miktar(_giden))
+                      : l.portfoyAktarDugme),
             ),
           ],
         ),
@@ -312,7 +343,7 @@ class _AkisOnizleme extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: context.t.titleMedium?.copyWith(
                         color: hedef && pay > 0 ? c.amberText : c.text90,
-                        fontWeight: FontWeight.w700)),
+                        fontWeight: FontWeight.w600)),
                 const SizedBox(height: SandikSpace.sm),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(SandikRadius.sm),
