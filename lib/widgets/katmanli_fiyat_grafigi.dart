@@ -24,6 +24,7 @@ import '../utils/mum_turetici.dart';
 import 'fiyat_grafigi.dart';
 import 'gosterge_cizimi.dart';
 import 'grafik_arac_cubugu.dart';
+import 'kosul_alarmi_sheet.dart' show grafikKosulAdayi, kosulAlarmiKurAkisi;
 import 'tam_ekran/yan_cevirince_tam_ekran.dart';
 
 /// Varlık sayfasının (aramadan, takipten, ekleme seçicisinden açılan;
@@ -296,10 +297,18 @@ class _KatmanliFiyatGrafigiState extends ConsumerState<KatmanliFiyatGrafigi> {
                     kilitli: kilitli,
                     // Kilitliyken de sayfa açılır; kaydetmek paywall'a
                     // gider (tadımlık, dik grafikle aynı).
-                    onTap: () => showOzelGostergeSayfasi(context,
-                        onizleme: _ozelVeri,
-                        varlikAdi: widget.sembolEtiketi,
-                        kilitli: kilitli),
+                    onTap: () {
+                      // Satırdaki zil dik grafikle aynı (Ar-Ge 7 Ara #4).
+                      final aday = grafikKosulAdayi(a, canli);
+                      showOzelGostergeSayfasi(context,
+                          onizleme: _ozelVeri,
+                          varlikAdi: widget.sembolEtiketi,
+                          kilitli: kilitli,
+                          onBildirim: aday == null
+                              ? null
+                              : (g) => kosulAlarmiKurAkisi(context, ref, aday,
+                                  gostergeId: g.id));
+                    },
                   ),
             aralik: aralik,
             gecerliAraliklar: gecerli,

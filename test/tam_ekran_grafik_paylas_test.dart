@@ -233,7 +233,11 @@ void main() {
               // Geri alınan alarm tavana takılınca ortak sınır uyarısı
               // (2026-11-12): bir sayfa açar, grafiğe hiçbir şey çizmez.
               .replaceAll('alarmSiniriUyarisi', '')
-              .replaceAll('priceAlertLimitProvider', '');
+              .replaceAll('priceAlertLimitProvider', '')
+              // Göstergelerim satırındaki koşul alarmı zili (Ar-Ge
+              // 2026-12-07 #4): sayfadan akış açar, grafiğe çizmez.
+              .replaceAll('kosulAlarmiKurAkisi', '')
+              .replaceAll('kosul_alarmi_sheet', '');
       for (final yasak in [
         'purchasePrice',
         '.quantity',
