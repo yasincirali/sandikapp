@@ -1050,7 +1050,8 @@ extension _DetayOzet on _AssetDetailScreenState {
   /// tahmini kalemleri bilinmeyen kurla tutar üretmez, bilgiye iner.
   Widget _masrafKarti(PortfolioState pState) {
     final canli = _canli;
-    if (!ref.watch(premiumKilitliProvider)) OzellikOlcumu.say(Ozellik.masrafDokumu);
+    // Ölçüm kartın içinde: yalnız döküm satırları çizilince sayılır
+    // (Ar-Ge 7 Ara 17:08 iç).
     return MasrafKarti(
       ozet: varlikMasraflari(
         varlik: canli.asset,
@@ -1059,6 +1060,7 @@ extension _DetayOzet on _AssetDetailScreenState {
         temettuStopajOrani: RemoteConfigService.instance.temettuStopajOrani,
       ),
       kilitli: ref.watch(premiumKilitliProvider),
+      baz: ref.watch(gosterimBazParaProvider),
     );
   }
 

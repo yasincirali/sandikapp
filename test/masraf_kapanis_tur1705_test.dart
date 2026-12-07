@@ -5,6 +5,7 @@ import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
 import 'package:portfoy_takip/main.dart' show SandikApp;
 import 'package:portfoy_takip/services/varlik_masraflari.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
+import 'package:portfoy_takip/utils/money_format.dart';
 import 'package:portfoy_takip/widgets/kapanis_ozeti_sheet.dart';
 import 'package:portfoy_takip/widgets/masraf_karti.dart';
 import 'package:portfoy_takip/widgets/para_akisi_karti.dart' show KilitSatiri;
@@ -37,7 +38,8 @@ Future<void> _ciz(WidgetTester tester, MasrafOzeti ozet) async {
       theme: SandikApp.buildTheme(SandikPalette.light, Brightness.light),
       home: Scaffold(
         body: SingleChildScrollView(
-            child: MasrafKarti(ozet: ozet, kilitli: true)),
+            child: MasrafKarti(
+                ozet: ozet, kilitli: true, baz: const BazPara.lira())),
       ),
     ),
   ));

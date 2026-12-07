@@ -7833,6 +7833,12 @@ abstract class AppLocalizations {
   /// **'Masraflar kaydedilmemiş. Nasıl ekleneceğini görmek için aç.'**
   String get costsEmptyA11y;
 
+  /// No description provided for @costsNoAmountA11y.
+  ///
+  /// In tr, this message translates to:
+  /// **'tutar kaydı yok'**
+  String get costsNoAmountA11y;
+
   /// Ana sayfada aşağı çekip yenileme başarıyla bitince kısa bildirim.
   ///
   /// In tr, this message translates to:
@@ -15092,8 +15098,8 @@ abstract class AppLocalizations {
   /// No description provided for @portfoyAktarAciklama.
   ///
   /// In tr, this message translates to:
-  /// **'{hedef} portföyüne. Bu portföyde {miktar} var.'**
-  String portfoyAktarAciklama(String hedef, String miktar);
+  /// **'{varlik} · {hedef} portföyüne. Bu portföyde {miktar} var.'**
+  String portfoyAktarAciklama(String varlik, String hedef, String miktar);
 
   /// No description provided for @portfoyAktarTamami.
   ///
@@ -15131,10 +15137,22 @@ abstract class AppLocalizations {
   /// **'Aktar'**
   String get portfoyAktarDugme;
 
+  /// No description provided for @portfoyAktarTamaminiDugme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamını aktar'**
+  String get portfoyAktarTamaminiDugme;
+
+  /// No description provided for @portfoyAktarMiktarDugme.
+  ///
+  /// In tr, this message translates to:
+  /// **'{miktar} aktar'**
+  String portfoyAktarMiktarDugme(String miktar);
+
   /// No description provided for @portfoyAktarPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Bir kısmını aktarmak Premium\'a özel.'**
+  /// **'Premium ile.'**
   String get portfoyAktarPremium;
 
   /// No description provided for @portfoyAktarildi.

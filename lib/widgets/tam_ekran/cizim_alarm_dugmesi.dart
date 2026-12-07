@@ -215,16 +215,9 @@ class CizimAlarmDugmesi extends ConsumerWidget {
         bildir(l10n.tegAlarmKaldirildi);
         return;
       }
-      if (ref.read(premiumKilitliProvider)) {
-        // Satın alındıysa kurulum aynı dokunuşla sürer (Ar-Ge 22 Kas
-        // 12:03 #4); `aldi` doğrudan sinyal, sağlayıcı akıştan geç
-        // güncellenebilir (`sinirUyarisi` kuralı).
-        final aldi = await PaywallScreen.show(context, source: 'cizim_alarmi');
-        if (!context.mounted) return;
-        if (aldi != true && ref.read(premiumKilitliProvider)) return;
-      }
-      if (await alarmSiniriDoluysaUyar(context, ref)) return;
-      if (!context.mounted) return;
+      // Çizgi önce doğrulanır (Ar-Ge 7 Ara 12:05 #5): ücretsiz kullanıcı
+      // Premium'u alıp ilk işinde "çizgi bitti" engeline çarpmasın; paywall
+      // yalnız kurulabilir çizgide açılır.
       final simdi = DateTime.now();
       final sonuc = cizimAlarmDogrusu(cizim,
           indeks: olcek.zamanIndeksi,
@@ -239,6 +232,16 @@ class CizimAlarmDugmesi extends ConsumerWidget {
         });
         return;
       }
+      if (ref.read(premiumKilitliProvider)) {
+        // Satın alındıysa kurulum aynı dokunuşla sürer (Ar-Ge 22 Kas
+        // 12:03 #4); `aldi` doğrudan sinyal, sağlayıcı akıştan geç
+        // güncellenebilir (`sinirUyarisi` kuralı).
+        final aldi = await PaywallScreen.show(context, source: 'cizim_alarmi');
+        if (!context.mounted) return;
+        if (aldi != true && ref.read(premiumKilitliProvider)) return;
+      }
+      if (await alarmSiniriDoluysaUyar(context, ref)) return;
+      if (!context.mounted) return;
       final me = ref.read(authProvider).valueOrNull;
       if (me == null) return;
       final id = cizim.id ?? kimlikVer();

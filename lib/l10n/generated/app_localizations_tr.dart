@@ -4738,6 +4738,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Masraflar kaydedilmemiş. Nasıl ekleneceğini görmek için aç.';
 
   @override
+  String get costsNoAmountA11y => 'tutar kaydı yok';
+
+  @override
   String pricesRefreshedAt(String time) {
     return 'Fiyatlar güncellendi · $time';
   }
@@ -9253,8 +9256,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get portfoyAktarBaslik => 'Ne kadarı aktarılsın?';
 
   @override
-  String portfoyAktarAciklama(String hedef, String miktar) {
-    return '$hedef portföyüne. Bu portföyde $miktar var.';
+  String portfoyAktarAciklama(String varlik, String hedef, String miktar) {
+    return '$varlik · $hedef portföyüne. Bu portföyde $miktar var.';
   }
 
   @override
@@ -9279,7 +9282,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get portfoyAktarDugme => 'Aktar';
 
   @override
-  String get portfoyAktarPremium => 'Bir kısmını aktarmak Premium\'a özel.';
+  String get portfoyAktarTamaminiDugme => 'Tamamını aktar';
+
+  @override
+  String portfoyAktarMiktarDugme(String miktar) {
+    return '$miktar aktar';
+  }
+
+  @override
+  String get portfoyAktarPremium => 'Premium ile.';
 
   @override
   String portfoyAktarildi(String miktar, String hedef) {

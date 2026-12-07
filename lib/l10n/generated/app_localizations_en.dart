@@ -4806,6 +4806,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No costs recorded. Open to see how to add them.';
 
   @override
+  String get costsNoAmountA11y => 'no amount recorded';
+
+  @override
   String pricesRefreshedAt(String time) {
     return 'Prices updated · $time';
   }
@@ -9421,8 +9424,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portfoyAktarBaslik => 'How much should move?';
 
   @override
-  String portfoyAktarAciklama(String hedef, String miktar) {
-    return 'To $hedef. You hold $miktar here.';
+  String portfoyAktarAciklama(String varlik, String hedef, String miktar) {
+    return '$varlik · To $hedef. You hold $miktar here.';
   }
 
   @override
@@ -9447,7 +9450,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portfoyAktarDugme => 'Move';
 
   @override
-  String get portfoyAktarPremium => 'Moving part of a position is Premium.';
+  String get portfoyAktarTamaminiDugme => 'Move all';
+
+  @override
+  String portfoyAktarMiktarDugme(String miktar) {
+    return 'Move $miktar';
+  }
+
+  @override
+  String get portfoyAktarPremium => 'With Premium.';
 
   @override
   String portfoyAktarildi(String miktar, String hedef) {
