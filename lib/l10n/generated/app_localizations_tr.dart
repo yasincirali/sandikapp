@@ -4738,6 +4738,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Masraflar kaydedilmemiş. Nasıl ekleneceğini görmek için aç.';
 
   @override
+  String get costsNoAmountA11y => 'tutar kaydı yok';
+
+  @override
   String pricesRefreshedAt(String time) {
     return 'Fiyatlar güncellendi · $time';
   }

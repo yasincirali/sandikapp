@@ -4806,6 +4806,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No costs recorded. Open to see how to add them.';
 
   @override
+  String get costsNoAmountA11y => 'no amount recorded';
+
+  @override
   String pricesRefreshedAt(String time) {
     return 'Prices updated · $time';
   }

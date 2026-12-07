@@ -3012,6 +3012,7 @@
   "costsEmptyRow": "Costs · not recorded",
   "costsHowToAdd": "How to add",
   "costsEmptyA11y": "No costs recorded. Open to see how to add them.",
+  "costsNoAmountA11y": "no amount recorded",
   "pricesRefreshedAt": "Prices updated · {time}",
   "todayGoalNone": "No goal yet",
   "pfModeTotal": "Total",

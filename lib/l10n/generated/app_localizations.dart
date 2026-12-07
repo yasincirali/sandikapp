@@ -7833,6 +7833,12 @@ abstract class AppLocalizations {
   /// **'Masraflar kaydedilmemiş. Nasıl ekleneceğini görmek için aç.'**
   String get costsEmptyA11y;
 
+  /// No description provided for @costsNoAmountA11y.
+  ///
+  /// In tr, this message translates to:
+  /// **'tutar kaydı yok'**
+  String get costsNoAmountA11y;
+
   /// Ana sayfada aşağı çekip yenileme başarıyla bitince kısa bildirim.
   ///
   /// In tr, this message translates to:

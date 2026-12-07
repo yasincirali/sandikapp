@@ -5,6 +5,7 @@ import 'package:portfoy_takip/models/asset.dart';
 import 'package:portfoy_takip/models/asset_type.dart';
 import 'package:portfoy_takip/services/varlik_masraflari.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
+import 'package:portfoy_takip/utils/money_format.dart';
 import 'package:portfoy_takip/widgets/masraf_karti.dart';
 
 /// Varlık masrafları (bayrak `varlik_masraflari`, 2026-10-08).
@@ -254,7 +255,8 @@ void main() {
             ? SandikApp.buildTheme(SandikPalette.dark, Brightness.dark)
             : SandikApp.buildTheme(SandikPalette.light, Brightness.light),
         home: Scaffold(
-          body: SingleChildScrollView(child: MasrafKarti(ozet: ozet)),
+          body: SingleChildScrollView(
+              child: MasrafKarti(ozet: ozet, baz: const BazPara.lira())),
         ),
       ));
       await tester.pump();

@@ -3189,6 +3189,7 @@
   "costsEmptyRow": "Masraflar · kaydedilmemiş",
   "costsHowToAdd": "Nasıl eklenir",
   "costsEmptyA11y": "Masraflar kaydedilmemiş. Nasıl ekleneceğini görmek için aç.",
+  "costsNoAmountA11y": "tutar kaydı yok",
   "pricesRefreshedAt": "Fiyatlar güncellendi · {time}",
   "@pricesRefreshedAt": {
     "description": "Ana sayfada aşağı çekip yenileme başarıyla bitince kısa bildirim.",
