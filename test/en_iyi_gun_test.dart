@@ -427,10 +427,8 @@ void main() {
       expect(find.byType(KilitSatiri), findsOneWidget);
       // Başlık iki gün vaat ediyor; kilit iki tarihi de söyler (Ar-Ge 23 Kas
       // 17:05 #4). Hiçbir yüzde açılmaz.
-      expect(
-          find.text(
-              "En iyi gün 4 Kasım · en zor gün 23 Ekim · ne kadar olduğu Premium'da"),
-          findsOneWidget);
+      expect(find.text('En iyi gün · 4 Kasım'), findsOneWidget);
+      expect(find.text('En zor gün · 23 Ekim'), findsOneWidget);
       expect(find.textContaining('%'), findsNothing);
       final kilit = tester.widget<KilitSatiri>(find.byType(KilitSatiri));
       expect(kilit.kaynak, 'en_iyi_gun');
@@ -442,9 +440,7 @@ void main() {
         enIyi: DonemGunu(DateTime(2026, 11, 4), -0.3),
         enZor: DonemGunu(DateTime(2026, 10, 23), -2.1),
       ));
-      expect(
-          find.text("En az düşen günün 4 Kasım · ne kadar olduğu Premium'da"),
-          findsOneWidget);
+      expect(find.text('En az düşen gün · 4 Kasım'), findsOneWidget);
       expect(find.textContaining('En iyi'), findsNothing);
       expect(find.textContaining('%'), findsNothing);
     });
@@ -455,22 +451,20 @@ void main() {
         enIyi: DonemGunu(DateTime(2026, 11, 4), 3.2),
         enZor: DonemGunu(DateTime(2026, 10, 23), 0.4),
       ));
-      expect(
-          find.text(
-              "En iyi gün 4 Kasım · en az yükselen gün 23 Ekim · ne kadar olduğu Premium'da"),
-          findsOneWidget);
-      expect(find.textContaining('en zor gün 23'), findsNothing);
+      expect(find.text('En iyi gün · 4 Kasım'), findsOneWidget);
+      expect(find.text('En az yükselen gün · 23 Ekim'), findsOneWidget);
+      expect(find.textContaining('En zor gün'), findsNothing);
       expect(find.textContaining('%'), findsNothing);
     });
 
-    testWidgets('ücretsiz, en zor gün ölçülmediyse tek tarihli eski metin',
+    testWidgets('ücretsiz, en zor gün ölçülmediyse tek satır',
         (tester) async {
       await kur(tester, gorunur: true, kilitli: true, gunler: (
         enIyi: DonemGunu(DateTime(2026, 11, 4), 3.2),
         enZor: null,
       ));
-      expect(find.text("En iyi günün 4 Kasım · ne kadar olduğu Premium'da"),
-          findsOneWidget);
+      expect(find.text('En iyi gün · 4 Kasım'), findsOneWidget);
+      expect(find.textContaining('En zor gün'), findsNothing);
     });
 
     testWidgets('en zor gün altında renksiz "O günden beri" satırı, tek cümle',

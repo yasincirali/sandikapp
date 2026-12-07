@@ -11598,6 +11598,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bestToughestDayTitle => 'Dönemin en iyi ve en zor günü';
 
   @override
+  String get bestDayTitle => 'Dönemin en iyi günü';
+
+  @override
+  String get leastDownDayTitle => 'Dönemin en az düşen günü';
+
+  @override
+  String get extremeDaysTitle => 'Dönemin uç günleri';
+
+  @override
+  String get bestDayLockedHint => 'Ne kadar olduğu Premium\'da';
+
+  @override
+  String get bestDayMoverLocked =>
+      'Ne kadar olduğu ve o gün seni en çok etkileyen varlık Premium\'da';
+
+  @override
   String bestDayRow(String tarih) {
     return 'En iyi gün · $tarih';
   }
@@ -11644,26 +11660,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String dayRowA11y(String satir, String pct) {
     return '$satir, $pct.';
-  }
-
-  @override
-  String bestDayLocked(String tarih) {
-    return 'En iyi günün $tarih · ne kadar olduğu Premium\'da';
-  }
-
-  @override
-  String leastDownDayLocked(String tarih) {
-    return 'En az düşen günün $tarih · ne kadar olduğu Premium\'da';
-  }
-
-  @override
-  String bestToughestDayLocked(String enIyi, String enZor) {
-    return 'En iyi gün $enIyi · en zor gün $enZor · ne kadar olduğu Premium\'da';
-  }
-
-  @override
-  String bestLeastUpDayLocked(String enIyi, String enZor) {
-    return 'En iyi gün $enIyi · en az yükselen gün $enZor · ne kadar olduğu Premium\'da';
   }
 
   @override

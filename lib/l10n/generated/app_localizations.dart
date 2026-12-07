@@ -18602,6 +18602,36 @@ abstract class AppLocalizations {
   /// **'Dönemin en iyi ve en zor günü'**
   String get bestToughestDayTitle;
 
+  /// En iyi gün kartının başlığı, dönemde tek gün ölçüldüyse ve artıdaysa (başlık satırla aynı kuraldan, Ar-Ge 7 Ara 22:06 #1).
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönemin en iyi günü'**
+  String get bestDayTitle;
+
+  /// bestDayTitle'ın tek ölçülen gün ekside iken söylenişi (kayıp gün 'en iyi' diye kutlanmaz).
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönemin en az düşen günü'**
+  String get leastDownDayTitle;
+
+  /// İki gün ölçüldü ama dönemde hiç artı ya da hiç eksi gün yok: 'en iyi ve en zor' vaadi tutmaz, nötr başlık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönemin uç günleri'**
+  String get extremeDaysTitle;
+
+  /// Kilitli en iyi/en zor gün kartının alt kilit satırı; iki gün satırı tarihleriyle açık, yüzdeler kilitli.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar olduğu Premium\'da'**
+  String get bestDayLockedHint;
+
+  /// bestDayLockedHint'in o günün en çok etkileyen varlığı ölçüldüğünde söylenişi: nedenin var olduğunu söyler, ad ve tutar kilitli.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar olduğu ve o gün seni en çok etkileyen varlık Premium\'da'**
+  String get bestDayMoverLocked;
+
   /// No description provided for @bestDayRow.
   ///
   /// In tr, this message translates to:
@@ -18661,30 +18691,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{satir}, {pct}.'**
   String dayRowA11y(String satir, String pct);
-
-  /// Ücretsiz kullanıcıda en iyi gün kartı: yalnız tarih açık, yüzde kilitli.
-  ///
-  /// In tr, this message translates to:
-  /// **'En iyi günün {tarih} · ne kadar olduğu Premium\'da'**
-  String bestDayLocked(String tarih);
-
-  /// bestDayLocked'un dönemde hiç artı gün yokken söylenişi (kayıp gün 'en iyi' diye kutlanmaz).
-  ///
-  /// In tr, this message translates to:
-  /// **'En az düşen günün {tarih} · ne kadar olduğu Premium\'da'**
-  String leastDownDayLocked(String tarih);
-
-  /// Kilitli en iyi/en zor gün kartı, dönemde iki gün de ölçüldüyse: başlık iki gün vaat ediyor, iki tarih de açık; yüzdeler kilitli (Ar-Ge 23 Kas 17:05 #4).
-  ///
-  /// In tr, this message translates to:
-  /// **'En iyi gün {enIyi} · en zor gün {enZor} · ne kadar olduğu Premium\'da'**
-  String bestToughestDayLocked(String enIyi, String enZor);
-
-  /// bestToughestDayLocked'un dönemde hiç eksi gün yokken söylenişi (artı gün 'en zor' diye anılmaz; leastUpDayRow ile aynı ad).
-  ///
-  /// In tr, this message translates to:
-  /// **'En iyi gün {enIyi} · en az yükselen gün {enZor} · ne kadar olduğu Premium\'da'**
-  String bestLeastUpDayLocked(String enIyi, String enZor);
 
   /// No description provided for @tarihCipiBugun.
   ///

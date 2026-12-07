@@ -11835,6 +11835,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bestToughestDayTitle => 'Best and toughest day of the period';
 
   @override
+  String get bestDayTitle => 'Best day of the period';
+
+  @override
+  String get leastDownDayTitle => 'Smallest drop of the period';
+
+  @override
+  String get extremeDaysTitle => 'Standout days of the period';
+
+  @override
+  String get bestDayLockedHint => 'How much is in Premium';
+
+  @override
+  String get bestDayMoverLocked =>
+      'How much, and the asset that moved you most that day, is in Premium';
+
+  @override
   String bestDayRow(String tarih) {
     return 'Best day · $tarih';
   }
@@ -11881,26 +11897,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dayRowA11y(String satir, String pct) {
     return '$satir, $pct.';
-  }
-
-  @override
-  String bestDayLocked(String tarih) {
-    return 'Your best day was $tarih · how much is in Premium';
-  }
-
-  @override
-  String leastDownDayLocked(String tarih) {
-    return 'Your smallest drop was $tarih · how much is in Premium';
-  }
-
-  @override
-  String bestToughestDayLocked(String enIyi, String enZor) {
-    return 'Best day $enIyi · toughest day $enZor · how much is in Premium';
-  }
-
-  @override
-  String bestLeastUpDayLocked(String enIyi, String enZor) {
-    return 'Best day $enIyi · smallest gain $enZor · how much is in Premium';
   }
 
   @override
