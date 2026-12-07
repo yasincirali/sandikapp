@@ -6,6 +6,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:portfoy_takip/l10n/generated/app_localizations_tr.dart';
 import 'package:portfoy_takip/models/asset.dart';
 import 'package:portfoy_takip/models/asset_type.dart';
 import 'package:portfoy_takip/services/disa_aktarim/aylik_rapor_belgesi.dart';
@@ -203,7 +204,8 @@ void main() {
       ],
       ozetCumlesi: 'Notu çıkan 3 varlığından 2 tanesinde ay boyunca belirgin '
           'hareket oldu.',
-      eksikCumlesi: 'AFT için bu ay not çıkmadı; sayıları kendi sayfalarında.',
+      // Gerçek metin (tur 32): önizleme ekranın yazdığını göstersin.
+      eksikCumlesi: AppLocalizationsTr().anzAylikEksik('AFT'),
       kim: 'demo',
       olusturma: DateTime(2026, 11, 1, 9, 12),
       getiriPct: 3.42,

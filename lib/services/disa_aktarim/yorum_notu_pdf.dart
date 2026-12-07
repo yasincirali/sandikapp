@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -27,6 +26,10 @@ import 'pdf_marka.dart';
 /// Renkler kâğıt için sabit (dışa aktarım PDF'iyle aynı aile: marka yeşili,
 /// kehribar); ekran karanlık olsa da kâğıt beyazdır. Tutar YOK: yorum
 /// paketine tutar girmez, not da yalnız yüzde/puan/gün taşır.
+/// Künyedeki tek gün: bant ve "Dönem" satırıyla aynı yardımcı
+/// (`fmtTarihAraligi`, tek gün → "14 Ekim 2026").
+String yorumNotuTarihi(DateTime t) => fmtTarihAraligi(t, t);
+
 Future<Uint8List> yorumNotuPdf(
   YorumNotu n, {
   required ByteData duz,
@@ -44,7 +47,6 @@ Future<Uint8List> yorumNotuPdf(
       : 'Portföy değerlendirme notu';
   final doc = pw.Document(title: '$belgeAdi · ${n.donemAdi}', author: 'sandık');
   final logoImg = pw.MemoryImage(logo);
-  final tarih = DateFormat('dd.MM.yyyy');
 
   doc.addPage(
     pw.MultiPage(
@@ -79,7 +81,9 @@ Future<Uint8List> yorumNotuPdf(
         _meta([
           ('Dönem', fmtTarihAraligi(y.baslangic, y.bitis)),
           ('Kapsam', n.kapsam == YorumKapsami.varlik ? (n.varlikAdi ?? 'Varlık') : 'Tüm portföy'),
-          ('Hazırlanma', tarih.format(hazirlanma ?? y.olusturuldu)),
+          // Bantla aynı tarih dili (tur 32 #5, 8 Ara): "14 Ekim 2026";
+          // gg.aa.yyyy künyede ikinci bir biçim açıyordu.
+          ('Hazırlanma', yorumNotuTarihi(hazirlanma ?? y.olusturuldu)),
           ('Para birimi', 'Türk lirası'),
         ]),
         pw.SizedBox(height: 14),
