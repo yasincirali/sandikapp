@@ -223,15 +223,35 @@ pw.Widget _gostergeler(List<(String, Object?)> ozet) {
   return pw.Column(children: satirlar);
 }
 
+/// Gösterge kutusundaki değerin rengi. Yönlü TL (kâr/zarar) işaretine
+/// göre. Getiri yüzdesi de yönlüdür (tur 32 #4, 8 Ara): aylık raporda
+/// "Ayın getirisi" renksiz, yanındaki kâr yeşildi. Yüzde hücrede işaretli
+/// metin (`fmtPctIsaretli`) olduğundan yön işaret karakterinden okunur;
+/// işaret metinde kalır (siyah-beyaz baskıda renk tek başına anlam taşımaz).
+PdfColor pdfKutuRengi((String, Object?) kalem) {
+  final ad = kalem.$1.trim();
+  final deger = kalem.$2;
+  if (deger is TlTutar) {
+    return _yonlu(ad) ? PdfMarka.isaretRengi(deger.deger) : PdfMarka.murekkep;
+  }
+  if (deger is String && ad.toLowerCase().contains('getiri')) {
+    return PdfMarka.isaretRengi(deger.startsWith('+')
+        ? 1
+        : deger.startsWith('\u2212')
+            ? -1
+            : 0);
+  }
+  return PdfMarka.murekkep;
+}
+
 pw.Widget _kutu((String, Object?) kalem) {
   final (etiket, deger) = kalem;
   // "  bunun yurt dışı …" gibi girintili alt satır kutuda düz yazılır.
   final ad = etiket.trim();
-  var renk = PdfMarka.murekkep;
+  final renk = pdfKutuRengi(kalem);
   var metin = hucreMetni(deger);
   if (deger is TlTutar) {
     metin = _yonlu(ad) ? _isaretli(deger.deger) : fmtTRY(deger.deger, digits: 2);
-    if (_yonlu(ad)) renk = PdfMarka.isaretRengi(deger.deger);
   }
   return pw.Container(
     padding: const pw.EdgeInsets.fromLTRB(10, 8, 10, 9),
@@ -508,8 +528,19 @@ pw.Widget _dagilim(
   );
 }
 
-/// Yatay çubuklar: uzunluk |değer| / en büyük |değer|, renk işarete göre,
-/// tutar işaretli. En fazla 8 kalem (kalanı tabloda).
+/// Çubuğun 1000 üzerinden payı: |değer| / en büyük |değer|, alt sınır
+/// [cubukEnAzPay]. Tur 32 #3 (8 Ara): alt sınır 1 iken en büyüğün %8'i
+/// olan zarar (yıllıkta SAHOL −₺500) yuvarlak uçla bir madde imine
+/// dönüşüyordu. İki sütunlu düzende çubuk alanı ~110 pt; 60/1000 ≈ 6,5 pt
+/// çubuk olarak okunur. Oran bunun üstünde korunur, tutar yanında yazılı.
+int pdfCubukPayi(double v, double enBuyuk) =>
+    math.max(cubukEnAzPay, (v.abs() / enBuyuk * 1000).round()).clamp(0, 1000);
+
+const cubukEnAzPay = 60;
+
+/// Yatay çubuklar: uzunluk [pdfCubukPayi], renk işarete göre, tutar
+/// işaretli. En fazla 8 kalem (kalanı tabloda). Uç düz (yarıçap 0,5):
+/// yuvarlak uç kısa çubuğu noktaya çeviriyordu.
 pw.Widget _cubuklar(List<(String, double)> kalemler) {
   final liste = kalemler.take(8).toList();
   final enBuyuk = liste.fold(0.0, (m, k) => math.max(m, k.$2.abs()));
@@ -532,18 +563,17 @@ pw.Widget _cubuklar(List<(String, double)> kalemler) {
                 child: pw.Row(
                   children: [
                     pw.Expanded(
-                      flex: math.max(1, (v.abs() / enBuyuk * 1000).round()),
+                      flex: pdfCubukPayi(v, enBuyuk),
                       child: pw.Container(
                         height: 8,
                         decoration: pw.BoxDecoration(
                           color: v >= 0 ? PdfMarka.kazanc : PdfMarka.kayip,
-                          borderRadius: pw.BorderRadius.circular(2),
+                          borderRadius: pw.BorderRadius.circular(0.5),
                         ),
                       ),
                     ),
                     pw.Expanded(
-                      flex: math.max(
-                          1, 1000 - (v.abs() / enBuyuk * 1000).round()),
+                      flex: math.max(1, 1000 - pdfCubukPayi(v, enBuyuk)),
                       child: pw.SizedBox(),
                     ),
                   ],
@@ -609,6 +639,30 @@ pw.Widget _cubuklar(List<(String, double)> kalemler) {
   return (gizli: gizli, notlar: notlar);
 }
 
+/// PDF'te sütun başlığı (tur 32 #2, 8 Ara): hücre birimi zaten
+/// taşıyorsa başlıktaki birim kırpılır. Tüm dolu hücreler `TlTutar` ise
+/// (hücre "₺…" yazar) sondaki " (TL)", yüzde metniyse ("%36,37") sondaki
+/// " (%)" düşer; başlık iki satıra kırılmaz. Belge modeli ve Excel'de birim
+/// kalır (orada hücre düz sayı).
+String pdfSutunBasligi(RaporTablosu t, int i) {
+  final ad = t.sutunlar[i];
+  final dolu = [
+    for (final r in t.satirlar)
+      if (i < r.length && r[i] != null) r[i]
+  ];
+  if (dolu.isEmpty) return ad;
+  if (ad.endsWith(' (TL)') && dolu.every((h) => h is TlTutar)) {
+    return ad.substring(0, ad.length - 5);
+  }
+  if (ad.endsWith(' (%)') &&
+      dolu.every((h) => h is String && _yuzdeMetni.hasMatch(h))) {
+    return ad.substring(0, ad.length - 4);
+  }
+  return ad;
+}
+
+final _yuzdeMetni = RegExp(r'^[+\u2212-]?%');
+
 /// Tablo + (varsa) gizlenen sütunların notu.
 List<pw.Widget> _tablo(RaporTablosu t) {
   final n = t.sutunlar.length;
@@ -636,7 +690,7 @@ List<pw.Widget> _tablo(RaporTablosu t) {
       if (h != null) {
         return h is num ||
             h is TlTutar ||
-            (h is String && RegExp(r'^[+\u2212-]?%').hasMatch(h));
+            (h is String && _yuzdeMetni.hasMatch(h));
       }
     }
     return false;
@@ -644,7 +698,7 @@ List<pw.Widget> _tablo(RaporTablosu t) {
 
   // Genişlik içeriğe göre: en uzun hücre ya da başlığın en uzun kelimesi.
   double genislik(int i) {
-    var m = t.sutunlar[i]
+    var m = pdfSutunBasligi(t, i)
         .split(' ')
         .fold(0, (a, w) => math.max(a, w.length))
         .toDouble();
@@ -722,7 +776,7 @@ List<pw.Widget> _tablo(RaporTablosu t) {
       for (final i in sutunlar)
         pw.Padding(
           padding: hucrePay,
-          child: pw.Text(t.sutunlar[i],
+          child: pw.Text(pdfSutunBasligi(t, i),
               textAlign: sagaYasli(i) ? pw.TextAlign.right : pw.TextAlign.left,
               style: pw.TextStyle(
                   fontSize: 7,

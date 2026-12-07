@@ -15,7 +15,8 @@ import '../services/aylik_rapor_kalemleri.dart';
 import '../utils/pozisyon_etiketi.dart';
 import '../services/disa_aktarim/disa_aktarim_service.dart';
 import '../utils/friendly_error.dart';
-import '../widgets/sandik_paylas_dugmesi.dart';
+import '../services/share_card_service.dart';
+import '../widgets/sandik_async_button.dart';
 import '../providers/analiz_provider.dart';
 import '../providers/hafta_ozeti_provider.dart';
 import '../providers/preferences_provider.dart' show premiumKilitliProvider;
@@ -221,67 +222,41 @@ class AylikRaporScreen extends ConsumerWidget {
                           label: Text(l10n.hkyAylikTekrar),
                         ),
                       ),
-                    // PDF (2026-10-31, müşteri raporu 31 Eki #1, yasin "yap"):
-                    // özet cümlesinin sağ üstünde, uygulamanın tek paylaş
-                    // simgesi (`SandikPaylasDugmesi`). Hikâyedeki "PAYLAŞIM
-                    // KARTI YOK" kararı (aşağıda) sosyal görsel içindir; PDF
-                    // kişinin kendi seçtiği alıcıya (müşavir, aile) giden özel
-                    // belge, portföy dökümüyle aynı sınıf.
-                    Row(
+                    // PDF düğmesi listenin sonunda (aşağıda, tur 32 #1).
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                suren
-                                    ? l10n.raporKapsamSuren(aralik)
-                                    : l10n.raporKapsam(aralik),
-                                style: t.bodySmall?.copyWith(
-                                    color: c.text58,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                              const SizedBox(height: SandikSpace.xxs),
-                              Text(
-                                buAy.isEmpty
-                                    ? l10n.anzAylikOzetYok
-                                    : hareketli > 0
-                                        ? l10n.anzAylikOzetVar(
-                                            '${buAy.length}', '$hareketli')
-                                        : l10n.anzAylikOzetYok,
-                                style: t.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: c.text90),
-                              ),
-                              // Ekranda getiri kutusu yok (portföy getirisi
-                              // Performans'ta, yukarıdaki karar); kıyas
-                              // satırı bu yüzden özet cümlesinin altında.
-                              // PDF'te getiri kutularının altındaki öne
-                              // çıkanlarda aynı cümle.
-                              if (kiyas != null) ...[
-                                const SizedBox(height: SandikSpace.xxs),
-                                Text(aylikKiyasCumlesi(l10n, kiyas),
-                                    style: t.bodySmall
-                                        ?.copyWith(color: c.text58)),
-                              ],
-                            ],
-                          ),
+                        Text(
+                          suren
+                              ? l10n.raporKapsamSuren(aralik)
+                              : l10n.raporKapsam(aralik),
+                          style: t.bodySmall?.copyWith(
+                              color: c.text58,
+                              fontWeight: FontWeight.w600),
                         ),
-                        const SizedBox(width: SandikSpace.xs),
-                        // Cümle iki satıra sarabilir: simge ilk satırla
-                        // hizalı (`topEnd`), sağ kenarı kartların kenarında.
-                        SandikPaylasDugmesi.istekli(
-                          hiza: AlignmentDirectional.topEnd,
-                          tooltip: l10n.anzAylikPdfPaylas,
-                          onPaylas: (kaynak) => _pdfPaylas(context, ref,
-                              notlar: buAy,
-                              kalemler: kalemler,
-                              eksik: eksik,
-                              ozet: ozet,
-                              kiyas: kiyas,
-                              kaynak: kaynak),
+                        const SizedBox(height: SandikSpace.xxs),
+                        Text(
+                          buAy.isEmpty
+                              ? l10n.anzAylikOzetYok
+                              : hareketli > 0
+                                  ? l10n.anzAylikOzetVar(
+                                      '${buAy.length}', '$hareketli')
+                                  : l10n.anzAylikOzetYok,
+                          style: t.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: c.text90),
                         ),
+                        // Ekranda getiri kutusu yok (portföy getirisi
+                        // Performans'ta, yukarıdaki karar); kıyas
+                        // satırı bu yüzden özet cümlesinin altında.
+                        // PDF'te getiri kutularının altındaki öne
+                        // çıkanlarda aynı cümle.
+                        if (kiyas != null) ...[
+                          const SizedBox(height: SandikSpace.xxs),
+                          Text(aylikKiyasCumlesi(l10n, kiyas),
+                              style: t.bodySmall
+                                  ?.copyWith(color: c.text58)),
+                        ],
                       ],
                     ),
                     if (ozetHal.isLoading) ...[
@@ -328,6 +303,37 @@ class AylikRaporScreen extends ConsumerWidget {
                     const SizedBox(height: SandikSpace.sm),
                     Text(l10n.anzAylikKaynak,
                         style: t.bodySmall?.copyWith(color: c.text36)),
+                    // PDF (2026-10-31, müşteri raporu 31 Eki #1, yasin "yap").
+                    // Tur 32 #1 (8 Ara): başlıktaki etiketsiz paylaş simgesi
+                    // başka yerlerde görsel kartı paylaşıyordu, PDF olduğunu
+                    // söylemiyordu; yıllık rapordaki gibi metinli düğme,
+                    // raporu okuyup bitirdiği yerde, tek eylem. Sayısal
+                    // bölümler yüklenirken yok: yarım PDF paylaşılmasın.
+                    // Kompakt: yükseklik içerikten, 3.1× yazıda etiket sarar
+                    // (sabit 52 pt kutu keserdi). Hikâyedeki "PAYLAŞIM KARTI
+                    // YOK" kararı (aşağıda) sosyal görsel içindir; PDF
+                    // kişinin kendi seçtiği alıcıya (müşavir, aile) giden
+                    // özel belge, portföy dökümüyle aynı sınıf.
+                    if (!ozetHal.isLoading) ...[
+                      const SizedBox(height: SandikSpace.lg),
+                      Builder(
+                        builder: (dugme) => SandikAsyncButton.kompakt(
+                          tur: SandikAsyncTur.cerceve,
+                          style: OutlinedButton.styleFrom(
+                              minimumSize: SandikTouch.minSize),
+                          icon: const Icon(Icons.picture_as_pdf_outlined),
+                          // iPad paylaşım penceresi düğmeyi göstersin.
+                          onPressed: () => _pdfPaylas(context, ref,
+                              notlar: buAy,
+                              kalemler: kalemler,
+                              eksik: eksik,
+                              ozet: ozet,
+                              kiyas: kiyas,
+                              kaynak: ShareCardService.originOf(dugme)),
+                          child: Text(l10n.anzAylikPdfPaylas),
+                        ),
+                      ),
+                    ],
                   ],
                 );
             // Bayrak `goz_alici`: ayın ilk açılışında hikâye; kapalıyken
