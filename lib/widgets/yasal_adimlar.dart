@@ -1,7 +1,5 @@
-import 'dart:async';
-
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 
 import '../l10n/l10n.dart';
 import '../services/yasal_adim_plani.dart';
@@ -48,48 +46,32 @@ String yasalAdimAdi(AppLocalizations l, YasalAdim a) {
   }
 }
 
-/// Kayıt ekranının ve yeniden onay kapısının ORTAK adım listesi (kullanıcı
-/// kararı 2026-10-05, seçenek "C · Adım adım"). İki ekran aynı bileşeni
-/// çizer — iki ayrı görünüş olmasın.
+/// Kayıt ekranının ve yeniden onay kapısının ORTAK onay listesi. İki ekran
+/// aynı bileşeni çizer — iki ayrı görünüş olmasın.
 ///
-/// ## Görünüm
-/// - Kart başlığı ([baslik]): "Kayıt için N adım" / "N adım".
-/// - Dikey numaralı adımlar, aralarında çizgi. Tamamlanan: yeşil onay
-///   dairesi (okunanda "Okundu ve onaylandı"). Sıradaki: amber numara +
-///   kısa açıklama + "Oku ve onayla" (en az [SandikTouch.min]). Bekleyen:
-///   sönük numara, yalnız başlık.
-/// - Kutu SON adımdır: içinde bugünkü kutu ([kutu], metni değişmedi).
-///   İşaretlenince adım yeşil olur; işaret kaldırılabilir (adım yeniden
-///   sıradaki olur).
-/// - Bilgi amaçlı belgeler katlanır "Diğer belgeler (bilgi amaçlı) · N"
-///   bölümünde bağlantıdır.
+/// ## Sade düzen (yasin 2026-12-07: "doküman onaylama adımlarını daha sade
+/// ve kolaylaştıralım")
+/// GA (30 gün): kayıt formunu açan 336 kişiden 8'i `sign_up`'a ulaştı;
+/// "metni oku" ve "onay ver" uyarılarına 47-58 kişi takıldı. Eski düzen
+/// (2026-10-05, seçenek "C · Adım adım") numaralı adımlardı: sıradaki
+/// adımın kutusu işaretlenmeden sonrakinin kutusu GÖRÜNMÜYORDU, kullanıcı
+/// kaç şey istendiğini ancak tek tek işaretledikçe öğreniyordu; her adımda
+/// açıklama, "Metni oku" satırı ve kutu ayrı ayrı duruyordu.
+/// Şimdi: tek kartta, hepsi baştan görünür, her onay TEK satır — kutu ve
+/// belgesinin adını bağlantı olarak taşıyan bir cümle. Sıra kilidi yok.
 ///
-/// ## Neden yalnız sıradaki adımın eylemi var
-/// "Yalnız bir şey yapılacak" netliği seçeneğin kendisidir: kullanıcı
-/// hangi metnin zorunlu olduğunu listede aramaz, sıradaki düğmeye basar.
-/// Kutu, okunacaklar bitmeden görünmez — kayıtta ve kapıda üçü de
-/// zorunlu olduğundan bu, istenenleri değiştirmez, yalnız sıralar.
-/// (2026-10-05 sabahki düzende kutu listeden bağımsız duruyordu ve
-/// okumadan işaretlenebiliyordu; onay KAYDI aynı kaldı — `KayitOnayBaglami`,
-/// `kapiOgeleri`.)
-///
-/// ## Okuma şartı kalktı (yasin 2026-11-20, "okuma şartı kalksın")
-/// Uyarı ve Açık Rıza eskiden tam ekran açılıp sonuna kadar kaydırılınca
-/// onaylanıyordu. GA'da metinler kişi başı 5,5 kez, ~6 saniye açılıyordu;
-/// kayıt ekranını açan 267 kişiden 8'i kod adımına geldi. Artık adımın
-/// içinde metnin bağlantısı (salt okunur) ve kendi kutusu var. Rıza yine
-/// AYRI kutuda, başka beyanla paketlenmez (KVKK m.5(1)).
-///
-/// ## Okuma süresi neden yok
-/// Taslakta "~2 dk" yer tutucuydu. Gösterilecek süre metnin kelime
-/// sayısından hesaplanabilirdi, ama bölen (dakikada kaç kelime) yine bir
-/// varsayım olurdu; büyük yazıyla ve ekran okuyucuyla okuyanda hiç tutmaz.
-/// Uydurma sayı yazılmaz: adım bunun yerine metnin neyi istediğini söyler.
+/// ## Değişmeyenler (hukuki)
+/// - Üç onay yine AYRI kutu: Açık Rıza başka beyanla paketlenmez
+///   (KVKK m.5(1)); "Hepsini onayla" düğmesi bu yüzden YOK.
+/// - Kutu cümlesi (`kayit_tek_kutu`, [YasalMetinKatalogu.tekKutuCumlesi])
+///   ve onay kaydı aynı (`KayitOnayBaglami`, `kapiOgeleri`); sürüm
+///   artmaz, kimse yeniden onay kapısına düşmez.
+/// - Metinler bağlantıdan salt okunur açılır (okuma şartı 2026-11-20'de
+///   kalktı); açılış `belge_acildi` kanıt notu olarak yazılır.
 ///
 /// ## Erişilebilirlik
-/// Her adımın başlığı tek bir düğümdür: "Adım 2/3, Açık Rıza Metni,
-/// bekliyor" — sıra, ad ve durum birlikte, yukarıdan aşağı okunur. Daire
-/// ve çizgi süstür, okunmaz. Eylem (düğme, kutu) başlıktan sonra gelir.
+/// Her satır tek düğüm: işaretli/işaretsiz durumu + cümle; cümledeki belge
+/// adı ayrı bağlantı düğümü ([YasalIsaretSatiri]).
 class YasalAdimListesi extends StatefulWidget {
   const YasalAdimListesi({
     super.key,
@@ -112,13 +94,13 @@ class YasalAdimListesi extends StatefulWidget {
   final Set<String> onaylananlar;
   final bool kutuIsaretli;
 
-  /// Kutu adımının içeriği — `YasalOnayKutusu`.
+  /// Kutu satırı — `YasalOnayKutusu`.
   final Widget kutu;
 
-  /// Adımın metnini salt okunur açar.
+  /// Uyarı / Açık Rıza metnini salt okunur açar.
   final ValueChanged<YasalAdimTuru> onOku;
 
-  /// Adımın kutusu işaretlendi ya da işareti kaldırıldı.
+  /// Satırın kutusu işaretlendi ya da işareti kaldırıldı.
   final ValueChanged<YasalAdimTuru> onOnayDegistir;
 
   /// Bilgi amaçlı belgeyi salt okunur açar.
@@ -127,8 +109,8 @@ class YasalAdimListesi extends StatefulWidget {
   /// Bağlantıyla açılan metinler (`YasalTur`) — "Açıldı" izi.
   final Set<String> acilanlar;
 
-  /// Verilirse kart kırmızı çerçeve alır ve metin adımların altında
-  /// yazar (kayıtta eksik adımla "Kayıt Ol"a basıldı).
+  /// Verilirse kart kırmızı çerçeve alır, işaretsiz satırların kutusu
+  /// kırmızıdır ve metin satırların altında yazar.
   final String? hata;
 
   @override
@@ -138,83 +120,22 @@ class YasalAdimListesi extends StatefulWidget {
 class _YasalAdimListesiState extends State<YasalAdimListesi> {
   bool _digerAcik = false;
 
-  /// Adım satırlarının anahtarları — sıradaki adıma kaydırmak için.
-  final List<GlobalKey> _adimAnahtarlari = [];
-
-  /// Bir adım tamamlanınca odak sıradakine geçer (kullanıcı geri bildirimi
-  /// 2026-10-05: "dokümanlar onaylandıkça bir sonrakine odaklanmalı").
-  /// Okuyucu tam ekran açılıp kapandığı için kullanıcı döndüğünde sıradaki
-  /// adım ekranın altında kalabiliyordu ve kaydırması gerekiyordu. Sıradaki
-  /// adım görünür alana kaydırılır ve ekran okuyucuya adın + durumun
-  /// duyurulur. Yalnız sıra İLERİ gidince: işaret kaldırılınca (sıra geri
-  /// gelir) kullanıcı zaten oradadır, ekran zıplamaz. Hareketi azalt
-  /// açıkken kaydırma anında.
-  ///
-  /// Önceki sıra durumda tutulur, `eski` widget'tan hesaplanmaz: ekranlar
-  /// `onaylananlar` kümesini yerinde değiştirir, eski ve yeni widget aynı
-  /// kümeyi gösterir.
-  int? _sonAktif;
-  Timer? _odakZamanlayici;
-
-  @override
-  void initState() {
-    super.initState();
-    _sonAktif = _aktifSira(widget);
-  }
+  late final TapGestureRecognizer _uyariBag = TapGestureRecognizer()
+    ..onTap = () => widget.onOku(YasalAdimTuru.yatirimUyarisi);
+  late final TapGestureRecognizer _rizaBag = TapGestureRecognizer()
+    ..onTap = () => widget.onOku(YasalAdimTuru.acikRiza);
 
   @override
   void dispose() {
-    _odakZamanlayici?.cancel();
+    _uyariBag.dispose();
+    _rizaBag.dispose();
     super.dispose();
-  }
-
-  @override
-  void didUpdateWidget(YasalAdimListesi eski) {
-    super.didUpdateWidget(eski);
-    final onceki = _sonAktif;
-    final simdi = _sonAktif = _aktifSira(widget);
-    if (simdi == null || (onceki != null && simdi <= onceki)) return;
-    // Adımın içeriği (düğme / kutu) `AnimatedSize` ile açılıyor: kaydırma
-    // o bitince hesaplanır, yoksa hedef açılmamış yüksekliğe göre kalır.
-    _odakZamanlayici?.cancel();
-    _odakZamanlayici = Timer(SandikMotion.surfaceOf(context), () {
-      if (!mounted || simdi >= _adimAnahtarlari.length) return;
-      final hedef = _adimAnahtarlari[simdi].currentContext;
-      if (hedef == null) return;
-      // Adımın ALTI görünür alana gelir: eylem (düğme, kutu) adımın en
-      // altında. Adım zaten görünürse ekran kımıldamaz; görünür alandan
-      // uzunsa başlığı yukarıda kalır, eylemin kendisi görünür.
-      Scrollable.ensureVisible(
-        hedef,
-        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-        duration: SandikMotion.surfaceOf(hedef),
-        curve: SandikMotion.move,
-      );
-      final l = hedef.l10n;
-      final a = widget.plan.adimlar[simdi];
-      SemanticsService.sendAnnouncement(
-        View.of(hedef),
-        l.yasalAdimSemantik(simdi + 1, widget.plan.adimlar.length,
-            yasalAdimAdi(l, a), l.yasalAdimDurumBekliyor),
-        Directionality.of(hedef),
-      );
-    });
-  }
-
-  /// Sıradaki (aktif) adımın indeksi; hepsi tamamsa `null`.
-  static int? _aktifSira(YasalAdimListesi w) {
-    final d = w.plan.durumlar(
-        onaylananlar: w.onaylananlar, kutuIsaretli: w.kutuIsaretli);
-    final i = d.indexOf(YasalAdimDurumu.aktif);
-    return i < 0 ? null : i;
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final plan = widget.plan;
-    final durumlar = plan.durumlar(
-        onaylananlar: widget.onaylananlar, kutuIsaretli: widget.kutuIsaretli);
     final hata = widget.hata;
 
     return Column(
@@ -243,22 +164,15 @@ class _YasalAdimListesiState extends State<YasalAdimListesi> {
                 child: Text(
                   widget.baslik,
                   style: context.t.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: context.c.text90,
                   ),
                 ),
               ),
-              const SizedBox(height: SandikSpace.md),
-              for (var i = 0; i < plan.adimlar.length; i++)
-                _AdimSatiri(
-                  key: _anahtar(i),
-                  sira: i + 1,
-                  toplam: plan.adimlar.length,
-                  adim: plan.adimlar[i],
-                  durum: durumlar[i],
-                  son: i == plan.adimlar.length - 1,
-                  icerik: _icerik(context, plan.adimlar[i], durumlar[i]),
-                ),
+              for (final a in plan.adimlar) ...[
+                const SizedBox(height: SandikSpace.smd),
+                _satir(context, a),
+              ],
               if (hata != null) ...[
                 const SizedBox(height: SandikSpace.smd),
                 Text(
@@ -286,60 +200,62 @@ class _YasalAdimListesiState extends State<YasalAdimListesi> {
     );
   }
 
-  GlobalKey _anahtar(int i) {
-    while (_adimAnahtarlari.length <= i) {
-      _adimAnahtarlari.add(GlobalKey());
-    }
-    return _adimAnahtarlari[i];
+  /// Belge adı cümlenin içinde bağlantı: `{belge}` yer tutucusu ayraçla
+  /// bölünür (kutu cümlesindeki [YasalKutuBaglantilari] deseni).
+  InlineSpan _baglantiliCumle(BuildContext context,
+      String Function(String) cumle, String ad, TapGestureRecognizer tanima) {
+    const ayrac = '\u0001';
+    final ham = cumle(ayrac);
+    final i = ham.indexOf(ayrac);
+    final baglanti = TextStyle(
+      color: context.c.amberText,
+      decoration: TextDecoration.underline,
+      decorationColor: context.c.amberText,
+    );
+    return TextSpan(children: [
+      if (i > 0) TextSpan(text: ham.substring(0, i)),
+      TextSpan(text: ad, style: baglanti, recognizer: tanima),
+      if (i + 1 < ham.length) TextSpan(text: ham.substring(i + 1)),
+    ]);
   }
 
-  /// Adımın başlığın altındaki içeriği; yoksa `null`.
-  Widget? _icerik(BuildContext context, YasalAdim a, YasalAdimDurumu durum) {
+  Widget _satir(BuildContext context, YasalAdim a) {
     final l = context.l10n;
-    final aciklamaStili = context.t.bodySmall?.copyWith(
-      color: context.c.text58,
-      height: 1.45,
-    );
     if (a.tur.okunur) {
-      // Kutu gibi: sırası gelince görünür, tamamlanınca da durur (işaret
-      // kaldırılabilir).
-      if (durum == YasalAdimDurumu.bekliyor) return null;
       final riza = a.tur == YasalAdimTuru.acikRiza;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            riza ? l.yasalAdimRizaAciklama : l.yasalAdimUyariAciklama,
-            style: aciklamaStili,
-          ),
-          _BelgeBaglantisi.metin(
-            ikon: riza
-                ? yasalBelgeIkonu(YasalBelge.acikRiza)
-                : Icons.warning_amber_rounded,
-            adaylar: [l.yasalAdimMetniOku],
-            acildi: widget.acilanlar.contains(a.tur.anahtar),
-            onTap: () => widget.onOku(a.tur),
-          ),
-          YasalIsaretSatiri(
-            isaretli: widget.onaylananlar.contains(a.tur.anahtar),
-            metin: riza ? l.zorunluOkumaRizaVer : l.zorunluOkumaOnayla,
-            onToggle: () => widget.onOnayDegistir(a.tur),
-          ),
-        ],
+      final isaretli = widget.onaylananlar.contains(a.tur.anahtar);
+      final cumle = riza ? l.yasalSadeRizaCumle : l.yasalSadeUyariCumle;
+      final ad = riza ? l.yasalBelgeAcikRiza : l.yasalBelgeYatirimUyarisi;
+      return YasalIsaretSatiri(
+        key: ValueKey('yasal-satir-${a.tur.name}'),
+        isaretli: isaretli,
+        metin: cumle(ad),
+        span: _baglantiliCumle(
+            context, cumle, ad, riza ? _rizaBag : _uyariBag),
+        hata: widget.hata != null && !isaretli,
+        onToggle: () => widget.onOnayDegistir(a.tur),
       );
     }
-    // Kutu: sırası gelince görünür ve tamamlandıktan sonra da durur
-    // (işaret kaldırılabilir).
-    if (durum == YasalAdimDurumu.bekliyor) return null;
+    // Kutu. Kapıda güncellenen belge varsa kısa açıklama + bağlantısı
+    // kutunun üstünde (okumak zorunlu değil).
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (a.guncellenenler.isNotEmpty) ...[
+          // "Kullanım Koşulları güncellendi": kapıda neyin değiştiği
+          // kutudan önce tek satırda.
+          Text(
+            yasalAdimAdi(l, a),
+            style: context.t.bodyLarge?.copyWith(
+                fontWeight: FontWeight.w600, color: context.c.text90),
+          ),
+          const SizedBox(height: SandikSpace.xxs),
           Text(
             a.guncellenenler.contains(YasalBelge.kosullar)
                 ? l.yasalAdimKosulGuncelAciklama
                 : l.yasalAdimBilgiGuncelAciklama,
-            style: aciklamaStili,
+            style: context.t.bodySmall
+                ?.copyWith(color: context.c.text58, height: 1.45),
           ),
           for (final b in a.guncellenenler)
             _BelgeBaglantisi(
@@ -347,8 +263,8 @@ class _YasalAdimListesiState extends State<YasalAdimListesi> {
               acildi: widget.acilanlar.contains(b.tur),
               onTap: () => widget.onBelgeAc(b),
             ),
+          const SizedBox(height: SandikSpace.xs),
         ],
-        const SizedBox(height: SandikSpace.sm),
         widget.kutu,
       ],
     );
@@ -421,205 +337,6 @@ class _YasalAdimListesiState extends State<YasalAdimListesi> {
   }
 }
 
-/// Numaralı daire + başlık + içerik; altında bir sonraki adıma çizgi.
-class _AdimSatiri extends StatelessWidget {
-  const _AdimSatiri({
-    super.key,
-    required this.sira,
-    required this.toplam,
-    required this.adim,
-    required this.durum,
-    required this.son,
-    required this.icerik,
-  });
-
-  final int sira;
-  final int toplam;
-  final YasalAdim adim;
-  final YasalAdimDurumu durum;
-  final bool son;
-  final Widget? icerik;
-
-  static const double daire = 28;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final ad = yasalAdimAdi(l, adim);
-    final durumMetni = switch (durum) {
-      YasalAdimDurumu.tamam => l.yasalAdimDurumTamam,
-      YasalAdimDurumu.aktif => l.yasalAdimDurumBekliyor,
-      YasalAdimDurumu.bekliyor => l.yasalAdimDurumSonra,
-    };
-    final tamam = durum == YasalAdimDurumu.tamam;
-    final icerik = this.icerik;
-
-    return Stack(
-      children: [
-        // Çizgi: tamamlanan adımdan sıradakine amber, ötesi saç teli.
-        if (!son)
-          Positioned(
-            left: daire / 2 - 1,
-            width: 2,
-            top: daire + SandikSpace.xs,
-            bottom: SandikSpace.xs,
-            child: AnimatedContainer(
-              duration: SandikMotion.stateOf(context),
-              curve: SandikMotion.enter,
-              decoration: BoxDecoration(
-                color: tamam ? context.c.amberFill : context.c.hairline,
-                borderRadius: SandikRadius.smAll,
-              ),
-            ),
-          ),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ExcludeSemantics(child: _Daire(sira: sira, durum: durum)),
-            const SizedBox(width: SandikSpace.md2),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(bottom: son ? 0 : SandikSpace.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Semantics(
-                      container: true,
-                      label: l.yasalAdimSemantik(sira, toplam, ad, durumMetni),
-                      excludeSemantics: true,
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: SandikSpace.xxs),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              ad,
-                              style: context.t.bodyLarge?.copyWith(
-                                fontWeight: durum == YasalAdimDurumu.aktif
-                                    ? FontWeight.w700
-                                    : FontWeight.w600,
-                                color: durum == YasalAdimDurumu.bekliyor
-                                    ? context.c.text36
-                                    : context.c.text90,
-                              ),
-                            ),
-                            if (tamam && adim.tur.okunur) ...[
-                              const SizedBox(height: SandikSpace.xxs),
-                              Text(
-                                l.yasalAdimOkunduOnaylandi,
-                                style: context.t.bodySmall
-                                    ?.copyWith(color: context.c.gain),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                    _IcerikGecisi(
-                      child: icerik == null
-                          ? const SizedBox(width: double.infinity)
-                          : Padding(
-                              padding:
-                                  const EdgeInsets.only(top: SandikSpace.xs2),
-                              child: icerik,
-                            ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-/// Adım içeriğinin yükseklik geçişi; hareketi azalt açıkken HİÇ
-/// `AnimatedSize` kurmaz. Sıfır süreli `AnimatedSize` boyut değişiminde
-/// "RenderAnimatedSize was mutated in its own performLayout" assert'iyle
-/// düşer (animasyonları kapalı CI emülatöründe duman testi, #96; aynı ders
-/// `portfolio_summary_widget` `_BoyGecisi`). Süre sıfırsa geçiş zaten yok.
-class _IcerikGecisi extends StatelessWidget {
-  const _IcerikGecisi({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (SandikMotion.surfaceOf(context) == Duration.zero) return child;
-    return AnimatedSize(
-      duration: SandikMotion.surfaceOf(context),
-      curve: SandikMotion.enter,
-      alignment: Alignment.topLeft,
-      child: child,
-    );
-  }
-}
-
-/// Adım dairesi: tamam → yeşil onay; sıradaki → amber numara; bekleyen →
-/// sönük numara. Durum geçişi kısa bir çapraz geçiş — kullanıcı okuyucudan
-/// dönünce dairenin yeşile döndüğünü görür; zıplama yok (yasal akış, oyun
-/// değil). Hareketi azalt açıkken anında.
-class _Daire extends StatelessWidget {
-  const _Daire({required this.sira, required this.durum});
-
-  final int sira;
-  final YasalAdimDurumu durum;
-
-  @override
-  Widget build(BuildContext context) {
-    final tamam = durum == YasalAdimDurumu.tamam;
-    final aktif = durum == YasalAdimDurumu.aktif;
-    return AnimatedContainer(
-      duration: SandikMotion.stateOf(context),
-      curve: SandikMotion.enter,
-      width: _AdimSatiri.daire,
-      height: _AdimSatiri.daire,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: tamam
-            ? context.c.gain
-            : (aktif ? context.c.amberFill : context.c.surface1),
-        border: Border.all(
-          color: tamam
-              ? context.c.gain
-              : (aktif ? context.c.amberFill : context.c.text20),
-          width: 1.5,
-        ),
-      ),
-      alignment: Alignment.center,
-      child: AnimatedSwitcher(
-        duration: SandikMotion.stateOf(context),
-        switchInCurve: SandikMotion.enter,
-        switchOutCurve: SandikMotion.exit,
-        child: tamam
-            // `done_rounded`: kutunun içindeki `check_rounded` ile
-            // karışmasın (testler kutunun işaretini ikonundan okur).
-            ? Icon(Icons.done_rounded,
-                key: const ValueKey('tamam'),
-                size: 16,
-                color: context.c.onStatus)
-            : Padding(
-                key: ValueKey(durum),
-                padding: const EdgeInsets.all(SandikSpace.xxs),
-                // Büyük yazıda numara daireyi taşırmasın: daire süstür,
-                // sıra bilgisi ekran okuyucuya etikette gider.
-                child: FittedBox(
-                  child: Text(
-                    '$sira',
-                    style: context.t.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: aktif ? context.c.onAmber : context.c.text36,
-                    ),
-                  ),
-                ),
-              ),
-      ),
-    );
-  }
-}
-
 /// Bilgi amaçlı belge bağlantısı — salt okunur açılır; açıldıysa hafif
 /// "Açıldı" izi (onay değil: `belge_acildi` kanıt notu).
 class _BelgeBaglantisi extends StatelessWidget {
@@ -628,20 +345,10 @@ class _BelgeBaglantisi extends StatelessWidget {
     required this.acildi,
     required this.onTap,
   })  : ikon = yasalBelgeIkonu(belge),
-        adaylar = null,
         belge = belge;
 
-  /// Belge olmayan metin (uyarı) ya da kendi yazımıyla bağlantı.
-  const _BelgeBaglantisi.metin({
-    required this.ikon,
-    required List<String> this.adaylar,
-    required this.acildi,
-    required this.onTap,
-  }) : belge = null;
-
-  final YasalBelge? belge;
+  final YasalBelge belge;
   final IconData ikon;
-  final List<String>? adaylar;
   final bool acildi;
   final VoidCallback onTap;
 
@@ -665,7 +372,7 @@ class _BelgeBaglantisi extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs),
                   child: SiganMetin(
-                    adaylar ?? yasalBelgeAdaylari(l, belge!),
+                    yasalBelgeAdaylari(l, belge),
                     style: context.t.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: context.c.amberText,

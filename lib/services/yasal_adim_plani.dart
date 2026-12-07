@@ -114,8 +114,11 @@ class YasalAdimPlani {
       adimlar: List.unmodifiable(adimlar),
       digerBelgeler: List.unmodifiable([
         for (final b in YasalBelge.values)
+          // Kutu satırı varken kutuyla alınan belgeler (Koşullar,
+          // Gizlilik, KVKK) zaten kutu cümlesinde bağlantı: "Diğer
+          // belgeler"de ikinci kez sayılmaz (sade düzen 2026-12-07).
           if (!(riza && b == YasalBelge.acikRiza) &&
-              !(kutu && guncellenenler.contains(b)))
+              !(kutu && YasalBelge.kutuylaAlinanlar.contains(b)))
             b,
       ]),
       kapiBasligi: kapiBasligi,

@@ -19,6 +19,7 @@ import 'package:portfoy_takip/services/yasal_metin_katalogu.dart';
 import 'package:portfoy_takip/services/yasal_onay_service.dart';
 import 'package:portfoy_takip/widgets/sandik_async_button.dart';
 import 'package:portfoy_takip/widgets/sigan_metin.dart';
+import 'package:portfoy_takip/widgets/yasal_adimlar.dart' show YasalIsaretSatiri;
 import 'package:portfoy_takip/widgets/zirve_riza_karti.dart';
 import 'package:portfoy_takip/widgets/zorunlu_okuma.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -461,19 +462,16 @@ void main() {
       expect(alan(l.kullaniciAdiEtiket), findsNothing);
       expect(find.text(l.yasalAdimKayitBaslik(3)), findsOneWidget);
       final y = [
-        for (final ad in [
-          l.yasalBelgeYatirimUyarisi,
-          l.yasalBelgeAcikRiza,
-          l.yasalAdimKutuBaslik,
-        ])
-          tester.getTopLeft(find.text(ad)).dy,
+        for (final k in ['yatirimUyarisi', 'acikRiza', 'kutu'])
+          tester.getTopLeft(find.byKey(ValueKey('yasal-satir-$k'))).dy,
       ];
       expect(y, [...y]..sort(), reason: 'uyarı → Açık Rıza → kutu');
-      // Eylem yalnız sıradaki adımda; kutu son adım.
-      expect(bekleyenOkumaKutusu, findsOneWidget);
-      expect(find.text(l.yasalAdimUyariAciklama), findsOneWidget);
-      expect(find.byType(YasalOnayKutusu), findsNothing);
-      expect(find.text(l.yasalAdimDigerBelgeler(3)), findsOneWidget);
+      // Sade düzen (2026-12-07): üç satır baştan görünür, sıra kilidi yok;
+      // üç belge kutu cümlesinde bağlantı, ayrı "Diğer belgeler" yok.
+      expect(bekleyenOkumaKutusu, findsNWidgets(2));
+      expect(find.byType(YasalOnayKutusu), findsOneWidget);
+      expect(find.textContaining(l.yasalAdimDigerBelgeler(0).split(' (').first),
+          findsNothing);
 
       await kayitaBas(tester);
       expect(istekler, isEmpty);
@@ -487,8 +485,13 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await oku(tester, 1);
-      expect(find.text(l.yasalAdimOkunduOnaylandi), findsOneWidget);
-      expect(find.text(l.yasalAdimRizaAciklama), findsOneWidget);
+      expect(
+          tester
+              .widget<YasalIsaretSatiri>(
+                  find.byKey(const ValueKey('yasal-satir-yatirimUyarisi')))
+              .isaretli,
+          isTrue);
+      expect(bekleyenOkumaKutusu, findsOneWidget);
       await gercekBekle(tester);
       await kayitaBas(tester);
       expect(istekler, isEmpty, reason: 'açık rıza okunmadan kayıt yok');
@@ -505,8 +508,6 @@ void main() {
       await kur(tester, const RegisterScreen(), boyut: const Size(390, 2400));
       await formuDoldur(tester);
       await oku(tester, 2);
-      // Okunan iki adımda "Okundu ve onaylandı" + yeşil onay dairesi.
-      expect(find.text(l.yasalAdimOkunduOnaylandi), findsNWidgets(2));
       expect(bekleyenOkumaKutusu, findsNothing);
       // Rızayı vermek kutuyu işaretlemez (paketleme yok).
       expect(kutuIsareti(), findsNothing);
@@ -558,17 +559,16 @@ void main() {
     });
 
     testWidgets(
-        'diğer belgeler bağlantıdır: belge SALT OKUNUR açılır, dönüşte '
-        '"Açıldı" izi (onay değil, adım ilerlemez); kayda belge_acildi',
+        'satırdaki belge adı bağlantıdır: metin SALT OKUNUR açılır, dönüşte '
+        'satır işaretlenmemiş kalır (açmak onay değil); kayda belge_acildi',
         (tester) async {
       await kur(tester, const RegisterScreen(), boyut: const Size(390, 2400));
-      await tester.tap(find.text(l.yasalAdimDigerBelgeler(3)));
-      await tester.pumpAndSettle();
-      final kvkk = find.byWidgetPredicate(
-          (w) => w is SiganMetin && w.adaylar.first == l.yasalBelgeKvkk);
-      await tester.ensureVisible(kvkk);
       await gercekBekle(tester);
-      await tester.tap(kvkk);
+      final rizaSatiri = find.byKey(const ValueKey('yasal-satir-acikRiza'));
+      await tester.tapOnText(find.textRange.ofSubstring(l.yasalBelgeAcikRiza,
+          descendentOf: find.descendant(
+              of: rizaSatiri,
+              matching: find.byType(RichText))));
       await tester.pumpAndSettle();
       expect(
           tester.widget<LegalDocScreen>(find.byType(LegalDocScreen)).zorunluOkuma,
@@ -577,10 +577,8 @@ void main() {
       expect(etkinOnay(), findsNothing, reason: 'salt okunur: onay yok');
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text(l.yasalBelgeAcildi), findsOneWidget);
-      // Açmak onay değildir: sıradaki adım hâlâ uyarı.
-      expect(find.text(l.yasalAdimOkunduOnaylandi), findsNothing);
-      expect(find.text(l.yasalAdimUyariAciklama), findsOneWidget);
+      // Açmak onay değildir: rıza satırı hâlâ işaretsiz.
+      expect(tester.widget<YasalIsaretSatiri>(rizaSatiri).isaretli, isFalse);
       await kapat(tester);
     });
 
@@ -691,18 +689,19 @@ void main() {
           tester.widget<SandikAsyncButton>(onayDugmesi);
       expect(dugme().onPressed, isNull);
       expect(find.text(l.yasalAdimKapiBaslik(3)), findsOneWidget);
-      expect(bekleyenOkumaKutusu, findsOneWidget);
+      expect(bekleyenOkumaKutusu, findsNWidgets(2));
       expect(find.text(l.yasalAdimSayac(0, 3)), findsOneWidget);
-      // Uyarı bir adım; adımda tam metin yok (okuyucuda).
+      // Uyarı bir satır; satırda tam metin yok (okuyucuda).
       expect(find.text(disclaimerText), findsNothing);
-      expect(find.byType(YasalOnayKutusu), findsNothing);
+      expect(find.byType(YasalOnayKutusu), findsOneWidget);
 
-      // Uyarının metni bağlantıdan SALT OKUNUR açılır (onay düğmesi yok).
-      final metinBaglantisi = find.byWidgetPredicate(
-          (w) => w is SiganMetin && w.adaylar.contains(l.yasalAdimMetniOku));
-      await tester.ensureVisible(metinBaglantisi.first);
+      // Uyarının metni satırdaki bağlantıdan SALT OKUNUR açılır.
       await gercekBekle(tester);
-      await tester.tap(metinBaglantisi.first);
+      await tester.tapOnText(find.textRange.ofSubstring(
+          l.yasalBelgeYatirimUyarisi,
+          descendentOf: find.descendant(
+              of: find.byKey(const ValueKey('yasal-satir-yatirimUyarisi')),
+              matching: find.byType(RichText))));
       await tester.pumpAndSettle();
       expect(find.text(disclaimerText), findsOneWidget);
       expect(

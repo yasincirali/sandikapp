@@ -10597,13 +10597,13 @@ abstract class AppLocalizations {
   /// No description provided for @yasalKapiAciklamaGuncel.
   ///
   /// In tr, this message translates to:
-  /// **'Yasal belgelerimizi güncelledik. Devam etmek için aşağıdaki adımları tamamla.'**
+  /// **'Yasal belgelerimizi güncelledik. Devam etmek için aşağıdaki kutuları işaretle.'**
   String get yasalKapiAciklamaGuncel;
 
   /// No description provided for @yasalKapiAciklamaIlk.
   ///
   /// In tr, this message translates to:
-  /// **'Uygulamayı kullanmaya başlamadan önce aşağıdaki adımları tamamla.'**
+  /// **'Uygulamayı kullanmaya başlamadan önce aşağıdaki kutuları işaretle.'**
   String get yasalKapiAciklamaIlk;
 
   /// No description provided for @yasalKapiNelerDegisti.
@@ -10931,29 +10931,17 @@ abstract class AppLocalizations {
   /// **'Açıldı'**
   String get yasalBelgeAcildi;
 
-  /// Kayıt ekranındaki adım kartının başlığı (kullanıcı kararı 2026-10-05, seçenek C).
+  /// Kayıt ekranındaki onay kartının başlığı (sade düzen 2026-12-07).
   ///
   /// In tr, this message translates to:
-  /// **'Kayıt için {sayi} adım'**
+  /// **'Kayıt için {sayi} onay'**
   String yasalAdimKayitBaslik(int sayi);
 
   /// Yeniden onay kapısındaki adım kartının başlığı.
   ///
   /// In tr, this message translates to:
-  /// **'{sayi} adım'**
+  /// **'{sayi} onay'**
   String yasalAdimKapiBaslik(int sayi);
-
-  /// No description provided for @yasalAdimUyariAciklama.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uygulamanın yatırım tavsiyesi olmadığını anlatan kısa metin.'**
-  String get yasalAdimUyariAciklama;
-
-  /// No description provided for @yasalAdimRizaAciklama.
-  ///
-  /// In tr, this message translates to:
-  /// **'Verilerinin yurt dışına aktarılmasına açık rıza. Rıza yalnız bu kutuyla verilir.'**
-  String get yasalAdimRizaAciklama;
 
   /// No description provided for @yasalAdimKutuBaslik.
   ///
@@ -10985,52 +10973,28 @@ abstract class AppLocalizations {
   /// **'Bilgilendirme amaçlıdır; okuman zorunlu değil. Kutuyu işaretleyerek bilgilendirildiğini belirt.'**
   String get yasalAdimBilgiGuncelAciklama;
 
-  /// No description provided for @yasalAdimMetniOku.
-  ///
-  /// In tr, this message translates to:
-  /// **'Metni oku'**
-  String get yasalAdimMetniOku;
-
-  /// No description provided for @yasalAdimOkunduOnaylandi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Onaylandı'**
-  String get yasalAdimOkunduOnaylandi;
-
-  /// Ekran okuyucu: adımlar sırayla okunur ("Adım 2/3, Açık Rıza Metni, bekliyor").
-  ///
-  /// In tr, this message translates to:
-  /// **'Adım {sira}/{toplam}, {ad}, {durum}'**
-  String yasalAdimSemantik(int sira, int toplam, String ad, String durum);
-
-  /// No description provided for @yasalAdimDurumTamam.
-  ///
-  /// In tr, this message translates to:
-  /// **'tamamlandı'**
-  String get yasalAdimDurumTamam;
-
-  /// No description provided for @yasalAdimDurumBekliyor.
-  ///
-  /// In tr, this message translates to:
-  /// **'bekliyor'**
-  String get yasalAdimDurumBekliyor;
-
-  /// No description provided for @yasalAdimDurumSonra.
-  ///
-  /// In tr, this message translates to:
-  /// **'sırası gelecek'**
-  String get yasalAdimDurumSonra;
-
   /// No description provided for @yasalAdimDigerBelgeler.
   ///
   /// In tr, this message translates to:
   /// **'Diğer belgeler (bilgi amaçlı) · {sayi}'**
   String yasalAdimDigerBelgeler(int sayi);
 
+  /// Kayıt/kapı sade düzeni (2026-12-07): yatırım uyarısı kutusunun cümlesi; {belge} bağlantıdır.
+  ///
+  /// In tr, this message translates to:
+  /// **'{belge}\'nı okudum ve onaylıyorum.'**
+  String yasalSadeUyariCumle(String belge);
+
+  /// Kayıt/kapı sade düzeni (2026-12-07): Açık Rıza kutusunun cümlesi; {belge} bağlantıdır. Rıza yalnız bu kutuyla verilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'{belge}\'ni okudum, verilerimin yurt dışına aktarılmasına açık rıza veriyorum.'**
+  String yasalSadeRizaCumle(String belge);
+
   /// No description provided for @yasalAdimSayac.
   ///
   /// In tr, this message translates to:
-  /// **'{tamam}/{toplam} adım tamamlandı'**
+  /// **'{tamam}/{toplam} onay verildi'**
   String yasalAdimSayac(int tamam, int toplam);
 
   /// No description provided for @yasalKapiBaslikGuncelTek.

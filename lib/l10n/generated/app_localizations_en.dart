@@ -6501,11 +6501,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yasalKapiAciklamaGuncel =>
-      'We\'ve updated our legal documents. To continue, complete the steps below.';
+      'We\'ve updated our legal documents. To continue, tick the boxes below.';
 
   @override
   String get yasalKapiAciklamaIlk =>
-      'Before you start using the app, complete the steps below.';
+      'Before you start using the app, tick the boxes below.';
 
   @override
   String get yasalKapiNelerDegisti => 'What changed';
@@ -6713,8 +6713,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sayi,
       locale: localeName,
-      other: '$sayi steps to sign up',
-      one: '1 step to sign up',
+      other: '$sayi approvals to sign up',
+      one: '1 approval to sign up',
     );
     return '$_temp0';
   }
@@ -6724,19 +6724,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sayi,
       locale: localeName,
-      other: '$sayi steps',
-      one: '1 step',
+      other: '$sayi approvals',
+      one: '1 approval',
     );
     return '$_temp0';
   }
-
-  @override
-  String get yasalAdimUyariAciklama =>
-      'A short text explaining that the app is not investment advice.';
-
-  @override
-  String get yasalAdimRizaAciklama =>
-      'Explicit consent to transferring your data abroad. Consent is given only with this box.';
 
   @override
   String get yasalAdimKutuBaslik => 'Accept the Terms of Use';
@@ -6760,33 +6752,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is for your information; reading it is optional. Tick the box to confirm you have been informed.';
 
   @override
-  String get yasalAdimMetniOku => 'Read the text';
-
-  @override
-  String get yasalAdimOkunduOnaylandi => 'Accepted';
-
-  @override
-  String yasalAdimSemantik(int sira, int toplam, String ad, String durum) {
-    return 'Step $sira of $toplam, $ad, $durum';
-  }
-
-  @override
-  String get yasalAdimDurumTamam => 'completed';
-
-  @override
-  String get yasalAdimDurumBekliyor => 'waiting';
-
-  @override
-  String get yasalAdimDurumSonra => 'comes later';
-
-  @override
   String yasalAdimDigerBelgeler(int sayi) {
     return 'Other documents (for information) · $sayi';
   }
 
   @override
+  String yasalSadeUyariCumle(String belge) {
+    return 'I have read and accept the $belge.';
+  }
+
+  @override
+  String yasalSadeRizaCumle(String belge) {
+    return 'I have read the $belge and give explicit consent to my data being transferred abroad.';
+  }
+
+  @override
   String yasalAdimSayac(int tamam, int toplam) {
-    return '$tamam/$toplam steps completed';
+    return '$tamam/$toplam approved';
   }
 
   @override

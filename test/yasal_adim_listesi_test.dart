@@ -11,7 +11,6 @@ import 'package:portfoy_takip/services/yasal_metin_katalogu.dart';
 import 'package:portfoy_takip/services/yasal_onay_service.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:portfoy_takip/widgets/sigan_metin.dart';
 
 import 'helpers/yasal_adim.dart';
 
@@ -79,55 +78,45 @@ void main() {
         onTamam: () {},
       );
 
-  group('ekran okuyucu: adımlar sırayla, "Adım n/N, ad, durum"', () {
-    testWidgets('kayıt — durumlar okudukça ilerler', (tester) async {
+  group('sade düzen: üç satır baştan görünür, her biri kutu', () {
+    testWidgets('kayıt — sıra kilidi yok, yukarıdan aşağı uyarı → rıza → kutu',
+        (tester) async {
       final semantik = tester.ensureSemantics();
       await kur(tester, const RegisterScreen());
-      final etiketler = [
-        'Adım 1/3, ${tr.yasalBelgeYatirimUyarisi}, bekliyor',
-        'Adım 2/3, ${tr.yasalBelgeAcikRiza}, sırası gelecek',
-        'Adım 3/3, ${tr.yasalAdimKutuBaslik}, sırası gelecek',
+      expect(find.text(tr.yasalAdimKayitBaslik(3)), findsOneWidget);
+      final satirlar = [
+        find.byKey(const ValueKey('yasal-satir-yatirimUyarisi')),
+        find.byKey(const ValueKey('yasal-satir-acikRiza')),
+        kutuSatiri,
       ];
-      expect(etiketler[1], tr.yasalAdimSemantik(2, 3, tr.yasalBelgeAcikRiza,
-          tr.yasalAdimDurumSonra));
       final y = <double>[];
-      for (final e in etiketler) {
-        final f = find.bySemanticsLabel(e);
-        expect(f, findsOneWidget, reason: e);
+      for (final f in satirlar) {
+        await tester.scrollUntilVisible(f, 200,
+            scrollable: find.byType(Scrollable).first);
+        expect(f, findsOneWidget);
+        // Kutu olarak okunur; hiçbiri işaretli değil, hepsine dokunulabilir.
+        expect(tester.getSemantics(f),
+            isSemantics(hasCheckedState: true, isChecked: false,
+                hasTapAction: true));
         y.add(tester.getRect(f).top);
       }
       expect(y, [...y]..sort(), reason: 'yukarıdan aşağı aynı sıra');
-
-      await adimlariOnayla(tester, adet: 1);
-      expect(
-          find.bySemanticsLabel(
-              'Adım 1/3, ${tr.yasalBelgeYatirimUyarisi}, tamamlandı'),
-          findsOneWidget);
-      expect(find.bySemanticsLabel('Adım 2/3, ${tr.yasalBelgeAcikRiza}, '
-          'bekliyor'), findsOneWidget);
-      // Eylem başlıktan SONRA gelir ve kutu olarak okunur (2026-11-20:
-      // zorunlu okuma yerine adımın kendi kutusu).
-      final dugme = bekleyenOkumaKutusu;
-      expect(tester.getSemantics(dugme),
-          isSemantics(hasCheckedState: true, isChecked: false, hasTapAction: true));
-      expect(tester.getRect(dugme).top,
-          greaterThan(tester.getRect(find.bySemanticsLabel(
-              'Adım 2/3, ${tr.yasalBelgeAcikRiza}, bekliyor')).top));
+      // Eski numaralı adım düzeninin izi yok.
+      expect(find.textContaining('Adım 1/3'), findsNothing);
       semantik.dispose();
     });
 
-    testWidgets('kapı, İngilizce — tek adım', (tester) async {
-      final semantik = tester.ensureSemantics();
+    testWidgets('kapı, İngilizce — tek satır (Açık Rıza)', (tester) async {
       final en = AppLocalizationsEn();
       await kur(tester, kapi(durum({YasalBelge.acikRiza})),
           dil: const Locale('en'));
       expect(find.text(en.yasalAdimKapiBaslik(1)), findsOneWidget);
       expect(find.text(en.yasalKapiBaslikGuncelTek), findsOneWidget);
-      expect(
-          find.bySemanticsLabel(
-              'Step 1 of 1, ${en.yasalBelgeAcikRiza}, waiting'),
+      expect(find.byKey(const ValueKey('yasal-satir-acikRiza')),
           findsOneWidget);
-      semantik.dispose();
+      expect(find.byKey(const ValueKey('yasal-satir-yatirimUyarisi')),
+          findsNothing);
+      expect(kutuSatiri, findsNothing);
     });
   });
 
@@ -137,17 +126,10 @@ void main() {
         await kur(tester, kapi(durum({YasalBelge.acikRiza}), uyari: true),
             boyut: const Size(320, 2400), olcek: olcek);
         Size boyutu(Finder f) => tester.getSize(f);
-        await tester.scrollUntilVisible(
-            bekleyenOkumaKutusu, 200,
-            scrollable: find.byType(Scrollable).first);
+        await tester.ensureVisible(bekleyenOkumaKutusu.first);
         final dugme = bekleyenOkumaKutusu.first;
         expect(boyutu(dugme).height, greaterThanOrEqualTo(SandikTouch.min));
         expect(boyutu(dugme).width, greaterThanOrEqualTo(SandikTouch.min));
-        final metin = find.ancestor(
-            of: find.byWidgetPredicate((w) =>
-                w is SiganMetin && w.adaylar.contains(tr.yasalAdimMetniOku)).first,
-            matching: find.byType(SandikTappable));
-        expect(boyutu(metin).height, greaterThanOrEqualTo(SandikTouch.min));
         await tester.scrollUntilVisible(
             find.text(tr.yasalAdimDigerBelgeler(3)), 200,
             scrollable: find.byType(Scrollable).first);
@@ -165,27 +147,32 @@ void main() {
   // adımlı. Her adım tamamlanır (kutu görünür), diğer belgeler açılır,
   // ekran sonuna kadar kaydırılır.
   group('taşma yok', () {
-    final ekranlar = <(String, Widget Function(), int)>[
-      ('kayıt (3 adım)', () => const RegisterScreen(), 2),
+    // Son alan: "Diğer belgeler" var mı. Kutu satırı varken kutuyla alınan
+    // üç belge kutu cümlesinde bağlantı (sade düzen 2026-12-07), kayıtta ve
+    // ilk kapıda ayrı bölüm yok.
+    final ekranlar = <(String, Widget Function(), int, bool)>[
+      ('kayıt (3 adım)', () => const RegisterScreen(), 2, false),
       (
         'kapı ilk + uyarı (3 adım)',
         () => kapi(YasalOnayService.eksikleriHesapla(const []), uyari: true),
-        2
+        2,
+        false
       ),
       ('kapı yalnız Koşullar (1 adım)', () => kapi(durum({YasalBelge.kosullar})),
-          0),
+          0, true),
       (
         'kapı yalnız Gizlilik + KVKK (1 adım)',
         () => kapi(durum({YasalBelge.gizlilik, YasalBelge.kvkk})),
-        0
+        0,
+        true
       ),
       ('kapı yalnız Açık Rıza (1 adım)', () => kapi(durum({YasalBelge.acikRiza})),
-          1),
+          1, true),
     ];
     for (final dil in const [Locale('tr', 'TR'), Locale('en')]) {
       for (final boyut in const [Size(320, 568), Size(360, 640)]) {
         for (final olcek in const [1.0, 1.6, 2.0]) {
-          for (final (ad, ekran, okuma) in ekranlar) {
+          for (final (ad, ekran, okuma, digerVar) in ekranlar) {
             testWidgets(
                 '$ad — ${dil.languageCode} ${boyut.width.toInt()} dp, '
                 'yazı x$olcek', (tester) async {
@@ -201,14 +188,21 @@ void main() {
               final liste = find.byType(Scrollable).first;
               final diger = find.textContaining(
                   ll.yasalAdimDigerBelgeler(0).split(' (').first);
-              await tester.scrollUntilVisible(diger, 200, scrollable: liste);
-              // Kısmen görünürse (alt kenarda) dokunuş alttaki "Çıkış yap"a
-              // düşer: tamamen görünür alana al.
-              await tester.ensureVisible(diger);
-              await tester.pumpAndSettle();
-              await tester.tap(diger);
-              await tester.pumpAndSettle();
-              expect(tester.takeException(), isNull);
+              if (digerVar) {
+                await tester.scrollUntilVisible(diger, 200,
+                    scrollable: liste);
+                // Kısmen görünürse (alt kenarda) dokunuş alttaki "Çıkış
+                // yap"a düşer: tamamen görünür alana al.
+                await tester.ensureVisible(diger);
+                await tester.pumpAndSettle();
+                await tester.tap(diger);
+                await tester.pumpAndSettle();
+                expect(tester.takeException(), isNull);
+              } else {
+                await tester.scrollUntilVisible(kutuSatiri, 200,
+                    scrollable: liste);
+                expect(diger, findsNothing);
+              }
               await tester.fling(liste, const Offset(0, -6000), 3000);
               await tester.pumpAndSettle();
               expect(tester.takeException(), isNull);
@@ -219,31 +213,6 @@ void main() {
         }
       }
     }
-  });
-
-  group('odak sıradaki adıma geçer (2026-10-05)', () {
-    testWidgets(
-        'kısa ekranda okuma bitince liste sıradaki adıma kendiliğinden '
-        'kayar; kutu adımı görünür alanda', (tester) async {
-      await kur(tester, kapi(durum(YasalBelge.values.toSet()), uyari: true),
-          boyut: const Size(390, 700));
-      final liste = find.byType(Scrollable).first;
-      double ofset() =>
-          tester.state<ScrollableState>(liste).position.pixels;
-      expect(ofset(), 0);
-      // Uyarı → Açık Rıza: iki okuma, ardından kutu adımı sıradaki.
-      await adimlariOnayla(tester, adet: 2);
-      expect(ofset(), greaterThan(0),
-          reason: 'kullanıcı kaydırmadan sıradaki adıma gelinmeli');
-      final kare = find.descendant(
-          of: find.byType(YasalOnayKutusu),
-          matching: find.byType(AnimatedContainer));
-      final alan = tester.getRect(liste);
-      final kutu = tester.getRect(kare);
-      expect(kutu.top, greaterThanOrEqualTo(alan.top));
-      expect(kutu.bottom, lessThanOrEqualTo(alan.bottom),
-          reason: 'kutu kaydırmadan görünür olmalı');
-    });
   });
 
   testWidgets(

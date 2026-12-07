@@ -183,14 +183,13 @@ void main() {
     expect(find.text(l.yasalKapiDegisiklikNotu), findsNothing);
     expect(find.text(l.yasalAdimKapiBaslik(2)), findsOneWidget);
     expect(sigan(l.yasalKapiOnayla), findsOneWidget);
-    // 1. adım Açık Rıza (sıradaki), 2. adım kutu (başlığı görünür, kutu
-    // okumadan sonra).
+    // Sade düzen: Açık Rıza satırı ve kutu baştan birlikte görünür.
     final kutuBasligi = l.yasalAdimGuncellendi(l.yasalAdimListeVe(
         '${l.yasalBelgeKosullar}, ${l.yasalBelgeGizlilik}', l.yasalBelgeKvkk));
-    expect(find.text(l.yasalBelgeAcikRiza), findsOneWidget);
+    expect(find.byKey(const ValueKey('yasal-satir-acikRiza')), findsOneWidget);
     expect(find.text(kutuBasligi), findsOneWidget);
     expect(bekleyenOkumaKutusu, findsOneWidget);
-    expect(kutuCumlesi(), findsNothing);
+    expect(kutuCumlesi(), findsOneWidget);
     expect(find.text(l.yasalAdimSayac(0, 2)), findsOneWidget);
     expect(dugme(tester).onPressed, isNull);
     // Dört belge de adımda: "Diğer belgeler" yok.
@@ -264,8 +263,10 @@ void main() {
     expect(find.text(l.yasalKapiNelerDegisti), findsNothing);
     // Kayıttaki adımlar (uyarı burada dahil değil): Açık Rıza → kutu.
     expect(find.text(l.yasalAdimKapiBaslik(2)), findsOneWidget);
-    expect(find.text(l.yasalAdimKutuBaslik), findsOneWidget);
-    expect(find.text(l.yasalAdimDigerBelgeler(3)), findsOneWidget);
+    expect(kutuSatiri, findsOneWidget);
+    // Üç belge kutu cümlesinde bağlantı: ayrı "Diğer belgeler" yok.
+    expect(find.textContaining(l.yasalAdimDigerBelgeler(0).split(' (').first),
+        findsNothing);
     await okunacaklariOku(tester);
     expect(kutuCumlesi(), findsOneWidget);
     expect(find.text(KayitKutuMetni.rizaCumle), findsNothing);

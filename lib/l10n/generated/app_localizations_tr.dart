@@ -6403,11 +6403,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get yasalKapiAciklamaGuncel =>
-      'Yasal belgelerimizi güncelledik. Devam etmek için aşağıdaki adımları tamamla.';
+      'Yasal belgelerimizi güncelledik. Devam etmek için aşağıdaki kutuları işaretle.';
 
   @override
   String get yasalKapiAciklamaIlk =>
-      'Uygulamayı kullanmaya başlamadan önce aşağıdaki adımları tamamla.';
+      'Uygulamayı kullanmaya başlamadan önce aşağıdaki kutuları işaretle.';
 
   @override
   String get yasalKapiNelerDegisti => 'Neler değişti';
@@ -6612,21 +6612,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String yasalAdimKayitBaslik(int sayi) {
-    return 'Kayıt için $sayi adım';
+    return 'Kayıt için $sayi onay';
   }
 
   @override
   String yasalAdimKapiBaslik(int sayi) {
-    return '$sayi adım';
+    return '$sayi onay';
   }
-
-  @override
-  String get yasalAdimUyariAciklama =>
-      'Uygulamanın yatırım tavsiyesi olmadığını anlatan kısa metin.';
-
-  @override
-  String get yasalAdimRizaAciklama =>
-      'Verilerinin yurt dışına aktarılmasına açık rıza. Rıza yalnız bu kutuyla verilir.';
 
   @override
   String get yasalAdimKutuBaslik => 'Kullanım Koşulları\'nı kabul et';
@@ -6650,33 +6642,23 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bilgilendirme amaçlıdır; okuman zorunlu değil. Kutuyu işaretleyerek bilgilendirildiğini belirt.';
 
   @override
-  String get yasalAdimMetniOku => 'Metni oku';
-
-  @override
-  String get yasalAdimOkunduOnaylandi => 'Onaylandı';
-
-  @override
-  String yasalAdimSemantik(int sira, int toplam, String ad, String durum) {
-    return 'Adım $sira/$toplam, $ad, $durum';
-  }
-
-  @override
-  String get yasalAdimDurumTamam => 'tamamlandı';
-
-  @override
-  String get yasalAdimDurumBekliyor => 'bekliyor';
-
-  @override
-  String get yasalAdimDurumSonra => 'sırası gelecek';
-
-  @override
   String yasalAdimDigerBelgeler(int sayi) {
     return 'Diğer belgeler (bilgi amaçlı) · $sayi';
   }
 
   @override
+  String yasalSadeUyariCumle(String belge) {
+    return '$belge\'nı okudum ve onaylıyorum.';
+  }
+
+  @override
+  String yasalSadeRizaCumle(String belge) {
+    return '$belge\'ni okudum, verilerimin yurt dışına aktarılmasına açık rıza veriyorum.';
+  }
+
+  @override
   String yasalAdimSayac(int tamam, int toplam) {
-    return '$tamam/$toplam adım tamamlandı';
+    return '$tamam/$toplam onay verildi';
   }
 
   @override

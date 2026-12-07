@@ -36,12 +36,12 @@ void main() {
   group('yeni kayıt', () {
     final p = YasalAdimPlani.kayit();
 
-    test('3 adım: uyarı → Açık Rıza → kutu; diğer belgeler bilgi amaçlı üçü',
-        () {
+    test(
+        '3 adım: uyarı → Açık Rıza → kutu; "Diğer belgeler" boş (üçü kutu '
+        'cümlesinde bağlantı, sade düzen 2026-12-07)', () {
       expect(turler(p), [uyari, riza, kutu]);
       expect(p.adimlar.last.guncellenenler, isEmpty);
-      expect(p.digerBelgeler,
-          [YasalBelge.kosullar, YasalBelge.gizlilik, YasalBelge.kvkk]);
+      expect(p.digerBelgeler, isEmpty);
       expect(p.kapiBasligi, isNull);
       expect(yasalAdimAdi(l, p.adimlar.last), "Kullanım Koşulları'nı kabul et");
     });
@@ -108,9 +108,9 @@ void main() {
       expect(yasalAdimAdi(l, p.adimlar.single),
           'Kullanım Koşulları güncellendi');
       expect(p.kapiBasligi, YasalKapiBasligi.tekBelge);
-      // Adımdaki bağlantı ikinci kez "Diğer belgeler"de yer almaz.
-      expect(p.digerBelgeler,
-          [YasalBelge.gizlilik, YasalBelge.kvkk, YasalBelge.acikRiza]);
+      // Kutu cümlesindeki bağlantılar ikinci kez "Diğer belgeler"de yer
+      // almaz; yalnız Açık Rıza kalır.
+      expect(p.digerBelgeler, [YasalBelge.acikRiza]);
     });
 
     for (final b in [YasalBelge.gizlilik, YasalBelge.kvkk]) {
@@ -206,8 +206,8 @@ void main() {
         yatirimUyarisiDahil: false);
     expect(yasalAdimAdi(en, p.adimlar.single),
         'Privacy Policy and KVKK Privacy Notice updated');
-    expect(en.yasalAdimKayitBaslik(3), '3 steps to sign up');
-    expect(en.yasalAdimKapiBaslik(1), '1 step');
-    expect(l.yasalAdimKayitBaslik(3), 'Kayıt için 3 adım');
+    expect(en.yasalAdimKayitBaslik(3), '3 approvals to sign up');
+    expect(en.yasalAdimKapiBaslik(1), '1 approval');
+    expect(l.yasalAdimKayitBaslik(3), 'Kayıt için 3 onay');
   });
 }

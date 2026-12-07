@@ -131,8 +131,8 @@ void main() {
   group('tek kutu', () {
     testWidgets('tek kutu, tek cümle; eski rıza kutusu yok', (tester) async {
       await ac(tester);
-      // Kutu son adım: okumalar bitmeden yalnız başlığı görünür.
-      expect(find.text(tekCumle, findRichText: true), findsNothing);
+      // Sade düzen (2026-12-07): kutu baştan görünür, sıra kilidi yok.
+      expect(find.text(tekCumle, findRichText: true), findsOneWidget);
       await okunacaklariOku(tester);
       expect(find.text(tekCumle, findRichText: true), findsOneWidget);
       expect(find.text(eskiRizaCumlesi), findsNothing);
@@ -144,7 +144,8 @@ void main() {
           'Kullanım Koşulları\'nı kabul ediyorum ve 18 yaşından büyüğüm. '
           'Gizlilik Politikası ve KVKK Aydınlatma Metni ile '
           'bilgilendirildim.');
-      expect(find.text('v${YasalMetinKatalogu.kutuSurumu}'), findsOneWidget);
+      // Sürüm etiketi ekrandan kalktı (kayda yine yazılır).
+      expect(find.text('v${YasalMetinKatalogu.kutuSurumu}'), findsNothing);
     });
 
     testWidgets(
@@ -198,8 +199,8 @@ void main() {
     });
 
     testWidgets(
-        'okumadan "Kayıt ol": hata eksik adımları adıyla söyler; kutu '
-        'sırası gelince kırmızı AÇILMAZ', (tester) async {
+        'hiçbiri işaretlenmeden "Kayıt ol": hata eksik metinleri adıyla '
+        'söyler, kutu da aynı anda kırmızı (sade düzen)', (tester) async {
       final istekler = istekleriYakala();
       await ac(tester);
       await formuDoldur(tester);
@@ -208,11 +209,19 @@ void main() {
       final hata = l.zorunluOkumaEksik(
           '${l.yasalBelgeYatirimUyarisi}, ${l.yasalBelgeAcikRiza}');
       expect(find.text(hata), findsWidgets);
+      expect(
+          tester.widget<YasalOnayKutusu>(find.byType(YasalOnayKutusu)).error,
+          isTrue);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await okunacaklariOku(tester);
-      // Okumalar bitti: adım hatası kalktı, kutu hatasız göründü.
+      // Uyarı ve rıza işaretlendi: onların hatası kalktı; kutu hâlâ eksik.
       expect(find.text(hata), findsNothing);
+      expect(
+          tester.widget<YasalOnayKutusu>(find.byType(YasalOnayKutusu)).error,
+          isTrue);
+      await tester.tap(kare());
+      await tester.pump();
       expect(
           tester.widget<YasalOnayKutusu>(find.byType(YasalOnayKutusu)).error,
           isFalse);
@@ -220,10 +229,10 @@ void main() {
     });
 
     testWidgets(
-        'kutu son adım: okumalar bitince görünür; okumak kutuyu İŞARETLEMEZ; '
+        'kutu baştan görünür; uyarı/rıza işaretlemek kutuyu İŞARETLEMEZ; '
         'işaretlenir, ikinci basış kaldırır', (tester) async {
       await ac(tester);
-      expect(find.byType(YasalOnayKutusu), findsNothing);
+      expect(find.byType(YasalOnayKutusu), findsOneWidget);
       // Kilitli kutu ikonu yok (şifre alanlarının kilit ikonu sayılmaz:
       // 2026-10-08'de onlar da `_rounded` ailesine geçti).
       expect(

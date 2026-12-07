@@ -209,9 +209,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     setState(() {
       _gonderimDenendi = true;
       _emailTouched = true;
-      // Kutu son adım: okumalar bitmeden görünmez, hatası da sırası
-      // gelince (yoksa kutu ilk göründüğü an kırmızı açılırdı).
-      _kutuHatasi = _belgelerTamam && !_kutuIsaretli;
+      // Sade düzen (2026-12-07): üç satır baştan görünür, eksik olanların
+      // hepsi birlikte kırmızı olur (sıra kilidi yok).
+      _kutuHatasi = !_kutuIsaretli;
       _belgeHatasi = !_belgelerTamam;
     });
     _formKey.currentState?.validate();
@@ -319,7 +319,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final eksikBelge = !_belgelerTamam;
     if (eksikKutu || eksikBelge) {
       setState(() {
-        _kutuHatasi = !eksikBelge && eksikKutu;
+        _kutuHatasi = eksikKutu;
         _belgeHatasi = eksikBelge;
       });
       return;
@@ -837,74 +837,42 @@ class YasalOnayKutusu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: error
-            ? context.c.loss.withValues(alpha: 0.08)
-            : context.c.overlay,
-        borderRadius: BorderRadius.circular(SandikRadius.md),
-        // İşaretlenmemiş kutu amber çerçeveyle çağırır (kullanıcı geri
-        // bildirimi 2026-10-05: "kutucuk gözle görülür olmalı"); işaretlenince
-        // çerçeve söner — iş bitti, göz bir sonraki eyleme gitsin.
-        border: Border.all(
-          color: error
-              ? context.c.loss.withValues(alpha: 0.5)
-              : (accepted
-                  ? context.c.overlay
-                  : context.c.amberText.withValues(alpha: 0.45)),
+    // Sade düzen (yasin 2026-12-07): kutu artık ayrı çerçeveli kart
+    // değil, öbür iki onay satırıyla aynı satır. Başlık ("Yasal Koşullar"),
+    // simge ve sürüm etiketi ekrandan kalktı (kayıtta sürüm yine yazılır);
+    // açıklama cümlesi kutunun altında küçük not olarak durur.
+    // [icon], [title], [versionLabel] çağıranlar bozulmasın diye duruyor.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        YasalIsaretSatiri(
+          key: const ValueKey('yasal-satir-kutu'),
+          isaretli: accepted,
+          metin: checkboxLabel,
+          span: checkboxSpan,
+          hata: error,
+          onToggle: onToggle,
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, size: 16, color: context.c.amberText),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  style: context.t.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.c.amberText,
-                  ),
-                ),
-              ),
-              if (versionLabel != null)
-                Text(
-                  versionLabel!,
-                  style: context.t.labelMedium?.copyWith(
-                      letterSpacing: 0, color: context.c.text36),
-                ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
+        Padding(
+          // Kutu (26) + aradaki boşluk: not cümlenin hizasında başlar.
+          padding: const EdgeInsets.only(
+              left: 26 + SandikSpace.smd, top: SandikSpace.xs),
+          child: Text(
             bodyText,
             style: context.t.bodySmall?.copyWith(
-              color: context.c.text58,
-              height: 1.6,
+              color: context.c.text36,
+              height: 1.45,
             ),
           ),
-          const SizedBox(height: 14),
-          YasalIsaretSatiri(
-            isaretli: accepted,
-            metin: checkboxLabel,
-            span: checkboxSpan,
-            hata: error,
-            onToggle: onToggle,
+        ),
+        if (error) ...[
+          const SizedBox(height: SandikSpace.sm),
+          Text(
+            errorMessage,
+            style: context.t.bodySmall?.copyWith(color: context.c.loss),
           ),
-          if (error) ...[
-            const SizedBox(height: 8),
-            Text(
-              errorMessage,
-              style: context.t.bodySmall?.copyWith(color: context.c.loss),
-            ),
-          ],
         ],
-      ),
+      ],
     );
   }
 }
