@@ -15362,8 +15362,14 @@ abstract class AppLocalizations {
   /// No description provided for @ozgOnizlemeYok.
   ///
   /// In tr, this message translates to:
-  /// **'Önizleme için bir varlığın grafiğinden aç.'**
+  /// **'Bu aralıkta önizleme için yeterli çubuk yok. Grafikte daha uzun bir aralık seç.'**
   String get ozgOnizlemeYok;
+
+  /// No description provided for @ozgKilitliAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaz, şablonları dene, kendi grafiğinde önizle. Kaydedip grafikte tutmak Premium.'**
+  String get ozgKilitliAciklama;
 
   /// No description provided for @ozgFonksiyonlar.
   ///

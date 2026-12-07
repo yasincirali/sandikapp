@@ -155,7 +155,26 @@ class OzelGostergeListesi extends ConsumerWidget {
                   child: Center(child: CustomLoadingIndicator()),
                 )
               else if (kilitli)
-                const SizedBox.shrink()
+                // Kilitli sayfa boş kalmasın: neyin serbest, neyin Premium
+                // olduğu tek satırda; paywall kendiliğinden açılmaz (Ar-Ge 7 Ara #3).
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.lock_outline_rounded,
+                          size: SandikSpace.md,
+                          color: context.c.amberText,
+                          semanticLabel: l.kilitli),
+                      const SizedBox(width: SandikSpace.sm),
+                      Expanded(
+                        child: Text(l.ozgKilitliAciklama,
+                            style: context.t.bodyMedium
+                                ?.copyWith(color: context.c.text58)),
+                      ),
+                    ],
+                  ),
+                )
               else if (liste.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
@@ -191,7 +210,7 @@ class OzelGostergeListesi extends ConsumerWidget {
               const SizedBox(height: SandikSpace.lg),
               Text(l.ozgSablondan,
                   style: context.t.labelSmall?.copyWith(
-                      color: context.c.text58, fontWeight: FontWeight.w700)),
+                      color: context.c.text58, fontWeight: FontWeight.w600)),
               const SizedBox(height: SandikSpace.sm),
               Wrap(
                 spacing: SandikSpace.sm,
@@ -384,7 +403,9 @@ class _OzelGostergeEditorScreenState
   final _basari = SandikBasariSinyali();
   late final TextEditingController _ad;
   late final TextEditingController _kod;
-  late final String _ilkAd;
+  /// Şablondan açılışta ad kare sonrası dolar; taban da onunla güncellenir ki
+  /// dokunulmamış şablon "kaydedilmedi" diye sormasın (Ar-Ge 7 Ara #1).
+  late String _ilkAd;
   late final String _ilkKod;
   Timer? _bekleme;
   BetikSonucu? _sonuc;
@@ -408,7 +429,7 @@ class _OzelGostergeEditorScreenState
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || _ad.text.isNotEmpty) return;
         final en = context.l10n.localeName.startsWith('en');
-        setState(() => _ad.text = en ? s.adEn : s.adTr);
+        setState(() => _ad.text = _ilkAd = en ? s.adEn : s.adTr);
       });
     }
   }
@@ -647,7 +668,7 @@ class _OzelGostergeEditorScreenState
                             child: Text(l.ozgFonksiyonlar,
                                 style: context.t.titleSmall?.copyWith(
                                     color: context.c.text90,
-                                    fontWeight: FontWeight.w700)),
+                                    fontWeight: FontWeight.w600)),
                           ),
                           SandikAcilirOk(
                             acik: _fonksiyonlarAcik,

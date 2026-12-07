@@ -35,6 +35,8 @@ import '../widgets/gosterge_cizimi.dart' show betikRengi;
 import '../widgets/grafik_arac_cubugu.dart' show GrafikCipi, MumAraligiAdi;
 import '../widgets/sandik_async_button.dart';
 import '../widgets/sinir_uyarisi.dart' show alarmSiniriUyarisi;
+import '../widgets/kosul_alarmi_sheet.dart'
+    show grafikKosulAdayi, kosulAlarmiKurAkisi;
 import '../widgets/tam_ekran/cizim_alarm_dugmesi.dart';
 import '../widgets/tam_ekran/grafik_olcegi.dart';
 import '../widgets/tam_ekran/grafik_paylasimi.dart';
@@ -1067,8 +1069,15 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
   /// (`asset_detail/ozel_gostergeler.dart`, `KatmanliFiyatGrafigi`).
   /// Kilitliyken de sayfa açılır; kaydetmek paywall'a gider (tadımlık).
   void _ozelGostergeAc(bool kilitli) {
+    // Gösterge satırındaki zil dik grafikle aynı (Ar-Ge 7 Ara #4).
+    final aday = grafikKosulAdayi(widget.varlik, widget.canliBirim);
     showOzelGostergeSayfasi(context,
-        onizleme: _betikVerisi, varlikAdi: widget.ad, kilitli: kilitli);
+        onizleme: _betikVerisi,
+        varlikAdi: widget.ad,
+        kilitli: kilitli,
+        onBildirim: aday == null
+            ? null
+            : (g) => kosulAlarmiKurAkisi(context, ref, aday, gostergeId: g.id));
   }
 
   // ── Görünüm ───────────────────────────────────────────────────────────

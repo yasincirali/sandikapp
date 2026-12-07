@@ -9423,7 +9423,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get ozgOnizlemeYok => 'Önizleme için bir varlığın grafiğinden aç.';
+  String get ozgOnizlemeYok =>
+      'Bu aralıkta önizleme için yeterli çubuk yok. Grafikte daha uzun bir aralık seç.';
+
+  @override
+  String get ozgKilitliAciklama =>
+      'Yaz, şablonları dene, kendi grafiğinde önizle. Kaydedip grafikte tutmak Premium.';
 
   @override
   String get ozgFonksiyonlar => 'Fonksiyonlar';

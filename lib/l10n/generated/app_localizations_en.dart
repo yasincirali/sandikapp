@@ -9592,7 +9592,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ozgOnizlemeYok => 'Open from an asset chart to see a preview.';
+  String get ozgOnizlemeYok =>
+      'Not enough bars in this range to preview. Pick a longer range on the chart.';
+
+  @override
+  String get ozgKilitliAciklama =>
+      'Write, try templates, preview on your own chart. Saving and keeping it on the chart is Premium.';
 
   @override
   String get ozgFonksiyonlar => 'Functions';

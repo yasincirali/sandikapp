@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
+import '../models/asset.dart';
 import '../models/kosul_alarmi.dart';
 import '../models/ozel_gosterge.dart';
 import '../models/seviye_alarmi.dart' show SeviyeYon;
@@ -24,7 +25,7 @@ import '../theme/sandik.dart';
 import '../utils/friendly_error.dart';
 import '../utils/tr_format.dart';
 import 'alarm_kur_sheet.dart'
-    show AlarmAdayi, alarmSiniriDoluysaUyar, alarmYazimiTavanli;
+    show AlarmAdayi, alarmSembolu, alarmSiniriDoluysaUyar, alarmYazimiTavanli;
 import 'bildirim_izni_uyarisi.dart';
 import 'para_akisi_karti.dart' show KilitSatiri;
 import 'sandik_adimlayici.dart';
@@ -917,3 +918,21 @@ String? kosulYerlesikKarsiligi(String? indicatorId) => switch (indicatorId) {
 
 bool kosulAlarmiSunulur(AlarmAdayi aday) =>
     FiyatKaynagi.gostergeAlarmiKapsamindaMi(aday.sembol);
+
+/// Grafik yüzeyinin (tam ekran, katmanlı grafik) koşul alarmı adayı: varlık
+/// detayındaki zille aynı karar (sözleşmeli varlıkta sembol yok, kapsam
+/// [kosulAlarmiSunulur]); sunulmuyorsa `null`, gösterge satırında zil çıkmaz
+/// (Ar-Ge 7 Ara #4). Fiyat varlığın kendi birimindedir; bilinmiyorsa ve
+/// grafik TL değilse 0, akış fiyatsız sürer (uydurma yok).
+AlarmAdayi? grafikKosulAdayi(Asset a, double canliBirim) {
+  final sembol =
+      a.type.sozlesmeli ? null : alarmSembolu(a.ticker, a.subCategory);
+  if (sembol == null) return null;
+  final aday = AlarmAdayi(
+      sembol,
+      a.name,
+      a.currentPrice > 0
+          ? a.currentPrice
+          : (a.currency.trim().toUpperCase() == 'TRY' ? canliBirim : 0));
+  return kosulAlarmiSunulur(aday) ? aday : null;
+}
