@@ -111,8 +111,9 @@ void main() {
 
     // ── 2) Yasal onay kapısı (ilk girişte) ──────────────────────────────────
     // Tohum kullanıcının yasal onay kaydı yok: kapı (bayrağı 2026-10-05'te
-    // kalktı, koşulsuz) yatırım uyarısını da içine alarak gelir — adımlar
-    // uyarı → Açık Rıza (ikisi sonuna kadar okunur) → kutu. Test gerçek
+    // kalktı, koşulsuz) yatırım uyarısını da içine alarak gelir — üç kutu
+    // (uyarı, Açık Rıza, Koşullar) tek kartta baştan görünür (sade düzen
+    // 2026-12-07; okuma şartı 2026-11-20'de kalktı). Test gerçek
     // kullanıcı gibi geçer. Kapı gelmezse (sunucu durumu okunamadı → kapı
     // açık geçer) eski yasal uyarı ekranı ya da ana ekran gelir.
     final kapi = find.byType(YasalOnayKapisiScreen);
