@@ -482,7 +482,7 @@ void main() {
             canliBirim: 101,
             olcek: olcek(),
             kimlikVer: () => c.id!,
-            bildir: (_) {},
+            bildir: (_, {geriAl}) {},
           ),
         );
 

@@ -17280,6 +17280,18 @@ abstract class AppLocalizations {
   /// **'Çizginin alarmı da geri geldi'**
   String get tegAlarmGeriGeldi;
 
+  /// No description provided for @tegAlarmEskiYerde.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çizgi taşındı; alarmı eski seviyede bekliyor. Taşımak için Premium'**
+  String get tegAlarmEskiYerde;
+
+  /// No description provided for @tegCizgiGeriAlEtiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çizgi alarmını geri al'**
+  String get tegCizgiGeriAlEtiket;
+
   /// No description provided for @nActiveAlarmsAll.
   ///
   /// In tr, this message translates to:
@@ -19681,7 +19693,7 @@ abstract class AppLocalizations {
   /// No description provided for @pwdAlarmKartPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Her gösterge ve kendi Pine kodun'**
+  /// **'Her gösterge, çizgi alarmı ve kendi Pine kodun'**
   String get pwdAlarmKartPremium;
 }
 

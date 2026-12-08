@@ -6518,6 +6518,8 @@
   "tegAlarmGecersiz": "Çizgi sıfırın altına iniyor; alarm kurulamadı",
   "tegAlarmSilindi": "Çizim silindi, çizgi alarmı da kaldırıldı",
   "tegAlarmGeriGeldi": "Çizginin alarmı da geri geldi",
+  "tegAlarmEskiYerde": "Çizgi taşındı; alarmı eski seviyede bekliyor. Taşımak için Premium",
+  "tegCizgiGeriAlEtiket": "Çizgi alarmını geri al",
   "nActiveAlarmsAll": "{n} aktif alarm",
   "@nActiveAlarmsAll": {"placeholders": {"n": {"type": "int"}}},
   "seviyeAlarmOzetCipi": "{n} gösterge/çizgi alarmı",
@@ -7135,5 +7137,5 @@
   "pwdAlarmKartEtiket": "Alarm",
   "pwdAlarmKartBaslik": "Kendi kuralın, her varlığında.",
   "pwdAlarmKartUcretsiz": "Fiyat ve yüzde alarmı, 1 gösterge alarmı",
-  "pwdAlarmKartPremium": "Her gösterge ve kendi Pine kodun"
+  "pwdAlarmKartPremium": "Her gösterge, çizgi alarmı ve kendi Pine kodun"
 }

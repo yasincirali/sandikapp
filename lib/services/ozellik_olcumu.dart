@@ -69,7 +69,9 @@ enum Ozellik {
 
   /// Yatay grafikte yatay çizgiden fiyat alarmı kurulması (0170). Soru:
   /// çizimden alarm kısayolu, zilden kurmaya göre kullanılıyor mu.
-  yatayCizgiAlarm('yatay_cizgi_alarm', 'Yatay çizgiden fiyat alarmı', premium: true),
+  /// Ücretsiz: zil yatayda kilitlenmez (`kilitli = !yatay && …`); işaret
+  /// Premium kullanım raporuna ücretsiz kullanımı sayıyordu (8 Ara 22:06).
+  yatayCizgiAlarm('yatay_cizgi_alarm', 'Yatay çizgiden fiyat alarmı'),
 
   // ── Ölçüm boşluğu turu (yasin 2026-11-21, "hangi featureların
   // kullanıldığını net şekilde görmeliyiz"). Premium yüzeyler kilit AÇIKKEN

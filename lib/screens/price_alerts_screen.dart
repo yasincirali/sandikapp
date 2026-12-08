@@ -878,6 +878,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
     Future<void> Function()? geriAl;
     final altlar = <String>[];
     double? mesafe;
+    var gecmisteBitti = false;
     if (g != null) {
       etiket = gostergeAlarmEtiketi(l10n, g.gosterge, g.yon);
       yon = g.yon;
@@ -944,6 +945,14 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
               SeviyeYon.herIkisi => null,
             });
       }
+      // Bitişi geçmiş uzamayan parça (Ar-Ge 8 Ara 22:06 #1): sunucu seviye
+      // hesaplamaz, alarm bir daha çalmaz; liste "nöbette" gibi durup
+      // "Yeniden kur" sunmasın. Grafik zili aynı durumu `tegAlarmBitti` ile
+      // söylüyor, liste de aynı cümleyi alt satıra yazar.
+      if (c.bitisiGecti(DateTime.now().millisecondsSinceEpoch)) {
+        gecmisteBitti = true;
+        altlar.add(l10n.tegAlarmBitti);
+      }
       final n = ref.read(cizimAlarmlariProvider.notifier);
       sil = () => n.delete(c.id);
       geriAl = calisti ? null : () => n.create(c);
@@ -1000,7 +1009,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         // Çalmış gösterge/çizgi alarmına "Yeniden kur" (2026-12-01): fiyat
         // alarmında vardı, bu ikisinde kişi alarmı baştan kuruyordu.
         // Kilitliyken düğme Premium'a gider (sunucu yazımı reddederdi).
-        onRearm: !calisti
+        onRearm: !calisti || gecmisteBitti
             ? null
             : kilitli
                 ? () async => _premiumaYonlendir()
