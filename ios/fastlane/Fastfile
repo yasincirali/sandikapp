@@ -825,13 +825,17 @@ platform :ios do
         end
         grup = app.get_beta_groups.find { |g| g.name == grup_adi && g.is_internal_group }
         grup ||= app.create_beta_group(group_name: grup_adi, is_internal_group: true, has_access_to_all_builds: true)
-        tester = Spaceship::ConnectAPI::BetaTester.find(email: eposta)
-        if tester
-          grup.add_beta_testers(beta_tester_ids: [tester.id])
-        else
+        # İç grupta tester ASC kullanıcısına bağlanır: var olan tester'ı kimlikle
+        # eklemek ("Tester(s) cannot be assigned") ilk uygulamadan sonra reddedildi.
+        # Her grup için e-posta ile atama denenir; olmazsa kimlikle eklemeye düşer.
+        begin
           Spaceship::ConnectAPI.post_beta_tester_assignment(
             beta_group_ids: [grup.id], attributes: { email: eposta, firstName: "Test", lastName: "Test" }
           )
+        rescue Spaceship::UnexpectedResponse
+          tester = Spaceship::ConnectAPI::BetaTester.find(email: eposta)
+          raise if tester.nil?
+          grup.add_beta_testers(beta_tester_ids: [tester.id])
         end
         UI.success("#{bid}: '#{grup_adi}' grubu hazır, #{eposta} eklendi")
       rescue StandardError => e
