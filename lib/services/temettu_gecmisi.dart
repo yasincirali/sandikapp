@@ -290,32 +290,59 @@ abstract final class TemettuGecmisi {
   }
 
   /// Maliyetine göre yıllık verim (%): son [pencereGun] günde KAYDEDİLMİŞ
-  /// net temettü ÷ bugünkü toplam maliyet × 100 (Ar-Ge 7 Kas 08:03 #1,
-  /// "yield on cost").
+  /// net temettülerin pay başı toplamı ÷ bugünkü ortalama birim maliyet × 100
+  /// (Ar-Ge 7 Kas 08:03 #1, "yield on cost"; 8 Ara 07:05 #5 düzeltmesi).
   ///
   /// Pay kaydedilen NET tutar: kullanıcının eline geçen; Yahoo'nun brüt
-  /// olayı değil (kaydedilmemiş olay "kazanılmış" sayılmaz). Payda bugünkü
-  /// mülkiyetin maliyeti — bugünü soran hesap, `aktifLotlar` (CLAUDE.md
-  /// "Kapanmış pozisyon"); satılan lotun maliyeti düşmüş, komisyon dahil,
+  /// olayı değil (kaydedilmemiş olay "kazanılmış" sayılmaz). Her kayıt,
+  /// temettünün HAK gününde elde tutulan lota bölünür (pay başı net);
+  /// eşleşen olay yoksa kayıt gününün sonundaki lota. Eskiden pay tüm
+  /// kayıtların toplamı, payda BUGÜNKÜ toplam maliyetti: temettüden sonra
+  /// yarısı satılınca verim iki katına, sonra alım yapılınca yarıya
+  /// sapıyordu — oysa temettü tarihindeki pay başı getiri değişmez.
+  /// Payda bugünkü mülkiyetin ortalama birim maliyeti — bugünü soran hesap,
+  /// `aktifLotlar` (CLAUDE.md "Kapanmış pozisyon"); komisyon dahil,
   /// varlığın para biriminde (temettü tutarıyla aynı birim).
   ///
-  /// `null` = satır çizilmez: pencerede kayıt yok, pozisyon kapalı ya da
-  /// maliyet 0/bilinmiyor. Uydurma sayı yok — "%0,00" da yazılmaz, çünkü
-  /// kayıt yokluğu "verim sıfır" demek değil.
+  /// [olaylar] hak günü eşlemesi içindir (kart `satirlar` ile aynı eşleme);
+  /// verilmezse her kayıt kayıt gününün lotuyla hesaplanır.
+  ///
+  /// `null` = satır çizilmez: pencerede kullanılabilir kayıt yok (lot 0
+  /// olan kayıt atlanır), pozisyon kapalı ya da maliyet 0/bilinmiyor.
+  /// Uydurma sayı yok — "%0,00" da yazılmaz, çünkü kayıt yokluğu "verim
+  /// sıfır" demek değil.
   static double? maliyeteGoreVerim(
     Iterable<Asset> defter,
     Asset varlik, {
     required DateTime simdi,
+    List<TemettuOlayi> olaylar = const [],
   }) {
-    final net = kaydedilenToplam(defter, varlik, simdi: simdi);
-    if (!(net > 0)) return null;
+    final alt = trGunu(simdi).subtract(const Duration(days: pencereGun));
+    final pozisyon = _pozisyonSatirlari(defter, varlik).toList();
+    final eslesenLot = <String, double>{
+      for (final s in satirlar(varlik: varlik, defter: pozisyon, olaylar: olaylar))
+        if (s.kayit != null) s.kayit!.id: s.lot,
+    };
+    var payBasi = 0.0;
+    for (final a in pozisyon) {
+      if (!a.isDividend) continue;
+      final gun = trGunu(a.addedDate);
+      if (gun.isBefore(alt)) continue;
+      final lot = eslesenLot[a.id] ??
+          hakTarihindekiLot(
+              pozisyon, varlik, gun.add(const Duration(days: 1)));
+      if (!(lot > 0)) continue;
+      payBasi += a.dividendAmount / lot;
+    }
+    if (!(payBasi > 0)) return null;
     final anahtar = positionKey(varlik);
-    final lotlar = aktifLotlar(_pozisyonSatirlari(defter, varlik));
+    final lotlar = aktifLotlar(pozisyon);
     for (final p in aggregatePositions(lotlar)) {
       if (p.key != anahtar) continue;
-      final maliyet = p.totalCost;
-      if (!maliyet.isFinite || maliyet <= 0) return null;
-      return net / maliyet * 100;
+      if (!(p.totalQuantity > 0)) return null;
+      final birim = p.totalCost / p.totalQuantity;
+      if (!birim.isFinite || birim <= 0) return null;
+      return payBasi / birim * 100;
     }
     return null;
   }

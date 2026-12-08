@@ -112,7 +112,8 @@ void main() {
           find.textContaining('Fiyattan', findRichText: true), findsOneWidget);
       expect(find.byType(BasaBasSatiri), findsOneWidget);
       // 60.000 / 50.400 − 1 = %19,05 → "%19".
-      expect(find.text('%19 yükselmeli'), findsOneWidget);
+      expect(find.textContaining('%19 yükselmeli', findRichText: true),
+          findsOneWidget);
       expect(find.bySemanticsLabel('Başa baş için %19 yükselmeli'),
           findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -133,7 +134,8 @@ void main() {
       expect(
           find.text("Kurun payı ve başa baş için gereken yükseliş Premium'da"),
           findsOneWidget);
-      expect(find.text('%19 yükselmeli'), findsNothing);
+      expect(find.textContaining('%19 yükselmeli', findRichText: true),
+          findsNothing);
       expect(find.textContaining('Fiyattan', findRichText: true), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pump(const Duration(seconds: 10));

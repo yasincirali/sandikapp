@@ -28,7 +28,7 @@ void main() {
   });
 
   test('2: somut kilit metni; n == 0 sayısız, seri boşsa genel', () {
-    expect(hacim.contains('l10n.prmKilitKriptoBaski'), isTrue);
+    expect(hacim.contains('kriptoKilitMetni(l10n, ozet)'), isTrue);
     expect(hacim.contains('hacimKilitMetni(l10n, ozet)'), isTrue);
     expect(hacim.contains('if (gun == 0) return l.prmKilitAyrinti;'), isTrue);
     expect(hacim.contains('n == 0 ? l.prmKilitHacimSayisiz(gun)'), isTrue);

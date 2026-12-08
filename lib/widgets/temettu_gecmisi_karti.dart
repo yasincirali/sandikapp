@@ -122,6 +122,7 @@ class _TemettuGecmisiKartiState extends ConsumerState<TemettuGecmisiKarti> {
       widget.defter,
       widget.varlik,
       simdi: DateTime.now(),
+      olaylar: olaylar,
     );
     if (!_gosterildiLoglandi && _satirlar.any((s) => !s.kaydedildi)) {
       _gosterildiLoglandi = true;
@@ -146,7 +147,7 @@ class _TemettuGecmisiKartiState extends ConsumerState<TemettuGecmisiKarti> {
     if (_sembol == null || _satirlar.isEmpty) return const SizedBox.shrink();
     final l = context.l10n;
     final c = context.c;
-    final tarih = DateFormat('dd.MM.yyyy', 'tr_TR');
+    final tarih = DateFormat('d MMM y', Localizations.localeOf(context).toString());
     // "Bakiyeyi gizle" (bulgu #3): kaydedilen toplam ve brüt tutar senin
     // lotunla çarpılmış paradır → maskelenir. Pay başı tutar ve lot sayısı
     // açık kalır (hareket satırında da miktar açık; kural Ana ile aynı).
@@ -274,9 +275,18 @@ class _TemettuGecmisiKartiState extends ConsumerState<TemettuGecmisiKarti> {
             ],
           )
         else
-          TextButton(
-            onPressed: () => _kaydet(s),
-            child: Text(l.dividendRecordAction),
+          // Görünen "Kaydet" hangi temettü olduğunu söylemez; ekran okuyucu
+          // tarihi de okusun (2026-12-08). excludeSemantics: etiket iki kez
+          // okunmasın.
+          Semantics(
+            button: true,
+            excludeSemantics: true,
+            label: l.dividendRecordActionA11y(tarih.format(s.olay.hakTarihi)),
+            onTap: () => _kaydet(s),
+            child: TextButton(
+              onPressed: () => _kaydet(s),
+              child: Text(l.dividendRecordAction),
+            ),
           ),
       ],
     );

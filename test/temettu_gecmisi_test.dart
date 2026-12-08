@@ -301,7 +301,7 @@ void main() {
           closeTo(4.2, 1e-9));
     });
 
-    test('satılan lotun maliyeti paydadan düşer', () {
+    test('satılan lotun maliyeti paydadan düşer (birim maliyet aynı kalır)', () {
       final d = [
         thyao,
         _satir(
@@ -311,8 +311,9 @@ void main() {
             tarih: DateTime.utc(2025, 7, 1)),
         temettu(42, DateTime.utc(2025, 6, 18)),
       ];
+      // Temettü 100 lotluk dönemde: 0,42/pay ÷ 10 birim maliyet = %4,2 (satıştan önceyle aynı).
       expect(TemettuGecmisi.maliyeteGoreVerim(d, thyao, simdi: simdi),
-          closeTo(8.4, 1e-9));
+          closeTo(4.2, 1e-9));
     });
 
     test('12 ayda kayıt yok → null (satır çizilmez, "%0" yazılmaz)', () {

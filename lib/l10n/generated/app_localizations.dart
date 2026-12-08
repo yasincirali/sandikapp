@@ -1811,7 +1811,7 @@ abstract class AppLocalizations {
   /// No description provided for @dividendRecordedTotal.
   ///
   /// In tr, this message translates to:
-  /// **'Kaydettiğin: {amount}'**
+  /// **'Kaydettiğin (net): {amount}'**
   String dividendRecordedTotal(String amount);
 
   /// No description provided for @dividendYieldOnCost.
@@ -2126,6 +2126,54 @@ abstract class AppLocalizations {
   /// **'önceki kapanış yok'**
   String get gecmisFiyatlarOncekiYok;
 
+  /// Tablo 60 satıra kesildiyse alt metin: dönemin tamamı değil, en yeni satırlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'{donem} · son {sayi} kapanış, en yeni üstte'**
+  String gecmisFiyatlarAltMetinSon(String donem, String sayi);
+
+  /// Seri haftalık geldiğinde (6A, 1Y, 5Y) alt metin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{donem} · {sayi} haftalık kapanış'**
+  String gecmisFiyatlarAltMetinHaftalik(String donem, String sayi);
+
+  /// Haftalık seri 60 satıra kesildiyse alt metin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{donem} · son {sayi} haftalık kapanış, en yeni üstte'**
+  String gecmisFiyatlarAltMetinSonHaftalik(String donem, String sayi);
+
+  /// No description provided for @gecmisFiyatlarDipnotHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her satır o haftanın son fiyatı; değişim bir önceki haftaya göre.'**
+  String get gecmisFiyatlarDipnotHaftalik;
+
+  /// No description provided for @gecmisFiyatlarArtisHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki haftaya göre {yuzde} artış'**
+  String gecmisFiyatlarArtisHaftalik(String yuzde);
+
+  /// No description provided for @gecmisFiyatlarDususHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki haftaya göre {yuzde} düşüş'**
+  String gecmisFiyatlarDususHaftalik(String yuzde);
+
+  /// No description provided for @gecmisFiyatlarDegismediHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki haftayla aynı'**
+  String get gecmisFiyatlarDegismediHaftalik;
+
+  /// No description provided for @gecmisFiyatlarOncekiYokHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki hafta yok'**
+  String get gecmisFiyatlarOncekiYokHaftalik;
+
   /// Portföy kart panelinde zarardaki pozisyonun satır etiketi; değer satırı basaBasYukselmeli.
   ///
   /// In tr, this message translates to:
@@ -2143,6 +2191,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Başa baş için {oran} yükselmeli'**
   String basaBasCumle(String oran);
+
+  /// No description provided for @basaBasIcinTemettuDahil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa baş için (temettü dahil)'**
+  String get basaBasIcinTemettuDahil;
+
+  /// No description provided for @basaBasYakin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa başa {oran} kaldı'**
+  String basaBasYakin(String oran);
 
   /// No description provided for @basaBasKilitli.
   ///
@@ -2219,8 +2279,14 @@ abstract class AppLocalizations {
   /// No description provided for @dividendSourceNote.
   ///
   /// In tr, this message translates to:
-  /// **'Kaynak: Yahoo Finance · tutarlar brüt'**
+  /// **'Kaynak: Yahoo Finance · olay tutarları brüt'**
   String get dividendSourceNote;
+
+  /// No description provided for @dividendRecordActionA11y.
+  ///
+  /// In tr, this message translates to:
+  /// **'{tarih} temettüsünü kaydet'**
+  String dividendRecordActionA11y(String tarih);
 
   /// No description provided for @dividendSuggestionLine.
   ///
@@ -12004,6 +12070,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Saat saat alıcı baskısı Premium\'da'**
   String get prmKilitKriptoBaski;
+
+  /// No description provided for @prmKilitKriptoBaskiGunlu.
+  ///
+  /// In tr, this message translates to:
+  /// **'{gun} günlük alıcı-satıcı grafiği ve son 24 saat saat saat Premium\'da'**
+  String prmKilitKriptoBaskiGunlu(int gun);
 
   /// No description provided for @anzKilitMaddeli.
   ///
