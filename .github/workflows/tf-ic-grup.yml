@@ -1,0 +1,35 @@
+name: TestFlight — iç test grubu
+
+# Elle tetiklenir (yasin 2026-12-08). Tek koşu beş uygulamada iç test grubu açar
+# ve e-postayı ekler. Aynı ASC anahtarı takım düzeyinde olduğu için tüm uygulamalar
+# bu repodan yönetilir. main dışından çalışmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      eposta:
+        description: "İç tester e-postası (ASC kullanıcısı olmalı)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  ic-grup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+          working-directory: ios
+      - name: Fastlane ic_test_grubu
+        working-directory: ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          EPOSTA: ${{ inputs.eposta }}
+        run: bundle exec fastlane ic_test_grubu eposta:"$EPOSTA"
