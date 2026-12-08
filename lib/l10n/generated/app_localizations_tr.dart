@@ -1278,6 +1278,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get basaBasIcinTemettuDahil => 'Başa baş için (temettü dahil)';
+
+  @override
+  String basaBasYakin(String oran) {
+    return 'Başa başa $oran kaldı';
+  }
+
+  @override
   String get basaBasKilitli => 'Başa baş için gereken yükseliş Premium\'da';
 
   @override

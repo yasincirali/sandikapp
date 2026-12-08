@@ -3739,6 +3739,8 @@ class _AssetDetailsPanel extends StatelessWidget {
         : basaBasIcinGerekenYukselis(position.totalCostTRY, currentValueTRY,
             temettu: dividendTRY);
     final temettuVar = dividendTRY.abs() >= 0.005;
+    // Etiket "(temettü dahil)" der; varlık sayfası aynı eşiği kullanır.
+    final basaBasTemettuDahil = dividendTRY >= 0.005;
     final temettuSatiri = _DetailItem(
       label: context.l10n.dividendReceived,
       value: tryFmt2.format(dividendTRY),
@@ -3846,7 +3848,10 @@ class _AssetDetailsPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      BasaBasSatiri(oran: basaBasOrani!, kaynak: 'basa_bas'),
+                      BasaBasSatiri(
+                          oran: basaBasOrani!,
+                          kaynak: 'basa_bas',
+                          temettuDahil: basaBasTemettuDahil),
                       if (temettuVar) ...[
                         const SizedBox(height: SandikSpace.md),
                         temettuSatiri,
@@ -3863,7 +3868,9 @@ class _AssetDetailsPanel extends StatelessWidget {
                     if (basaBas)
                       Expanded(
                           child: BasaBasSatiri(
-                              oran: basaBasOrani!, kaynak: 'basa_bas')),
+                              oran: basaBasOrani!,
+                              kaynak: 'basa_bas',
+                              temettuDahil: basaBasTemettuDahil)),
                     // Temettü gerekçesi aşağıdaki mevduat satırında.
                     if (temettuVar) Expanded(child: temettuSatiri),
                   ],

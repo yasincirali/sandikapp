@@ -1296,6 +1296,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get basaBasIcinTemettuDahil => 'To break even (incl. dividends)';
+
+  @override
+  String basaBasYakin(String oran) {
+    return '$oran left to break even';
+  }
+
+  @override
   String get basaBasKilitli => 'The rise needed to break even is in Premium';
 
   @override

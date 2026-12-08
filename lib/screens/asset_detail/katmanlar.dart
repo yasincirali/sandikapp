@@ -158,6 +158,7 @@ extension _DetayKatmanlar on _AssetDetailScreenState {
     required PortfolioState? pState,
   }) {
     final maliyetBilinir = alarmMaliyeti(_canli.lots) != null;
+    final temettu = totalDividendTRY(_canli.lots);
     // Kur ayrışmasının ortak kapısı: bugünkü kur (portföyün `toTRY`'siyle
     // aynı) ve bilinen maliyet. `null` → ne ayrışma ne "alış kurunu ekle".
     final kurKapisi = pState == null || !maliyetBilinir
@@ -183,18 +184,21 @@ extension _DetayKatmanlar on _AssetDetailScreenState {
       // Aynı kapı (`kurKapisi`): satırın zaten çıkmayacağı yerde söylenmez.
       kurAlisKuruEksik: kurKapisi != null &&
           kurAyrismasiAlisKuruEksik(_canli.asset, guncelKur: kurKapisi),
-      // Başa baş (#2): sayı kartın KENDİ kâr/zararını kuran iki sayıdan
-      // (`_pnlOzeti`: maliyet, bugünkü değer). Portföy panelindeki satır
-      // temettüyü maliyetten düşer çünkü o panelin kâr/zararı temettü
-      // dahil; bu kartın "Toplam kâr/zarar"ı temettüsüz. Kartla aynı eşik
-      // seçildi: kart "kârdasın" derken bu satır "yükselmeli" diyemez.
-      // Mevduatta (birim yok) ve maliyeti bilinmeyen kayıtta yok; ortağın
-      // varlığında da yok (kendi pozisyonu değil).
+      // Başa baş (#2): Portföy paneliyle AYNI hesap (2026-12-08): temettü
+      // maliyetten düşer (`totalDividendTRY`, tek kaynak). Eskiden bu kart
+      // temettüsüz hesaplıyordu; temettü almış zarardaki hissede iki yüzey
+      // iki farklı yüzde söylüyordu. Kart "kârdasın" derken satır
+      // "yükselmeli" diyemez kuralı sürer: temettü oranı yalnız küçültür,
+      // kart kârdayken iki hesap da `null`; temettü zararı karşılıyorsa
+      // satır çizilmez. Mevduatta (birim yok) ve maliyeti bilinmeyen
+      // kayıtta yok; ortağın varlığında da yok (kendi pozisyonu değil).
+      basaBasTemettuDahil: temettu >= 0.005,
       basaBasOrani: !isOwnAsset ||
               !maliyetBilinir ||
               widget.asset.type == AssetType.mevduat
           ? null
-          : basaBasIcinGerekenYukselis(pnl.totalCostTRY, pnl.currentValueTRY),
+          : basaBasIcinGerekenYukselis(pnl.totalCostTRY, pnl.currentValueTRY,
+              temettu: temettu),
     );
   }
 
@@ -444,6 +448,7 @@ class PozisyonEkSatirlari extends ConsumerWidget {
     this.kurAyrismasi,
     this.kurAlisKuruEksik = false,
     this.basaBasOrani,
+    this.basaBasTemettuDahil = false,
   });
 
   final BazPara baz;
@@ -463,6 +468,9 @@ class PozisyonEkSatirlari extends ConsumerWidget {
   /// Başa baş için gereken yükseliş (%); `null` → pozisyon zararda değil
   /// ya da sayı yok → satır (kilit dahil) hiç yok.
   final double? basaBasOrani;
+
+  /// Oran temettü düşülerek hesaplandı → etiket "(temettü dahil)".
+  final bool basaBasTemettuDahil;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -515,8 +523,12 @@ class PozisyonEkSatirlari extends ConsumerWidget {
         if (basaBas && !tekKilit)
           Padding(
             padding: const EdgeInsets.only(top: SandikSpace.sm),
-            child:
-                BasaBasSatiri(oran: basaBasOrani!, kaynak: 'varlik_basa_bas'),
+            child: BasaBasSatiri(
+              oran: basaBasOrani!,
+              kaynak: 'varlik_basa_bas',
+              temettuDahil: basaBasTemettuDahil,
+              satirIci: true,
+            ),
           ),
       ],
     );

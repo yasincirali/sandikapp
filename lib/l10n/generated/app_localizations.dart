@@ -2192,6 +2192,18 @@ abstract class AppLocalizations {
   /// **'Başa baş için {oran} yükselmeli'**
   String basaBasCumle(String oran);
 
+  /// No description provided for @basaBasIcinTemettuDahil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa baş için (temettü dahil)'**
+  String get basaBasIcinTemettuDahil;
+
+  /// No description provided for @basaBasYakin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa başa {oran} kaldı'**
+  String basaBasYakin(String oran);
+
   /// No description provided for @basaBasKilitli.
   ///
   /// In tr, this message translates to:
