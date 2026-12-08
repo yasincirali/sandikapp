@@ -29,6 +29,10 @@ import {
   vadeHedefleri,
   vadeMesaji,
   vadePenceresi,
+  YIL_KAPANIS,
+  YIL_SONU,
+  yilKapanisMesaji,
+  yilSonuPenceresindeMi,
 } from '../functions/calendar-nudge/index.ts';
 
 /// Kayan nokta: 102/100-1 tam olarak 0.02 değildir.
@@ -250,4 +254,32 @@ Deno.test('dönem verilirse başlık hangi ayın enflasyonu olduğunu yazar', ()
     buildInflationMessage(2.49, null).title,
     'Enflasyon açıklandı: aylık %2,49',
   );
+});
+
+// ── Yıl kapanışı (0191) ─────────────────────────────────────────────────────
+
+Deno.test('yıl kapanışı 31 Aralık 20:00 TR yıl sonu penceresinde', () => {
+  // 0191 cron'u: 31 Aralık 17:00 UTC. Pencere dışında fonksiyon susar.
+  assertEquals(yilSonuPenceresindeMi(new Date('2026-12-31T17:00:00Z')), true);
+});
+
+Deno.test('yıl kapanışı defteri 26 Aralık anından ayrı', () => {
+  // Aynı anahtar olsaydı 26 Aralık gönderimi 31 Aralık'ı susturur.
+  assertEquals((YIL_KAPANIS as string) === (YIL_SONU as string), false);
+});
+
+Deno.test('Premium metni yıllık raporu, ücretsiz metni özeti anlatır', () => {
+  const p = yilKapanisMesaji(2026, true);
+  const u = yilKapanisMesaji(2026, false);
+  assertEquals(p.title, '2026 yıllık raporun hazır');
+  assertEquals(u.title, '2026 özetin hazır');
+  // Premium kullanıcıya "Premium'da" denmez.
+  assertEquals(p.body.includes("Premium'da"), false);
+  assertEquals(u.body.includes("Premium'da"), true);
+});
+
+Deno.test('ücretsiz metin deneme vaadi vermez', () => {
+  // Sunucu deneme hakkını bilmez; hakkı bitmiş kişiye yanlış söz olur.
+  const u = yilKapanisMesaji(2026, false);
+  assertEquals(/deneme|ücretsiz|7 gün/i.test(u.body + u.title), false);
 });

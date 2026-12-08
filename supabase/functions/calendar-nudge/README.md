@@ -19,6 +19,17 @@ hazır". Yalnız portföyünde kaydı olan kullanıcılara, TR tarihi
 gönderimi önler. Push'a dokunmak Profil sekmesini (özet afişi) açar. Gövdesiz
 çağrı eskisi gibi TÜFE günüdür.
 
+## Yıl kapanışı (0191)
+
+31 Aralık 20:00 TR'de `trigger_calendar_nudge_yil_kapanisi()` aynı fonksiyonu
+`{"occasion":"year_end_report"}` gövdesiyle çağırır. Hedef ve pencere 26 Aralık
+anıyla aynı; metin kişiye göre: Premium hakkı sürene "<yıl> yıllık raporun
+hazır", ücretsize "<yıl> özetin hazır" + "yıllık rapor Premium'da" (deneme
+vaadi yok). Defter satırı `year_end_report` (26 Aralık'tan ayrı); push
+verisindeki occasion `year_end_recap` kalır ki eski build'ler de Profil'e gitsin.
+Deneme: `{"occasion":"year_end_report","dry_run":true}` pencere içinde
+`would_send` ve `premium` sayısını döner.
+
 ## Mevduat vadesi doldu (0174)
 
 Her gün 09:30 TR'de `trigger_calendar_nudge_mevduat_vade()` aynı fonksiyonu

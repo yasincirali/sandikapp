@@ -17,6 +17,8 @@
 // ── Anlar ───────────────────────────────────────────────────────────────────
 // · TÜFE günü (0048): gövdesiz ya da `occasion: inflation_day`.
 // · Yıl sonu özeti (0087): `occasion: year_end_recap`, 26 Aralık 20:00 TR.
+// · Yıl kapanışı (0191): `occasion: year_end_report`, 31 Aralık 20:00 TR;
+//   Premium'a yıllık rapor, ücretsize özet metni.
 // · Maaş günü birikim hatırlatması (0119): `occasion: saving_reminder`,
 //   her gün 10:30 TR; kullanıcı başına, yalnız günü seçene ve o ay alımı
 //   olmayana.
@@ -197,6 +199,58 @@ export function yilSonuMesaji(yil: number): { title: string; body: string } {
   };
 }
 
+/// Yıl kapanışı anı (görünürlük turu, yasin 2026-12-08 "1,2,5 yap"): 31 Aralık
+/// 20:00 TR, 26 Aralık anından AYRI defter satırı (`year_end_report`).
+///
+/// Neden ikinci an: 26 Aralık'ta özet açılıyor, ama yılın asıl kapandığı gün
+/// 31 Aralık; kâr/temettü/stopaj belgesi (yıllık rapor) o gün anlam kazanır.
+/// Neden FCM'de `year_end_recap` occasion'ı: mağazadaki her build bu değeri
+/// zaten Profil'e yönlendiriyor (özet afişi orada). Yeni değer yazsaydık eski
+/// build'ler bildirime dokununca yalnız uygulamayı açardı. Defter ayrı
+/// anahtarla tutulur ki 26 Aralık gönderimi bu anı susturmasın.
+export const YIL_KAPANIS = 'year_end_report';
+
+/// Premium'a ve ücretsize ayrı metin. Ücretsiz metin deneme VAADİ içermez:
+/// sunucu kişinin deneme hakkını bilmez (hak mağazada); "7 gün ücretsiz"
+/// yazmak hakkı bitmiş kişiye yanlış söz olurdu.
+export function yilKapanisMesaji(
+  yil: number,
+  premium: boolean,
+): { title: string; body: string } {
+  return premium
+    ? {
+      title: `${yil} yıllık raporun hazır`,
+      body: 'Yılın kârı, temettüleri ve stopajı tek belgede. Özetin de '
+        + 'Profil\'de.',
+    }
+    : {
+      title: `${yil} özetin hazır`,
+      body: 'Yılın nasıl geçti, enflasyonun önünde misin? Özetine bak. Kâr, '
+        + 'temettü ve stopajı tek belgede veren yıllık rapor Premium\'da.',
+    };
+}
+
+/// Premium hakkı süren kullanıcılar (`premium_mi_kullanici` ile aynı koşul:
+/// bitiş yok ya da gelecekte). Okunamazsa hata: herkese ücretsiz metni
+/// göndermek Premium kullanıcıya "Premium'da" demek olurdu.
+async function premiumKullanicilar(admin: SupabaseClient, now: Date): Promise<Set<string>> {
+  const SAYFA = 1000;
+  const out = new Set<string>();
+  for (let bas = 0;; bas += SAYFA) {
+    const { data, error } = await admin
+      .from('premium_haklari')
+      .select('user_id')
+      .or(`bitis.is.null,bitis.gt.${now.toISOString()}`)
+      .order('user_id')
+      .range(bas, bas + SAYFA - 1);
+    if (error) throw new Error(`Premium haklari alinamadi: ${error.message}`);
+    const satirlar = (data ?? []) as Array<{ user_id: string }>;
+    for (const r of satirlar) out.add(r.user_id);
+    if (satirlar.length < SAYFA) break;
+  }
+  return out;
+}
+
 /// Push'un gideceği token'lar: portföyünde kayıt olan kullanıcılarınki.
 ///
 /// Boş portföyde özet "anlamlı" değildir (`RecapData.isMeaningful`) ve
@@ -236,7 +290,13 @@ async function yilSonuAni(p: {
   fcmServiceAccountJson: string;
   dryRun: boolean;
   now: Date;
+  /// Defter anahtarı ve yanıttaki an adı: YIL_SONU (26 Ara) ya da
+  /// YIL_KAPANIS (31 Ara). Push verisindeki occasion HER İKİSİNDE YIL_SONU
+  /// (istemci yönlendirmesi, bkz. YIL_KAPANIS notu).
+  defterAni?: string;
 }): Promise<Response> {
+  const defterAni = p.defterAni ?? YIL_SONU;
+  const kapanis = defterAni === YIL_KAPANIS;
   const { admin, now } = p;
   if (!yilSonuPenceresindeMi(now)) {
     return jsonResponse({ ok: true, reason: 'Yil sonu penceresi disinda.', sent: 0 });
@@ -248,13 +308,13 @@ async function yilSonuAni(p: {
   const { data: defterRows, error: defterHatasi } = await admin
     .from('calendar_nudge_log')
     .select('period')
-    .eq('occasion', YIL_SONU)
+    .eq('occasion', defterAni)
     .eq('period', donem)
     .limit(1);
   // Okunamıyorsa DUR: okumadan göndermek çift bildirim riskidir.
   if (defterHatasi) throw new Error(`Defter okunamadi: ${defterHatasi.message}`);
   if ((defterRows ?? []).length > 0) {
-    return jsonResponse({ ok: true, reason: `${yil} yil sonu ani zaten gonderildi.`, sent: 0 });
+    return jsonResponse({ ok: true, reason: `${yil} ${defterAni} zaten gonderildi.`, sent: 0 });
   }
 
   const { data: tokenRows } = await admin
@@ -269,9 +329,18 @@ async function yilSonuAni(p: {
     return jsonResponse({ ok: true, reason: 'Hedef yok.', sent: 0 });
   }
 
-  const mesaj = yilSonuMesaji(yil);
+  const premiumlar = kapanis ? await premiumKullanicilar(admin, now) : new Set<string>();
+  const mesajFor = (userId: string) =>
+    kapanis ? yilKapanisMesaji(yil, premiumlar.has(userId)) : yilSonuMesaji(yil);
   if (p.dryRun) {
-    return jsonResponse({ ok: true, dry_run: true, would_send: hedefler.length, title: mesaj.title });
+    return jsonResponse({
+      ok: true,
+      dry_run: true,
+      occasion: defterAni,
+      would_send: hedefler.length,
+      premium: hedefler.filter((t) => premiumlar.has(t.user_id)).length,
+      title: mesajFor(hedefler[0].user_id).title,
+    });
   }
 
   const accessToken = await createAccessToken(
@@ -284,6 +353,7 @@ async function yilSonuAni(p: {
   const sessiz = await sessizKullanicilar(admin, hedefler.map((t) => t.user_id));
   for (const t of hedefler) {
     if (sessiz.has(t.user_id)) { skippedQuietHours += 1; continue; }
+    const mesaj = mesajFor(t.user_id);
     const kayitHatasi = await recordAppNotification(
       admin,
       appNotificationRow({
@@ -326,13 +396,13 @@ async function yilSonuAni(p: {
     try {
       await admin
         .from('calendar_nudge_log')
-        .upsert({ occasion: YIL_SONU, period: donem }, { onConflict: 'occasion,period' });
+        .upsert({ occasion: defterAni, period: donem }, { onConflict: 'occasion,period' });
     } catch (_) { /* en kötü: elle ikinci tetikte ikinci bildirim */ }
   }
 
   return jsonResponse({
     ok: true,
-    occasion: YIL_SONU,
+    occasion: defterAni,
     sent,
     skipped_quiet_hours: skippedQuietHours,
     failures: failures.slice(0, 5),
@@ -1150,13 +1220,14 @@ Deno.serve(async (request) => {
         now: new Date(),
       });
     }
-    if (occasion === YIL_SONU) {
+    if (occasion === YIL_SONU || occasion === YIL_KAPANIS) {
       return await yilSonuAni({
         admin,
         fcmProjectId,
         fcmServiceAccountJson,
         dryRun,
         now: new Date(),
+        defterAni: occasion,
       });
     }
 
