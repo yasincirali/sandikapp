@@ -1542,10 +1542,10 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
                 button: true,
                 label: context.l10n.tegCizgiGeriAlEtiket,
                 excludeSemantics: true,
-                child: InkWell(
+                // SandikTappable: iki platformda aynı basma dili (inkwell_ratchet_test).
+                child: SandikTappable(
                   key: const ValueKey('tamEkranBildirimGeriAl'),
                   onTap: _bildirimGeriAliniyor,
-                  borderRadius: BorderRadius.circular(SandikRadius.lg),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
                         minHeight: SandikTouch.min, minWidth: SandikTouch.min),
