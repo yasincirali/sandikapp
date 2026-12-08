@@ -138,16 +138,17 @@ void main() {
   });
 
   group('kilitOzeti — ücretsiz yarım sonuç', () {
-    test('tüm dönemin kapanış sayısı (60 kesiminden önce) ve en yüksek gün',
+    test('kapanış sayısı ve en yüksek gün tablonun ≤60 satırından',
         () {
       final seri = {
         for (var i = 0; i < 100; i++)
           DateTime(2026, 1, 1, 18).add(Duration(days: i)).millisecondsSinceEpoch:
-              i == 40 ? 500.0 : 100.0 + i,
+              i == 30 ? 500.0 : 100.0 + i,
       };
       final r = kilitOzeti(seri)!;
-      expect(r.sayi, 100);
-      expect(r.enYuksekGun, DateTime(2026, 2, 10));
+      expect(r.sayi, 60);
+      // Tepe (i=30) en yeni 60 satırın dışında kalır; en yüksek o satırlardan.
+      expect(r.enYuksekGun, DateTime(2026, 4, 10)); // i=99
     });
 
     test('kapanış yoksa null', () {
@@ -208,7 +209,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Geçmiş fiyatlar'), findsOneWidget);
-      expect(find.text('3 ay · 60 kapanış, en yeni üstte'), findsOneWidget);
+      expect(find.text('3 ay · son 60 kapanış, en yeni üstte'), findsOneWidget);
       expect(find.byType(GecmisFiyatlarTablosu), findsOneWidget);
       final tablo = tester
           .widget<GecmisFiyatlarTablosu>(find.byType(GecmisFiyatlarTablosu));
@@ -231,7 +232,7 @@ void main() {
       expect(kilit.kaynak, 'gecmis_fiyatlar');
       // Yarım sonuç: sayı ve tarih açık, hiçbir fiyat yazılmaz.
       expect(
-          find.text("3 ay · 90 kapanış · en yüksek 28 Ağu · tablo Premium'da"),
+          find.text("3 ay · 60 kapanış · en yüksek 28 Ağu · tablo Premium'da"),
           findsOneWidget);
       expect(find.textContaining('₺'), findsNothing);
       // Testte paywall RC'si kapalı: `PaywallScreen.show` sessizce döner;

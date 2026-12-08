@@ -87,7 +87,6 @@ class GecmisFiyatlarSatiri extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final l = context.l10n;
-    if (!ref.watch(premiumKilitliProvider)) OzellikOlcumu.say(Ozellik.gecmisFiyatlar);
     if (ref.watch(premiumKilitliProvider)) {
       final ozet =
           (_kilitOzetleri[seri] ??= _KilitOzeti(kilitOzeti(seri))).deger;
@@ -129,13 +128,15 @@ class GecmisFiyatlarSatiri extends ConsumerWidget {
   }
 
   void _ac(BuildContext context) {
-    final tum = gunlukKapanislar(seri, azami: 1 << 30);
-    if (tum.isEmpty) return;
-    final satirlar = tum.length > gecmisFiyatlarAzamiSatir
-        ? tum.sublist(0, gecmisFiyatlarAzamiSatir)
-        : tum;
+    final tablo = gunlukKapanisTablosu(seri);
+    if (tablo.tum.isEmpty) return;
+    // Ölçüm sayfa açılınca (Ar-Ge 8 Ara iç 1): satır çizilince saymak
+    // Premium kullanıcıyı detayı açtığı her gün "kullandı" gösteriyordu.
+    OzellikOlcumu.say(Ozellik.gecmisFiyatlar);
+    final satirlar = tablo.satirlar;
+    final haftalik = tablo.haftalik;
     final islemler = islemGunleri(lotlar);
-    final sonAlis = sonAlistanBeri(tum, islemler);
+    final sonAlis = sonAlistanBeri(tablo.tum, islemler, haftalik: haftalik);
     final l = context.l10n;
     final ozet = sonAlis == null
         ? null
@@ -148,14 +149,31 @@ class GecmisFiyatlarSatiri extends ConsumerWidget {
     showSandikSheet<void>(
       context: context,
       baslik: l.gecmisFiyatlarBaslik,
-      altMetin: l.gecmisFiyatlarAltMetin(donemEtiketi, '${satirlar.length}'),
+      altMetin: _altMetin(l, tablo),
       builder: (_) => GecmisFiyatlarTablosu(
         satirlar: satirlar,
+        haftalik: haftalik,
         bicim: bicim,
         islemler: islemler,
         ozet: ozet,
       ),
     );
+  }
+}
+
+extension on GecmisFiyatlarSatiri {
+  /// Kesilmişse "son N" (dönemin tamamı değil), haftalıkta "haftalık"
+  /// (Ar-Ge 8 Ara #1, #3). Kesilmemiş günlük metin eskisi gibi.
+  String _altMetin(AppLocalizations l, KapanisTablosu t) {
+    final n = '${t.satirlar.length}';
+    if (t.haftalik) {
+      return t.kesildi
+          ? l.gecmisFiyatlarAltMetinSonHaftalik(this.donemEtiketi, n)
+          : l.gecmisFiyatlarAltMetinHaftalik(this.donemEtiketi, n);
+    }
+    return t.kesildi
+        ? l.gecmisFiyatlarAltMetinSon(this.donemEtiketi, n)
+        : l.gecmisFiyatlarAltMetin(this.donemEtiketi, n);
   }
 }
 
@@ -177,7 +195,11 @@ class GecmisFiyatlarTablosu extends StatelessWidget {
     required this.bicim,
     this.islemler = const {},
     this.ozet,
+    this.haftalik = false,
   });
+
+  /// Satırlar haftalık: tarih hafta aralığı, dipnot ve okunuş "hafta" der.
+  final bool haftalik;
 
   final List<GunlukKapanis> satirlar;
   final NumberFormat bicim;
@@ -231,13 +253,19 @@ class GecmisFiyatlarTablosu extends StatelessWidget {
                 ? Padding(
                     padding: const EdgeInsets.only(
                         top: SandikSpace.sm, bottom: SandikSpace.lg),
-                    child: Text(l.gecmisFiyatlarDipnot,
+                    child: Text(
+                        haftalik
+                            ? l.gecmisFiyatlarDipnotHaftalik
+                            : l.gecmisFiyatlarDipnot,
                         style: context.t.bodySmall?.copyWith(color: c.text58)),
                   )
                 : _KapanisSatiri(
                     satir: satirlar[i],
                     bicim: bicim,
-                    islem: islemler[satirlar[i].gun]),
+                    haftalik: haftalik,
+                    islem: haftalik
+                        ? _haftaIslemi(islemler, satirlar[i].gun)
+                        : islemler[satirlar[i].gun]),
           ),
         ),
       ],
@@ -245,9 +273,34 @@ class GecmisFiyatlarTablosu extends StatelessWidget {
   }
 }
 
+/// Haftalık satırda o haftanın (pzt-paz) alım/satımları tek etikette
+/// toplanır: alış günü satırın tarihi (pazartesi) olmayabilir, etiket
+/// kaybolmasın. Hafta içinde işlem yoksa `null`.
+GunIslemi? _haftaIslemi(Map<DateTime, GunIslemi> islemler, DateTime gun) {
+  if (islemler.isEmpty) return null;
+  final h = haftaBasi(gun);
+  var alis = 0.0, satis = 0.0;
+  GunIslemi? ornek;
+  for (var d = 0; d < 7; d++) {
+    final i = islemler[DateTime(h.year, h.month, h.day + d)];
+    if (i == null) continue;
+    alis += i.alisMiktar;
+    satis += i.satisMiktar;
+    ornek ??= i;
+  }
+  return ornek == null
+      ? null
+      : GunIslemi(alisMiktar: alis, satisMiktar: satis, ornek: ornek.ornek);
+}
+
 class _KapanisSatiri extends StatelessWidget {
   const _KapanisSatiri(
-      {required this.satir, required this.bicim, required this.islem});
+      {required this.satir,
+      required this.bicim,
+      required this.islem,
+      this.haftalik = false});
+
+  final bool haftalik;
 
   final GunlukKapanis satir;
   final NumberFormat bicim;
@@ -260,7 +313,11 @@ class _KapanisSatiri extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final c = context.c;
-    final tarih = fmtTarihAraligi(satir.gun, satir.gun,
+    // Haftalık satır: tarih haftanın başı, fiyat haftanın son kapanışı →
+    // "1-5 Ara" (pzt-cum). Tek gün yazmak pazartesi kapanışı sanılırdı.
+    final hBas = haftalik ? haftaBasi(satir.gun) : satir.gun;
+    final tarih = fmtTarihAraligi(
+        hBas, haftalik ? DateTime(hBas.year, hBas.month, hBas.day + 4) : hBas,
         dil: context.tarihDili, kisa: true);
     final fiyat = bicim.format(satir.kapanis);
     final pct = satir.degisimPct;
@@ -274,20 +331,29 @@ class _KapanisSatiri extends StatelessWidget {
       ikon = Icons.remove_rounded;
       renk = c.text36;
       metin = '—';
-      okunus = l.gecmisFiyatlarOncekiYok;
+      okunus = haftalik
+          ? l.gecmisFiyatlarOncekiYokHaftalik
+          : l.gecmisFiyatlarOncekiYok;
     } else if (duz) {
       ikon = Icons.remove_rounded;
       renk = c.text58;
       metin = fmtPct(0);
-      okunus = l.gecmisFiyatlarDegismedi;
+      okunus = haftalik
+          ? l.gecmisFiyatlarDegismediHaftalik
+          : l.gecmisFiyatlarDegismedi;
     } else {
       ikon =
           pct > 0 ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded;
       renk = pct > 0 ? c.gain : c.loss;
       metin = fmtPctIsaretli(pct);
+      final y = fmtPct(pct.abs());
       okunus = pct > 0
-          ? l.gecmisFiyatlarArtis(fmtPct(pct.abs()))
-          : l.gecmisFiyatlarDusus(fmtPct(pct.abs()));
+          ? (haftalik
+              ? l.gecmisFiyatlarArtisHaftalik(y)
+              : l.gecmisFiyatlarArtis(y))
+          : (haftalik
+              ? l.gecmisFiyatlarDususHaftalik(y)
+              : l.gecmisFiyatlarDusus(y));
     }
     final sayi = context.t.numSmall;
     final i = islem;
@@ -311,6 +377,7 @@ class _KapanisSatiri extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
         child: _SatirDuzeni(
+          ikiSatir: _ikiSatirMi(context),
           tarih: islemMetni == null
               ? tarihMetni
               : Column(
@@ -329,9 +396,13 @@ class _KapanisSatiri extends StatelessWidget {
                             size: SandikSpace.smd,
                             color: c.amberText),
                         const SizedBox(width: SandikSpace.xxs),
-                        Text(islemMetni,
-                            style: context.t.labelSmall
-                                ?.copyWith(color: c.amberText)),
+                        // Flexible: iki satırlı düzende FittedBox yok, dar
+                        // ekranda ×2'de etiket kesilmeden alta sarar.
+                        Flexible(
+                          child: Text(islemMetni,
+                              style: context.t.labelSmall
+                                  ?.copyWith(color: c.amberText)),
+                        ),
                       ],
                     ),
                   ],
@@ -351,19 +422,47 @@ class _KapanisSatiri extends StatelessWidget {
   }
 }
 
-/// Üç sütun: tarih solda, kapanış ve değişim sağa yaslı. Sayılar büyük
-/// yazıda (Dynamic Type ×2) kesilmez, sütununa sığacak kadar küçülür —
-/// üç nokta bir fiyatı yanlış okuturdu.
+/// Yazı bu orandan büyükse satır iki satıra geçer (HIG Dynamic Type,
+/// Ar-Ge 8 Ara #4): üç sütunlu FittedBox ×2'de tarihi ve fiyatı sistemin
+/// istediği boydan küçük çiziyordu.
+const _ikiSatirOlcegi = 1.6;
+
+bool _ikiSatirMi(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(10) / 10 >= _ikiSatirOlcegi;
+
+/// Üç sütun: tarih solda, kapanış ve değişim sağa yaslı. Başlık satırında
+/// (küçük etiket) sayılar sütununa sığacak kadar küçülür — üç nokta bir
+/// fiyatı yanlış okuturdu. Veri satırı [ikiSatir]'da küçülmez: üstte tarih,
+/// altında kapanış ve değişim (sığmazsa alt satıra kayar).
 class _SatirDuzeni extends StatelessWidget {
   const _SatirDuzeni(
-      {required this.tarih, required this.kapanis, required this.degisim});
+      {required this.tarih,
+      required this.kapanis,
+      required this.degisim,
+      this.ikiSatir = false});
 
   final Widget tarih;
   final Widget kapanis;
   final Widget degisim;
+  final bool ikiSatir;
 
   @override
   Widget build(BuildContext context) {
+    if (ikiSatir) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          tarih,
+          const SizedBox(height: SandikSpace.xxs),
+          Wrap(
+            spacing: SandikSpace.md,
+            runSpacing: SandikSpace.xxs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [kapanis, degisim],
+          ),
+        ],
+      );
+    }
     Widget sag(Widget w) => FittedBox(
         fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: w);
     return Row(

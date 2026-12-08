@@ -36,7 +36,9 @@ enum Ozellik {
 
   /// Tam ekran grafiğin görsel olarak paylaşılması (Ar-Ge 25 Eki §2):
   /// paylaşım sayfası hatasız açıldığında sayılır, düğmeye dokunuşta değil.
-  grafikPaylas('grafik_paylas', 'Grafiği görsel paylaşma', premium: true),
+  /// Kilitsiz, herkese açık (`tam_ekran_grafik_screen`); raporda Premium
+  /// görünmesin diye `premium` işareti yok (Ar-Ge 8 Ara iç 2).
+  grafikPaylas('grafik_paylas', 'Grafiği görsel paylaşma'),
 
   /// Boş takip listesindeki öneri çipiyle (Gram altın / Dolar / BIST 100)
   /// takibe alma. Soru: boş durum ilk takibi başlatıyor mu, yoksa çipler

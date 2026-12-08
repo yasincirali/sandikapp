@@ -2126,6 +2126,54 @@ abstract class AppLocalizations {
   /// **'önceki kapanış yok'**
   String get gecmisFiyatlarOncekiYok;
 
+  /// Tablo 60 satıra kesildiyse alt metin: dönemin tamamı değil, en yeni satırlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'{donem} · son {sayi} kapanış, en yeni üstte'**
+  String gecmisFiyatlarAltMetinSon(String donem, String sayi);
+
+  /// Seri haftalık geldiğinde (6A, 1Y, 5Y) alt metin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{donem} · {sayi} haftalık kapanış'**
+  String gecmisFiyatlarAltMetinHaftalik(String donem, String sayi);
+
+  /// Haftalık seri 60 satıra kesildiyse alt metin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{donem} · son {sayi} haftalık kapanış, en yeni üstte'**
+  String gecmisFiyatlarAltMetinSonHaftalik(String donem, String sayi);
+
+  /// No description provided for @gecmisFiyatlarDipnotHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her satır o haftanın son fiyatı; değişim bir önceki haftaya göre.'**
+  String get gecmisFiyatlarDipnotHaftalik;
+
+  /// No description provided for @gecmisFiyatlarArtisHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki haftaya göre {yuzde} artış'**
+  String gecmisFiyatlarArtisHaftalik(String yuzde);
+
+  /// No description provided for @gecmisFiyatlarDususHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki haftaya göre {yuzde} düşüş'**
+  String gecmisFiyatlarDususHaftalik(String yuzde);
+
+  /// No description provided for @gecmisFiyatlarDegismediHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki haftayla aynı'**
+  String get gecmisFiyatlarDegismediHaftalik;
+
+  /// No description provided for @gecmisFiyatlarOncekiYokHaftalik.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki hafta yok'**
+  String get gecmisFiyatlarOncekiYokHaftalik;
+
   /// Portföy kart panelinde zarardaki pozisyonun satır etiketi; değer satırı basaBasYukselmeli.
   ///
   /// In tr, this message translates to:

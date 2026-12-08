@@ -1248,6 +1248,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gecmisFiyatlarOncekiYok => 'no previous close';
 
   @override
+  String gecmisFiyatlarAltMetinSon(String donem, String sayi) {
+    return '$donem · last $sayi closes, newest first';
+  }
+
+  @override
+  String gecmisFiyatlarAltMetinHaftalik(String donem, String sayi) {
+    return '$donem · $sayi weekly closes';
+  }
+
+  @override
+  String gecmisFiyatlarAltMetinSonHaftalik(String donem, String sayi) {
+    return '$donem · last $sayi weekly closes, newest first';
+  }
+
+  @override
+  String get gecmisFiyatlarDipnotHaftalik =>
+      'Each row is that week\'s last price; change is against the previous week.';
+
+  @override
+  String gecmisFiyatlarArtisHaftalik(String yuzde) {
+    return 'up $yuzde from the previous week';
+  }
+
+  @override
+  String gecmisFiyatlarDususHaftalik(String yuzde) {
+    return 'down $yuzde from the previous week';
+  }
+
+  @override
+  String get gecmisFiyatlarDegismediHaftalik => 'same as the previous week';
+
+  @override
+  String get gecmisFiyatlarOncekiYokHaftalik => 'no previous week';
+
+  @override
   String get basaBasIcin => 'To break even';
 
   @override

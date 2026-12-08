@@ -1230,6 +1230,41 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gecmisFiyatlarOncekiYok => 'önceki kapanış yok';
 
   @override
+  String gecmisFiyatlarAltMetinSon(String donem, String sayi) {
+    return '$donem · son $sayi kapanış, en yeni üstte';
+  }
+
+  @override
+  String gecmisFiyatlarAltMetinHaftalik(String donem, String sayi) {
+    return '$donem · $sayi haftalık kapanış';
+  }
+
+  @override
+  String gecmisFiyatlarAltMetinSonHaftalik(String donem, String sayi) {
+    return '$donem · son $sayi haftalık kapanış, en yeni üstte';
+  }
+
+  @override
+  String get gecmisFiyatlarDipnotHaftalik =>
+      'Her satır o haftanın son fiyatı; değişim bir önceki haftaya göre.';
+
+  @override
+  String gecmisFiyatlarArtisHaftalik(String yuzde) {
+    return 'önceki haftaya göre $yuzde artış';
+  }
+
+  @override
+  String gecmisFiyatlarDususHaftalik(String yuzde) {
+    return 'önceki haftaya göre $yuzde düşüş';
+  }
+
+  @override
+  String get gecmisFiyatlarDegismediHaftalik => 'önceki haftayla aynı';
+
+  @override
+  String get gecmisFiyatlarOncekiYokHaftalik => 'önceki hafta yok';
+
+  @override
   String get basaBasIcin => 'Başa baş için';
 
   @override
