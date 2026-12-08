@@ -196,7 +196,8 @@ void main() {
     expect(i, greaterThan(0));
     final blok = k.substring(i, i + 700);
     expect(blok, contains('Column('));
-    expect(blok, contains("BasaBasSatiri(oran: basaBasOrani!"));
+    // Biçimlendirme satır kırabilir (temettuDahil parametresi, tur 35); sırayı ara.
+    expect(blok, matches(RegExp(r'BasaBasSatiri\(\s*oran: basaBasOrani!')));
     expect(k, contains('if (temettuVar) Expanded(child: temettuSatiri),'),
         reason: 'açık hâlin iki kolonlu Row\'u dokunulmadan kalır');
   });
