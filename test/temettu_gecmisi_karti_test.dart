@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:portfoy_takip/utils/friendly_error.dart' show SandikDiyalogKabugu;
 import 'package:portfoy_takip/models/asset.dart';
 import 'package:portfoy_takip/models/asset_type.dart';
@@ -54,9 +55,12 @@ final _bugun = trGunu(DateTime.now());
 final _yakin = _bugun.subtract(const Duration(days: 100));
 final _uzak = _bugun.subtract(const Duration(days: 200));
 final _alimGunu = _bugun.subtract(const Duration(days: 300));
-String _g(DateTime d, [String ayrac = '.']) =>
-    '${d.day.toString().padLeft(2, '0')}$ayrac'
-    '${d.month.toString().padLeft(2, '0')}$ayrac${d.year}';
+String _g(DateTime d, [String ayrac = '.']) => ayrac == '.'
+    // Kart tarihi cihaz diline göre ('d MMM y'); test uygulamasında delegate
+    // yok → en_US.
+    ? DateFormat('d MMM y', 'en_US').format(d)
+    : '${d.day.toString().padLeft(2, '0')}$ayrac'
+        '${d.month.toString().padLeft(2, '0')}$ayrac${d.year}';
 
 final _olaylar = [
   TemettuOlayi(hakTarihi: _yakin, tutarPay: 3.442),
@@ -184,7 +188,7 @@ void main() {
       expect(find.textContaining('₺344,20 brüt'), findsOneWidget);
       expect(find.text('Kaydedildi'), findsOneWidget);
       expect(find.widgetWithText(TextButton, 'Kaydet'), findsOneWidget);
-      expect(find.textContaining('Kaydettiğin: ₺106,25'), findsOneWidget);
+      expect(find.textContaining('Kaydettiğin (net): ₺106,25'), findsOneWidget);
     });
 
     group('maliyetine göre verim (Premium)', () {

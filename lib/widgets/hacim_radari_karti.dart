@@ -430,7 +430,7 @@ class KriptoBaskiKarti extends ConsumerWidget {
                 const SizedBox(height: SandikSpace.md),
                 if (kilitli)
                   KilitSatiri(
-                      metin: l10n.prmKilitKriptoBaski,
+                      metin: kriptoKilitMetni(l10n, ozet),
                       kaynak: 'kripto_baski',
                       ozellik: 'kripto_baski')
                 else ...[
@@ -629,4 +629,11 @@ String hacimKilitMetni(AppLocalizations l, HacimOzeti ozet) {
   if (gun == 0) return l.prmKilitAyrinti;
   final n = ozet.olaylar.length;
   return n == 0 ? l.prmKilitHacimSayisiz(gun) : l.prmKilitHacim(gun, n);
+}
+
+/// Kilitli kripto baskı kartının kilit metni: elde olan gün sayısından;
+/// seri boşsa genel metne düşer ([hacimKilitMetni] ile aynı ilke).
+String kriptoKilitMetni(AppLocalizations l, HacimOzeti ozet) {
+  final gun = ozet.gunler.length;
+  return gun == 0 ? l.prmKilitKriptoBaski : l.prmKilitKriptoBaskiGunlu(gun);
 }

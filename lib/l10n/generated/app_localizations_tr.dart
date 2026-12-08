@@ -1008,7 +1008,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String dividendRecordedTotal(String amount) {
-    return 'Kaydettiğin: $amount';
+    return 'Kaydettiğin (net): $amount';
   }
 
   @override
@@ -1285,7 +1285,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dugmeBasarili => 'Kaydedildi';
 
   @override
-  String get dividendSourceNote => 'Kaynak: Yahoo Finance · tutarlar brüt';
+  String get dividendSourceNote =>
+      'Kaynak: Yahoo Finance · olay tutarları brüt';
+
+  @override
+  String dividendRecordActionA11y(String tarih) {
+    return '$tarih temettüsünü kaydet';
+  }
 
   @override
   String dividendSuggestionLine(String ticker, String date) {
@@ -7307,6 +7313,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get prmKilitKriptoBaski => 'Saat saat alıcı baskısı Premium\'da';
+
+  @override
+  String prmKilitKriptoBaskiGunlu(int gun) {
+    return '$gun günlük alıcı-satıcı grafiği ve son 24 saat saat saat Premium\'da';
+  }
 
   @override
   String anzKilitMaddeli(int n) {

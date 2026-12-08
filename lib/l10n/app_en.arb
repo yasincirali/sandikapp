@@ -589,7 +589,7 @@
   "alertTargetAtCurrent": "Target equals the current price, so the alert would fire right away. Enter a price above or below it.",
   "notifTypeDividend": "Dividend",
   "dividendHistoryUpper": "Dividends · last 12 months",
-  "dividendRecordedTotal": "Recorded: {amount}",
+  "dividendRecordedTotal": "Recorded (net): {amount}",
   "@dividendRecordedTotal": {
     "placeholders": {
       "amount": {
@@ -697,7 +697,9 @@
   "dividendRecorded": "Recorded",
   "dividendRecordAction": "Record",
   "dugmeBasarili": "Saved",
-  "dividendSourceNote": "Source: Yahoo Finance · amounts are gross",
+  "dividendSourceNote": "Source: Yahoo Finance · event amounts are gross",
+  "dividendRecordActionA11y": "Record the {tarih} dividend",
+  "@dividendRecordActionA11y": {"placeholders": {"tarih": {"type": "String"}}},
   "dividendSuggestionLine": "{ticker} · ex-date {date}",
   "@dividendSuggestionLine": {
     "placeholders": {
@@ -4493,6 +4495,8 @@
   "prmKilitHacimSayisiz": "{gun}-day volume chart is in Premium",
   "@prmKilitHacimSayisiz": {"placeholders": {"gun": {"type": "int"}}},
   "prmKilitKriptoBaski": "Hour-by-hour buyer pressure is in Premium",
+  "prmKilitKriptoBaskiGunlu": "{gun}-day buyer-seller chart and the last 24 hours hour by hour are in Premium",
+  "@prmKilitKriptoBaskiGunlu": {"placeholders": {"gun": {"type": "int"}}},
   "anzKilitMaddeli": "The full {n}-point note is in Premium",
   "@anzKilitMaddeli": {"placeholders": {"n": {"type": "int"}}},
   "prmKilitEkstreAi": "AI mapping is in Premium",

@@ -613,7 +613,7 @@
   "alertTargetAtCurrent": "Hedef güncel fiyata eşit, alarm hemen çalışır. Biraz üstünü ya da altını yaz.",
   "notifTypeDividend": "Temettü",
   "dividendHistoryUpper": "Son 12 ay temettü",
-  "dividendRecordedTotal": "Kaydettiğin: {amount}",
+  "dividendRecordedTotal": "Kaydettiğin (net): {amount}",
   "@dividendRecordedTotal": {
     "placeholders": {
       "amount": {
@@ -743,7 +743,9 @@
   "dividendRecorded": "Kaydedildi",
   "dividendRecordAction": "Kaydet",
   "dugmeBasarili": "Kaydedildi",
-  "dividendSourceNote": "Kaynak: Yahoo Finance · tutarlar brüt",
+  "dividendSourceNote": "Kaynak: Yahoo Finance · olay tutarları brüt",
+  "dividendRecordActionA11y": "{tarih} temettüsünü kaydet",
+  "@dividendRecordActionA11y": {"placeholders": {"tarih": {"type": "String"}}},
   "dividendSuggestionLine": "{ticker} · hak tarihi {date}",
   "@dividendSuggestionLine": {
     "placeholders": {
@@ -4977,6 +4979,8 @@
   "prmKilitHacimSayisiz": "{gun} günlük hacim grafiği Premium'da",
   "@prmKilitHacimSayisiz": {"placeholders": {"gun": {"type": "int"}}},
   "prmKilitKriptoBaski": "Saat saat alıcı baskısı Premium'da",
+  "prmKilitKriptoBaskiGunlu": "{gun} günlük alıcı-satıcı grafiği ve son 24 saat saat saat Premium'da",
+  "@prmKilitKriptoBaskiGunlu": {"placeholders": {"gun": {"type": "int"}}},
   "anzKilitMaddeli": "{n} maddelik notun tamamı Premium'da",
   "@anzKilitMaddeli": {"placeholders": {"n": {"type": "int"}}},
   "prmKilitEkstreAi": "Yapay zekâyla eşleme Premium'da",

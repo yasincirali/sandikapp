@@ -1811,7 +1811,7 @@ abstract class AppLocalizations {
   /// No description provided for @dividendRecordedTotal.
   ///
   /// In tr, this message translates to:
-  /// **'Kaydettiğin: {amount}'**
+  /// **'Kaydettiğin (net): {amount}'**
   String dividendRecordedTotal(String amount);
 
   /// No description provided for @dividendYieldOnCost.
@@ -2219,8 +2219,14 @@ abstract class AppLocalizations {
   /// No description provided for @dividendSourceNote.
   ///
   /// In tr, this message translates to:
-  /// **'Kaynak: Yahoo Finance · tutarlar brüt'**
+  /// **'Kaynak: Yahoo Finance · olay tutarları brüt'**
   String get dividendSourceNote;
+
+  /// No description provided for @dividendRecordActionA11y.
+  ///
+  /// In tr, this message translates to:
+  /// **'{tarih} temettüsünü kaydet'**
+  String dividendRecordActionA11y(String tarih);
 
   /// No description provided for @dividendSuggestionLine.
   ///
@@ -12004,6 +12010,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Saat saat alıcı baskısı Premium\'da'**
   String get prmKilitKriptoBaski;
+
+  /// No description provided for @prmKilitKriptoBaskiGunlu.
+  ///
+  /// In tr, this message translates to:
+  /// **'{gun} günlük alıcı-satıcı grafiği ve son 24 saat saat saat Premium\'da'**
+  String prmKilitKriptoBaskiGunlu(int gun);
 
   /// No description provided for @anzKilitMaddeli.
   ///

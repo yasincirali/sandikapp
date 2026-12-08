@@ -1025,7 +1025,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dividendRecordedTotal(String amount) {
-    return 'Recorded: $amount';
+    return 'Recorded (net): $amount';
   }
 
   @override
@@ -1303,7 +1303,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dugmeBasarili => 'Saved';
 
   @override
-  String get dividendSourceNote => 'Source: Yahoo Finance · amounts are gross';
+  String get dividendSourceNote =>
+      'Source: Yahoo Finance · event amounts are gross';
+
+  @override
+  String dividendRecordActionA11y(String tarih) {
+    return 'Record the $tarih dividend';
+  }
 
   @override
   String dividendSuggestionLine(String ticker, String date) {
@@ -7421,6 +7427,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prmKilitKriptoBaski => 'Hour-by-hour buyer pressure is in Premium';
+
+  @override
+  String prmKilitKriptoBaskiGunlu(int gun) {
+    return '$gun-day buyer-seller chart and the last 24 hours hour by hour are in Premium';
+  }
 
   @override
   String anzKilitMaddeli(int n) {

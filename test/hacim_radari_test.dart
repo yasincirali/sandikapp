@@ -441,7 +441,10 @@ void main() {
           ozet: kriptoOzet(), akis: saatlik(), kilitli: true);
       expect(find.text('Alıcı %52,0'), findsOneWidget);
       expect(find.byType(SaatlikCubuklar), findsNothing);
-      expect(find.text("Saat saat alıcı baskısı Premium'da"), findsOneWidget);
+      expect(
+          find.textContaining(
+              "günlük alıcı-satıcı grafiği ve son 24 saat saat saat Premium'da"),
+          findsOneWidget);
     });
 
     testWidgets('ayrıntı: saate dokunma, dolar olaylar, taşma yok', (t) async {
