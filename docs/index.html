@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>sandık · Birikimin tek ekranda</title>
-<meta name="description" content="Hisse, fon, döviz, altın, kripto, mevduat ve BES tek ekranda. Enflasyonu geçip geçmediğini komisyon ve temettü dahil gerçek kârınla gör.">
-<meta property="og:title" content="sandık · Birikimin tek ekranda">
+<title>sandık: Portföy takip uygulaması · Hisse, fon, altın, döviz</title>
+<meta name="description" content="Ücretsiz portföy takip uygulaması: hisse, fon, döviz, altın, kripto, mevduat ve BES tek ekranda. Enflasyonu geçip geçmediğini komisyon ve temettü dahil gerçek kârınla gör.">
+<meta property="og:title" content="sandık: Portföy takip uygulaması">
 <meta property="og:description" content="Hisse, fon, döviz, altın, kripto, mevduat ve BES tek ekranda. Gerçek kârını enflasyonla kıyasla.">
 <meta property="og:image" content="https://yasincirali.github.io/sandikapp/img/og-ana.png">
 <meta property="og:image:width" content="1200">
@@ -18,6 +18,11 @@
 <meta name="twitter:image" content="https://yasincirali.github.io/sandikapp/img/og-ana.png">
 <meta name="twitter:image:alt" content="sandık logosu ve Birikimin tek ekranda yazısı">
 <meta name="theme-color" content="#0A1E15">
+<!-- Arama motoru için uygulama kartı (görünürlük turu 2026-12-08). Yalnız doğrulanabilir alanlar:
+     puan/yorum sayısı yazılmaz (uydurma sayı yasak, mağaza puanı değişir). -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"sandık: Hisse & Portföy Takibi","alternateName":"sandık","description":"Ücretsiz portföy takip uygulaması: hisse, fon, döviz, altın, kripto, mevduat ve BES tek ekranda.","applicationCategory":"FinanceApplication","operatingSystem":"iOS, Android","inLanguage":"tr","url":"https://yasincirali.github.io/sandikapp/","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"sameAs":["https://apps.apple.com/tr/app/id6786837699","https://play.google.com/store/apps/details?id=com.sandik.app"]}
+</script>
 <!-- Safari akıllı banner: iOS'ta sayfanın üstünde "App Store'da aç" şeridi (2026-09-20). -->
 <meta name="apple-itunes-app" content="app-id=6786837699">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -131,6 +136,9 @@ a { color: inherit; }
 }
 .dugme:active { transform: scale(0.98); }
 .dugme:focus-visible { outline: 3px solid var(--altin); outline-offset: 4px; }
+/* İkinci mağaza düğmesi: aynı biçim, dolgusuz; birincil eylem tek kalsın. */
+.dugme.ikincil { background: transparent; color: var(--metin); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28); }
+.dugme.ikincil .ok { background: rgba(255, 255, 255, 0.08); }
 
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 .hero { position: relative; padding-block: 88px 0; }
@@ -466,7 +474,7 @@ footer p { margin-top: 22px; }
     <div class="kap izgara">
       <div class="belir">
         <h1>Birikimin tek ekranda. <span>Gerçek kârıyla.</span></h1>
-        <p class="alt">Hisse, fon, döviz, altın, kripto, mevduat ve BES. Enflasyonu geçip geçmediğini her gün gör.</p>
+        <p class="alt">Portföy takip uygulaması: hisse, fon, döviz, altın, kripto, mevduat ve BES. Enflasyonu geçip geçmediğini her gün gör.</p>
         <div class="eylem">
           <!-- Mağaza düğmesi: X/Ekşi/Reddit'ten gelen tıklama doğrudan mağazaya düşsün (2026-09-20). -->
           <a class="dugme" href="https://apps.apple.com/tr/app/id6786837699?utm_source=web&amp;utm_medium=landing&amp;utm_campaign=hero">
@@ -475,7 +483,14 @@ footer p { margin-top: 22px; }
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg>
             </span>
           </a>
-          <small>Ücretsiz. Android'de: <a href="https://play.google.com/store/apps/details?id=com.sandik.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dhero">Google Play'den indir</a></small>
+          <!-- Play ikinci düğme (görünürlük turu 2026-12-08): Play yayında; küçük metin bağlantısı Android ziyaretçisine "ikinci sınıf" görünüyordu. -->
+          <a class="dugme ikincil" href="https://play.google.com/store/apps/details?id=com.sandik.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dhero">
+            Google Play'den indir
+            <span class="ok" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg>
+            </span>
+          </a>
+          <small>Ücretsiz.</small>
         </div>
       </div>
 

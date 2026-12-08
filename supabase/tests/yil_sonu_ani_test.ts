@@ -71,17 +71,31 @@ const kaynak = await Deno.readTextFile(
 
 Deno.test('yıl sonu yolu defteri okuyup yazar ve sessiz saatlere uyar', () => {
   const govde = kaynak.slice(kaynak.indexOf('async function yilSonuAni('));
-  assertEquals(govde.includes(".eq('occasion', YIL_SONU)"), true);
-  assertEquals(govde.includes('upsert({ occasion: YIL_SONU, period: donem }'), true);
+  // Defter anahtarı ana göre (0191: 31 Aralık `year_end_report` ayrı satır);
+  // varsayılan YIL_SONU, 26 Aralık yolu eskisi gibi.
+  assertEquals(govde.includes('const defterAni = p.defterAni ?? YIL_SONU;'), true);
+  assertEquals(govde.includes(".eq('occasion', defterAni)"), true);
+  assertEquals(govde.includes('upsert({ occasion: defterAni, period: donem }'), true);
   assertEquals(govde.includes('sessizKullanicilar('), true);
   assertEquals(govde.includes("data: { type: 'calendar_nudge', occasion: YIL_SONU }"), true);
 });
 
 Deno.test('an seçimi cron kapısından SONRA', () => {
   const kapi = kaynak.indexOf('cronYetkisiVarMi(request, cronSecret)');
-  const secim = kaynak.indexOf('if (occasion === YIL_SONU)');
+  const secim = kaynak.indexOf('if (occasion === YIL_SONU || occasion === YIL_KAPANIS)');
   assertEquals(kapi > 0 && secim > kapi, true);
   assertEquals(YIL_SONU, 'year_end_recap');
+});
+
+Deno.test('0191: 31 Aralık 17:00 UTC, ayrı tetikleyici ve an adı', async () => {
+  const sql191 = (await Deno.readTextFile(
+    new URL('../migrations/0191_yil_kapanisi_bildirimi.sql', import.meta.url),
+  )).split('\n').filter((l) => !l.trimStart().startsWith('--')).join('\n');
+  assertEquals(sql191.includes("cron.schedule('calendar-nudge-year-close', '0 17 31 12 *'"), true);
+  assertEquals(sql191.includes("jsonb_build_object('occasion', 'year_end_report')"), true);
+  // 0087'nin tetikleyicisine ve işine dokunmaz.
+  assertEquals(/function public\.trigger_calendar_nudge_yil_sonu\(\)/.test(sql191), false);
+  assertEquals(sql191.includes("jobname = 'calendar-nudge-year-end'"), false);
 });
 
 // ── Migration 0087 ──────────────────────────────────────────────────────────
