@@ -230,6 +230,10 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
   ({Duration t, Offset p, int id})? _dokunusBasi;
 
   String? _bildirim;
+
+  /// Bildirim satırındaki isteğe bağlı "Geri al" (zilden çizgi alarmı
+  /// kaldırma, Ar-Ge 8 Ara 22:06 #3); yoksa satır dokunuşu geçirir.
+  VoidCallback? _bildirimGeriAl;
   Timer? _bildirimZamani;
   bool _kapaniyor = false;
 
@@ -264,6 +268,8 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
 
   // ── Test okumaları ────────────────────────────────────────────────────
   List<GrafikCizimi> get cizimler => _cizimler;
+  void bildirGoster(String m, {VoidCallback? geriAl}) =>
+      _bildir(m, geriAl: geriAl);
   GrafikGorunumu? get gorunum => _gorunum;
   GrafikOlcegi? get olcek => _olcek;
   int get secili => _secili;
@@ -645,14 +651,36 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
     _bildir(context.l10n.tegCizildi);
   }
 
-  void _bildir(String m) {
+  void _bildir(String m, {VoidCallback? geriAl}) {
     _bildirimZamani?.cancel();
-    setState(() => _bildirim = m);
+    setState(() {
+      _bildirim = m;
+      _bildirimGeriAl = geriAl;
+    });
     SemanticsService.sendAnnouncement(
         View.of(context), m, Directionality.of(context));
-    _bildirimZamani = Timer(SandikMotion.modal * 5, () {
-      if (mounted) setState(() => _bildirim = null);
+    // Eylemli satır eylemsizden uzun kalır (snackbar kuralı: eylemli ≥4 sn,
+    // `sandikSnack`); okuyup dokunmaya vakit kalsın.
+    _bildirimZamani =
+        Timer(SandikMotion.modal * (geriAl == null ? 5 : 13), () {
+      if (mounted) {
+        setState(() {
+          _bildirim = null;
+          _bildirimGeriAl = null;
+        });
+      }
     });
+  }
+
+  void _bildirimGeriAliniyor() {
+    final geriAl = _bildirimGeriAl;
+    _bildirimZamani?.cancel();
+    setState(() {
+      _bildirim = null;
+      _bildirimGeriAl = null;
+    });
+    HapticFeedback.selectionClick();
+    geriAl?.call();
   }
 
   // ── İşaretçi ──────────────────────────────────────────────────────────
@@ -1480,25 +1508,68 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
               left: 0,
               right: _fiyatEkseni,
               bottom: _zamanEkseni + SandikSpace.sm,
-              child: IgnorePointer(
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: SandikSpace.smd, vertical: SandikSpace.xs2),
-                    decoration: BoxDecoration(
-                      color: c.text90,
-                      borderRadius: BorderRadius.circular(SandikRadius.lg),
-                    ),
-                    child: Text(_bildirim!,
-                        style: context.t.labelMedium?.copyWith(
-                            color: c.background, fontWeight: FontWeight.w600)),
-                  ),
-                ),
-              ),
+              child: _bildirimSatiri(c),
             ),
         ],
       );
     });
+  }
+
+  /// Grafiğin kısa bildirim satırı. Eylemsizken dokunuşu geçirir; "Geri al"
+  /// varsa eylem ≥44 pt yüksekliğinde ve ekran okuyucuda kendi etiketiyle
+  /// durur, uzun cümle (3.1x) kırpılmadan satıra sarılır.
+  Widget _bildirimSatiri(SandikPalette c) {
+    final yazi = Text(_bildirim!,
+        style: context.t.labelMedium
+            ?.copyWith(color: c.background, fontWeight: FontWeight.w600));
+    final geriAl = _bildirimGeriAl;
+    final govde = Container(
+      padding: EdgeInsets.only(
+          left: SandikSpace.smd,
+          right: geriAl == null ? SandikSpace.smd : SandikSpace.xs,
+          top: geriAl == null ? SandikSpace.xs2 : 0,
+          bottom: geriAl == null ? SandikSpace.xs2 : 0),
+      decoration: BoxDecoration(
+        color: c.text90,
+        borderRadius: BorderRadius.circular(SandikRadius.lg),
+      ),
+      child: geriAl == null
+          ? yazi
+          : Row(mainAxisSize: MainAxisSize.min, children: [
+              Flexible(child: yazi),
+              const SizedBox(width: SandikSpace.xs),
+              Semantics(
+                button: true,
+                label: context.l10n.tegCizgiGeriAlEtiket,
+                excludeSemantics: true,
+                child: InkWell(
+                  key: const ValueKey('tamEkranBildirimGeriAl'),
+                  onTap: _bildirimGeriAliniyor,
+                  borderRadius: BorderRadius.circular(SandikRadius.lg),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                        minHeight: SandikTouch.min, minWidth: SandikTouch.min),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: SandikSpace.sm),
+                        // Renk tek başına değil: altı çizili (HIG, renk körlüğü).
+                        child: Text(context.l10n.tegGeriAl,
+                            style: context.t.labelMedium?.copyWith(
+                                color: c.background,
+                                fontWeight: FontWeight.w600,
+                                decoration: TextDecoration.underline,
+                                decorationColor: c.background)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ]),
+    );
+    final satir = Center(child: govde);
+    return geriAl == null ? IgnorePointer(child: satir) : satir;
   }
 
   /// Boyacının okuduğu hâl: renkler token'dan burada çözülür (boyacıda

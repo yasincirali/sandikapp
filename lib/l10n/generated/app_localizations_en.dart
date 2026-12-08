@@ -10889,6 +10889,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tegAlarmGeriGeldi => 'The line\'s alert is back too';
 
   @override
+  String get tegAlarmEskiYerde =>
+      'Line moved; its alert still waits at the old level. Premium to move it';
+
+  @override
+  String get tegCizgiGeriAlEtiket => 'Undo removing line alert';
+
+  @override
   String nActiveAlarmsAll(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -12674,5 +12681,5 @@ class AppLocalizationsEn extends AppLocalizations {
       'Price and percent alerts, 1 indicator alert';
 
   @override
-  String get pwdAlarmKartPremium => 'Every indicator and your own Pine code';
+  String get pwdAlarmKartPremium => 'Every indicator, trendline alerts and your own Pine code';
 }

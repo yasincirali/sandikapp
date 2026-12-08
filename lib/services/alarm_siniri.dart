@@ -29,3 +29,10 @@ const alarmSiniriSunucuKodu = 'alarm_siniri';
 bool alarmSiniriHatasiMi(Object e) =>
     e is AlarmSiniriDolu ||
     (e is PostgrestException && e.message.contains(alarmSiniriSunucuKodu));
+
+/// Çizgi alarmını taşıma/yazma RLS'e takıldı (SQLSTATE 42501): 0170 yazmayı
+/// `premium_icerik_gorebilir()` şartına bağlar, Premium bitince (deneme dahil)
+/// UPDATE/INSERT reddedilir; silme serbest. Grafik "çizgi taşındı, alarm eski
+/// yerinde" der (Ar-Ge 8 Ara 22:06 #2).
+bool alarmYazimiRlsReddiMi(Object e) =>
+    e is PostgrestException && e.code == '42501';

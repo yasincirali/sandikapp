@@ -282,7 +282,9 @@ void main() {
         p1: 40,
         t2: 2,
         p2: 41,
-        uzanir: false,
+        // Işın: uzamayan parçanın bitişi geçmişteyse satır Yeniden kur
+        // sunmaz (tur0636); burada bitmemiş çizgi sınanıyor.
+        uzanir: true,
         yon: SeviyeYon.asagi,
         triggeredAt: yakin,
         createdAt: DateTime(2026, 10, 3),

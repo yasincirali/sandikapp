@@ -5751,6 +5751,8 @@
   "tegAlarmGecersiz": "The line goes below zero; no alert set",
   "tegAlarmSilindi": "Drawing deleted; its line alert was removed too",
   "tegAlarmGeriGeldi": "The line's alert is back too",
+  "tegAlarmEskiYerde": "Line moved; its alert still waits at the old level. Premium to move it",
+  "tegCizgiGeriAlEtiket": "Undo removing line alert",
   "nActiveAlarmsAll": "{n, plural, =1{1 active alert} other{{n} active alerts}}",
   "@nActiveAlarmsAll": {"placeholders": {"n": {"type": "int"}}},
   "seviyeAlarmOzetCipi": "{n, plural, =1{1 indicator/line alert} other{{n} indicator/line alerts}}",
@@ -6254,5 +6256,5 @@
   "pwdAlarmKartEtiket": "Alerts",
   "pwdAlarmKartBaslik": "Your own rule, on every asset.",
   "pwdAlarmKartUcretsiz": "Price and percent alerts, 1 indicator alert",
-  "pwdAlarmKartPremium": "Every indicator and your own Pine code"
+  "pwdAlarmKartPremium": "Every indicator, trendline alerts and your own Pine code"
 }

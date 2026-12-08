@@ -225,6 +225,11 @@ class CizimAlarmi {
     );
   }
 
+  /// Uzamayan parçanın bitişi geçmişte mi: sunucu bu doğruda seviye
+  /// hesaplamaz (`cizgiDegeri` null), alarm bir daha çalmaz. Grafik zili
+  /// ([CizimAlarmEngeli.bitti]) aynı durumu söyler; Alarmlarım satırı bunu okur.
+  bool bitisiGecti(int simdiMs) => !uzanir && simdiMs > t2;
+
   /// Doğrunun [simdiMs] anındaki seviyesi — Alarmlarım satırı "çizgi şu
   /// an ₺…" yazsın diye (uçtan uca test 2026-10-29: satır seviyesiz
   /// "altına inince" diyordu). Sunucunun `cizgiDegeri`yle aynı kural
@@ -233,7 +238,7 @@ class CizimAlarmi {
   /// seviyesi: nöbet oradan başlayacak.
   double? seviye(int simdiMs) {
     if (t2 <= t1) return null;
-    if (!uzanir && simdiMs > t2) return null;
+    if (bitisiGecti(simdiMs)) return null;
     final t = simdiMs < t1 ? t1 : simdiMs;
     final v = p1 + (p2 - p1) * (t - t1) / (t2 - t1);
     return v.isFinite && v > 0 ? v : null;

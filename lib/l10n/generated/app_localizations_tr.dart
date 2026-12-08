@@ -10694,6 +10694,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tegAlarmGeriGeldi => 'Çizginin alarmı da geri geldi';
 
   @override
+  String get tegAlarmEskiYerde =>
+      'Çizgi taşındı; alarmı eski seviyede bekliyor. Taşımak için Premium';
+
+  @override
+  String get tegCizgiGeriAlEtiket => 'Çizgi alarmını geri al';
+
+  @override
   String nActiveAlarmsAll(int n) {
     return '$n aktif alarm';
   }
@@ -12381,5 +12388,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pwdAlarmKartUcretsiz => 'Fiyat ve yüzde alarmı, 1 gösterge alarmı';
 
   @override
-  String get pwdAlarmKartPremium => 'Her gösterge ve kendi Pine kodun';
+  String get pwdAlarmKartPremium => 'Her gösterge, çizgi alarmı ve kendi Pine kodun';
 }

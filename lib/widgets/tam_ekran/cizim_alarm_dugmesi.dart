@@ -63,6 +63,11 @@ import 'grafik_olcegi.dart';
 /// Bu düğme yalnız seçim çubuğunda yaşar; seçim çubuğu paylaşım kipinde
 /// çizilmez (`tam_ekran_grafik_paylas_test`). Grafiğe alarm çizgisi
 /// çizilmez — kişisel katman eklenmedi.
+/// Grafiğin kısa bildirim satırı. [geriAl] verilirse satırda ≥44 pt
+/// "Geri al" eylemi çıkar (Ar-Ge 8 Ara 22:06 #3: zilden kaldırma tek
+/// dokunuş kalır, ama yanlış dokunuş geri alınabilir).
+typedef CizimBildirimi = void Function(String metin, {VoidCallback? geriAl});
+
 class CizimAlarmDugmesi extends ConsumerWidget {
   const CizimAlarmDugmesi({
     super.key,
@@ -89,7 +94,7 @@ class CizimAlarmDugmesi extends ConsumerWidget {
   final String Function() kimlikVer;
 
   /// Grafiğin kısa bildirim satırı (yatay ekranda snackbar yerine).
-  final void Function(String metin) bildir;
+  final CizimBildirimi bildir;
 
   /// Bu çizimde düğme görünür mü (seçim çubuğunun genişliği için de).
   static bool sunulur(WidgetRef ref, GrafikCizimi c, Asset varlik,
@@ -175,10 +180,23 @@ class CizimAlarmDugmesi extends ConsumerWidget {
       // aynı işi ikinci yoldan yapardı.
       if (DemoModu.yazmaKapisi('alarm')) return;
       try {
-        await ref.read(priceAlertsProvider.notifier).delete(mevcut.id);
         final id = cizim.id;
+        final bagFiyat = id == null ? null : baglar.baglar[id]?.fiyat;
+        // Geri al: aynı alarm yeni kayıtla kurulur ve çizgiye yeniden
+        // bağlanır (Alarmlarım'ın `n.create` deseni). Zil geri al anında
+        // ağaçtan çıkmış olabilir: okuyucu ve notifier'lar silmeden ÖNCE
+        // alınır, `context.mounted` bakılır.
+        final oku = ProviderScope.containerOf(context, listen: false).read;
+        final n = ref.read(priceAlertsProvider.notifier);
+        await n.delete(mevcut.id);
         if (id != null) baglar.coz(id);
-        bildir(l10n.tegAlarmKaldirildi);
+        bildir(l10n.tegAlarmKaldirildi,
+            geriAl: id == null
+                ? null
+                : () => _geriAl(context, ref, oku, () async {
+                      final yeni = await n.create(mevcut);
+                      baglar.bagla(id, yeni.id, bagFiyat ?? cizim.a.p);
+                    }));
       } catch (e) {
         if (context.mounted) showAppError(context, e);
       }
@@ -203,6 +221,24 @@ class CizimAlarmDugmesi extends ConsumerWidget {
     OzellikOlcumu.say(Ozellik.yatayCizgiAlarm);
   }
 
+  /// "Geri al": alarm yeniden AKTİF olur, tavana uyar (Alarmlarım'ın geri
+  /// al kuralı, 2026-11-12); tavan doluysa ortak uyarı açılır, başka hata
+  /// Crashlytics'e gider (satır kapandı, söyleyecek yer yok).
+  Future<void> _geriAl(BuildContext context, WidgetRef ref, AlarmOkuyucu oku,
+      Future<void> Function() yaz) async {
+    try {
+      await alarmYazimiTavanliOku(oku, yaz);
+    } catch (e, st) {
+      if (alarmSiniriHatasiMi(e)) {
+        if (context.mounted) {
+          alarmSiniriUyarisi(context, ref, oku(priceAlertLimitProvider));
+        }
+      } else {
+        CrashReporter.report(e, st, reason: 'cizimAlarmi.zilGeriAl');
+      }
+    }
+  }
+
   Future<void> _cizgi(BuildContext context, WidgetRef ref, String sembol,
       CizimAlarmi? mevcut) async {
     final l10n = context.l10n;
@@ -211,8 +247,11 @@ class CizimAlarmDugmesi extends ConsumerWidget {
     try {
       if (mevcut != null) {
         // Zil durum taşır: ikinci dokunuş kaldırır.
+        final oku = ProviderScope.containerOf(context, listen: false).read;
         await n.delete(mevcut.id);
-        bildir(l10n.tegAlarmKaldirildi);
+        bildir(l10n.tegAlarmKaldirildi,
+            geriAl: () =>
+                _geriAl(context, ref, oku, () async => n.create(mevcut)));
         return;
       }
       // Çizgi önce doğrulanır (Ar-Ge 7 Ara 12:05 #5): ücretsiz kullanıcı
@@ -527,6 +566,7 @@ Future<void> _esitle({
   var silinen = 0;
   var gelen = 0;
   var tavanaTakilan = 0;
+  var eskiYerde = false;
 
   // Geri gelen alarmın yazması: tavan doluysa (istemci sayımı ya da
   // sunucunun 0181 reddi) `false`, alarm kurulmaz.
@@ -575,6 +615,12 @@ Future<void> _esitle({
       await cizgiN.tasi(a.id, _cizgiAlarmi(a, c, d, canliBirim));
     } catch (e, st) {
       CrashReporter.report(e, st, reason: 'cizimAlarmi.esitle');
+      // Premium bitince taşıma RLS'e takılır, çizgi yeni yerinde alarm eski
+      // seviyede kalır: kişi görmediği bir seviyede bildirim alırdı. Sessiz
+      // kalmaz; alarm silinmez (silme serbest, kurduğu şey elinden alınmaz).
+      if (alarmYazimiRlsReddiMi(e) || oku(premiumKilitliProvider)) {
+        eskiYerde = true;
+      }
     }
   }
   // Geri al: çizimi dönen alarm yeniden kurulur. Ölçek yoksa (grafik
@@ -681,6 +727,7 @@ Future<void> _esitle({
   if (silinen > 0) bildir(l10n.tegAlarmSilindi);
   if (gelen > 0) bildir(l10n.tegAlarmGeriGeldi);
   if (tavanaTakilan > 0) tavanDolu?.call();
+  if (eskiYerde) bildir(l10n.tegAlarmEskiYerde);
 }
 
 CizimAlarmi _cizgiAlarmi(
