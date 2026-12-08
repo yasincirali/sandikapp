@@ -793,4 +793,51 @@ platform :ios do
     )
     UI.success(gonder ? "İncelemeye gönderildi: #{version} (#{build})" : "Hazırlandı (gönderilmedi): #{version} (#{build})")
   end
+
+
+  # ── Tüm uygulamalar için TestFlight iç test grubu (yasin 2026-12-08) ──
+  #
+  # Karar: ASC API anahtarı takım düzeyindedir; tek koşu beş uygulamayı
+  # (Sandık, Harçlıklarım, Rafım, Birdie, Kepler) dolaşır. Grup iç gruptur ve
+  # `has_access_to_all_builds: true`: yeni her build tester'a kendiliğinden
+  # düşer, Apple incelemesi gerekmez. İç tester ASC kullanıcısı olmak zorunda
+  # (Users and Access'te bu e-posta ile kayıtlı olmalı); değilse o uygulama
+  # için hata yazılır, diğerleri sürer. Tekrar koşmak güvenli (grup ve tester
+  # varsa yeniden oluşturulmaz).
+  desc "Beş uygulamada iç test grubu aç, verilen e-postayı ekle"
+  lane :ic_test_grubu do |options|
+    api_key = asc_api_key
+    eposta = options[:eposta].to_s.strip
+    UI.user_error!("eposta: gerekli") if eposta.empty?
+    grup_adi = (options[:grup] || "İç test").to_s
+    bundle_idler = %w[
+      com.sandik.app com.sandik.harcliklarim com.sandik.warrantyvault
+      com.birdiesmash.app com.keplerdrift.app
+    ]
+    Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: api_key)
+    hatalar = []
+    bundle_idler.each do |bid|
+      begin
+        app = Spaceship::ConnectAPI::App.find(bid)
+        if app.nil?
+          hatalar << "#{bid}: ASC'de uygulama yok"
+          next
+        end
+        grup = app.get_beta_groups.find { |g| g.name == grup_adi && g.is_internal_group }
+        grup ||= app.create_beta_group(group_name: grup_adi, is_internal_group: true, has_access_to_all_builds: true)
+        tester = Spaceship::ConnectAPI::BetaTester.find(email: eposta)
+        if tester
+          grup.add_beta_testers(beta_tester_ids: [tester.id])
+        else
+          Spaceship::ConnectAPI.post_beta_tester_assignment(
+            beta_group_ids: [grup.id], attributes: { email: eposta, firstName: "Test", lastName: "Test" }
+          )
+        end
+        UI.success("#{bid}: '#{grup_adi}' grubu hazır, #{eposta} eklendi")
+      rescue StandardError => e
+        hatalar << "#{bid}: #{e.class}: #{e.message[0, 200]}"
+      end
+    end
+    UI.user_error!("Bazı uygulamalar tamamlanamadı:\n#{hatalar.join("\n")}") unless hatalar.empty?
+  end
 end
