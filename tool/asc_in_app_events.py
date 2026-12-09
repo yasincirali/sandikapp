@@ -110,6 +110,10 @@ def gorsel_yukle(asc, lokal_id, tur, yol):
     })
 
 
+# ASC'nin içeriğe dokunmaya izin verdiği etkinlik durumları.
+DUZENLENEBILIR = {"DRAFT", "REJECTED", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"}
+
+
 def lokal_tamamla(asc, olay_id, e, kullanilacak, gorsel_yenile=False):
     """Etkinliğin eksik dillerini ve görsellerini tamamlar.
 
@@ -118,6 +122,13 @@ def lokal_tamamla(asc, olay_id, e, kullanilacak, gorsel_yenile=False):
     silinip güncel PNG yüklenir. Dönen değer: yapılan iş sayısı."""
     is_sayisi = 0
     olay = asc.get(f"/appEvents/{olay_id}")["data"]
+    # Yalnız düzenlenebilir durumdaki etkinliğe dokunulur (2026-12-09, koşu
+    # 48343590728): bitmiş/yayında etkinliğe görsel eklemek ASC'de 409
+    # STATE_ERROR.ADD_LOCALIZATION_ASSET_NOT_ALLOWED; eski ayların bitmiş
+    # etkinlikleri yüzünden yeni taslak hiç kurulmuyordu.
+    durum = olay["attributes"].get("eventState") or ""
+    if durum not in DUZENLENEBILIR:
+        return None
     if olay["attributes"].get("purchaseRequirement") != SATIN_ALMA:
         asc.patch(f"/appEvents/{olay_id}", {
             "type": "appEvents", "id": olay_id,
@@ -208,7 +219,8 @@ def main():
                       + ("; görseller YENİLENİR)" if yenile else ")"))
                 continue
             n = lokal_tamamla(asc, mevcut[ref], e, kullanilacak, gorsel_yenile=yenile)
-            print(f"= {ref}: zaten var — {n} eksik tamamlandı")
+            print(f"= {ref}: zaten var, düzenlenemez durumda; dokunulmadı" if n is None
+                  else f"= {ref}: zaten var — {n} eksik tamamlandı")
             continue
         atlanan = [d for d in e["metin"] if d not in diller]
         print(f"+ {ref}: {e['etkinlik_baslangic']} → {e['etkinlik_bitis']}, "
