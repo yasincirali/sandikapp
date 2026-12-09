@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations_tr.dart';
 import 'package:portfoy_takip/main.dart' show SandikApp;
-import 'package:portfoy_takip/screens/paywall_screen.dart'
-    show DenemeCizelgesi;
+import 'package:portfoy_takip/screens/paywall_screen.dart' show DenemeCizelgesi;
 import 'package:portfoy_takip/services/deneme_hatirlatici.dart';
 import 'package:portfoy_takip/services/notification_service.dart';
+import 'package:portfoy_takip/services/ozellik_olcumu.dart';
 import 'package:portfoy_takip/services/satin_alma_service.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
 
@@ -85,6 +86,7 @@ void main() {
 
   group('hatırlatıcı', () {
     final l10n = AppLocalizationsTr();
+    setUp(() => SharedPreferences.setMockInitialValues({}));
 
     test('kurar: sabit kimlik, Profil payload, mağaza tutarı', () async {
       final p = _SahtePlatform();
@@ -105,7 +107,8 @@ void main() {
       final h = DenemeHatirlatici(p);
       await h.guncelle(deneme(), l10n: l10n, simdi: simdi);
       await h.guncelle(deneme(), l10n: l10n, simdi: simdi);
-      expect(p.planlar.map((e) => e.id).toSet(), {DenemeHatirlatici.bildirimId});
+      expect(
+          p.planlar.map((e) => e.id).toSet(), {DenemeHatirlatici.bildirimId});
     });
 
     test('tutar bilinmiyorsa tutarsız metin', () async {
@@ -138,6 +141,49 @@ void main() {
     });
   });
 
+  // Görünürlük turu 2026-12-09: denemede gerçekten kullanılan Premium işi
+  // dürüst metnin arkasına eklenir; kullanım yoksa metin aynı kalır.
+  group('kişisel satır', () {
+    final l10n = AppLocalizationsTr();
+    const temel = 'Ücretsiz denemen 21 Kasım tarihinde bitiyor; sonra ₺649,99. '
+        'Devam etmek istemezsen mağazanın abonelik sayfasından iptal '
+        'edebilirsin.';
+
+    test('pencere içi, en son önce, tekrarsız, en fazla 2', () {
+      final adlar = denemedeKullanilanlar({
+        Ozellik.aylikGetiri: '2026-11-15',
+        Ozellik.basaBas: '2026-11-18', // aynı kart: tek ad
+        Ozellik.portfoyYorumu: '2026-11-17',
+        Ozellik.hacimRadari: '2026-11-16',
+        Ozellik.paraAkisi: '2026-11-10', // deneme öncesi
+        Ozellik.cizim: '2026-11-19', // ücretsiz özellik
+        Ozellik.sattiklarin: '2026-11-19', // kart adı yok
+      }, bitis, l10n);
+      expect(adlar, ['Getiri analizi', 'AI yorumu']);
+    });
+
+    test('kullanım varsa metnin sonuna eklenir', () async {
+      final p = _SahtePlatform();
+      await DenemeHatirlatici(p,
+              sonGunler: () async => {Ozellik.portfoyYorumu: '2026-11-15'})
+          .guncelle(deneme(), l10n: l10n, simdi: simdi);
+      expect(
+          p.planlar.single.govde, '$temel Denemede kullandıkların: AI yorumu.');
+    });
+
+    test('kullanım yoksa ya da okunamazsa metin aynı', () async {
+      final bos = _SahtePlatform();
+      await DenemeHatirlatici(bos, sonGunler: () async => {})
+          .guncelle(deneme(), l10n: l10n, simdi: simdi);
+      expect(bos.planlar.single.govde, temel);
+      final hata = _SahtePlatform();
+      await DenemeHatirlatici(hata,
+              sonGunler: () async => throw StateError('x'))
+          .guncelle(deneme(), l10n: l10n, simdi: simdi);
+      expect(hata.planlar.single.govde, temel);
+    });
+  });
+
   group('paywall çizelgesi', () {
     Future<void> kur(WidgetTester t, int gun, {double olcek = 1}) async {
       t.view.physicalSize = const Size(390 * 2, 844 * 2);
@@ -149,8 +195,8 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (c, child) => MediaQuery(
-            data: MediaQuery.of(c)
-                .copyWith(textScaler: TextScaler.linear(olcek)),
+            data:
+                MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(olcek)),
             child: child!),
         home: Scaffold(
             body: SingleChildScrollView(

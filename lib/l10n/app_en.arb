@@ -4606,6 +4606,12 @@
       "tarih": {"type": "String"}
     }
   },
+  "denemeHatirlatmaKullandiklarin": "Used during your trial: {liste}.",
+  "@denemeHatirlatmaKullandiklarin": {
+    "placeholders": {
+      "liste": {"type": "String"}
+    }
+  },
   "prmYillikGecTasarruf": "Switch to yearly and pay {tutar} less a year",
   "@prmYillikGecTasarruf": {
     "placeholders": {
