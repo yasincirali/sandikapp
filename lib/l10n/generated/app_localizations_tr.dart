@@ -7490,6 +7490,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String denemeHatirlatmaKullandiklarin(String liste) {
+    return 'Denemede kullandıkların: $liste.';
+  }
+
+  @override
   String prmYillikGecTasarruf(String tutar) {
     return 'Yıllığa geçersen yılda $tutar az ödersin';
   }
@@ -12388,5 +12393,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pwdAlarmKartUcretsiz => 'Fiyat ve yüzde alarmı, 1 gösterge alarmı';
 
   @override
-  String get pwdAlarmKartPremium => 'Her gösterge, çizgi alarmı ve kendi Pine kodun';
+  String get pwdAlarmKartPremium =>
+      'Her gösterge, çizgi alarmı ve kendi Pine kodun';
 }

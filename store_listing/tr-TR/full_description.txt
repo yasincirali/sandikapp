@@ -1,4 +1,4 @@
-sandık; hisse takibi, fon takibi (TEFAS), altın takibi, döviz takibi ve temettü takibini tek uygulamada toplayan ücretsiz portföy takip uygulaması. Borsa İstanbul hisselerin, fonların, gram altının ve dolarınla toplam portföyünü tek ekranda gör.
+sandık; hisse takibi, fon takibi (TEFAS), altın takibi, döviz takibi ve temettü takibini tek uygulamada toplayan ücretsiz portföy takip uygulaması. Borsa İstanbul hisselerin, fonların, gram altının ve dolarınla toplam portföyünü tek ekranda gör. Hesap açmadan örnek portföye göz atabilirsin.
 
 Paran arttı mı, yoksa sadece eridi mi?
 
@@ -12,8 +12,6 @@ ENFLASYONA KARŞI GERÇEK GETİRİ
 • Nominal getiri, dönem TÜFE'si ve puan farkı ayrı ayrı
 • Reel getiri: enflasyon arındırıldıktan sonra kalan
 • Veri TÜİK/TCMB kaynaklı, uydurma değil
-
-Altın mı, dolar mı, hisse mi daha çok kazandırdı? sandık hepsini tek ekranda toplar ve sana tek bir şeyi net söyler: gerçekte ne kadar kazandın.
 
 Çoğu takip uygulaması alış fiyatını bugünkü fiyattan çıkarır ve buna "kâr" der. sandık komisyonu maliyete ekler, aldığın temettüyü kazanca yazar. Gördüğün rakam, cebindeki rakamdır.
 
@@ -77,13 +75,12 @@ YARIŞ (isteğe bağlı)
 PREMIUM (isteğe bağlı abonelik)
 
 Takip ücretsiz. Premium, rakamların arkasındaki ayrıntıyı açar:
-• Aylık getiri tablosu ve aylık rapor (PDF)
-• Temettü tahmini ve yıllık temettü verimi
-• Başa baş fiyatı, en iyi ve en zor gün
-• Sattıkların: kapattığın pozisyonların gerçekleşen kârı
-• "Anaparam" ile maliyetini geri alacak adedi tek dokunuşla bul
+• AI yorumu: geçen hafta ve geçen ay portföyünde ne olduğunu yapay zekâ sade dille anlatır
+• Aylık ve yıllık rapor (PDF, Excel): kâr, temettü ve stopaj tek belgede
+• Sınırsız takip listesi; daha fazla varlık ve alarm
+• Temettü tahmini, başa baş fiyatı, sattıklarının gerçekleşen kârı
+• Hacim radarı, fonlarda para akışı, haftalık notun tamamı
 • Emeklilik, çocuğun için ayrı portföyler; her birine hedef koy
-• Daha fazla varlık, takip listesi ve alarm
 • Her gösterge ve kendi Pine kodunla alarm
 • Yıllık planda 7 gün ücretsiz deneme; aboneliği Google Play'den istediğin an iptal edebilirsin
 

@@ -13,6 +13,27 @@
 > yeni rehber geçerlidir.
 
 
+## ⏳ 2026-12-09 Görünürlük paketi 2: mağazada senin adımların (yasin "Hepsini yap")
+
+Sabah özeti `/mnt/project-files/sandik-gorunurluk/sabah/2026-12-09.md`.
+
+1. **Play metni (Play Console > Ana mağaza girişi, hemen).** Kısa açıklama
+   `store_listing/tr-TR/short_description.txt` (77/80, "takibi" fiili eklendi); tam açıklama
+   `store_listing/tr-TR/full_description.txt` (3.942/4.000: ilk paragrafta "hesap açmadan örnek
+   portföye göz at", Premium bölümünde AI yorumu ve yıllık rapor başta). 7 Ara'daki 3. maddenin yerine geçer.
+2. **ASC, sonraki sürümle: tek sayfa** `store_listing/ios/ASO_2026_12.md`. TR açıklama, en-US anahtar
+   kelimeler (`takibi,halka,arz` çıkar, `dividend,gold` girer, 97/100 bayt), en-US alt başlık
+   `Gold, FX, Crypto, BIST, CPI` ve 7 Ara'daki en-GB maddesi. Satırları girince kutuyu işaretle.
+3. **Ocak "Enflasyon günü" etkinliği.** PR birleşince Claude Actions > "App Store etkinlikleri (taslak)"
+   işini `uygula` ile çalıştırır: `enflasyon-gunu-2027-01` ASC'de TASLAK olarak kurulur (4-8 Ocak, metin gün söylemiyor: "bu hafta").
+   Görsel Kasım/Aralık'takiyle aynı. 21 Aralık'tan önce Submit for Review.
+4. **GA4, 15 Aralık tablosu: platforma göre.** Reklam öncesi/sırası tablosunu (sign_up, demo_converted,
+   paywall açılışı) iOS ve Android ayrı ver. Apple Ads yalnız iOS'ta; Android karşılaştırma grubu olur.
+5. **Hatırlatma (7 Ara #5):** 8 Ara'daki koşu `HUNI|yetki` bastı; görünürlük hunisi için Admin rollü ASC anahtarı gerekiyor.
+
+Bilgi: haftalık Play özeti "kurulum 0, raporlu gün 0/7" bastı. Artık hangi aylık dosyanın bulunduğunu
+ve dosyadaki son günü de yazıyor; gelecek pazartesi sorun kovada mı, gecikmede mi görünecek.
+
 ## ⏳ 2026-12-07 Görünürlük paketi: mağazada senin dört adımın (yasin "hepsini yap")
 
 Görünürlük turu sabah özeti (`/mnt/project-files/sandik-gorunurluk/sabah/2026-12-07.md`).

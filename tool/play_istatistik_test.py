@@ -21,7 +21,15 @@ CSV = (
 class PlayIstatistikTest(unittest.TestCase):
     def test_kurulum_pencere_disini_saymaz(self):
         k = pi.kurulum_ozeti(CSV, dt.date(2026, 11, 4), dt.date(2026, 11, 10))
-        self.assertEqual(k, {"kurulum": 7, "kaldırma": 2, "gün": 2, "aktif cihaz": 45})
+        self.assertEqual(k, {"kurulum": 7, "kaldırma": 2, "gün": 2, "aktif cihaz": 45,
+                             "son gün": dt.date(2026, 11, 5)})
+
+    def test_kurulum_son_gun_pencere_disinda_da_gorunur(self):
+        # 8 Ara teşhisi: pencerede satır yoksa bile dosyanın nereye kadar
+        # yazıldığı görünsün (Play gecikmesi mi, dosya mı yok).
+        k = pi.kurulum_ozeti(CSV, dt.date(2026, 11, 20), dt.date(2026, 11, 26))
+        self.assertEqual(k["gün"], 0)
+        self.assertEqual(k["son gün"], dt.date(2026, 11, 5))
 
     def test_kurulum_bos_csv(self):
         k = pi.kurulum_ozeti("", dt.date(2026, 11, 4), dt.date(2026, 11, 10))

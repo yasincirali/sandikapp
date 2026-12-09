@@ -7610,6 +7610,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String denemeHatirlatmaKullandiklarin(String liste) {
+    return 'Used during your trial: $liste.';
+  }
+
+  @override
   String prmYillikGecTasarruf(String tutar) {
     return 'Switch to yearly and pay $tutar less a year';
   }
@@ -12681,5 +12686,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Price and percent alerts, 1 indicator alert';
 
   @override
-  String get pwdAlarmKartPremium => 'Every indicator, trendline alerts and your own Pine code';
+  String get pwdAlarmKartPremium =>
+      'Every indicator, trendline alerts and your own Pine code';
 }

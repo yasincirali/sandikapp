@@ -76,11 +76,13 @@ def kurulum_ozeti(csv_metni, bas, bit):
     okur = csv.DictReader(io.StringIO(csv_metni))
     sonuc = {"kurulum": 0, "kaldırma": 0, "gün": 0}
     aktif = None
+    son = None
     for s in okur:
         try:
             gun = dt.date.fromisoformat((s.get("Date") or "").strip())
         except ValueError:
             continue
+        son = gun if son is None or gun > son else son
         if not bas <= gun <= bit:
             continue
         sonuc["gün"] += 1
@@ -89,6 +91,10 @@ def kurulum_ozeti(csv_metni, bas, bit):
         if s.get("Active Device Installs"):
             aktif = int(s["Active Device Installs"])
     sonuc["aktif cihaz"] = aktif
+    # Teşhis (görünürlük turu 2026-12-09): 8 Ara koşusu "raporlu gün 0/7"
+    # bastı; dosya mı yok, Play geç mi yazıyor, ayırt edilemiyordu. Dosyadaki
+    # en son gün tarih olarak basılır (kişi verisi değil).
+    sonuc["son gün"] = son
     return sonuc
 
 
@@ -99,7 +105,7 @@ def _csv_indir(tok, kova, ay):
                      params={"alt": "media"}, timeout=60,
                      headers={"Authorization": f"Bearer {tok}"})
     if r.status_code == 404:
-        return ""
+        return None  # dosya yok: çağıran "yok" diye basar
     r.raise_for_status()
     # Play bu raporları UTF-16 yazıyor.
     return r.content.decode("utf-16")
@@ -124,15 +130,20 @@ def main():
     kova = os.environ.get("PLAY_GCS_BUCKET", "").strip()
     if kova:
         try:
-            metin = _csv_indir(tok, kova, bas)
-            if bit.month != bas.month:
-                metin_bit = _csv_indir(tok, kova, bit)
-                # İkinci dosyanın başlık satırını at, satırları ekle.
-                metin += "\n".join(metin_bit.splitlines()[1:]) if metin else metin_bit
+            aylar = [bas] + ([bit] if bit.month != bas.month else [])
+            metin, durum = "", []
+            for ay in aylar:
+                parca = _csv_indir(tok, kova, ay)
+                durum.append(f"{ay:%Y%m} {'var' if parca is not None else 'yok'}")
+                if parca:
+                    # İkinci dosyanın başlık satırını at, satırları ekle.
+                    metin += ("\n" + "\n".join(parca.splitlines()[1:])) if metin else parca
             k = kurulum_ozeti(metin, bas, bit)
             print(f"  kurulum: {k['kurulum']}  kaldırma: {k['kaldırma']}"
                   f"  aktif cihaz: {k['aktif cihaz'] if k['aktif cihaz'] is not None else '?'}"
                   f"  (raporlu gün {k['gün']}/7)")
+            print(f"  kurulum dosyası: {', '.join(durum)}; dosyadaki son gün: "
+                  f"{k['son gün'] or '-'}")
         except requests.HTTPError as e:
             print(f"  kurulum: okunamadı (HTTP {e.response.status_code}; "
                   "servis hesabına 'Toplu raporları indirme' izni gerekli)")

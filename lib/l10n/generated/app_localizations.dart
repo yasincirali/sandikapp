@@ -12215,6 +12215,12 @@ abstract class AppLocalizations {
   /// **'Ücretsiz denemen {tarih} tarihinde bitiyor; sonra abonelik ücreti başlar. Devam etmek istemezsen mağazanın abonelik sayfasından iptal edebilirsin.'**
   String denemeHatirlatmaGovdeTutarsiz(String tarih);
 
+  /// No description provided for @denemeHatirlatmaKullandiklarin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Denemede kullandıkların: {liste}.'**
+  String denemeHatirlatmaKullandiklarin(String liste);
+
   /// No description provided for @prmYillikGecTasarruf.
   ///
   /// In tr, this message translates to:

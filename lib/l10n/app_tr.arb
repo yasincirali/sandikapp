@@ -5090,6 +5090,12 @@
       "tarih": {"type": "String"}
     }
   },
+  "denemeHatirlatmaKullandiklarin": "Denemede kullandıkların: {liste}.",
+  "@denemeHatirlatmaKullandiklarin": {
+    "placeholders": {
+      "liste": {"type": "String"}
+    }
+  },
   "prmYillikGecTasarruf": "Yıllığa geçersen yılda {tutar} az ödersin",
   "@prmYillikGecTasarruf": {
     "placeholders": {
