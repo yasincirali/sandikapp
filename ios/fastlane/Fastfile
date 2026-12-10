@@ -844,4 +844,41 @@ platform :ios do
     end
     UI.user_error!("Bazı uygulamalar tamamlanamadı:\n#{hatalar.join("\n")}") unless hatalar.empty?
   end
+
+
+  # ── ASC durum raporu (yalnız okuma, yasin 2026-12-10) ──
+  #
+  # Karar: "bu uygulama incelemede mi, ne durumda" sorusu ASC'ye elle girmeden
+  # cevaplansın. Hiçbir şey yazmaz. Takım anahtarı tüm uygulamaları gördüğü için
+  # bundle id parametredir (Birdie, Harçlıklarım vb. de bu repodan sorgulanır).
+  # Apple'ın Çözüm Merkezi mesajları API'de YOK; yalnız durumlar ve tarihler.
+  desc "Verilen bundle id için sürüm, inceleme gönderimi ve IAP durumlarını yazdır (salt okuma)"
+  lane :asc_durum do |options|
+    api_key = asc_api_key
+    bid = options[:bundle_id].to_s.strip
+    UI.user_error!("bundle_id: gerekli") if bid.empty?
+    Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: api_key)
+    app = Spaceship::ConnectAPI::App.find(bid)
+    UI.user_error!("#{bid} ASC'de yok") if app.nil?
+    UI.message("UYGULAMA: #{app.name} (#{bid})")
+    app.get_app_store_versions(includes: "build").each do |v|
+      UI.message("SÜRÜM #{v.version_string}: durum=#{v.app_store_state} oluşturuldu=#{v.created_date} build=#{v.build&.version}")
+    end
+    begin
+      app.get_review_submissions.each do |r|
+        UI.message("GÖNDERİM #{r.id}: durum=#{r.state} gönderildi=#{r.submitted_date}")
+      end
+    rescue StandardError => e
+      UI.important("Gönderimler okunamadı: #{e.class}")
+    end
+    begin
+      yanit = Spaceship::ConnectAPI.tunes_request_client.get("v1/apps/#{app.id}/inAppPurchasesV2", { limit: 50 })
+      Array(yanit.body["data"]).each do |i|
+        a = i["attributes"]
+        UI.message("IAP #{a['productId']}: durum=#{a['state']} tür=#{a['inAppPurchaseType']}")
+      end
+    rescue StandardError => e
+      UI.important("IAP'ler okunamadı: #{e.class}")
+    end
+  end
 end
