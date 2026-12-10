@@ -632,4 +632,52 @@ void main() {
       expect(sira.take(2), [PaywallKarti.temettu, PaywallKarti.rapor]);
     });
   });
+
+  group('mevsim kartı (2026-12-10)', () {
+    test('ay → kart; diğer aylarda yok', () {
+      expect(sezonKarti(DateTime(2027, 1, 5)), PaywallKarti.xray);
+      expect(sezonKarti(DateTime(2027, 2, 1)), PaywallKarti.rapor);
+      expect(sezonKarti(DateTime(2027, 3, 31)), PaywallKarti.rapor);
+      expect(sezonKarti(DateTime(2027, 4, 1)), PaywallKarti.temettu);
+      expect(sezonKarti(DateTime(2027, 5, 20)), PaywallKarti.temettu);
+      for (final ay in [6, 7, 8, 9, 10, 11, 12]) {
+        expect(sezonKarti(DateTime(2026, ay, 10)), isNull);
+      }
+    });
+
+    test('tetikleyicisiz girişte persona kartlarının önüne geçer', () {
+      final sira = desteSirasi('profile_banner',
+          radar: true,
+          ekstreAi: true,
+          persona: PaywallPersona.hisse,
+          an: DateTime(2027, 2, 10));
+      expect(sira.take(2), [PaywallKarti.rapor, PaywallKarti.temettu]);
+      expect(sira.toSet().length, sira.length, reason: 'kart tekrar etmez');
+    });
+
+    test('kaynaklı girişte ve an verilmeyince sıra değişmez', () {
+      final ocak = DateTime(2027, 1, 10);
+      expect(
+          desteSirasi('portfoy_yorumu',
+                  radar: true, ekstreAi: true, an: DateTime(2027, 4, 1))
+              .first,
+          kaynaktanKart('portfoy_yorumu'));
+      expect(desteSirasi('profile_banner', radar: true, ekstreAi: true),
+          desteSirasi('profile_banner',
+              radar: true, ekstreAi: true, an: DateTime(2026, 12, 10)));
+      expect(
+          desteSirasi('profile_banner', radar: true, ekstreAi: true, an: ocak)
+              .first,
+          PaywallKarti.xray);
+    });
+
+    test('ocakta genel destede X-Ray kartı AI yorumunu anlatır', () {
+      final ocak = DateTime(2027, 1, 10);
+      expect(desteXrayKonusu('profile_banner', ocak), XrayKonusu.yorum);
+      expect(desteXrayKonusu('profile_banner', DateTime(2027, 2, 1)),
+          XrayKonusu.xray);
+      expect(desteXrayKonusu('profile_banner', null), XrayKonusu.xray);
+      expect(desteXrayKonusu('basa_bas', ocak), XrayKonusu.analiz);
+    });
+  });
 }

@@ -204,6 +204,28 @@ XrayKonusu xrayKonusu(String source) => switch (source) {
       _ => XrayKonusu.xray,
     };
 
+/// Saf: mevsimin öne aldığı kart (görünürlük turu, yasin 2026-12-10 "yap").
+/// Yatırımcının aklındaki soru takvimle değişir: ocakta "geçen yıl ne oldu"
+/// (AI yorumu), şubat-mart beyanname/stopaj dönemi (gerçekleşen kâr
+/// raporu), nisan-mayıs BIST temettü dağıtım sezonu (temettü takvimi).
+/// AI yorumunun ayrı kartı yok; X-Ray kartı yorum konusuyla gösterilir
+/// ([desteXrayKonusu]). Diğer aylarda `null`: deste eski sırada.
+PaywallKarti? sezonKarti(DateTime an) => switch (an.month) {
+      1 => PaywallKarti.xray,
+      2 || 3 => PaywallKarti.rapor,
+      4 || 5 => PaywallKarti.temettu,
+      _ => null,
+    };
+
+/// X-Ray kartının konusu: kaynak belirliyse o ([xrayKonusu]); tetikleyicisiz
+/// girişte ocakta kart AI yorumunu anlatır ki mevsim kartı yerini tutsun.
+XrayKonusu desteXrayKonusu(String source, DateTime? an) {
+  final konu = xrayKonusu(source);
+  if (konu != XrayKonusu.xray || an == null) return konu;
+  if (kaynaktanKart(source) != null) return konu;
+  return sezonKarti(an) == PaywallKarti.xray ? XrayKonusu.yorum : konu;
+}
+
 /// Kullanıcının paywall'a tetikleyicisiz geldiği (profil bandı, ayarlar)
 /// durumda destenin hangi işle açılacağı (paywall incelemesi, 2026-10-20).
 ///
@@ -274,6 +296,10 @@ List<PaywallKarti> desteSirasi(
   // desteyi "10 varlık ücretsiz · 3 / 10" ile açıyordu, yani ilk kart ona
   // Premium'a ihtiyacı olmadığını söylüyordu. Varsayılan eski sıra.
   bool sinirYakin = true,
+  // Bugün (çağıran `DateTime.now()` verir). Tetikleyicisiz girişte mevsim
+  // kartı ([sezonKarti]) persona kartlarının da önüne geçer. `null` = eski
+  // sıra (testler ve saatin bilinmediği yer).
+  DateTime? an,
 }) {
   final bas = kaynaktanKart(source);
   final acik = [
@@ -293,7 +319,11 @@ List<PaywallKarti> desteSirasi(
         k,
   ];
   if (bas != null) return [bas, ...acik.where((k) => k != bas)];
-  final once = _personaOncelik(persona).where(acik.contains).toList();
+  final sezon = an == null ? null : sezonKarti(an);
+  final once = [
+    if (sezon != null && acik.contains(sezon)) sezon,
+    ..._personaOncelik(persona).where((k) => acik.contains(k) && k != sezon),
+  ];
   final sira = [...once, ...acik.where((k) => !once.contains(k))];
   if (sinirYakin || !sira.remove(PaywallKarti.varlik)) return sira;
   return [...sira, PaywallKarti.varlik];
@@ -400,6 +430,9 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
   Locale? _dil;
   ({int varlik, int tur})? _sayilar;
   ({SinirKalemi kalem, int? sayi, int sinir})? _sinir;
+  // Mevsim kartı bir kez, deste açılırken okunur: gece yarısı açık kalan
+  // destede kart sırası kaymasın.
+  final DateTime _an = DateTime.now();
 
   /// Kartlar bir kez kurulur (plan sekmesi değişince deste yeniden
   /// kurulmasın: kabuklar `RepaintBoundary`'de önbellekte kalır). Dil
@@ -426,7 +459,8 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
         // Premium kapısı da canlıdır (yeni katılım + varlık ayrıntısı).
         zirve: true,
         persona: widget.persona,
-        sinirYakin: widget.sinirYakin);
+        sinirYakin: widget.sinirYakin,
+        an: _an);
     return _kartlar = [for (final k in sira) _kart(context, k)];
   }
 
@@ -487,12 +521,12 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
       // dokunduğu işi okusun diye üç satır konuya göre ([xrayKonusu]).
       PaywallKarti.xray => (
           _KartRengi.koyu,
-          switch (xrayKonusu(widget.source)) {
+          switch (desteXrayKonusu(widget.source, _an)) {
             XrayKonusu.analiz => l.pwdAnalizEtiket,
             XrayKonusu.yorum => l.pwdYorumEtiket,
             XrayKonusu.xray => l.pwdXrayEtiket,
           },
-          switch (xrayKonusu(widget.source)) {
+          switch (desteXrayKonusu(widget.source, _an)) {
             XrayKonusu.analiz => l.pwdAnalizBaslik,
             XrayKonusu.yorum => l.pwdYorumBaslik,
             XrayKonusu.xray => l.pwdXrayBaslik,
@@ -500,7 +534,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
           null,
           _YiginGorseli(renk: _KartRengi.koyu),
           null,
-          switch (xrayKonusu(widget.source)) {
+          switch (desteXrayKonusu(widget.source, _an)) {
             XrayKonusu.analiz => l.pwdAnalizPremium,
             XrayKonusu.yorum => l.pwdYorumPremium,
             XrayKonusu.xray => l.pwdXrayPremium,
