@@ -106,22 +106,57 @@ class SurumNotu {
 const List<SurumNotu> surumNotlari = [
   SurumNotu(
     surum: '1.1.11',
-    tarih: 'Kasım 2026',
+    tarih: 'Aralık 2026',
     onemli: true,
-    // Sürüm kararı (2026-11-30): pubspec 1.1.11+7 (bot bump'ı). TestFlight
-    // hattı 1.1.11 trenini kapatmadıysa build yine 1.1.11 çıkar;
-    // `surum_notu_test` de pubspec sürümünün notunu ister. Tren kapanıp build
-    // 1.1.12 olursa bu satırın `surum` alanı 1.1.12'ye çevrilir (yoksa not
-    // sessizce görünmez). Yalnız koşul alarmı yazıldı; 1.1.10'dan sonra main'e
-    // giren diğer maddeler bu girişe koordinatörce eklenir.
+    // Sürüm kararı (2026-12-10, yasin "sandığa yeni sürüm çık, notları doldur"):
+    // pubspec 1.1.11+7; kapsam 1.1.10'dan (3cd6ff0) sonra main'e girenler,
+    // PR başlıklarından (uydurma yok, 6 madde sınırı). Bayrak arkasındakiler
+    // (Fon X-Ray KAP katmanı) ve yalnız iç düzeltmeler dışarıda.
     baslik: 'Göstergelerinden bildirim al',
     yenilikler: [
+      // #445, #447, #463
       Yenilik(
         baslik: 'Göstergelerinden bildirim al',
         aciklama: 'Artık her varlığın için RSI, MACD gibi göstergelerle ya da '
             'kendi Pine kodunla bildirim kurabilirsin. Varlığın sayfasındaki '
-            'zilden ya da grafikteki ƒx göstergenden kur.',
+            'zilden ya da grafikteki ƒx göstergenden kur; göstergenin '
+            'periyodunu seçebilirsin.',
         ikon: YenilikIkonu.bildirim,
+      ),
+      // #448
+      Yenilik(
+        baslik: 'Portföyünde olmayan varlığa da alarm',
+        aciklama: 'Portföyünde ya da takip listende olmayan bir varlığın '
+            'sayfasında da zile dokunup alarm kurabilirsin.',
+        ikon: YenilikIkonu.bildirim,
+      ),
+      // #462, #473
+      Yenilik(
+        baslik: 'Saatli bildirim ve alarmlarda Geri al',
+        aciklama: 'Saatli bildirimde seçtiğin saat kaydedilir. Bir bildirimi '
+            'ya da alarmı silince Geri al ile hemen döndürebilirsin.',
+        ikon: YenilikIkonu.ayar,
+      ),
+      // #459
+      Yenilik(
+        baslik: 'Hedef sayfası',
+        aciklama: 'Hedefin için kayıtlı bitiş günü sayfada yazar, sildiğin '
+            'hedefi Geri al ile döndürebilirsin.',
+        ikon: YenilikIkonu.liste,
+      ),
+      // #468
+      Yenilik(
+        baslik: 'Aylık rapor PDF\'i',
+        aciklama: 'Aylık raporun PDF düğmesi sayfanın sonuna taşındı ve PDF '
+            'görünümü düzeldi.',
+        ikon: YenilikIkonu.grafik,
+      ),
+      // #460
+      Yenilik(
+        baslik: 'Şifre sıfırlama',
+        aciklama: 'Şifreni sıfırlayınca doğrudan giriş yapmış olursun. Kod '
+            'gelmediyse yeniden gönderebilirsin.',
+        ikon: YenilikIkonu.guvenlik,
       ),
     ],
   ),
