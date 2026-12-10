@@ -49,7 +49,89 @@ SORGULAR = [
     # 200'de yokuz; kazanılabilir olan bunlar, etkisi buradan izlenir.
     "portfoy takip", "altin takip", "halka arz", "halka arz takip",
     "gümüş", "mevduat takip", "bes takip",
+    # 2026-12-10 (görünürlük turu): en-GB anahtar alanına giren kelimeler ve
+    # en-US için önerilen dividend/gold. Alan girilmeden önce taban ölçülsün
+    # ki "geldi mi" sorusu tek bakışta yanıtlansın.
+    "zekat", "bilezik", "faiz hesaplama", "emeklilik", "maliyet hesaplama",
+    "enflasyon hesaplama", "dividend", "gold",
 ]
+
+# Marka sorguları: "yeni giren rakip" taramasına girmez (marka sonuçlarında
+# ilgisiz uygulamalar dönüp duruyor, rakip değiller).
+MARKA = {"sandık", "sandik", "Sandık", "sandık portföy", "sandık uygulama",
+         "sandık portföy takibi", "sandik portfoy"}
+
+
+def _sira_listesi(bolum, sorgular_anahtari=None):
+    """{sorgu: sira} — app_store bölümü düz, play bölümü 'sorgular' altında."""
+    d = (bolum or {}).get(sorgular_anahtari, {}) if sorgular_anahtari else (bolum or {})
+    return {q: (v or {}).get("sira") for q, v in d.items() if isinstance(v, dict)}
+
+
+def ortanca(degerler):
+    """Saf: None'ları atıp ortanca; hiç sayı yoksa None. Çift sayıda
+    elemanda alt-orta (sıra tam sayı kalsın)."""
+    s = sorted(x for x in degerler if isinstance(x, int))
+    if not s:
+        return None
+    return s[(len(s) - 1) // 2]
+
+
+def ortanca_tablosu(simdi, oncekiler):
+    """Saf: {sorgu: {"simdi", "ortanca", "aralik"}}.
+
+    Neden (görünürlük turu 2026-12-10): alanlar değişmeden iki günde
+    fon takip 29→45, altin takip 36→56 oynadı. 20 üstü sıralarda tek koşu
+    gürültü; karar bu koşu + önceki iki koşunun ortancasıyla verilir.
+    """
+    out = {}
+    for q, s in simdi.items():
+        hepsi = [s] + [o.get(q) for o in oncekiler]
+        sayilar = [x for x in hepsi if isinstance(x, int)]
+        out[q] = {"simdi": s, "ortanca": ortanca(hepsi),
+                  "aralik": [min(sayilar), max(sayilar)] if sayilar else None}
+    return out
+
+
+def yeni_girenler(simdi_ilk10, onceki_ilk10):
+    """Saf: marka dışı sorgularda bu koşunun ilk 10'unda olup önceki
+    koşunun ilk 10'unda olmayanlar. {sorgu: [{"ad", "id", ...}]}."""
+    out = {}
+    for q, v in simdi_ilk10.items():
+        if q in MARKA or q not in onceki_ilk10:
+            continue
+        eski = {x.get("id") for x in onceki_ilk10[q]}
+        yeni = [x for x in v if x.get("id") not in eski]
+        if yeni:
+            out[q] = yeni
+    return out
+
+
+def _ilk10(bolum):
+    return {q: v.get("ilk10") or [] for q, v in (bolum or {}).items()
+            if isinstance(v, dict) and "ilk10" in v}
+
+
+def onceki_olcumler(klasor="onceki"):
+    """Önceki koşuların aso.txt'leri (iş akışı indirir), yeniden eskiye.
+    Her biri {"app_store": {...}, "play": {...}}. Klasör yoksa boş liste."""
+    import glob
+    import os
+    sonuc = []
+    for yol in sorted(glob.glob(os.path.join(klasor, "*", "aso.txt")), reverse=True):
+        d = {}
+        try:
+            for satir in open(yol, encoding="utf-8"):
+                for k in ("app_store", "play"):
+                    on = f"ASO|{k}|"
+                    i = satir.find(on)
+                    if i >= 0:
+                        d[k] = json.loads(satir[i + len(on):])
+        except (OSError, ValueError):
+            continue
+        if d:
+            sonuc.append(d)
+    return sonuc
 
 
 def itunes_ara(term, limit=200):
@@ -196,12 +278,33 @@ def main():
     # ve uzun çıktının başını kırpabilir; satır satır okunur kalsın.
     for k, v in sonuc.items():
         print(f"ASO|{k}|" + json.dumps(v, ensure_ascii=False), flush=True)
+    # Önceki iki koşu (iş akışı `onceki/` altına indirir; yoksa boş).
+    oncekiler = onceki_olcumler()[:2]
+    as_ort = ortanca_tablosu(_sira_listesi(sonuc["app_store"]),
+                             [_sira_listesi(o.get("app_store")) for o in oncekiler])
+    pl_ort = ortanca_tablosu(_sira_listesi(sonuc["play"], "sorgular"),
+                             [_sira_listesi(o.get("play"), "sorgular") for o in oncekiler])
+    yeni = {}
+    if oncekiler:
+        yeni = {"app_store": yeni_girenler(_ilk10(sonuc["app_store"]),
+                                           _ilk10(oncekiler[0].get("app_store"))),
+                "play": yeni_girenler(_ilk10((sonuc["play"] or {}).get("sorgular")),
+                                      _ilk10((oncekiler[0].get("play") or {}).get("sorgular")))}
+    print("ASO|ozet|" + json.dumps({"onceki_kosu": len(oncekiler),
+                                    "app_store_ortanca": as_ort, "play_ortanca": pl_ort,
+                                    "yeni_giren": yeni}, ensure_ascii=False), flush=True)
     # Kısa tablo stderr'e: Actions logunda okunur.
-    print("\nsorgu | App Store sıra | Play sıra", file=sys.stderr)
+    print(f"\nsorgu | App Store sıra (ortanca, {len(oncekiler) + 1} koşu) | Play sıra (ortanca)",
+          file=sys.stderr)
     for t in SORGULAR:
-        a = sonuc["app_store"].get(t, {}).get("sira")
-        p = (sonuc["play"].get("sorgular") or {}).get(t, {}).get("sira")
-        print(f"{t} | {a} | {p}", file=sys.stderr)
+        a, p = as_ort.get(t, {}), pl_ort.get(t, {})
+        print(f"{t} | {a.get('simdi')} ({a.get('ortanca')}) | {p.get('simdi')} ({p.get('ortanca')})",
+              file=sys.stderr)
+    for magaza, d in yeni.items():
+        for q, liste in d.items():
+            adlar = ", ".join(f"{x.get('ad')} ({x.get('guncel') or x.get('kurulum') or '-'})"
+                              for x in liste)
+            print(f"yeni giren [{magaza}] {q}: {adlar}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+/*
+ Neden (görünürlük turu, yasin "Hepsini yap" 2026-12-10): App Store ürün
+ sayfasındaki "Diller" satırı paketteki .lproj klasörlerinden okunur.
+ Yalnız Base.lproj vardı; Info.plist'teki CFBundleLocalizations (tr, en)
+ tek başına yetmedi ve sayfa yalnız "İngilizce" gösterdi (yasin telefonda
+ doğruladı, 10 Ara). Metinler Info.plist ile aynı; burada değiştirme.
+*/
+"CFBundleDisplayName" = "Sandık";
+"CFBundleName" = "Sandık";

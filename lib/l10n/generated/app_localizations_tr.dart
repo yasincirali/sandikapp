@@ -10312,6 +10312,21 @@ class AppLocalizationsTr extends AppLocalizations {
       'Telefon ayarlarında Sandık bildirimlerini aç';
 
   @override
+  String get pwnBaslik => 'Premium\'u şimdilik neden almadın?';
+
+  @override
+  String get pwnAlt => 'Tek dokunuş yeter, kararını değiştirmez.';
+
+  @override
+  String get pwnFiyat => 'Fiyat yüksek geldi';
+
+  @override
+  String get pwnGerekYok => 'Şimdilik gerek duymuyorum';
+
+  @override
+  String get pwnSonra => 'Sonra bakacağım';
+
+  @override
   String get hsnSoru => 'İstersen neden ayrıldığını söyle';
 
   @override

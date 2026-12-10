@@ -22,6 +22,7 @@ import '../services/analytics_service.dart';
 import '../services/crash_reporter.dart';
 import '../services/deneme_hatirlatici.dart' show denemeHatirlatmaOnce;
 import '../services/remote_config_service.dart';
+import '../widgets/paywall_neden_sheet.dart';
 import '../widgets/sandik_segment.dart';
 import '../services/satin_alma_service.dart';
 import '../services/yasal_metin_katalogu.dart' show YasalBelge;
@@ -64,14 +65,16 @@ class PaywallScreen extends ConsumerStatefulWidget {
       {super.key, required this.source, this.yillikSecili = true});
 
   static Future<bool?> show(BuildContext context,
-      {required String source, bool yillikSecili = true}) {
+      {required String source, bool yillikSecili = true}) async {
     // Güvenlik ağı: master switch kapalıyken paywall açılmasın. UI trigger'lar
     // zaten gate'leniyor ama merkezi bir noktada da tut.
     if (!RemoteConfigService.instance.paywallEnabled) {
-      return Future.value(null);
+      return null;
     }
-    AnalyticsService.instance.logPremiumUpgradeStarted(source: source);
-    return Navigator.of(context).push<bool>(
+    unawaited(
+        AnalyticsService.instance.logPremiumUpgradeStarted(source: source));
+    final acildi = DateTime.now();
+    final sonuc = await Navigator.of(context).push<bool>(
       adaptiveRoute(
         settings: const RouteSettings(name: 'paywall'),
         fullscreenDialog: true,
@@ -79,6 +82,15 @@ class PaywallScreen extends ConsumerStatefulWidget {
             PaywallScreen(source: source, yillikSecili: yillikSecili),
       ),
     );
+    // Okuyup almadan kapatana bir kez "neden" (görünürlük turu 2026-12-10;
+    // koşullar `paywallNedenSorulsun`'da).
+    if (context.mounted) {
+      await paywallNedenSor(context,
+          source: source,
+          sonuc: sonuc,
+          acikKaldi: DateTime.now().difference(acildi));
+    }
+    return sonuc;
   }
 
   @override
@@ -397,8 +409,8 @@ class _BottomBar extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: context.t.bodySmall
-                      ?.copyWith(color: context.c.text58)),
+                  style:
+                      context.t.bodySmall?.copyWith(color: context.c.text58)),
             ],
             if (geriYukleGoster) ...[
               const SizedBox(height: 8),
