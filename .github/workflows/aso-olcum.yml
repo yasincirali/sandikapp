@@ -18,6 +18,9 @@ on:
 
 permissions:
   contents: read
+  # Önceki iki koşunun artifact'ini indirmek için (ortanca + yeni giren
+  # rakip, görünürlük turu 2026-12-10). Yalnız okuma.
+  actions: read
 
 jobs:
   olc:
@@ -29,6 +32,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pyjwt cryptography google-play-scraper
+      - run: python -m unittest tool/aso_olcum_test.py
+      - name: Önceki iki koşu
+        # Başarısızsa ölçüm yine koşar; ortanca o zaman tek koşudan çıkar.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p onceki
+          gh api "repos/${{ github.repository }}/actions/workflows/aso-olcum.yml/runs?status=success&per_page=5" \
+            --jq '.workflow_runs[].id' | grep -v "^${{ github.run_id }}$" | head -2 | while read -r id; do
+            gh run download "$id" -R "${{ github.repository }}" -n aso-olcum -D "onceki/$id" || true
+          done
+          ls onceki
       - name: Ölç
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
