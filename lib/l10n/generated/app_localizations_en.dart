@@ -10497,6 +10497,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn on Sandık notifications in phone settings';
 
   @override
+  String get pwnBaslik => 'Why not Premium for now?';
+
+  @override
+  String get pwnAlt => 'One tap is enough; it changes nothing.';
+
+  @override
+  String get pwnFiyat => 'The price felt high';
+
+  @override
+  String get pwnGerekYok => 'I don\'t need it for now';
+
+  @override
+  String get pwnSonra => 'I\'ll look later';
+
+  @override
   String get hsnSoru => 'If you like, tell us why you\'re leaving';
 
   @override

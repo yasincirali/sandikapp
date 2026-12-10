@@ -119,8 +119,7 @@ class AnalyticsService {
   Future<void> logTamTurBasladi({required int adimSayisi}) =>
       _log('tam_tur_basladi', {'adim_sayisi': adimSayisi});
 
-  Future<void> logTamTurAtlandi(
-          {required int adim, required int adimSayisi}) =>
+  Future<void> logTamTurAtlandi({required int adim, required int adimSayisi}) =>
       _log('tam_tur_atlandi', {'adim': adim, 'adim_sayisi': adimSayisi});
 
   Future<void> logTamTurBitti({required int adimSayisi}) =>
@@ -243,6 +242,13 @@ class AnalyticsService {
   /// Paywall satın alınmadan kapandı (huni sızıntısı, kaynak başına).
   Future<void> logPremiumPaywallKapandi({required String source}) =>
       _log('premium_paywall_closed', {'source': source});
+
+  /// Paywall'u okuyup (≥30 sn) almadan kapatanın tek dokunuşluk nedeni
+  /// (görünürlük turu 2026-12-10). Yalnız sabit kod: fiyat / gerek_yok /
+  /// sonra; serbest metin yok (`paywall_neden_sheet.dart`).
+  Future<void> logPremiumPaywallNeden(
+          {required String source, required String neden}) =>
+      _log('premium_paywall_neden', {'source': source, 'neden': neden});
 
   /// Premium dışa aktarım (2026-10-10): hangi belge, hangi biçim. Tutar ya
   /// da içerik gönderilmez.

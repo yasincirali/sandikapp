@@ -262,4 +262,9 @@ class PrefKeys {
   /// karmaşasına değmez görüyoruz (ölçü "kaç kişi kullanıyor", kesin sayım
   /// değil).
   static const ozellikOlcumuPrefix = 'ozellik_olcumu_gun_';
+
+  /// Paywall'u satın almadan kapatana "neden" sorusu soruldu mu (görünürlük
+  /// turu 2026-12-10). Cihaz başına bir kez; hesaba bağlı değil (soru ölçüm,
+  /// hesap değiştirince ikinci kez sormanın değeri yok).
+  static const paywallNedenSoruldu = 'paywall_neden_soruldu';
 }

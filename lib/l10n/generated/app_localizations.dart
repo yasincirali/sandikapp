@@ -16656,6 +16656,36 @@ abstract class AppLocalizations {
   /// **'Telefon ayarlarında Sandık bildirimlerini aç'**
   String get biAyarlariAcSemantics;
 
+  /// No description provided for @pwnBaslik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium\'u şimdilik neden almadın?'**
+  String get pwnBaslik;
+
+  /// No description provided for @pwnAlt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek dokunuş yeter, kararını değiştirmez.'**
+  String get pwnAlt;
+
+  /// No description provided for @pwnFiyat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat yüksek geldi'**
+  String get pwnFiyat;
+
+  /// No description provided for @pwnGerekYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdilik gerek duymuyorum'**
+  String get pwnGerekYok;
+
+  /// No description provided for @pwnSonra.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra bakacağım'**
+  String get pwnSonra;
+
   /// No description provided for @hsnSoru.
   ///
   /// In tr, this message translates to:
