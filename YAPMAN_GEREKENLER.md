@@ -13,6 +13,18 @@
 > yeni rehber geçerlidir.
 
 
+## ⏳ 2026-12-10 Görünürlük paketi 3 (yasin "Hepsini yap")
+
+1. **App Store "Diller" satırı:** uygulamaya Türkçe ve İngilizce dil klasörleri eklendi. Satır bir sonraki
+   mağaza sürümüyle "Türkçe, İngilizce" olur; senin elle yapacağın bir şey yok. Yayından sonra telefonda bak.
+2. **15 Aralık GA4 tablosu:** her zamanki "Ekran istatistiği (GA4)" tablosuna şu dört satırı da ekle (7 ve 30 gün):
+   - `push_permission` olayında izin verenlerin oranı (izin verildi / soruldu)
+   - `sign_up` yapanlardan aynı gün ya da 7 gün içinde `asset_added` yapanların oranı (aktivasyon)
+   - `review_prompt` olayının Android'deki sayısı (iOS'tan ayrı)
+   - `premium_gate_shown` olayına ulaşan kullanıcı sayısı ve aynı dönemdeki aktif kullanıcı sayısı
+   Ayrıca yeni olay `premium_paywall_neden` (parametre `neden`: fiyat / gerek_yok / sonra) birikmeye başlar;
+   ilk okuma sürüm yayınlandıktan 2 hafta sonra.
+
 ## ⏳ 2026-12-09 Görünürlük paketi 2: mağazada senin adımların (yasin "Hepsini yap")
 
 Sabah özeti `/mnt/project-files/sandik-gorunurluk/sabah/2026-12-09.md`.
