@@ -1,0 +1,9 @@
+/*
+ English system texts. Why this file exists: see tr.lproj/InfoPlist.strings
+ (App Store reads the "Languages" row from the .lproj folders).
+*/
+"CFBundleDisplayName" = "Sandık";
+"CFBundleName" = "Sandık";
+"NSPhotoLibraryUsageDescription" = "To read quantity and average cost from the portfolio screenshot you choose. The image is processed on your phone.";
+"NSCameraUsageDescription" = "To read quantity and average cost from a photo of your portfolio screen.";
+"NSFaceIDUsageDescription" = "Unlocks the app with Face ID so only you can see your portfolio.";
