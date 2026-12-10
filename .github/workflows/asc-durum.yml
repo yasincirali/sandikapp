@@ -1,0 +1,35 @@
+name: App Store Connect — durum (salt okuma)
+
+# Elle tetiklenir (yasin 2026-12-10). Hiçbir şey yazmaz; sürüm, inceleme gönderimi
+# ve IAP durumlarını işin günlüğüne yazar. Takım anahtarı tüm uygulamaları gördüğü
+# için herhangi bir uygulamanın bundle id'si verilebilir.
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Bundle id (örn. com.birdiesmash.app)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  durum:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+          working-directory: ios
+      - name: Fastlane asc_durum
+        working-directory: ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+        run: bundle exec fastlane asc_durum bundle_id:"$BUNDLE_ID"
