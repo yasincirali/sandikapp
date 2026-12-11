@@ -4176,6 +4176,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get recapForAYear => 'Bir yıl boyunca.';
 
   @override
+  String get recapPremiumSatiri => 'Yeni yılı aylık raporla izle';
+
+  @override
   String recapShareTitle(int year) {
     return 'sandık özetim $year';
   }

@@ -2792,6 +2792,7 @@
     }
   },
   "recapForAYear": "Bir yıl boyunca.",
+  "recapPremiumSatiri": "Yeni yılı aylık raporla izle",
   "recapShareTitle": "sandık özetim {year}",
   "@recapShareTitle": {
     "placeholders": {

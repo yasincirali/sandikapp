@@ -122,7 +122,10 @@ PaywallKarti? kaynaktanKart(String source) {
     'sattiklarin' ||
     // Kapanış özetindeki "Bu satışın yıllık raporu Premium'da" bağlantısı
     // (Ar-Ge 22 Kas 2203 #1 taramasında eşlemesiz bulundu).
-    'kapanis_rapor' =>
+    'kapanis_rapor' ||
+    // Yıllık özetin son sayfası (2026-12-11): "gelecek yılı aylık raporla
+    // izle" satırı; rapor kartı o sözün karşılığı.
+    'yil_sonu_ozeti' =>
       PaywallKarti.rapor,
     // Temettü kartındaki "maliyetine göre verim" kilidi (2026-11-07).
     'temettu_tahmini' || 'temettu_verimi' => PaywallKarti.temettu,

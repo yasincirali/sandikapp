@@ -2642,6 +2642,7 @@
     }
   },
   "recapForAYear": "For a whole year.",
+  "recapPremiumSatiri": "Follow the new year with monthly reports",
   "recapShareTitle": "My sandık Recap {year}",
   "@recapShareTitle": {
     "placeholders": {

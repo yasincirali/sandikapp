@@ -6866,6 +6866,12 @@ abstract class AppLocalizations {
   /// **'Bir yıl boyunca.'**
   String get recapForAYear;
 
+  /// No description provided for @recapPremiumSatiri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni yılı aylık raporla izle'**
+  String get recapPremiumSatiri;
+
   /// No description provided for @recapShareTitle.
   ///
   /// In tr, this message translates to:

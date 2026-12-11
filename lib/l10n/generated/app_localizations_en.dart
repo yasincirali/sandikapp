@@ -4244,6 +4244,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapForAYear => 'For a whole year.';
 
   @override
+  String get recapPremiumSatiri => 'Follow the new year with monthly reports';
+
+  @override
   String recapShareTitle(int year) {
     return 'My sandık Recap $year';
   }
