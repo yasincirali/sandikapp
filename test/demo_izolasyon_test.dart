@@ -216,6 +216,48 @@ void main() {
     await _sok(tester);
   });
 
+  testWidgets('Premium kilidinden gelince sayfa Premium cümlesini söyler',
+      (tester) async {
+    await _telefon(tester, boy: 2400);
+    // BIST seansı açıkken (cihaz/CI saati 10:00–18:00) Bugün kartının canlı
+    // noktası sürekli nabız atar ve pumpAndSettle hiç oturmaz; CI'nin gün
+    // içi koşuları bu yüzden kırılıyordu (2026-10-09). Hareketi azalt açık:
+    // nokta sabit durur, test saatten bağımsızlaşır.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [authProvider.overrideWith(_OturumYok.new)],
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () => demoyuAc(context),
+                  child: const Text('aç'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await tester.tap(find.text('aç'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byType(DemoKabugu), findsOneWidget);
+
+    // Paywall'ın demo kapısı (`PaywallScreen.show`) bu nedenle çağırır.
+    expect(DemoModu.yazmaKapisi('${demoPremiumOneki}asset_limit'), isTrue);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(trMetni('demoPremiumSheetTitle')), findsOneWidget);
+    expect(find.text(trMetni('demoSaveSheetTitle')), findsNothing);
+    expect(DemoModu.ihlaller, isEmpty);
+    await _sok(tester);
+  });
+
   testWidgets('yazma girişimi "hesap oluştur" sayfasını açar, kayıt ekranına '
       'götürür', (tester) async {
     // Uzun ekran: hareket satırları alt menünün altında kalmasın.

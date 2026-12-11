@@ -1486,6 +1486,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoSaveSheetContinue => 'Keep exploring';
 
   @override
+  String get demoPremiumSheetTitle => 'Create an account first for Premium';
+
+  @override
+  String get demoPremiumSheetBody =>
+      'Premium is tied to your account, so it stays with you if you change phones. It can\'t be bought in the sample portfolio.';
+
+  @override
   String get fundsEmptyRetry =>
       'We couldn\'t get the fund list right now. Try again in a moment.';
 
@@ -4242,6 +4249,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recapForAYear => 'For a whole year.';
+
+  @override
+  String get recapPremiumSatiri => 'Follow the new year with monthly reports';
 
   @override
   String recapShareTitle(int year) {

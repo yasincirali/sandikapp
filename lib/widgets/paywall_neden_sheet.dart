@@ -25,6 +25,16 @@ import '../theme/sandik.dart';
 /// - "Kapat" her zaman tek dokunuş; seçim zorunlu değil.
 const paywallNedenEsigi = Duration(seconds: 30);
 
+/// Saf: paywall'ın açık kaldığı sürenin kovası. Ham saniye gönderilmez
+/// (kişi başı iz değil, dağılım isteniyor): `kisa` <5 sn (yanlışlıkla ya da
+/// hemen kapattı), `orta` 5-30 sn (göz attı), `uzun` ≥30 sn (okudu; neden
+/// sorusunun eşiği [paywallNedenEsigi]).
+String paywallSureKovasi(Duration acikKaldi) => acikKaldi.inSeconds < 5
+    ? 'kisa'
+    : acikKaldi < paywallNedenEsigi
+        ? 'orta'
+        : 'uzun';
+
 enum PaywallNeden { fiyat, gerekYok, sonra }
 
 extension PaywallNedenKodu on PaywallNeden {

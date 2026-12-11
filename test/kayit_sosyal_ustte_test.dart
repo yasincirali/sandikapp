@@ -24,6 +24,8 @@ void main() {
   test('demo kayıt sayfası gerçek container ile sosyal düğme taşır', () {
     expect(demo.contains('UncontrolledProviderScope'), isTrue);
     expect(demo.contains('SocialSignInButtons(ustte: true)'), isTrue);
-    expect(demo.contains('_KayitSayfasi(kok: _kok)'), isTrue);
+    // Satır kırılabilir (2026-12-11: `premium:` bayrağı eklendi); kilit
+    // gerçek container'ın verildiği.
+    expect(RegExp(r'_KayitSayfasi\(\s*kok: _kok').hasMatch(demo), isTrue);
   });
 }

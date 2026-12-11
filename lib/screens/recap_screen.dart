@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/user_model.dart';
 import '../providers/auth_provider.dart';
 import '../providers/portfolio_provider.dart';
+import '../providers/preferences_provider.dart';
+import 'paywall_screen.dart';
 import '../services/analytics_service.dart';
 import '../services/real_return_service.dart';
 import '../services/recap_service.dart';
@@ -31,7 +33,7 @@ import '../l10n/l10n.dart';
 ///
 /// Sayfalar veriye göre kurulur — eksik veri için sayfa üretilmez. Boş bir
 /// "veri yok" sayfası kutlamayı bozar.
-class RecapScreen extends StatefulWidget {
+class RecapScreen extends ConsumerStatefulWidget {
   final RecapData data;
   final int year;
 
@@ -54,10 +56,13 @@ class RecapScreen extends StatefulWidget {
   }
 
   @override
-  State<RecapScreen> createState() => _RecapScreenState();
+  ConsumerState<RecapScreen> createState() => _RecapScreenState();
 }
 
-class _RecapScreenState extends State<RecapScreen> {
+/// Paywall kaynağı: yıllık özetin son sayfasındaki Premium satırı.
+const yilSonuOzetiKaynagi = 'yil_sonu_ozeti';
+
+class _RecapScreenState extends ConsumerState<RecapScreen> {
   List<_Sayfa> _sayfalar(BuildContext context) {
     final d = widget.data;
     final c = context.c;
@@ -219,6 +224,26 @@ class _RecapScreenState extends State<RecapScreen> {
           devamMetni: context.l10n.hkyDevam,
           sonEylemMetni: context.l10n.shareWord,
           onBitti: _paylas,
+          // Ücretsiz kullanıcıya son sayfada yumuşak bir Premium satırı
+          // (görünürlük turu 2026-12-11, yasin "yap"): 26 Ara-10 Oca'nın en
+          // çok açılan ekranı, kişi az önce kendi yılını izledi; "gelecek
+          // yılı aylık raporla izle" o anın doğal devamı. İndirim yok
+          // (yasin 7 Ara), deneme vaadi de yazılmaz: denemeyi daha önce
+          // kullanan kişi için yanlış olur, paywall uygunluğu kendisi söyler.
+          // Premium'da (ya da paywall kapalıyken) satır yok.
+          sonAlt: ref.watch(premiumKilitliProvider)
+              ? TextButton(
+                  style:
+                      TextButton.styleFrom(minimumSize: SandikTouch.minSize),
+                  onPressed: () => PaywallScreen.show(context,
+                      source: yilSonuOzetiKaynagi),
+                  child: Text(
+                    context.l10n.recapPremiumSatiri,
+                    textAlign: TextAlign.center,
+                    style: context.t.labelLarge?.copyWith(color: c.amberText),
+                  ),
+                )
+              : null,
           ustEylem: IconButton(
             onPressed: () => Navigator.of(context).pop(),
             icon: Icon(Icons.close_rounded, color: c.text58),

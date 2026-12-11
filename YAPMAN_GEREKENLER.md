@@ -13,6 +13,18 @@
 > yeni rehber geçerlidir.
 
 
+## ⏳ 2026-12-11 Görünürlük paketi 4 (yasin "Hepsini yap")
+
+1. **App Store promosyon metni (Aralık):** ASC › Sandık › iOS sürümü › Türkçe › Promosyon Metni. Sürüm göndermeden
+   değişir, hemen yayına girer. Şimdiki metni (altın/döviz %2 alarmı) bir kenara kaydet, 11 Ocak'ta geri koy.
+   Yeni metin (134/170 karakter):
+   `Yıl sonu özetin 26 Aralık'ta hazır: portföyün enflasyonu geçti mi, en iyi varlığın hangisi. Premium yıllık planda 7 gün ücretsiz dene.`
+2. **Ocak etkinliklerini incelemeye gönder (21 Aralık'tan önce):** ASC › In-App Events › "Enflasyon günü" (4-8 Ocak) ve
+   "Hedef 2027" taslaklarını aç, görselleri kontrol et, Submit for Review. Apple incelemesi birkaç gün sürebilir; 21 Aralık
+   yayın başlangıcı. Gönderilmezse Ocak'ta aramada etkinliğimiz olmaz.
+3. **Bilgi:** örnek portföyde (hesapsız deneme) Premium kilidine dokunan artık satın alma ekranına değil "hesap oluştur"
+   sayfasına gider; önce hesapsız satın alma mağazaya hesaba bağlanmadan gidebiliyordu. Senin adımın yok.
+
 ## ⏳ 2026-12-10 Görünürlük paketi 3 (yasin "Hepsini yap")
 
 1. **App Store "Diller" satırı:** uygulamaya Türkçe ve İngilizce dil klasörleri eklendi. Satır bir sonraki

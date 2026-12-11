@@ -1,9 +1,11 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
 import 'package:portfoy_takip/main.dart' show SandikApp;
+import 'package:portfoy_takip/providers/preferences_provider.dart';
 import 'package:portfoy_takip/screens/recap_screen.dart';
 import 'package:portfoy_takip/services/recap_service.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
@@ -60,13 +62,7 @@ void main() {
       typeCount: 1,
       changePct: 12.4,
     );
-    await t.pumpWidget(MaterialApp(
-      theme: SandikApp.buildTheme(SandikPalette.dark, Brightness.dark),
-      locale: const Locale('tr'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const RecapScreen(data: veri, year: 2026),
-    ));
+    await t.pumpWidget(ozet(veri, kilitli: false));
     await t.pumpAndSettle();
     final l10n = AppLocalizations.of(t.element(find.byType(RecapScreen)))!;
     expect(find.byType(HikayeAkisi), findsOneWidget);
@@ -79,5 +75,41 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('+%12,4'), findsOneWidget);
     expect(find.text(l10n.shareWord), findsOneWidget);
+    // Premium'da (kilit yok) son sayfada Premium satırı yok.
+    expect(find.text(l10n.recapPremiumSatiri), findsNothing);
+  });
+
+  testWidgets(
+      'ücretsiz kullanıcıya yalnız son sayfada Premium satırı, ≥44 pt',
+      (t) async {
+    const veri = RecapData(
+      period: 'yearly',
+      character: PortfolioCharacter.hisseci,
+      trackedDays: 3,
+      typeCount: 1,
+    );
+    await t.pumpWidget(ozet(veri, kilitli: true));
+    await t.pumpAndSettle();
+    final l10n = AppLocalizations.of(t.element(find.byType(RecapScreen)))!;
+    expect(find.text(l10n.recapPremiumSatiri), findsNothing,
+        reason: 'ilk sayfada yok');
+    await t.tap(find.text(l10n.hkyDevam));
+    await t.pumpAndSettle();
+    expect(find.text(l10n.shareWord), findsOneWidget);
+    final satir = find.text(l10n.recapPremiumSatiri);
+    expect(satir, findsOneWidget);
+    final dugme = find.ancestor(of: satir, matching: find.byType(TextButton));
+    expect(t.getSize(dugme).height, greaterThanOrEqualTo(44));
   });
 }
+
+Widget ozet(RecapData veri, {required bool kilitli}) => ProviderScope(
+      overrides: [premiumKilitliProvider.overrideWithValue(kilitli)],
+      child: MaterialApp(
+        theme: SandikApp.buildTheme(SandikPalette.dark, Brightness.dark),
+        locale: const Locale('tr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: RecapScreen(data: veri, year: 2026),
+      ),
+    );

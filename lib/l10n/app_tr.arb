@@ -885,6 +885,8 @@
   "demoSaveSheetTitle": "Kaydetmek için hesap oluştur",
   "demoSaveSheetBody": "Bu bir örnek portföy; burada yaptığın değişiklik kaydedilmez. Kendi portföyünü kurmak için hesap oluştur.",
   "demoSaveSheetContinue": "Örneğe devam et",
+  "demoPremiumSheetTitle": "Premium için önce hesap oluştur",
+  "demoPremiumSheetBody": "Premium hesabına bağlanır, telefonunu değiştirsen de seninle gelir. Örnek portföyde satın alınmaz.",
   "fundsEmptyRetry": "Fon listesi şu an alınamadı. Birazdan yeniden dene.",
   "fundsLoadFailed": "Fonlar yüklenemedi",
   "searchEllipsis": "Ara",
@@ -2792,6 +2794,7 @@
     }
   },
   "recapForAYear": "Bir yıl boyunca.",
+  "recapPremiumSatiri": "Yeni yılı aylık raporla izle",
   "recapShareTitle": "sandık özetim {year}",
   "@recapShareTitle": {
     "placeholders": {

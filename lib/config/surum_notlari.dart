@@ -105,6 +105,31 @@ class SurumNotu {
 /// bu yana çıkanlar"ı bu listeden baştan itibaren toplar.
 const List<SurumNotu> surumNotlari = [
   SurumNotu(
+    surum: '1.1.12',
+    tarih: 'Aralık 2026',
+    // Yama (2026-12-11): pubspec CI'da 1.1.12'ye çıktı; kapsam #477 ve
+    // #480 (görünürlük paketleri 3-4). Yalnız kullanıcının gördüğü iki iş;
+    // ölçüm olayları ve test dışarıda.
+    baslik: 'Premium ekranında küçük iyileştirmeler',
+    yenilikler: [
+      // #477
+      Yenilik(
+        baslik: 'Premium ekranı ayın işini öne alır',
+        aciklama: 'Ocak\'ta portföy yorumu, Şubat ve Mart\'ta gerçekleşen kâr '
+            'raporu, Nisan ve Mayıs\'ta temettü takvimi ilk sırada.',
+        ikon: YenilikIkonu.liste,
+      ),
+      // #480
+      Yenilik(
+        baslik: 'Örnek portföyde Premium',
+        aciklama: 'Örnek portföyde Premium\'a dokununca önce hesap açmanı '
+            'isteriz; Premium hesabına bağlanır, telefon değiştirsen de '
+            'seninle gelir.',
+        ikon: YenilikIkonu.guvenlik,
+      ),
+    ],
+  ),
+  SurumNotu(
     surum: '1.1.11',
     tarih: 'Aralık 2026',
     onemli: true,

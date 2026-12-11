@@ -2498,6 +2498,18 @@ abstract class AppLocalizations {
   /// **'Örneğe devam et'**
   String get demoSaveSheetContinue;
 
+  /// No description provided for @demoPremiumSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium için önce hesap oluştur'**
+  String get demoPremiumSheetTitle;
+
+  /// No description provided for @demoPremiumSheetBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium hesabına bağlanır, telefonunu değiştirsen de seninle gelir. Örnek portföyde satın alınmaz.'**
+  String get demoPremiumSheetBody;
+
   /// No description provided for @fundsEmptyRetry.
   ///
   /// In tr, this message translates to:
@@ -6865,6 +6877,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bir yıl boyunca.'**
   String get recapForAYear;
+
+  /// No description provided for @recapPremiumSatiri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni yılı aylık raporla izle'**
+  String get recapPremiumSatiri;
 
   /// No description provided for @recapShareTitle.
   ///

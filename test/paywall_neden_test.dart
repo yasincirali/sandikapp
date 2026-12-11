@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portfoy_takip/demo/demo_modu.dart';
+import 'package:portfoy_takip/screens/paywall_screen.dart';
+import 'package:portfoy_takip/services/remote_config_service.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
 import 'package:portfoy_takip/widgets/paywall_neden_sheet.dart';
@@ -92,5 +95,36 @@ void main() {
     await tester.tap(find.text('Fiyat yüksek geldi'));
     await tester.pumpAndSettle();
     expect(find.byType(PaywallNedenSheet), findsNothing);
+  });
+
+  test('kapanış süresi kovası (2026-12-11): kısa / orta / uzun', () {
+    expect(paywallSureKovasi(const Duration(seconds: 2)), 'kisa');
+    expect(paywallSureKovasi(const Duration(seconds: 5)), 'orta');
+    expect(paywallSureKovasi(const Duration(seconds: 29)), 'orta');
+    expect(paywallSureKovasi(paywallNedenEsigi), 'uzun');
+  });
+
+  testWidgets('örnek portföyde paywall açılmaz, hesap sayfası istenir',
+      (tester) async {
+    RemoteConfigService.testAcik = {'paywall_enabled'};
+    DemoModu.ac();
+    final istenen = <String>[];
+    final coz = DemoModu.yazmaDinleyicisiniBagla(istenen.add);
+    addTearDown(() {
+      coz();
+      DemoModu.kapat();
+      RemoteConfigService.testAcik = {};
+    });
+    late BuildContext ctx;
+    await tester.pumpWidget(MaterialApp(
+        home: Builder(builder: (c) {
+      ctx = c;
+      return const SizedBox();
+    })));
+    final sonuc = await PaywallScreen.show(ctx, source: 'asset_limit');
+    await tester.pump();
+    expect(sonuc, isNull);
+    expect(find.byType(PaywallScreen), findsNothing);
+    expect(istenen, ['premium_asset_limit']);
   });
 }

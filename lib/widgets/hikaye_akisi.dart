@@ -44,6 +44,7 @@ class HikayeAkisi extends StatefulWidget {
     this.atlaMetni,
     this.onAtla,
     this.ustEylem,
+    this.sonAlt,
   });
 
   final List<Widget> sayfalar;
@@ -57,6 +58,12 @@ class HikayeAkisi extends StatefulWidget {
 
   /// Sağ üstte "Atla" yerine çizilir.
   final Widget? ustEylem;
+
+  /// Yalnız son sayfada, ana düğmenin altında ikincil bir eylem (yıllık
+  /// özetin ücretsiz kullanıcıya Premium satırı, görünürlük turu
+  /// 2026-12-11). Ana eylem yine tek ve dolu düğmedir; bu satır metin
+  /// düğmesidir ki son sayfanın asıl işi (paylaş) öne çıksın.
+  final Widget? sonAlt;
 
   /// Story açıkken bir sayfanın ekranda kaldığı süre. Tek büyük sayı ve
   /// bir cümle için yeterli; acele eden dokunur, okuyamayan basılı tutar.
@@ -279,6 +286,15 @@ class _HikayeAkisiState extends State<HikayeAkisi>
             ),
           ),
         ),
+        if (sonSayfa && widget.sonAlt != null)
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  SandikSpace.lg, 0, SandikSpace.lg, SandikSpace.md),
+              child: widget.sonAlt,
+            ),
+          ),
       ],
     );
   }
