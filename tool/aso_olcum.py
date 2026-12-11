@@ -54,6 +54,10 @@ SORGULAR = [
     # ki "geldi mi" sorusu tek bakışta yanıtlansın.
     "zekat", "bilezik", "faiz hesaplama", "emeklilik", "maliyet hesaplama",
     "enflasyon hesaplama", "dividend", "gold",
+    # 2026-12-11: Apple Ads "Sandık TR Kategori" kampanyasındaki ve organikte
+    # ölçülmeyen kelimeler; reklam organik sırayı da kaldırıyor mu (halo),
+    # kampanya süresince ve sonrasında bununla görülür.
+    "temettü takvimi", "gram altın takip", "bist takip",
 ]
 
 # Marka sorguları: "yeni giren rakip" taramasına girmez (marka sonuçlarında
