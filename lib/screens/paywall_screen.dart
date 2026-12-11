@@ -23,6 +23,7 @@ import '../services/crash_reporter.dart';
 import '../services/deneme_hatirlatici.dart' show denemeHatirlatmaOnce;
 import '../services/remote_config_service.dart';
 import '../widgets/paywall_neden_sheet.dart';
+import '../demo/demo_modu.dart';
 import '../widgets/sandik_segment.dart';
 import '../services/satin_alma_service.dart';
 import '../services/yasal_metin_katalogu.dart' show YasalBelge;
@@ -71,6 +72,11 @@ class PaywallScreen extends ConsumerStatefulWidget {
     if (!RemoteConfigService.instance.paywallEnabled) {
       return null;
     }
+    // Örnek portföyde (hesapsız demo) paywall açılmaz (görünürlük turu
+    // 2026-12-11): satın alma hesaba bağlanmadan mağazaya gider, kişi
+    // aldığı Premium'u hesap açınca bulamazdı. Yerine demonun "hesap
+    // oluştur" sayfası açılır; `demo_converted.from` = premium_<kaynak>.
+    if (DemoModu.yazmaKapisi('premium_$source')) return null;
     unawaited(
         AnalyticsService.instance.logPremiumUpgradeStarted(source: source));
     final acildi = DateTime.now();
@@ -138,11 +144,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   /// Satın alma tamamlandı; `dispose`'daki "kapandı" olayı atılmaz.
   bool _satinAlindi = false;
 
+  /// Açılış anı: kapanış olayının süre kovası için.
+  final DateTime _acildi = DateTime.now();
+
   @override
   void dispose() {
     if (!_satinAlindi) {
-      unawaited(AnalyticsService.instance
-          .logPremiumPaywallKapandi(source: widget.source));
+      unawaited(AnalyticsService.instance.logPremiumPaywallKapandi(
+          source: widget.source,
+          sure: paywallSureKovasi(DateTime.now().difference(_acildi))));
     }
     super.dispose();
   }

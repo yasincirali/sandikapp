@@ -240,8 +240,13 @@ class AnalyticsService {
       _log('premium_satin_al_basildi', {'source': source, 'plan': plan});
 
   /// Paywall satın alınmadan kapandı (huni sızıntısı, kaynak başına).
-  Future<void> logPremiumPaywallKapandi({required String source}) =>
-      _log('premium_paywall_closed', {'source': source});
+  /// `sure` (görünürlük turu 2026-12-11): ne kadar açık kaldığının kovası
+  /// (`paywallSureKovasi`: kisa/orta/uzun); "neden" sorusunun 30 sn eşiği
+  /// tahmindi, veriyle seçilsin. Ham saniye gönderilmez.
+  Future<void> logPremiumPaywallKapandi(
+          {required String source, String? sure}) =>
+      _log('premium_paywall_closed',
+          {'source': source, if (sure != null) 'sure': sure});
 
   /// Paywall'u okuyup (≥30 sn) almadan kapatanın tek dokunuşluk nedeni
   /// (görünürlük turu 2026-12-10). Yalnız sabit kod: fiyat / gerek_yok /
