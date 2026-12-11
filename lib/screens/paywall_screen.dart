@@ -23,6 +23,7 @@ import '../services/crash_reporter.dart';
 import '../services/deneme_hatirlatici.dart' show denemeHatirlatmaOnce;
 import '../services/remote_config_service.dart';
 import '../widgets/paywall_neden_sheet.dart';
+import '../demo/demo_kabugu.dart' show demoPremiumOneki;
 import '../demo/demo_modu.dart';
 import '../widgets/sandik_segment.dart';
 import '../services/satin_alma_service.dart';
@@ -76,7 +77,7 @@ class PaywallScreen extends ConsumerStatefulWidget {
     // 2026-12-11): satın alma hesaba bağlanmadan mağazaya gider, kişi
     // aldığı Premium'u hesap açınca bulamazdı. Yerine demonun "hesap
     // oluştur" sayfası açılır; `demo_converted.from` = premium_<kaynak>.
-    if (DemoModu.yazmaKapisi('premium_$source')) return null;
+    if (DemoModu.yazmaKapisi('$demoPremiumOneki$source')) return null;
     unawaited(
         AnalyticsService.instance.logPremiumUpgradeStarted(source: source));
     final acildi = DateTime.now();

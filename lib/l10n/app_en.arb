@@ -839,6 +839,8 @@
   "demoSaveSheetTitle": "Create an account to save",
   "demoSaveSheetBody": "This is a sample portfolio; changes you make here are not saved. Create an account to build your own portfolio.",
   "demoSaveSheetContinue": "Keep exploring",
+  "demoPremiumSheetTitle": "Create an account first for Premium",
+  "demoPremiumSheetBody": "Premium is tied to your account, so it stays with you if you change phones. It can't be bought in the sample portfolio.",
   "fundsEmptyRetry": "We couldn't get the fund list right now. Try again in a moment.",
   "fundsLoadFailed": "Could not load funds",
   "searchEllipsis": "Search",

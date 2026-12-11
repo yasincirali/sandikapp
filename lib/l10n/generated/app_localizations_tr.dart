@@ -1467,6 +1467,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get demoSaveSheetContinue => 'Örneğe devam et';
 
   @override
+  String get demoPremiumSheetTitle => 'Premium için önce hesap oluştur';
+
+  @override
+  String get demoPremiumSheetBody =>
+      'Premium hesabına bağlanır, telefonunu değiştirsen de seninle gelir. Örnek portföyde satın alınmaz.';
+
+  @override
   String get fundsEmptyRetry =>
       'Fon listesi şu an alınamadı. Birazdan yeniden dene.';
 

@@ -189,7 +189,8 @@ class _DemoKabuguState extends State<DemoKabugu> {
         context: ctx,
         backgroundColor: Colors.transparent,
         isScrollControlled: true,
-        builder: (_) => _KayitSayfasi(kok: _kok),
+        builder: (_) => _KayitSayfasi(
+            kok: _kok, premium: neden.startsWith(demoPremiumOneki)),
       ).then<void>((hesap) {
         _sayfaAcik = false;
         if (hesap == true) _hesapOlustur(neden);
@@ -529,9 +530,18 @@ class _HesapSekmesi extends StatelessWidget {
   }
 }
 
+/// Paywall'ın demo kapısının neden öneki (`PaywallScreen.show`,
+/// `premium_<kaynak>`): sayfa o zaman Premium cümlesini söyler.
+const demoPremiumOneki = 'premium_';
+
 /// Yazma girişiminde açılan sayfa. `true` = hesap oluştur.
 class _KayitSayfasi extends StatelessWidget {
-  const _KayitSayfasi({this.kok});
+  const _KayitSayfasi({this.kok, this.premium = false});
+
+  /// Premium kilidinden gelindi (görünürlük turu 2026-12-11): kişi
+  /// kaydetmek değil Premium'u görmek istiyordu; "Kaydetmek için" cümlesi
+  /// ona neden durdurulduğunu söylemiyordu.
+  final bool premium;
 
   /// Gerçek oturumun container'ı; null (izole test) ise sosyal düğme çizilmez.
   final ProviderContainer? kok;
@@ -566,7 +576,9 @@ class _KayitSayfasi extends StatelessWidget {
               const SizedBox(width: SandikSpace.sm2),
               Expanded(
                 child: Text(
-                  l10n.demoSaveSheetTitle,
+                  premium
+                      ? l10n.demoPremiumSheetTitle
+                      : l10n.demoSaveSheetTitle,
                   style: context.t.headlineSmall?.copyWith(color: c.text90),
                 ),
               ),
@@ -574,7 +586,7 @@ class _KayitSayfasi extends StatelessWidget {
           ),
           const SizedBox(height: SandikSpace.sm),
           Text(
-            l10n.demoSaveSheetBody,
+            premium ? l10n.demoPremiumSheetBody : l10n.demoSaveSheetBody,
             style: context.t.bodyLarge?.copyWith(color: c.text58),
           ),
           const SizedBox(height: SandikSpace.lg),
