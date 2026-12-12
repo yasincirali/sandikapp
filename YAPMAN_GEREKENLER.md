@@ -13,6 +13,13 @@
 > yeni rehber geçerlidir.
 
 
+## ⏳ 2026-12-12 Görünürlük paketi 5 (yasin "Hepsini yap")
+
+1. **Play metni (sürümsüz, Console'a gir):** Play Console › Sandık › Mağazada varlık › Ana mağaza girişi.
+   - Kısa açıklama (79/80): `Portföy takibi: hisse, fon, altın, döviz tek ekranda. Enflasyonu geçiyor musun?`
+   - Tam açıklama: `store_listing/tr-TR/full_description.txt` (3995/4000; yeni satır "Yıl sonu özeti: enflasyonla kıyas, en iyi varlığın").
+   CI bu metni Play'e göndermez; elle girilir.
+
 ## ⏳ 2026-12-11 Görünürlük paketi 4 (yasin "Hepsini yap")
 
 1. **App Store promosyon metni (Aralık):** ASC › Sandık › iOS sürümü › Türkçe › Promosyon Metni. Sürüm göndermeden
