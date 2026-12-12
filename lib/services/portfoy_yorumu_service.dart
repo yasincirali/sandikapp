@@ -67,7 +67,21 @@ enum YorumKapsami { portfoy, varlik }
 /// migration 0190 (başlangıç 1 Ocak, istemcinin `pencere`'siyle aynı).
 /// Yayın sırası: 0190 + `portfoy-yorumla` bu build'den önce canlıda; eski
 /// sunucu YB isteğini reddeder (kart hata metnini gösterir, hak yemez).
-bool seciliYorumlanabilir(SummaryPeriod p) => !p.intraday;
+///
+/// YB yılın ilk haftasında yorumlanmaz (görünürlük turu 2026-12-12):
+/// Ocak'ta Premium destesi AI yorumunu öne alıyor ("geçen yıl ne oldu");
+/// 1-6 günlük "yıl başından bu yana" yorumu o vaadi boş bırakırdı. Kart
+/// kişiyi 1Y'ye (son 12 ay) yönlendirir ([yilBasiYorumuErken]).
+bool seciliYorumlanabilir(SummaryPeriod p, {DateTime? simdi}) =>
+    !p.intraday && !yilBasiYorumuErken(p, simdi ?? DateTime.now());
+
+/// YB seçili ve 1 Ocak'tan bu yana 7 günden az geçti mi.
+bool yilBasiYorumuErken(SummaryPeriod p, DateTime simdi) =>
+    p.yilBasindan &&
+    DateTime(simdi.year, simdi.month, simdi.day)
+            .difference(DateTime(simdi.year))
+            .inDays <
+        7;
 
 /// [simdi]'den önceki son kapanmış dönem; uçlar yerel gün başı.
 ///

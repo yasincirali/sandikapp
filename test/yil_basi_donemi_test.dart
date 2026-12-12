@@ -10,7 +10,7 @@ import 'package:portfoy_takip/providers/secili_donem_provider.dart';
 import 'package:portfoy_takip/services/history_service.dart';
 import 'package:portfoy_takip/services/period_summary_service.dart';
 import 'package:portfoy_takip/services/portfoy_yorumu_service.dart'
-    show seciliYorumlanabilir;
+    show seciliYorumlanabilir, yilBasiYorumuErken;
 import 'package:portfoy_takip/theme/sandik.dart';
 import 'package:portfoy_takip/utils/tr_format.dart';
 import 'package:portfoy_takip/widgets/donem_secici.dart';
@@ -191,7 +191,9 @@ void main() {
 
     // 2026-12-01: sunucu YB'yi tanıyor (0190, `SECILI_DONEMLER` 'YB').
     test('YB seçili dönem yorumlanır', () {
-      expect(seciliYorumlanabilir(SummaryPeriod.yilBasi), isTrue);
+      expect(seciliYorumlanabilir(SummaryPeriod.yilBasi,
+              simdi: DateTime(2027, 3, 1)),
+          isTrue);
       expect(seciliYorumlanabilir(SummaryPeriod.birYil), isTrue);
     });
 
@@ -275,5 +277,21 @@ void main() {
           greaterThanOrEqualTo(SandikTouch.min));
       h.dispose();
     });
+  });
+
+  test('YB yılın ilk haftasında yorumlanmaz, 1Y yorumlanır (2026-12-12)', () {
+    for (final gun in [1, 2, 7]) {
+      final simdi = DateTime(2027, 1, gun, 15);
+      expect(yilBasiYorumuErken(SummaryPeriod.yilBasi, simdi), isTrue,
+          reason: '$gun Ocak');
+      expect(seciliYorumlanabilir(SummaryPeriod.yilBasi, simdi: simdi),
+          isFalse);
+      expect(seciliYorumlanabilir(SummaryPeriod.birYil, simdi: simdi),
+          isTrue);
+    }
+    expect(yilBasiYorumuErken(SummaryPeriod.yilBasi, DateTime(2027, 1, 8)),
+        isFalse);
+    expect(yilBasiYorumuErken(SummaryPeriod.birYil, DateTime(2027, 1, 2)),
+        isFalse);
   });
 }

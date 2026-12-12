@@ -10215,6 +10215,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Intraday periods aren\'t commented on. Pick a week or longer in the selector above.';
 
   @override
+  String get pyzYilBasiErken =>
+      'No year-to-date comment in the first week of the year. Pick 1Y above to read about last year.';
+
+  @override
   String pyzSeciliMeta(String saat) {
     return 'Written today at $saat · can be rewritten tomorrow for the new window';
   }

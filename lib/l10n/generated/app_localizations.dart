@@ -16230,6 +16230,12 @@ abstract class AppLocalizations {
   /// **'Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.'**
   String get pyzGunIci;
 
+  /// No description provided for @pyzYilBasiErken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılın ilk haftasında yıl başı yorumu yazılmaz. Geçen yılı okumak için yukarıdan 1Y\'yi seç.'**
+  String get pyzYilBasiErken;
+
   /// Seçili dönem yorumunun yazıldığı saat.
   ///
   /// In tr, this message translates to:

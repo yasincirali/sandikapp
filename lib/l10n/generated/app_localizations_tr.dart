@@ -10032,6 +10032,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.';
 
   @override
+  String get pyzYilBasiErken =>
+      'Yılın ilk haftasında yıl başı yorumu yazılmaz. Geçen yılı okumak için yukarıdan 1Y\'yi seç.';
+
+  @override
   String pyzSeciliMeta(String saat) {
     return 'Bugün saat $saat itibarıyla yazıldı · yarın yeni pencereyle yeniden yazılabilir';
   }
