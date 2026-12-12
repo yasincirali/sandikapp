@@ -77,21 +77,19 @@ bool seciliYorumlanabilir(SummaryPeriod p, {DateTime? simdi}) =>
 
 /// YB seçili ve 1 Ocak'tan bu yana 7 günden az geçti mi.
 bool yilBasiYorumuErken(SummaryPeriod p, DateTime simdi) =>
-    p.yilBasindan &&
-    DateTime(simdi.year, simdi.month, simdi.day)
-            .difference(DateTime(simdi.year))
-            .inDays <
-        7;
+    p.yilBasindan && dayKey(simdi).difference(DateTime(simdi.year)).inDays < 7;
 
 /// [simdi]'den önceki son kapanmış dönem; uçlar yerel gün başı.
 ///
 /// Sunucudaki `beklenenDonem` ile AYNI kural (Pazar bile içinde bulunulan
 /// hafta açık sayılır). `portfoy_yorumu_test` iki tarafı aynı örneklerle sınar.
-({DateTime baslangic, DateTime bitis}) yorumDonemi(YorumTuru tur, DateTime simdi) {
+({DateTime baslangic, DateTime bitis}) yorumDonemi(
+    YorumTuru tur, DateTime simdi) {
   final bugun = dayKey(simdi);
   if (tur == YorumTuru.haftalik) {
     final buPazartesi = bugun.subtract(Duration(days: bugun.weekday - 1));
-    final bas = DateTime(buPazartesi.year, buPazartesi.month, buPazartesi.day - 7);
+    final bas =
+        DateTime(buPazartesi.year, buPazartesi.month, buPazartesi.day - 7);
     return (baslangic: bas, bitis: DateTime(bas.year, bas.month, bas.day + 6));
   }
   final bas = DateTime(bugun.year, bugun.month - 1, 1);
@@ -114,7 +112,8 @@ class YorumOlcumu {
   final String ad;
   final String gosterim;
 
-  Map<String, String> toJson() => {'anahtar': anahtar, 'ad': ad, 'gosterim': gosterim};
+  Map<String, String> toJson() =>
+      {'anahtar': anahtar, 'ad': ad, 'gosterim': gosterim};
 
   static YorumOlcumu? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -205,7 +204,8 @@ class PortfoyYorumPaketi {
     String? enEtkili,
   }) {
     final fromMs = baslangic.millisecondsSinceEpoch;
-    final toMs = DateTime(bitis.year, bitis.month, bitis.day, 23, 59, 59).millisecondsSinceEpoch;
+    final toMs = DateTime(bitis.year, bitis.month, bitis.day, 23, 59, 59)
+        .millisecondsSinceEpoch;
     final o = <YorumOlcumu>[];
     void ekle(String anahtar, String ad, String gosterim) {
       if (tutarIziVar(ad)) return;
@@ -216,19 +216,23 @@ class PortfoyYorumPaketi {
     String pay(double v) => fmtPct(v, digits: 1);
 
     final getiri = ozet.getiriPct;
-    if (getiri != null && getiri.isFinite) ekle('getiri', 'Dönem getirisi', pct(getiri));
+    if (getiri != null && getiri.isFinite)
+      ekle('getiri', 'Dönem getirisi', pct(getiri));
     final iyi = ozet.enIyi, zayif = ozet.enZayif;
     if (iyi != null && iyi.changePct.isFinite) {
-      ekle('en_iyi', 'Dönemin en çok değer kazanan varlığı: ${iyi.name}', pct(iyi.changePct));
+      ekle('en_iyi', 'Dönemin en çok değer kazanan varlığı: ${iyi.name}',
+          pct(iyi.changePct));
     }
     if (zayif != null && zayif.changePct.isFinite && zayif.name != iyi?.name) {
-      ekle('en_zayif', 'Dönemin en zayıf varlığı: ${zayif.name}', pct(zayif.changePct));
+      ekle('en_zayif', 'Dönemin en zayıf varlığı: ${zayif.name}',
+          pct(zayif.changePct));
     }
 
     // Dönem SONU dağılımı (tür) — yüzdeye çevrilir; TL gitmez.
     final dag = ozet.dagilimSonu;
     if (dag != null) {
-      final toplam = dag.values.where((v) => v > 0).fold<double>(0, (a, b) => a + b);
+      final toplam =
+          dag.values.where((v) => v > 0).fold<double>(0, (a, b) => a + b);
       if (toplam > 0) {
         final sirali = dag.entries.where((e) => e.value > 0).toList()
           ..sort((a, b) => b.value.compareTo(a.value));
@@ -247,17 +251,20 @@ class PortfoyYorumPaketi {
     });
     final posToplam = sonDegerler.values.fold<double>(0, (a, b) => a + b);
     if (posToplam > 0) {
-      final enBuyuk = sonDegerler.entries.reduce((a, b) => a.value >= b.value ? a : b);
+      final enBuyuk =
+          sonDegerler.entries.reduce((a, b) => a.value >= b.value ? a : b);
       ekle('en_buyuk_pay', 'Dönem sonunda en büyük pay: ${etiket(enBuyuk.key)}',
           pay(enBuyuk.value / posToplam * 100));
       if (sonDegerler.length < 1000) {
-        ekle('pozisyon_sayisi', 'Dönem sonunda varlık sayısı', '${sonDegerler.length}');
+        ekle('pozisyon_sayisi', 'Dönem sonunda varlık sayısı',
+            '${sonDegerler.length}');
       }
       // Yoğunlaşma (yalnız seçili dönem; kapanmış dönem paketi 0145'teki
       // gibi kalır): ilk üç varlığın toplam payı. Model toplayamaz (sayı
       // kapısı), toplamı biz veririz.
       if (tur == YorumTuru.secili && sonDegerler.length >= 4) {
-        final sirali = sonDegerler.values.toList()..sort((a, b) => b.compareTo(a));
+        final sirali = sonDegerler.values.toList()
+          ..sort((a, b) => b.compareTo(a));
         final ilkUc = sirali.take(3).fold<double>(0, (a, b) => a + b);
         ekle('ilk_uc_pay', 'Dönem sonunda en büyük 3 varlığın toplam payı',
             pay(ilkUc / posToplam * 100));
@@ -274,7 +281,8 @@ class PortfoyYorumPaketi {
       ekle('en_derin_dusus', 'Dönem içindeki en derin geri çekilme',
           fmtPctIsaretli(-dd.yuzde, digits: 1));
       final g = dd.toparlanmaGun;
-      if (g != null && g < 1000) ekle('toparlanma', 'Geri çekilmeden toparlanma süresi', '$g gün');
+      if (g != null && g < 1000)
+        ekle('toparlanma', 'Geri çekilmeden toparlanma süresi', '$g gün');
     }
 
     final goruldu = {for (final x in o) x.anahtar};
@@ -336,7 +344,8 @@ class PortfoyYorumPaketi {
       if (oyn != null && oyn.isFinite) {
         ekle('oynaklik', 'Yıllıklandırılmış oynaklık', pay(oyn));
       }
-      final canli = (canliBirim != null && canliBirim > 0) ? canliBirim : ist.son;
+      final canli =
+          (canliBirim != null && canliBirim > 0) ? canliBirim : ist.son;
       if (ist.dusuk > 0 && ist.yuksek > ist.dusuk) {
         ekle('zirveye_uzaklik', 'Fiyatın dönem zirvesine uzaklığı',
             pct((canli / ist.yuksek - 1) * 100));
@@ -350,22 +359,30 @@ class PortfoyYorumPaketi {
     // yazabilir. Seviyenin kendisini kart, uygulamanın fiyat biçimiyle çizer.
     final dd = ist?.destekDirenc;
     if (dd != null && !dd.bos) {
-      final fiyat = (canliBirim != null && canliBirim > 0) ? canliBirim : ist!.son;
+      final fiyat =
+          (canliBirim != null && canliBirim > 0) ? canliBirim : ist!.son;
       final destek = dd.destek;
       if (destek != null) {
-        ekle('destek_uzaklik', 'Fiyatın en yakın destek bölgesinin üstündeki uzaklığı',
+        ekle(
+            'destek_uzaklik',
+            'Fiyatın en yakın destek bölgesinin üstündeki uzaklığı',
             pct(destek.uzaklikPct(fiyat)));
-        ekle('destek_temas', 'Destek bölgesinde dönem içinde dönülen kez', '${destek.temas}');
+        ekle('destek_temas', 'Destek bölgesinde dönem içinde dönülen kez',
+            '${destek.temas}');
       }
       final direnc = dd.direnc;
       if (direnc != null) {
-        ekle('direnc_uzaklik', 'Fiyatın en yakın direnç bölgesinin altındaki uzaklığı',
+        ekle(
+            'direnc_uzaklik',
+            'Fiyatın en yakın direnç bölgesinin altındaki uzaklığı',
             pct(direnc.uzaklikPct(fiyat)));
-        ekle('direnc_temas', 'Direnç bölgesinde dönem içinde dönülen kez', '${direnc.temas}');
+        ekle('direnc_temas', 'Direnç bölgesinde dönem içinde dönülen kez',
+            '${direnc.temas}');
       }
       final icinde = dd.icinde;
       if (icinde != null) {
-        ekle('bolge_icinde_temas',
+        ekle(
+            'bolge_icinde_temas',
             'Fiyatın şu an içinde bulunduğu, dönem içinde dönülen bölgedeki dönüş sayısı',
             '${icinde.temas}');
       }
@@ -387,7 +404,8 @@ class PortfoyYorumPaketi {
       if (donemPct != null && donemPct.isFinite) {
         final fark = puanGosterimi(donemPct - e.value);
         if (fark != null) {
-          ekle('kiyas_${e.key.name}_fark', 'Varlığın $ad değişimine göre farkı', fark);
+          ekle('kiyas_${e.key.name}_fark', 'Varlığın $ad değişimine göre farkı',
+              fark);
         }
       }
     }
@@ -451,7 +469,8 @@ String varlikIziOf(String positionKey) =>
 /// Varlık yorumunun parmak izi: pozisyon + miktar. Miktar değişirse (alım/
 /// satış) aynı günün yorumu eskir; fiyat oynaması eskitmez.
 String varlikParmakIzi(String positionKey, double miktar) {
-  final ozet = sha256.convert(utf8.encode('$positionKey|${miktar.toStringAsPrecision(10)}'));
+  final ozet = sha256
+      .convert(utf8.encode('$positionKey|${miktar.toStringAsPrecision(10)}'));
   return 'v1:${ozet.toString().substring(0, 24)}';
 }
 
@@ -476,7 +495,20 @@ String kiyasVarligiAdi(KiyasVarligi k) => switch (k) {
       KiyasVarligi.mevduat => 'TL mevduat',
     };
 
-const _aylar = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+const _aylar = [
+  'Oca',
+  'Şub',
+  'Mar',
+  'Nis',
+  'May',
+  'Haz',
+  'Tem',
+  'Ağu',
+  'Eyl',
+  'Eki',
+  'Kas',
+  'Ara'
+];
 
 /// Yorumun TÜFE ölçümleri — Performans'ın reel getiri kartıyla AYNI pencere
 /// (`InflationService.pencere`, son açıklanmış aylar) ve AYNI hizalı
@@ -518,16 +550,22 @@ class YorumTufesi {
         fmtPct(enflasyonPct, digits: 1)));
     final n = nominalPct;
     if (n != null && n.isFinite) {
-      o.add(YorumOlcumu('tufe_nominal', 'Aynı aylarda ($aralik) $nominalAdi getirisi',
+      o.add(YorumOlcumu(
+          'tufe_nominal',
+          'Aynı aylarda ($aralik) $nominalAdi getirisi',
           fmtPctIsaretli(n, digits: 1)));
-      final fark = puanGosterimi(InflationService.spreadPoints(n, enflasyonPct));
+      final fark =
+          puanGosterimi(InflationService.spreadPoints(n, enflasyonPct));
       if (fark != null) {
-        o.add(YorumOlcumu('tufe_fark', 'Aynı aylarda getirinin TÜFE\'ye göre farkı', fark));
+        o.add(YorumOlcumu(
+            'tufe_fark', 'Aynı aylarda getirinin TÜFE\'ye göre farkı', fark));
       }
     }
     final r = reelPct;
     if (r != null && r.isFinite) {
-      o.add(YorumOlcumu('reel_getiri', 'Aynı aylarda enflasyondan arındırılmış (reel) getiri',
+      o.add(YorumOlcumu(
+          'reel_getiri',
+          'Aynı aylarda enflasyondan arındırılmış (reel) getiri',
           fmtPctIsaretli(r, digits: 1)));
     }
     return o;
@@ -550,16 +588,20 @@ List<YorumOlcumu> ekonomiOlcumleri({
   if (yillik != null && yillik.isFinite) {
     o.add(YorumOlcumu('yillik_getiri', 'Yıllık bileşik getiri', pct(yillik)));
   }
-  for (final e in kiyas?.satirlar.entries ?? const <MapEntry<KiyasVarligi, KiyasHesabi>>[]) {
+  for (final e in kiyas?.satirlar.entries ??
+      const <MapEntry<KiyasVarligi, KiyasHesabi>>[]) {
     final ad = kiyasVarligiAdi(e.key);
     if (e.value.getiriPct.isFinite) {
-      o.add(YorumOlcumu('kiyas_${e.key.name}',
-          'Aynı paralar aynı günlerde $ad yatırılsaydı getiri', pct(e.value.getiriPct)));
+      o.add(YorumOlcumu(
+          'kiyas_${e.key.name}',
+          'Aynı paralar aynı günlerde $ad yatırılsaydı getiri',
+          pct(e.value.getiriPct)));
     }
     final f = e.value.farkPuan;
     final fark = f == null ? null : puanGosterimi(f);
     if (fark != null) {
-      o.add(YorumOlcumu('kiyas_${e.key.name}_fark', 'Portföyün $ad kıyasına göre farkı', fark));
+      o.add(YorumOlcumu('kiyas_${e.key.name}_fark',
+          'Portföyün $ad kıyasına göre farkı', fark));
     }
   }
   if (tufe != null) o.addAll(tufe.olcumler());
@@ -569,8 +611,10 @@ List<YorumOlcumu> ekonomiOlcumleri({
   }
   final katki = ozet.katkiTRY, bas = ozet.baslangicTRY;
   if (katki != null && bas != null && bas > 0 && (katki / bas).abs() >= 0.001) {
-    o.add(YorumOlcumu('net_katki_orani',
-        'Dönemde eklenen net para, dönem başı değere oranla', pct(katki / bas * 100)));
+    o.add(YorumOlcumu(
+        'net_katki_orani',
+        'Dönemde eklenen net para, dönem başı değere oranla',
+        pct(katki / bas * 100)));
   }
   return o;
 }
@@ -622,7 +666,8 @@ class PortfoyYorumu {
               if (x is Map && x['metin'] is String)
                 (
                   metin: x['metin'] as String,
-                  konu: x['konu'] is String && (x['konu'] as String).trim().isNotEmpty
+                  konu: x['konu'] is String &&
+                          (x['konu'] as String).trim().isNotEmpty
                       ? (x['konu'] as String).trim()
                       : null,
                   kanit: [
@@ -637,7 +682,9 @@ class PortfoyYorumu {
             for (final x in ol)
               if (YorumOlcumu.fromJson(x) case final o?) o,
         ],
-        olusturuldu: DateTime.tryParse(r['olusturuldu'] as String? ?? '')?.toLocal() ?? DateTime.now(),
+        olusturuldu:
+            DateTime.tryParse(r['olusturuldu'] as String? ?? '')?.toLocal() ??
+                DateTime.now(),
       );
     } catch (_) {
       return null;
@@ -647,7 +694,8 @@ class PortfoyYorumu {
   /// Bir maddenin kanıt çipleri (ölçüm adı · gösterim).
   List<YorumOlcumu> kanitlar(List<String> anahtarlar) => [
         for (final a in anahtarlar)
-          if (olcumler.where((o) => o.anahtar == a).firstOrNull case final o?) o,
+          if (olcumler.where((o) => o.anahtar == a).firstOrNull case final o?)
+            o,
       ];
 }
 
@@ -733,7 +781,8 @@ class PortfoyYorumuService {
     final d = yorumDonemi(tur, simdi ?? DateTime.now());
     final son = DateTime(d.bitis.year, d.bitis.month, d.bitis.day, 23, 59, 59);
     final gun = son.difference(d.baslangic).inHours / 24;
-    final bd = await HistoryService.instance.getPortfolioHistoryBreakdownAtResolution(
+    final bd =
+        await HistoryService.instance.getPortfolioHistoryBreakdownAtResolution(
       assets: lotlar,
       from: d.baslangic,
       to: son,
@@ -741,7 +790,9 @@ class PortfoyYorumuService {
     );
     String et(String k) => etiket(k, bd.positionType[k] ?? AssetType.diger);
     final ozet = PeriodSummaryService.compute(
-      period: tur == YorumTuru.haftalik ? SummaryPeriod.birHafta : SummaryPeriod.birAy,
+      period: tur == YorumTuru.haftalik
+          ? SummaryPeriod.birHafta
+          : SummaryPeriod.birAy,
       assets: lotlar,
       breakdown: bd,
       now: son,
@@ -784,7 +835,8 @@ class PortfoyYorumuService {
     final now = simdi ?? DateTime.now();
     final w = PeriodSummaryService.pencere(period, now);
     final tier = ResolutionTierMeta.pickForSpan(period.days.toDouble());
-    final bd = await HistoryService.instance.getPortfolioHistoryBreakdownAtResolution(
+    final bd =
+        await HistoryService.instance.getPortfolioHistoryBreakdownAtResolution(
       assets: lotlar,
       from: w.start,
       to: now,
@@ -803,10 +855,15 @@ class PortfoyYorumuService {
 
     KiyasOzeti? kiyas;
     final girdi = KiyasGirdisi.kur(
-        period: period, lotlar: lotlar, seri: bd.total, now: now, canliSon: canliSon);
+        period: period,
+        lotlar: lotlar,
+        seri: bd.total,
+        now: now,
+        canliSon: canliSon);
     if (girdi != null) {
       try {
-        kiyas = KiyasService.ozet(girdi, await KiyasYukleyici.serileriGetir(period));
+        kiyas = KiyasService.ozet(
+            girdi, await KiyasYukleyici.serileriGetir(period));
       } catch (e, st) {
         CrashReporter.report(e, st, reason: 'portfoy_yorumu_kiyas');
       }
@@ -857,9 +914,11 @@ class PortfoyYorumuService {
     try {
       final seriler = await KiyasYukleyici.serileriGetir(period);
       for (final e in seriler.entries) {
-        final bas = KiyasService.fiyatAt(e.value, w.start.millisecondsSinceEpoch);
+        final bas =
+            KiyasService.fiyatAt(e.value, w.start.millisecondsSinceEpoch);
         final son = KiyasService.fiyatAt(e.value, now.millisecondsSinceEpoch);
-        if (bas != null && son != null && bas > 0) kiyas[e.key] = (son / bas - 1) * 100;
+        if (bas != null && son != null && bas > 0)
+          kiyas[e.key] = (son / bas - 1) * 100;
       }
     } catch (e, st) {
       CrashReporter.report(e, st, reason: 'varlik_yorumu_kiyas');
@@ -891,13 +950,16 @@ class PortfoyYorumuService {
     if (period.days < SummaryPeriod.birAy.days) return null;
     try {
       final svc = InflationService.instance;
-      var w = await svc.pencere(period == SummaryPeriod.birAy ? 30 : period.days);
+      var w =
+          await svc.pencere(period == SummaryPeriod.birAy ? 30 : period.days);
       if (w == null && period.days > SummaryPeriod.birYil.days) {
         w = await svc.pencereKapsayan(period.days,
             enErken: PeriodSummaryService.ilkAlimTarihi(lotlar));
       }
       if (w == null) return null;
-      final g = lotlar.isEmpty ? null : await RealReturnService.hizaliGetiri(lotlar, w);
+      final g = lotlar.isEmpty
+          ? null
+          : await RealReturnService.hizaliGetiri(lotlar, w);
       return YorumTufesi(
         enflasyonPct: w.pct,
         ilkAy: w.ilkAy,
@@ -924,13 +986,16 @@ class PortfoyYorumuService {
     if (uid == null) return null;
     var q = _db
         .from('portfoy_yorumlari')
-        .select('tur, donem, bitis, parmak_izi, baslik, maddeler, olcumler, olusturuldu')
+        .select(
+            'tur, donem, bitis, parmak_izi, baslik, maddeler, olcumler, olusturuldu')
         .eq('user_id', uid)
         .eq('tur', YorumTuru.secili.sunucuAdi)
         .eq('kapsam', kapsam.name)
         .eq('donem_kodu', donemKodu)
         .eq('bitis', isoGun(bitis));
-    q = varlikIzi == null ? q.isFilter('varlik_izi', null) : q.eq('varlik_izi', varlikIzi);
+    q = varlikIzi == null
+        ? q.isFilter('varlik_izi', null)
+        : q.eq('varlik_izi', varlikIzi);
     final rows = await q.order('olusturuldu', ascending: false).limit(1);
     if (rows.isEmpty) return null;
     return PortfoyYorumu.fromRow(rows.first);
@@ -942,7 +1007,8 @@ class PortfoyYorumuService {
     if (uid == null) return null;
     final rows = await _db
         .from('portfoy_yorumlari')
-        .select('tur, donem, bitis, parmak_izi, baslik, maddeler, olcumler, olusturuldu')
+        .select(
+            'tur, donem, bitis, parmak_izi, baslik, maddeler, olcumler, olusturuldu')
         .eq('user_id', uid)
         .eq('tur', tur.sunucuAdi)
         .eq('donem', isoGun(baslangic))
@@ -978,10 +1044,13 @@ class PortfoyYorumuService {
   /// Yorum yazdır (ya da sunucudaki kaydı al). 2xx dışı → [PortfoyYorumHatasi].
   Future<PortfoyYorumu> yorumla(PortfoyYorumPaketi paket) async {
     try {
-      final res = await _db.functions.invoke('portfoy-yorumla', body: paket.toJson());
+      final res =
+          await _db.functions.invoke('portfoy-yorumla', body: paket.toJson());
       final data = res.data;
       final satir = data is Map ? data['yorum'] : null;
-      final y = satir is Map ? PortfoyYorumu.fromRow(Map<String, dynamic>.from(satir)) : null;
+      final y = satir is Map
+          ? PortfoyYorumu.fromRow(Map<String, dynamic>.from(satir))
+          : null;
       if (y == null) throw const PortfoyYorumHatasi(YorumHataTuru.diger);
       return y;
     } on FunctionException catch (e, st) {
