@@ -9,6 +9,7 @@ import 'package:portfoy_takip/demo/demo_kabugu.dart';
 import 'package:portfoy_takip/demo/demo_modu.dart';
 import 'package:portfoy_takip/demo/demo_saglayicilar.dart';
 import 'package:portfoy_takip/demo/demo_verisi.dart';
+import 'package:portfoy_takip/services/demo_premium_niyeti.dart';
 import 'package:portfoy_takip/models/asset.dart';
 import 'package:portfoy_takip/models/user_model.dart';
 import 'package:portfoy_takip/providers/auth_provider.dart';
@@ -254,6 +255,10 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text(trMetni('demoPremiumSheetTitle')), findsOneWidget);
     expect(find.text(trMetni('demoSaveSheetTitle')), findsNothing);
+    // Hesap açılınca Premium ekranı bir kez açılsın diye niyet saklandı
+    // (2026-12-12).
+    final niyet = await tester.runAsync(() => DemoPremiumNiyeti.al());
+    expect(niyet, 'asset_limit');
     expect(DemoModu.ihlaller, isEmpty);
     await _sok(tester);
   });

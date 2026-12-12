@@ -39,6 +39,8 @@ import 'widgets/uygulama_kabugu.dart';
 import 'services/cihaz_oturumu_service.dart' show CihazKapisi;
 import 'providers/portfolio_provider.dart';
 import 'providers/preferences_provider.dart';
+import 'screens/paywall_screen.dart';
+import 'services/demo_premium_niyeti.dart';
 import 'providers/signal_provider.dart';
 import 'providers/sozlesme_provider.dart';
 import 'providers/portfoy_provider.dart';
@@ -1482,7 +1484,8 @@ class _AuthGateState extends ConsumerState<_AuthGate>
         CrashReporter.arkaPlan(
             _yenilikleriKontrolEt()
                 .then((_) => _hediyeyiKontrolEt())
-                .then((_) => _premiumBitisiniKontrolEt()),
+                .then((_) => _premiumBitisiniKontrolEt())
+                .then((_) => _demoPremiumNiyetiniKontrolEt()),
             reason: 'main._yenilikleriKontrolEt');
         // Mevcut dövizli varlıklar için tarihsel kur migration'ı arka planda çalıştır
         FxRateMigrationService.instance.runFor(user.id);
@@ -1724,6 +1727,35 @@ class _AuthGateState extends ConsumerState<_AuthGate>
             ? null
             : premiumKullanimMetni(
                 ctx.l10n, ref.read(premiumSinirUstuProvider)));
+  }
+
+  /// Örnek portföyde Premium kilidine dokunup hesap açan kişiye Premium
+  /// ekranı BİR KEZ, o kilidin kartıyla (görünürlük turu 2026-12-12; niyet
+  /// ve sınırları `DemoPremiumNiyeti`'nde). Zincirin sonunda: yenilikler,
+  /// hediye ve bitiş sayfalarıyla üst üste binmez. Yer [_kutlamaYeriUygun]
+  /// ile aynı kural (tanıtım turu oynarken, üstte sayfa varken açılmaz).
+  /// Yer bu oturumda hiç uygun olmazsa niyet silinmez, süresi içinde bir
+  /// sonraki açılışta yeniden denenir.
+  Future<void> _demoPremiumNiyetiniKontrolEt() async {
+    if (!mounted || !ref.read(paywallVisibleProvider)) return;
+    if (!await DemoPremiumNiyeti.varMi()) return;
+    if (!mounted) return;
+    await ref.read(premiumHaklariProvider.future);
+    if (!mounted) return;
+    if (ref.read(premiumErisimProvider)) {
+      await DemoPremiumNiyeti.al();
+      return;
+    }
+    for (var deneme = 0; deneme < 60; deneme++) {
+      if (_kutlamaYeriUygun()) break;
+      await Future<void>.delayed(_yenilikYoklamaAraligi);
+    }
+    if (!_kutlamaYeriUygun()) return;
+    final kaynak = await DemoPremiumNiyeti.al();
+    if (kaynak == null || !mounted || !_kutlamaYeriUygun()) return;
+    final ctx = appNavigatorKey.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    await PaywallScreen.show(ctx, source: kaynak);
   }
 
   /// Kutlama sheet'inin açılabileceği TEK yer: ana ekran, üstünde hiçbir

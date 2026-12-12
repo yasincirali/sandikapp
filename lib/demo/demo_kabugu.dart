@@ -13,6 +13,7 @@ import '../screens/portfolio_performance_screen.dart';
 import '../screens/portfolio_screen.dart';
 import '../screens/register_screen.dart';
 import '../services/analytics_service.dart';
+import '../services/demo_premium_niyeti.dart';
 import '../services/crash_reporter.dart';
 import '../services/daily_summary.dart' show IntradaySeriesCache;
 import '../services/tazelik_ritmi.dart';
@@ -181,6 +182,14 @@ class _DemoKabuguState extends State<DemoKabugu> {
   /// Yazma girişimi → "Kaydetmek için hesap oluştur" sayfası.
   void _yazmaGirisimi(String neden) {
     if (_sayfaAcik || _kapaniyor || !mounted) return;
+    // Premium kilidi: hesap açılınca Premium ekranı bir kez o kartla açılsın
+    // (`DemoPremiumNiyeti`). Sayfa açılırken kaydedilir; sosyal girişte
+    // demo `_hesapOlustur`'dan geçmeden kapanıyor.
+    if (neden.startsWith(demoPremiumOneki)) {
+      CrashReporter.arkaPlan(
+          DemoPremiumNiyeti.kaydet(neden.substring(demoPremiumOneki.length)),
+          reason: 'DemoKabugu.premiumNiyeti');
+    }
     final ctx = _navKey.currentContext;
     if (ctx == null) return;
     _sayfaAcik = true;
