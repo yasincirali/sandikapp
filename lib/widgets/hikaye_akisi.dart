@@ -45,6 +45,7 @@ class HikayeAkisi extends StatefulWidget {
     this.onAtla,
     this.ustEylem,
     this.sonAlt,
+    this.onSonSayfa,
   });
 
   final List<Widget> sayfalar;
@@ -65,6 +66,11 @@ class HikayeAkisi extends StatefulWidget {
   /// düğmesidir ki son sayfanın asıl işi (paylaş) öne çıksın.
   final Widget? sonAlt;
 
+  /// Son sayfaya ilk varışta bir kez (görünürlük turu 2026-12-12): yıllık
+  /// özetin paylaş ve Premium satırı son sayfada; kaç kişinin oraya vardığı
+  /// bilinmeden iki işin oranı okunamıyordu. Tek sayfalık akışta çağrılmaz.
+  final VoidCallback? onSonSayfa;
+
   /// Story açıkken bir sayfanın ekranda kaldığı süre. Tek büyük sayı ve
   /// bir cümle için yeterli; acele eden dokunur, okuyamayan basılı tutar.
   static const Duration sayfaSuresi = Duration(seconds: 6);
@@ -77,6 +83,7 @@ class _HikayeAkisiState extends State<HikayeAkisi>
     with SingleTickerProviderStateMixin {
   final _controller = PageController();
   int _index = 0;
+  bool _sonaVardi = false;
 
   /// Bayrak açıkken sayfanın süresi; kapalıyken hiç ilerlemez.
   late final AnimationController _sure =
@@ -169,6 +176,10 @@ class _HikayeAkisiState extends State<HikayeAkisi>
         });
         _kesmeGecisi = false;
         if (story) _sureyiBaslat();
+        if (i == sayfalar.length - 1 && !_sonaVardi) {
+          _sonaVardi = true;
+          widget.onSonSayfa?.call();
+        }
       },
       itemBuilder: (_, i) => story && i == _index && _giris > 0
           ? _Giris(key: ValueKey(_giris), child: sayfalar[i])

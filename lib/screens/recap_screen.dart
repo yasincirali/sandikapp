@@ -224,6 +224,10 @@ class _RecapScreenState extends ConsumerState<RecapScreen> {
           devamMetni: context.l10n.hkyDevam,
           sonEylemMetni: context.l10n.shareWord,
           onBitti: _paylas,
+          onSonSayfa: () => unawaited(AnalyticsService.instance
+              .logRecapSonSayfa(
+                  period: widget.data.period,
+                  premiumSatiri: ref.read(premiumKilitliProvider))),
           // Ücretsiz kullanıcıya son sayfada yumuşak bir Premium satırı
           // (görünürlük turu 2026-12-11, yasin "yap"): 26 Ara-10 Oca'nın en
           // çok açılan ekranı, kişi az önce kendi yılını izledi; "gelecek
