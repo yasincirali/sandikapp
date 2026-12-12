@@ -5851,6 +5851,7 @@
   "@yrStopajSatir": {"placeholders": {"tutar": {"type": "String"}}},
   "yrMasraf": "İşlem masrafları",
   "yrMusavireGonder": "Mali müşavirime gönder",
+  "yrYurtDisiNot": "Yurt dışı (ABD) hisse satışın var. Beyan gerekip gerekmediğini mali müşavirine sor; bu rapor vergi hesabı yapmaz.",
   "yrYalnizPdf": "Yalnız PDF",
   "yrYalnizExcel": "Yalnız Excel",
   "yrSatislarUpper": "Satışlar",

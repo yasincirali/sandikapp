@@ -8732,6 +8732,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get yrMusavireGonder => 'Mali müşavirime gönder';
 
   @override
+  String get yrYurtDisiNot =>
+      'Yurt dışı (ABD) hisse satışın var. Beyan gerekip gerekmediğini mali müşavirine sor; bu rapor vergi hesabı yapmaz.';
+
+  @override
   String get yrYalnizPdf => 'Yalnız PDF';
 
   @override

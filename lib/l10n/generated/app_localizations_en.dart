@@ -8868,6 +8868,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yrMusavireGonder => 'Send to my accountant';
 
   @override
+  String get yrYurtDisiNot =>
+      'You sold US shares. Ask your tax adviser whether you need to declare them; this report doesn\'t calculate tax.';
+
+  @override
   String get yrYalnizPdf => 'PDF only';
 
   @override

@@ -5177,6 +5177,7 @@
   "@yrStopajSatir": {"placeholders": {"tutar": {"type": "String"}}},
   "yrMasraf": "Transaction fees",
   "yrMusavireGonder": "Send to my accountant",
+  "yrYurtDisiNot": "You sold US shares. Ask your tax adviser whether you need to declare them; this report doesn't calculate tax.",
   "yrYalnizPdf": "PDF only",
   "yrYalnizExcel": "Excel only",
   "yrSatislarUpper": "Sales",

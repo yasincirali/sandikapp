@@ -14219,6 +14219,12 @@ abstract class AppLocalizations {
   /// **'Mali müşavirime gönder'**
   String get yrMusavireGonder;
 
+  /// No description provided for @yrYurtDisiNot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yurt dışı (ABD) hisse satışın var. Beyan gerekip gerekmediğini mali müşavirine sor; bu rapor vergi hesabı yapmaz.'**
+  String get yrYurtDisiNot;
+
   /// No description provided for @yrYalnizPdf.
   ///
   /// In tr, this message translates to:

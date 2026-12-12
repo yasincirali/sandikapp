@@ -151,6 +151,15 @@ class _YillikRaporScreenState extends ConsumerState<YillikRaporScreen> {
               ],
             ),
           ),
+          // Yalnız yurt dışı satış varken (görünürlük turu 2026-12-12):
+          // Şubat-Mart'ta Premium destesi bu raporu "beyanname dönemi" diye
+          // öne alıyor; belgedeki müşavir dipnotu ekranda yoktu. Bilgi,
+          // tavsiye değil: beyan sorusunu müşavire bırakır, hesap yapmaz.
+          if (r.yurtDisiVar) ...[
+            const SizedBox(height: SandikSpace.sm),
+            Text(l.yrYurtDisiNot,
+                style: t.bodySmall?.copyWith(color: c.text58)),
+          ],
           const SizedBox(height: SandikSpace.md),
           // Tek birincil eylem (müşteri raporu 6 Kas 15:15 #2): raporun asıl
           // gittiği yer mali müşavir; PDF + Excel tek paylaşımda, e-postada
