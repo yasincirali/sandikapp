@@ -12,6 +12,7 @@ ENFLASYONA KARŞI GERÇEK GETİRİ
 • Nominal getiri, dönem TÜFE'si ve puan farkı ayrı ayrı
 • Reel getiri: enflasyon arındırıldıktan sonra kalan
 • Veri TÜİK/TCMB kaynaklı, uydurma değil
+• Yıl sonu özeti: enflasyonla kıyas, en iyi varlığın
 
 Çoğu takip uygulaması alış fiyatını bugünkü fiyattan çıkarır ve buna "kâr" der. sandık komisyonu maliyete ekler, aldığın temettüyü kazanca yazar. Gördüğün rakam, cebindeki rakamdır.
 

@@ -19,7 +19,11 @@ import 'package:portfoy_takip/widgets/hikaye_akisi.dart';
 void main() {
   tearDown(() => RemoteConfigService.testAcik = {});
 
-  Widget kabuk({bool azalt = false, bool okuyucu = false, VoidCallback? bitti}) =>
+  Widget kabuk(
+          {bool azalt = false,
+          bool okuyucu = false,
+          VoidCallback? bitti,
+          VoidCallback? sonSayfa}) =>
       MaterialApp(
         theme: SandikApp.buildTheme(SandikPalette.dark, Brightness.dark),
         home: MediaQuery(
@@ -33,6 +37,7 @@ void main() {
               devamMetni: 'Devam',
               sonEylemMetni: 'Paylaş',
               onBitti: bitti ?? () {},
+              onSonSayfa: sonSayfa,
               sayfalar: [
                 for (var i = 1; i <= 3; i++)
                   HikayeSayfasi(
@@ -121,4 +126,18 @@ void main() {
       expect(find.text('Sayfa 2'), findsOneWidget);
     });
   }
+
+  testWidgets('son sayfaya varış bir kez bildirilir (2026-12-12)', (t) async {
+    var sayi = 0;
+    await t.pumpWidget(kabuk(sonSayfa: () => sayi++));
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.text('Devam'));
+      await t.pumpAndSettle();
+    }
+    expect(find.text('Sayfa 3'), findsOneWidget);
+    expect(sayi, 1);
+    await t.tap(find.text('Paylaş'));
+    await t.pumpAndSettle();
+    expect(sayi, 1, reason: 'son sayfadaki eylem yeniden saymaz');
+  });
 }

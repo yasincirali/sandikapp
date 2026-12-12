@@ -275,7 +275,10 @@ class _PortfoyYorumuKartiState extends ConsumerState<PortfoyYorumuKarti>
       );
     } else if (tur == YorumTuru.secili &&
         !seciliYorumlanabilir(widget.secili!)) {
-      govde = Text(l.pyzGunIci,
+      govde = Text(
+          yilBasiYorumuErken(widget.secili!, DateTime.now())
+              ? l.pyzYilBasiErken
+              : l.pyzGunIci,
           style: t.bodySmall?.copyWith(color: c.text58));
     } else {
       govde = _durum().when(
@@ -428,7 +431,11 @@ class _VarlikYorumuKartiState extends ConsumerState<VarlikYorumuKarti>
               : l.pyzKilitVarlik(widget.varlikAdi!),
           kaynak: 'varlik_yorumu');
     } else if (!seciliYorumlanabilir(widget.period)) {
-      govde = Text(l.pyzGunIci, style: t.bodySmall?.copyWith(color: c.text58));
+      govde = Text(
+          yilBasiYorumuErken(widget.period, DateTime.now())
+              ? l.pyzYilBasiErken
+              : l.pyzGunIci,
+          style: t.bodySmall?.copyWith(color: c.text58));
     } else {
       final anahtar = _anahtar;
       govde = ref.watch(varlikYorumKaydiProvider(anahtar)).when(

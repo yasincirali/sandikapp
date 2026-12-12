@@ -7,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:portfoy_takip/l10n/generated/app_localizations.dart';
 import 'package:portfoy_takip/main.dart' show SandikApp;
 import 'package:portfoy_takip/models/asset.dart';
+import 'package:portfoy_takip/models/asset_categories.dart';
 import 'package:portfoy_takip/models/asset_type.dart';
 import 'package:portfoy_takip/models/user_model.dart';
 import 'package:portfoy_takip/providers/analiz_provider.dart';
@@ -105,6 +106,39 @@ void main() {
     ]));
     await t.pumpAndSettle();
     expect(find.text('2025'), findsOneWidget);
+  });
+
+  testWidgets('yıllık: yurt dışı satış varken müşavir bilgi satırı (2026-12-12)',
+      (t) async {
+    final abd = Asset(
+      id: 'abd',
+      userId: 'u1',
+      name: 'AAPL',
+      ticker: 'AAPL',
+      type: AssetType.hisse,
+      subCategory: StockSubCategory.abd.name,
+      quantity: 1,
+      purchasePrice: 100,
+      currency: 'USD',
+      notes: '',
+      isManualPrice: false,
+      kind: AssetKind.sell,
+      sellPrice: 150,
+      purchaseFxRate: 30,
+      addedDate: DateTime(2025, 6, 1),
+    );
+    const not = 'Yurt dışı (ABD) hisse satışın var.';
+    await t.pumpWidget(_app(const YillikRaporScreen(), [
+      portfolioProvider.overrideWith(() => _Dolu([_satis(2025)]))
+    ]));
+    await t.pumpAndSettle();
+    expect(find.textContaining(not), findsNothing);
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(_app(const YillikRaporScreen(), [
+      portfolioProvider.overrideWith(() => _Dolu([abd]))
+    ]));
+    await t.pumpAndSettle();
+    expect(find.textContaining(not), findsOneWidget);
   });
 
   testWidgets('aylık: özet hatası "hazır değil" değil, hata + yeniden dene',

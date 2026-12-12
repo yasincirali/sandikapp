@@ -429,6 +429,13 @@ class AnalyticsService {
   Future<void> logRecapViewed({required String period}) =>
       _log('recap_viewed', {'period': period});
 
+  /// Özetin son sayfasına varıldı (paylaş + Premium satırı orada,
+  /// 2026-12-12). `premium`: o an Premium satırı gösterildi mi.
+  Future<void> logRecapSonSayfa(
+          {required String period, required bool premiumSatiri}) =>
+      _log('recap_son_sayfa',
+          {'period': period, 'premium_satiri': premiumSatiri ? 1 : 0});
+
   Future<void> logRecapShared({
     required String period,
     required String channel,

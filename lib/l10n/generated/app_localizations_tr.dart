@@ -8732,6 +8732,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get yrMusavireGonder => 'Mali müşavirime gönder';
 
   @override
+  String get yrYurtDisiNot =>
+      'Yurt dışı (ABD) hisse satışın var. Beyan gerekip gerekmediğini mali müşavirine sor; bu rapor vergi hesabı yapmaz.';
+
+  @override
   String get yrYalnizPdf => 'Yalnız PDF';
 
   @override
@@ -10030,6 +10034,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get pyzGunIci =>
       'Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.';
+
+  @override
+  String get pyzYilBasiErken =>
+      'Yılın ilk haftasında yıl başı yorumu yazılmaz. Geçen yılı okumak için yukarıdan 1Y\'yi seç.';
 
   @override
   String pyzSeciliMeta(String saat) {

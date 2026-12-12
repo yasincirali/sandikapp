@@ -14219,6 +14219,12 @@ abstract class AppLocalizations {
   /// **'Mali müşavirime gönder'**
   String get yrMusavireGonder;
 
+  /// No description provided for @yrYurtDisiNot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yurt dışı (ABD) hisse satışın var. Beyan gerekip gerekmediğini mali müşavirine sor; bu rapor vergi hesabı yapmaz.'**
+  String get yrYurtDisiNot;
+
   /// No description provided for @yrYalnizPdf.
   ///
   /// In tr, this message translates to:
@@ -16229,6 +16235,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Gün içi dönem yorumlanmaz. Yukarıdaki seçiciden 1H ya da daha uzun bir dönem seç.'**
   String get pyzGunIci;
+
+  /// No description provided for @pyzYilBasiErken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılın ilk haftasında yıl başı yorumu yazılmaz. Geçen yılı okumak için yukarıdan 1Y\'yi seç.'**
+  String get pyzYilBasiErken;
 
   /// Seçili dönem yorumunun yazıldığı saat.
   ///

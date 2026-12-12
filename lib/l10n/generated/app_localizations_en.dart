@@ -8868,6 +8868,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yrMusavireGonder => 'Send to my accountant';
 
   @override
+  String get yrYurtDisiNot =>
+      'You sold US shares. Ask your tax adviser whether you need to declare them; this report doesn\'t calculate tax.';
+
+  @override
   String get yrYalnizPdf => 'PDF only';
 
   @override
@@ -10213,6 +10217,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pyzGunIci =>
       'Intraday periods aren\'t commented on. Pick a week or longer in the selector above.';
+
+  @override
+  String get pyzYilBasiErken =>
+      'No year-to-date comment in the first week of the year. Pick 1Y above to read about last year.';
 
   @override
   String pyzSeciliMeta(String saat) {

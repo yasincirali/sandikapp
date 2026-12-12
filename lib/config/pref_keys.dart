@@ -267,4 +267,8 @@ class PrefKeys {
   /// turu 2026-12-10). Cihaz başına bir kez; hesaba bağlı değil (soru ölçüm,
   /// hesap değiştirince ikinci kez sormanın değeri yok).
   static const paywallNedenSoruldu = 'paywall_neden_soruldu';
+
+  /// Örnek portföyde dokunulan Premium kilidinin kaynağı ve zamanı
+  /// (`DemoPremiumNiyeti`, 2026-12-12).
+  static const demoPremiumNiyeti = 'demo_premium_niyeti';
 }
