@@ -323,6 +323,13 @@ class AuthService {
       throw AuthException(passwordError);
     }
 
+    // Kayıt formu ad sormaz (#424); boş ad metadata'ya HİÇ yazılmaz.
+    // Boş metin gönderilince sunucudaki handle_new_user eskiden COALESCE'i
+    // geçip profiles_display_name_length_check'e takılıyor, GoTrue 500
+    // dönüyordu (26 Kasım–14 Aralık 2026 arası tüm e-postalı kayıtlar).
+    // Sunucu 0192 ile boşu kendisi yakalıyor; bu, ikinci emniyet.
+    final ad = displayName.trim();
+    final kayitVerisi = ad.isEmpty ? null : {'display_name': ad};
     try {
       final response = await kayidiUlastir(() => _log.log(
             source: 'AuthService.register',
@@ -330,12 +337,12 @@ class AuthService {
             op: 'RPC',
             request: {
               'email': normalizedEmail,
-              'display_name': displayName.trim(),
+              'display_name': ad,
             },
             call: () => _client.auth.signUp(
               email: normalizedEmail,
               password: password,
-              data: {'display_name': displayName.trim()},
+              data: kayitVerisi,
             ),
           ));
 
