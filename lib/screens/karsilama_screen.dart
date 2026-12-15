@@ -7,6 +7,7 @@ import '../demo/demo_modu.dart';
 import '../l10n/l10n.dart';
 import '../providers/preferences_provider.dart';
 import '../services/analytics_service.dart';
+import '../services/huni_kaydi.dart';
 import '../theme/sandik.dart';
 import 'register_screen.dart';
 
@@ -53,6 +54,11 @@ class _KarsilamaScreenState extends ConsumerState<KarsilamaScreen> {
   void initState() {
     super.initState();
     AnalyticsService.instance.logSignupStep('karsilama_acildi');
+    // Huni (0097): "kayıt ekranına gelen". Yeni kurulumun ilk oturumsuz
+    // ekranı artık bu; "Hesap oluştur" formu doğrudan açar ve giriş
+    // ekranını atlar, o yüzden adım burada da yazılır (kurulum başına bir
+    // kez — giriş ekranı aynı adımı ikinci kez yazamaz).
+    HuniKaydi.instance.kaydet(HuniAdimi.kayitEkrani);
   }
 
   @override
