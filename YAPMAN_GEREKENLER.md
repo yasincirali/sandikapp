@@ -13,6 +13,25 @@
 > yeni rehber geçerlidir.
 
 
+## ⏳ 2026-12-15 Kayıt hunisi panele yeniden yazsın: tek anahtar, sen
+
+Paneldeki kayıt hunisi 20 Ekim'den beri boş. Sebep kod değil: sunucuya
+gönderim Remote Config `kayit_hunisi` arkasında ve bu anahtar mağaza
+sürümünde kapalı (8 Ekim kurulumu: varsayılan `false`, yalnız TestFlight
+koşulunda `true`). 15 Aralık edge loglarında son 24 saatte tek bir
+`huni_kaydet` çağrısı yok. Tablodaki 8-13 Ekim verisinin çoğu (39 kurulumun
+33'ü) TestFlight derlemelerinden: her biri ayrı derlemede tek kurulum,
+formda bitiyor. "38 kişi forma geldi, 6'sı ilerledi" gerçek bir düşüş değil.
+
+- [ ] Firebase Console › Remote Config › `kayit_hunisi` → varsayılan değer
+      `true` › Yayınla. Kapalıyken cihazlarda bekleyen adımlar açılınca
+      gider; bu PR'la 7 günden eski olanlar atılır (yanlış tarih yazılmasın).
+      PR birleşmeden açarsan eski sürümler bekleyenleri "7 gün önce"
+      damgasıyla bir kez yazar: açılış gününden önceki 7 günü yok say.
+- [ ] Bir hafta sonra panelde Kayıt hunisi'ne bak. TestFlight koşulunda
+      anahtar zaten açık olduğu için TestFlight kurulumları da yazar;
+      formda biten tekil iOS kurulumları büyük ihtimalle onlardır.
+
 ## ⏳ 2026-12-12 Görünürlük paketi 5 (yasin "Hepsini yap")
 
 1. **Play metni (sürümsüz, Console'a gir):** Play Console › Sandık › Mağazada varlık › Ana mağaza girişi.

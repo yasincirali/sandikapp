@@ -7,6 +7,8 @@ import 'package:portfoy_takip/services/huni_kaydi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'helpers/kaynak.dart';
+
 /// Kayıt hunisinin istemci ayağı (0097). Kilitlenen kararlar:
 ///  - güncelleme ile gelen cihaz huniye GİRMEZ (yoksa her eski kullanıcı
 ///    "yeni kurulum" sayılırdı);
@@ -92,6 +94,75 @@ void main() {
       await h.bosalt();
       expect(giden.map((p) => p['p_adim']), ['ilk_acilis', 'kayit_ekrani']);
     });
+  });
+
+  group('bayat kuyruk (7 gün)', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    test('bayrak haftalarca kapalı kaldıysa eski adımlar atılır, yenisi gider',
+        () async {
+      // 19-20 Ekim: bayrak açılınca boşalan kuyruklar sunucunun 7 günlük
+      // kıstırmasıyla 12-13 Ekim'e yığıldı; yanlış tarihli satır yazılmaz.
+      var acik = false;
+      h.gonderimAcik = () => acik;
+      h.saat = () => DateTime.utc(2026, 10, 1, 9);
+      await h.hazirla();
+      await h.kaydet(HuniAdimi.kayitEkrani);
+
+      h.saat = () => DateTime.utc(2026, 10, 20, 9);
+      await h.kaydet(HuniAdimi.kayitFormu);
+      acik = true;
+      await h.bosalt();
+
+      expect(giden.map((p) => p['p_adim']), ['kayit_formu']);
+      expect(giden.single['p_ts'], '2026-10-20T09:00:00.000Z');
+      final prefs = await SharedPreferences.getInstance();
+      expect(jsonDecode(prefs.getString(HuniKaydi.bekleyenAnahtari)!), isEmpty);
+    });
+
+    test('atılan adım gönderildi sayılmaz: kişi geri gelirse taze damgayla gider',
+        () async {
+      var acik = false;
+      h.gonderimAcik = () => acik;
+      h.saat = () => DateTime.utc(2026, 10, 1, 9);
+      await h.hazirla();
+      await h.kaydet(HuniAdimi.kayitEkrani);
+
+      h.saat = () => DateTime.utc(2026, 12, 15, 9);
+      acik = true;
+      await h.bosalt();
+      expect(giden, isEmpty);
+
+      await h.kaydet(HuniAdimi.kayitEkrani);
+      expect(giden.map((p) => p['p_adim']), ['kayit_ekrani']);
+      expect(giden.single['p_ts'], '2026-12-15T09:00:00.000Z');
+    });
+
+    test('sınırda (tam 7 gün) adım gider', () async {
+      var acik = false;
+      h.gonderimAcik = () => acik;
+      h.saat = () => DateTime.utc(2026, 10, 1, 9);
+      await h.hazirla();
+
+      h.saat = () => DateTime.utc(2026, 10, 1, 9).add(HuniKaydi.azamiBekleme);
+      acik = true;
+      await h.bosalt();
+      expect(giden.map((p) => p['p_adim']), ['ilk_acilis']);
+    });
+  });
+
+  test('kayıt ekranına gelen: oturumsuz ilk ekranların ikisi de yazar', () {
+    // Karşılama → "Hesap oluştur" formu doğrudan açar, giriş ekranını
+    // atlar; adım yalnız giriş ekranında yazılınca yeni kurulumların
+    // çoğunda kayit_ekrani boş kalıyordu (2026-12-15).
+    for (final yol in [
+      'lib/screens/login_screen.dart',
+      'lib/screens/karsilama_screen.dart',
+    ]) {
+      expect(ekranKaynagiSync(yol),
+          contains('HuniKaydi.instance.kaydet(HuniAdimi.kayitEkrani)'),
+          reason: yol);
+    }
   });
 
   group('teslim', () {

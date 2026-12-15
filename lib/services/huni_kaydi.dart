@@ -84,6 +84,19 @@ class HuniKaydi {
   /// Huninin bütün adımları + birkaç hata buna sığar.
   static const _kuyrukTavani = 30;
 
+  /// Bundan eski bekleyen adım gönderilmez, kuyruktan atılır.
+  ///
+  /// Sunucu `ts`'yi [now-7g, now] aralığına kıstırır (0097). Bayrak uzun
+  /// süre kapalı kalıp açılınca haftalarca bekleyen adımlar "7 gün önce"
+  /// damgasıyla yazılıyordu: 19-20 Ekim'de boşalan kuyruklar 12-13 Ekim'e
+  /// yığıldı ve huni gerçekte olmayan bir günü gösterdi (2026-12-15).
+  /// Yanlış tarihli satır, hiç satır olmamasından kötüdür. Atılan adım
+  /// "gönderildi" sayılmaz: kişi o ekrana yeniden gelirse taze damgayla
+  /// yazılır (`ilk_acilis` yeniden yazılmaz; panel onsuz kurulumu
+  /// kurulum görünümüne almaz, hesap görünümünde sunucu kaydı sayılır).
+  @visibleForTesting
+  static const azamiBekleme = Duration(days: 7);
+
   /// Sunucuya giden tek çağrı. Testte değiştirilir.
   @visibleForTesting
   Future<void> Function(Map<String, dynamic> params) gonderici = _rpc;
@@ -208,6 +221,7 @@ class HuniKaydi {
     } catch (_) {
       return;
     }
+    if (!await _bayatlariAt(prefs)) return;
     while (true) {
       final bekleyen = _bekleyenler(prefs);
       if (bekleyen.isEmpty) return;
@@ -237,6 +251,25 @@ class HuniKaydi {
       final gonderilen = prefs.getStringList(gonderilenAnahtari) ?? const [];
       await prefs.setStringList(gonderilenAnahtari, [...gonderilen, _anahtar(o)]);
       await prefs.setString(bekleyenAnahtari, jsonEncode(kalan));
+    }
+  }
+
+  /// [azamiBekleme]'den eski adımları kuyruktan atar. Tercih yazılamazsa
+  /// `false`: o turda gönderim yapılmaz (eski adım yanlış tarihle gitmesin).
+  Future<bool> _bayatlariAt(SharedPreferences prefs) async {
+    final bekleyen = _bekleyenler(prefs);
+    if (bekleyen.isEmpty) return true;
+    final esik = saat().toUtc().subtract(azamiBekleme).millisecondsSinceEpoch;
+    final taze = bekleyen.where((x) {
+      final t = x['t'];
+      return t is int && t >= esik;
+    }).toList();
+    if (taze.length == bekleyen.length) return true;
+    try {
+      await prefs.setString(bekleyenAnahtari, jsonEncode(taze));
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
