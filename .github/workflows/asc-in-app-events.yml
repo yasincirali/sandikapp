@@ -18,6 +18,14 @@ on:
         description: "Görselleri yenilenecek etkinliğin referansı (ör. enflasyon-gunu-2026-12; boş = yalnız eksikler)"
         type: string
         default: ""
+      gonder:
+        description: "İncelemeye gönderilecek etkinlik referansları, boşlukla (ör. enflasyon-gunu-2027-01 hedef-2027-01). Doluysa taslak kurulmaz."
+        type: string
+        default: ""
+      gonder_onay:
+        description: "Gerçekten incelemeye gönder (işaretsiz = yalnız durum)"
+        type: boolean
+        default: false
 
 jobs:
   etkinlikler:
@@ -31,19 +39,40 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyjwt cryptography requests
+      # İncelemeye gönderme (kullanıcı kararı 2026-12-19). Görsel üretmez,
+      # taslak kurmaz; yalnız adı verilen etkinlikleri gönderir.
+      - name: Etkinlikleri incelemeye gönder
+        if: ${{ inputs.gonder != '' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          GONDER: ${{ inputs.gonder }}
+          GONDER_ONAY: ${{ inputs.gonder_onay }}
+        run: |
+          python -m unittest tool/asc_etkinlik_gonder_test.py
+          read -r -a refler <<< "$GONDER"
+          if [ "$GONDER_ONAY" = "true" ]; then
+            python tool/asc_etkinlik_gonder.py --gonder "${refler[@]}"
+          else
+            python tool/asc_etkinlik_gonder.py "${refler[@]}"
+          fi
       # Görseller commit'li DEĞİL (.gitignore store_listing/ios/**/*.png);
       # kaynak 3B sahneden her koşuda üretilir ki JSON ile görsel adları hep
       # eşleşsin (2026-10-19: 2B Pillow çizimi → Three.js sahnesi).
       - uses: actions/setup-node@v4
+        if: ${{ inputs.gonder == '' }}
         with:
           node-version: "22"
       - name: Görselleri üret (Three.js + başsız Chromium)
+        if: ${{ inputs.gonder == '' }}
         working-directory: store_listing/in_app_events_uretici
         run: |
           npm install --no-audit --no-fund
           npx -y playwright@1.56.0 install chromium
           node cek.mjs
       - name: Etkinlikleri kur
+        if: ${{ inputs.gonder == '' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
