@@ -69,7 +69,13 @@ def main():
 
     for v in asc.get(f"/apps/{app_id}/appStoreVersions", **{"filter[platform]": "IOS", "limit": 4})["data"]:
         a = v["attributes"]
-        print(f"Sürüm {a.get('versionString')}: {a.get('appStoreState') or a.get('appVersionState')}")
+        durum_s = a.get('appStoreState') or a.get('appVersionState')
+        print(f"Sürüm {a.get('versionString')}: {durum_s}")
+        # Salt okuma (2026-12-23): mağazadaki Türkçe tanıtım metni.
+        if durum_s in ("READY_FOR_SALE", "PREPARE_FOR_SUBMISSION"):
+            for lok in asc.get(f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations")["data"]:
+                if lok["attributes"].get("locale") == "tr":
+                    print(f"  tanıtım metni [tr]: {lok['attributes'].get('promotionalText')}")
 
     olaylar = {x["attributes"]["referenceName"]: x
                for x in asc.get(f"/apps/{app_id}/appEvents", limit=200)["data"]}
