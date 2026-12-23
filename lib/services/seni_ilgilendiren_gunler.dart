@@ -74,8 +74,10 @@ const listePenceresiGun = 14;
 /// - **TCMB PPK**: TCMB "2026 Yılı Para ve Kur Politikası" ile birlikte
 ///   yayımlanan 2026 ve 2027 ilk yarısı toplantı takvimi (Aralık 2025;
 ///   tcmb.gov.tr, Bloomberg HT / CNBC-e haberleri aynı tarihleri verir).
-///   Karar 14:00'te açıklanır. 2027 ikinci yarısı henüz yayımlanmadı
-///   (2027 Para Politikası Metni 18 Aralık 2026'da bekleniyor) → yok.
+///   Karar 14:00'te açıklanır. 2027 ikinci yarısı ve 2028 ilk yarısı:
+///   TCMB "2027 Para Politikası" metninin takvim tablosu ile tcmb.gov.tr
+///   Duyurular › Takvim sayfası (2026-12-24'te doğrulandı, ikisi aynı).
+///   2028 ikinci yarısı henüz yayımlanmadı → yok.
 /// - **Fed FOMC**: federalreserve.gov "Meeting calendars" — 2026 takvimi
 ///   ve 2027 takvimi (5 Eylül 2025 basın bülteni, "tentative"). İki günlük
 ///   toplantının İKİNCİ günü yazılır: karar o gün 14:00 ET'de (TR 21:00
@@ -93,6 +95,15 @@ final List<GunOlayi> makroTakvim = List.unmodifiable([
     (2027, 3, 18),
     (2027, 4, 22),
     (2027, 6, 10),
+    // TCMB PPK — 2027 ikinci yarısı ve 2028 ilk yarısı
+    (2027, 7, 22),
+    (2027, 9, 16),
+    (2027, 10, 21),
+    (2027, 12, 16),
+    (2028, 1, 20),
+    (2028, 3, 16),
+    (2028, 4, 27),
+    (2028, 6, 15),
   ])
     GunOlayi(gun: DateTime.utc(y, m, d), tur: GunOlayiTuru.tcmb),
   // Fed FOMC karar günleri — 2026 kalanı ve 2027
