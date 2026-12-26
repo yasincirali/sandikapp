@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart' show CupertinoButton;
 
@@ -56,7 +58,7 @@ class SandikSegment extends StatelessWidget {
   /// Segment genişlik payları (`flex`). `null`: eşit.
   final List<int>? paylar;
 
-  /// Kabuğun görsel yüksekliği (dokunma hedefi her durumda ≥ 44 pt).
+  /// Kabuğun en az görsel yüksekliği (dokunma hedefi her durumda ≥ 44 pt).
   final double yukseklik;
   final double icBosluk;
 
@@ -106,8 +108,16 @@ class SandikSegment extends StatelessWidget {
     // çizilir, düğmeler tüm yüksekliği alır — Material'in `padded` tap
     // target kuralının aynısı. Bedeli: 36pt'lik kullanımlar yerleşimde 8pt
     // fazla yer tutar (üst/alt 4pt şeffaf pay).
-    final boy = yukseklik < SandikTouch.min ? SandikTouch.min : yukseklik;
-    final dikeyPay = (boy - yukseklik) / 2;
+    //
+    // Büyük yazıda kabuk da büyür (şartname 2026-12-26): sabit 36'da ×2
+    // yazı kabuğun iki kenarına değiyordu.
+    final punto = (metinStili ?? context.t.bodyMedium)?.fontSize ?? 15;
+    final kabuk = math.max(
+        yukseklik,
+        MediaQuery.textScalerOf(context).scale(punto) * 1.3 +
+            2 * (icBosluk + SandikOlcu.cizgi));
+    final boy = math.max(SandikTouch.min, kabuk);
+    final dikeyPay = (boy - kabuk) / 2;
 
     // Açık temada `surface1` (#FBFAF6) kabuk üstünde `surface2` (#FFFFFF)
     // hap görünmüyordu; kart içinde (sinyal eşiği) kabuk da kayboluyordu —
