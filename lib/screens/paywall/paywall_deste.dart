@@ -1268,10 +1268,16 @@ class _KartIcerik extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, k) => Align(
               alignment: Alignment.bottomCenter,
-              child: SizedBox(
-                height: math.min(k.maxHeight, 100),
-                width: double.infinity,
-                child: gorsel,
+              // Çizim 84 pt'den kısaysa kendi içinde taşar; metin uzayınca
+              // yer 84'ün altına düşerse çizim oranıyla küçülür.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.bottomCenter,
+                child: SizedBox(
+                  height: k.maxHeight.clamp(84.0, 100.0).toDouble(),
+                  width: k.maxWidth,
+                  child: gorsel,
+                ),
               ),
             ),
           ),
