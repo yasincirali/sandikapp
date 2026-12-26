@@ -51,7 +51,7 @@ class GuncellemeKarti extends ConsumerWidget {
           child: Row(
             children: [
               Icon(Icons.system_update_rounded,
-                  color: c.amberText, size: SandikSpace.lgs),
+                  color: c.amberText, size: SandikOlcu.ikon),
               const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Padding(

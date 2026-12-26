@@ -169,7 +169,7 @@ class ParaAkisiKarti extends ConsumerWidget {
                     label: l10n.flowChartSemantics(isaretliTutar(net)),
                     child: ExcludeSemantics(
                       child: HaftaCubuklari(
-                          haftalar: ozet.haftalar, yari: SandikSpace.lgs),
+                          haftalar: ozet.haftalar, yari: SandikOlcu.ikon),
                     ),
                   ),
                   Row(
@@ -331,7 +331,7 @@ class KilitSatiri extends ConsumerWidget {
                   ),
                 ),
                 Icon(Icons.chevron_right_rounded,
-                    size: SandikSpace.lgs, color: c.text58),
+                    size: SandikOlcu.ikon, color: c.text58),
               ],
             ),
           ),
@@ -388,7 +388,7 @@ class HaftaCubuklari extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = 0; i < haftalar.length; i++) ...[
-                if (i > 0) const SizedBox(width: SandikSpace.xs2),
+                if (i > 0) const SizedBox(width: SandikSpace.sm),
                 Expanded(
                   child: onSec == null
                       ? _cubuk(haftalar[i].net, enBuyuk, i == vurgu, c)
@@ -416,7 +416,7 @@ class HaftaCubuklari extends StatelessWidget {
       height: boy,
       decoration: BoxDecoration(
         color: renk,
-        borderRadius: BorderRadius.circular(SandikSpace.xxs),
+        borderRadius: BorderRadius.circular(SandikOlcu.cizgi),
       ),
     );
     return Column(

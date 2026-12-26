@@ -390,7 +390,7 @@ class _GenelAramaScreenState extends ConsumerState<GenelAramaScreen> {
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     padding: EdgeInsets.fromLTRB(
-                        hp, SandikSpace.sm, hp, SandikSpace.lgs),
+                        hp, SandikSpace.sm, hp, SandikSpace.md),
                     children: [
                       if (hesapSatiri != null) ...[
                         hesapSatiri,
@@ -513,7 +513,7 @@ class _GenelAramaScreenState extends ConsumerState<GenelAramaScreen> {
                   ),
                 ),
                 prefix: Padding(
-                  padding: const EdgeInsets.only(left: SandikSpace.sm2),
+                  padding: const EdgeInsets.only(left: SandikSpace.smd),
                   child: Icon(Icons.search_rounded,
                       size: 18, color: context.c.text58),
                 ),
@@ -709,7 +709,7 @@ class _GenelAramaScreenState extends ConsumerState<GenelAramaScreen> {
                         ?.copyWith(color: context.c.onStatus),
                   ),
                 ),
-                const SizedBox(width: SandikSpace.xs2),
+                const SizedBox(width: SandikSpace.sm),
                 Icon(Icons.close_rounded,
                     color: context.c.onStatus, size: 20),
               ],
@@ -912,11 +912,11 @@ class _SatirKabugu extends StatelessWidget {
                 bas!
               else if (ikon != null)
                 Icon(ikon, size: 18, color: context.c.text58),
-              const SizedBox(width: SandikSpace.sm2),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(vertical: SandikSpace.sm2),
+                      const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

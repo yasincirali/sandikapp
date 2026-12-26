@@ -61,7 +61,7 @@ class GrafikTipiSecici extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(t.ikon, size: 18, color: context.c.text58),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: SandikSpace.smd),
                     Expanded(
                       child: Text(
                         t.etiket,
@@ -127,7 +127,7 @@ class GrafikTipiSecici extends StatelessWidget {
                           color: context.c.text58,
                         ),
                       ),
-                      const SizedBox(width: SandikSpace.xxs),
+                      const SizedBox(width: SandikSpace.xs),
                       Icon(Icons.expand_more_rounded,
                           size: 15, color: context.c.text36),
                     ],
@@ -136,7 +136,7 @@ class GrafikTipiSecici extends StatelessWidget {
               ),
             GrafikTipiGorunum.cip => SandikCard(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
                 elevated: true,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -150,7 +150,7 @@ class GrafikTipiSecici extends StatelessWidget {
                         color: context.c.text58,
                       ),
                     ),
-                    const SizedBox(width: 2),
+                    const SizedBox(width: SandikSpace.xs),
                     Icon(Icons.expand_more_rounded,
                         size: 15, color: context.c.text36),
                   ],

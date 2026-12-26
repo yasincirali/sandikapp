@@ -44,16 +44,16 @@ void main() {
 
   test('çipler arasında çift boşluk bırakılmaz', () {
     // Boşluğu yalnızca PREMIUM tarafı sahiplenir; "Önerilen" tarafına da
-    // eklenirse ikisi birlikte göründüğünde araya 12pt girer.
+    // eklenirse ikisi birlikte göründüğünde ara iki katına çıkar.
     final spacers = RegExp(
-      r'if \(showPremiumChip && recommended\) const SizedBox\(width: 6\)',
+      r'if \(showPremiumChip && recommended\) const SizedBox\(width: SandikSpace\.\w+\)',
     ).allMatches(src).length;
     expect(spacers, 1,
         reason: 'Çipler arası boşluk tek bir koşuldan gelmeli.');
 
     expect(
       src.contains(
-          'if (IndicatorId.premium.contains(id)) const SizedBox(width: 6)'),
+          'if (IndicatorId.premium.contains(id)) const SizedBox(width: SandikSpace.'),
       isFalse,
       reason: '"Önerilen" tarafına eklenen boşluk, PREMIUM tarafındaki '
           'boşlukla toplanıp çift aralık üretir.',

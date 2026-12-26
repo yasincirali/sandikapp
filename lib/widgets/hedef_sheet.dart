@@ -262,7 +262,7 @@ class _HedefSheetState extends ConsumerState<_HedefSheet> {
     return Padding(
       padding: EdgeInsets.fromLTRB(
         SandikSpace.screenH(context),
-        SandikSpace.sm2,
+        SandikSpace.smd,
         SandikSpace.screenH(context),
         MediaQuery.of(context).viewInsets.bottom + SandikSpace.lg,
       ),
@@ -632,7 +632,7 @@ class _Onizleme extends StatelessWidget {
               valueColor: AlwaysStoppedAnimation(context.c.amberText),
             ),
           ),
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
           Text(
             metin,
             style: context.t.bodySmall?.copyWith(color: context.c.text58),
@@ -703,7 +703,7 @@ class HedefProfilSatiri extends ConsumerWidget {
                 ),
               ),
               Icon(Icons.chevron_right_rounded,
-                  color: context.c.text58, size: SandikSpace.lgs),
+                  color: context.c.text58, size: SandikOlcu.ikon),
             ],
           ),
         ),

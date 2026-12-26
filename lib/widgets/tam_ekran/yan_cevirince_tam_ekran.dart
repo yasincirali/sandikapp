@@ -146,7 +146,7 @@ class YanCevirIpucu extends ConsumerWidget {
             child: Icon(Icons.screen_rotation_rounded,
                 size: 16, color: c.text58),
           ),
-          const SizedBox(width: SandikSpace.xs2),
+          const SizedBox(width: SandikSpace.sm),
           Flexible(
             child: Text(
               context.l10n.tegYanCevirIpucu,

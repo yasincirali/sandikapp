@@ -59,8 +59,8 @@ class _SeciciState extends ConsumerState<_Secici> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(SandikSpace.lgs,
-                  SandikSpace.lgs, SandikSpace.lgs, SandikSpace.smd),
+              padding: const EdgeInsets.fromLTRB(SandikSpace.md,
+                  SandikSpace.md, SandikSpace.md, SandikSpace.smd),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -119,8 +119,8 @@ class _SeciciState extends ConsumerState<_Secici> {
       children: [
         if (hepsi.isEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(SandikSpace.lgs, SandikSpace.sm,
-                SandikSpace.lgs, SandikSpace.md),
+            padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.sm,
+                SandikSpace.md, SandikSpace.md),
             child: Text(l10n.pensionCompanyListUnavailable,
                 style:
                     context.t.bodyMedium?.copyWith(color: context.c.text58)),
@@ -169,7 +169,7 @@ class _Satir extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: SandikTouch.min),
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.lgs, vertical: SandikSpace.sm),
+              horizontal: SandikSpace.md, vertical: SandikSpace.sm),
           child: Row(
             children: [
               Icon(

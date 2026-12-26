@@ -688,7 +688,7 @@ extension _PerformansGrafikKabi on _PortfolioPerformanceScreenState {
             getTooltipColor: (_) => context.c.surface2,
             tooltipRoundedRadius: 10,
             tooltipPadding:
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 8),
             getTooltipItems: (spots) {
               final tryFmt0 = ref.read(gosterimBazParaProvider).formatter(digits: 0);
               // Anchor = dönem başı (pencere içindeki ilk dolu nokta,

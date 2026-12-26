@@ -393,7 +393,7 @@ class _Satir extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
         child: Row(
           children: [
-            Icon(ikon, size: SandikSpace.lgs, color: c.amberText),
+            Icon(ikon, size: SandikOlcu.ikon, color: c.amberText),
             const SizedBox(width: SandikSpace.md),
             Expanded(
               child: Text(
@@ -404,7 +404,7 @@ class _Satir extends StatelessWidget {
             ),
             if (onTap != null)
               Icon(Icons.chevron_right_rounded,
-                  size: SandikSpace.lgs, color: c.text58),
+                  size: SandikOlcu.ikon, color: c.text58),
           ],
         ),
       ),

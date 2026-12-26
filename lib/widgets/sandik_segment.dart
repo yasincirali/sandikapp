@@ -242,7 +242,7 @@ class _Segment extends StatelessWidget {
             child: Container(
               height: double.infinity,
               alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xxs),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
               child: etkin ? child : Opacity(opacity: 0.45, child: child),
             ),
           ),

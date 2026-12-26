@@ -304,7 +304,7 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
           // 48 pt: en küçük dokunma hedefi (touch_target_size_test, HIG).
           constraints: const BoxConstraints(minHeight: SandikSpace.xxl),
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.xs, vertical: SandikSpace.sm2),
+              horizontal: SandikSpace.xs, vertical: SandikSpace.smd),
           decoration: BoxDecoration(
             color: secili ? renk.withValues(alpha: 0.14) : context.c.surface1,
             borderRadius: SandikRadius.mdAll,
@@ -318,7 +318,7 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _ikonKutusu(k, renk),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
               Text(
                 etiket,
                 maxLines: 2,
@@ -330,7 +330,7 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
                 ),
               ),
               if (ipucu != null) ...[
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(
                   ipucu,
                   maxLines: 1,
@@ -433,8 +433,8 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
           constraints: BoxConstraints(
               minHeight: SandikTouch.min,
               maxWidth: MediaQuery.sizeOf(context).width * 0.72),
-          padding: const EdgeInsets.fromLTRB(SandikSpace.xs2, SandikSpace.xs2,
-              SandikSpace.smd, SandikSpace.xs2),
+          padding: const EdgeInsets.fromLTRB(SandikSpace.sm, SandikSpace.sm,
+              SandikSpace.smd, SandikSpace.sm),
           decoration: BoxDecoration(
             color: context.c.surface1,
             borderRadius: SandikRadius.lgAll,
@@ -454,7 +454,7 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
                 child: Icon(Icons.replay_rounded,
                     size: 14, color: k.tur.onSurface(context)),
               ),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Flexible(
                 child: Text(
                   a.sonuc.sembol,
@@ -579,7 +579,7 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
                 const SizedBox(width: SandikSpace.sm),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: SandikSpace.xs2, vertical: SandikSpace.xxs),
+                      horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                   decoration: BoxDecoration(
                     color: renk.withValues(alpha: 0.14),
                     borderRadius: SandikRadius.smAll,
@@ -610,7 +610,7 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
     return Container(
       constraints: const BoxConstraints(minHeight: SandikSpace.xxl),
       padding: const EdgeInsets.fromLTRB(
-          SandikSpace.sm, SandikSpace.xs2, SandikSpace.xs, SandikSpace.xs2),
+          SandikSpace.sm, SandikSpace.sm, SandikSpace.xs, SandikSpace.sm),
       // Nötr satır (amber bütçesi, Ar-Ge 2026-11-12 #1): tür rengi yalnız
       // ikon kutusunda. Hisse rengi amber olduğundan tür satırının dolgusu
       // ve çerçevesi formdaki yedi amber öğeden ikisiydi.

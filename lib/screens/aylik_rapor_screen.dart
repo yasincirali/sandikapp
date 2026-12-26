@@ -234,7 +234,7 @@ class AylikRaporScreen extends ConsumerWidget {
                               color: c.text58,
                               fontWeight: FontWeight.w600),
                         ),
-                        const SizedBox(height: SandikSpace.xxs),
+                        const SizedBox(height: SandikSpace.xs),
                         Text(
                           buAy.isEmpty
                               ? l10n.anzAylikOzetYok
@@ -252,7 +252,7 @@ class AylikRaporScreen extends ConsumerWidget {
                         // PDF'te getiri kutularının altındaki öne
                         // çıkanlarda aynı cümle.
                         if (kiyas != null) ...[
-                          const SizedBox(height: SandikSpace.xxs),
+                          const SizedBox(height: SandikSpace.xs),
                           Text(aylikKiyasCumlesi(l10n, kiyas),
                               style: t.bodySmall
                                   ?.copyWith(color: c.text58)),
@@ -613,7 +613,7 @@ class _OnemliKart extends StatelessWidget {
           const SizedBox(height: SandikSpace.xs),
           Text(not.baslik, style: t.bodyMedium?.copyWith(color: c.text90)),
           if (aralik != null) ...[
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             Text(aralik, style: t.bodySmall?.copyWith(color: c.text58)),
           ],
           // Ayın haberleri (0177): notun altında, kaynak bağlantısıyla.
@@ -739,7 +739,7 @@ class _KalemSatiri extends StatelessWidget {
                   if (tur != null)
                     Text(tur, style: t.bodySmall?.copyWith(color: c.text58)),
                   if (not != null) ...[
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(not.baslik,
                         style: t.bodySmall?.copyWith(color: c.text90)),
                     if (_notAraligi(context, not) case final a?)

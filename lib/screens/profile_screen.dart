@@ -596,7 +596,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   children: [
                                     ...partners
                                         .map((p) => _buildPartnerTile(p)),
-                                    const SizedBox(height: 20),
+                                    const SizedBox(height: SandikSpace.md),
                                     const LeaderboardHeroCard(),
                                   ],
                                 ),
@@ -648,7 +648,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           child: SandikLogoutButton(
                               onPressed: _logout, satir: true),
                         ),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: SandikSpace.xxl),
                       ],
                     ),
     ));
@@ -674,7 +674,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget _buildUserHeader(AppUser user) {
     final adStili = context.t.headlineMedium?.copyWith(color: context.c.text90);
     return SandikCard(
-      padding: const EdgeInsets.all(SandikSpace.lg),
+      padding: const EdgeInsets.all(SandikSpace.md),
       radius: SandikRadius.lg,
       child: Row(
         children: [
@@ -686,12 +686,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ? user.displayName[0].toUpperCase()
                   : '?',
               style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: context.c.amberText),
             ),
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: SandikSpace.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -725,7 +725,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         TourAnchor(
           target: TourTarget.davetKodu,
           child: SandikCard(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(SandikSpace.md),
           bordered: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -739,7 +739,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 context.l10n.generateInviteCodeBody,
                 style: context.t.bodyMedium?.copyWith(color: context.c.text36),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: SandikSpace.md),
               if (_generatedCode != null) ...[
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -784,7 +784,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               // %5) — `style` ile taşındı.
               SandikAsyncButton(
                 onPressed: _generateCode,
-                height: 46,
+                height: SandikTouch.min,
                 style: _hafifDolguStili(context.c.amberFill),
                 child: Text(
                   context.l10n.generateCode,
@@ -799,7 +799,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         const SizedBox(height: 16),
         // Kod girme
         SandikCard(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(SandikSpace.md),
           bordered: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -858,7 +858,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       // burada tofu (boş kutu) olarak render ediliyordu.
                       Icon(Icons.schedule_rounded,
                           size: 15, color: context.c.text36),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: SandikSpace.sm),
                       Expanded(
                         child: Text(
                           context.l10n.tooManyAttempts(_rateLimitLabel),
@@ -879,7 +879,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   onPressed: (_submitting || _rateLimitRemaining > 0)
                       ? null
                       : _submitCode,
-                  height: 46,
+                  height: SandikTouch.min,
                   // Nötr (Ar-Ge 1 Kas 20:45 tasarım 4): yeşil bu uygulamada
                   // kâr demek; ikincil düğme nötr, "Davet et" amber.
                   style: _hafifDolguStili(context.c.text90),
@@ -1004,7 +1004,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
               Icon(Icons.chevron_right_rounded,
-                  color: c.text58, size: SandikSpace.lgs),
+                  color: c.text58, size: SandikOlcu.ikon),
             ],
           ),
         ),
@@ -1491,7 +1491,7 @@ class _PremiumDurumSatiriState extends ConsumerState<_PremiumDurumSatiri> {
               ),
             ),
             Icon(Icons.chevron_right_rounded,
-                size: SandikSpace.md2, color: c.amberText),
+                size: SandikOlcu.ikonKucuk, color: c.amberText),
           ],
         ),
       );
@@ -1566,7 +1566,7 @@ class _PremiumDurumSatiriState extends ConsumerState<_PremiumDurumSatiri> {
             ),
           ),
           Icon(Icons.chevron_right_rounded,
-              size: SandikSpace.md2, color: c.amberText),
+              size: SandikOlcu.ikonKucuk, color: c.amberText),
         ],
       ),
     );

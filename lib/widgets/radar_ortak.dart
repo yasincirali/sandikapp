@@ -171,7 +171,7 @@ class OlcekCubugu extends StatelessWidget {
                   if (i > 0) const SizedBox(width: SandikSpace.xs),
                   Expanded(
                     child: Container(
-                      height: SandikSpace.xs2,
+                      height: SandikOlcu.nokta,
                       decoration: BoxDecoration(
                         color: i <= kademe.index ? c.text90 : c.text20,
                         borderRadius: BorderRadius.circular(SandikSpace.xs),
@@ -248,7 +248,7 @@ class AyrintiBaglantisi extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(context.l10n.rdrAyrinti),
-            const Icon(Icons.chevron_right_rounded, size: SandikSpace.lgs),
+            const Icon(Icons.chevron_right_rounded, size: SandikOlcu.ikon),
           ],
         ),
       );
@@ -268,7 +268,7 @@ class RozetCipi extends StatelessWidget {
     final r = renk ?? context.c.text58;
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+          horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
       decoration: BoxDecoration(
         color: r.withValues(alpha: 0.14),
         borderRadius: SandikRadius.smAll,
@@ -346,7 +346,7 @@ class _KocState extends State<_Koc> {
               onPressed: () =>
                   son ? Navigator.of(context).pop() : setState(() => _adim++),
               style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(SandikTouch.min)),
+                  minimumSize: const Size.fromHeight(SandikTouch.anaDugme)),
               child: Text(son ? l.rdrAnladim : l.rdrIleri),
             ),
           ],

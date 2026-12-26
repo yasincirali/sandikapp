@@ -103,7 +103,7 @@ class HaftaOzetiScreen extends ConsumerWidget {
                   style: t.bodySmall?.copyWith(
                       color: c.text58, fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
               ],
               Text(
                 olagandisi > 0
@@ -256,7 +256,7 @@ class _AylikRaporSatiri extends ConsumerWidget {
                 size: SandikSpace.md,
                 color: c.amberText,
                 semanticLabel: l10n.kilitli),
-            const SizedBox(width: SandikSpace.xxs),
+            const SizedBox(width: SandikSpace.xs),
             Text(l10n.premiumDurum,
                 style: t.labelSmall?.copyWith(color: c.amberText)),
           ] else
@@ -308,7 +308,7 @@ class _Satir extends ConsumerWidget {
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: SandikSpace.sm,
-              runSpacing: SandikSpace.xxs,
+              runSpacing: SandikSpace.xs,
               children: [
                 Text(
                   kod,
@@ -318,7 +318,7 @@ class _Satir extends ConsumerWidget {
                 HaftaRozetCipi(rozet: satir.rozet),
               ],
             ),
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             // Ad uzun olabilir; kesilmez, alt satıra iner.
             Text(varlik.name, style: t.bodySmall?.copyWith(color: c.text58)),
             const SizedBox(height: SandikSpace.xs),
@@ -365,7 +365,7 @@ class _Satir extends ConsumerWidget {
                                       size: SandikSpace.md,
                                       color: c.amberText,
                                       semanticLabel: l10n.kilitli),
-                                  const SizedBox(width: SandikSpace.xxs),
+                                  const SizedBox(width: SandikSpace.xs),
                                   Flexible(child: Text(l10n.rdrOku)),
                                 ],
                               ),

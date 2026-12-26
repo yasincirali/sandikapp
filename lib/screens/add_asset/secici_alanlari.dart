@@ -29,7 +29,7 @@ extension _SeciciAlanlari on _AddAssetScreenState {
                 duration:
                     SandikMotion.stateOf(context),
                 curve: SandikMotion.enter,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                 decoration: BoxDecoration(
                   color: selected
                       ? AssetType.doviz.color.withValues(alpha: 0.18)
@@ -56,7 +56,7 @@ extension _SeciciAlanlari on _AddAssetScreenState {
                             : context.c.text90,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       opt.label,
                       style: context.t.labelLarge?.copyWith(
@@ -393,7 +393,7 @@ extension _SeciciAlanlari on _AddAssetScreenState {
     IconData trailingIcon = Icons.search_rounded,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
       decoration: BoxDecoration(
         // Seçici bir giriş alanı gibi okunur ve aynı formda TextFormField'ların
         // yanında durur: dolgu ve boş kenar onlarla aynı kuraldan
@@ -427,7 +427,7 @@ extension _SeciciAlanlari on _AddAssetScreenState {
                       fontWeight: FontWeight.w600,
                       color: context.c.text90)),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: SandikSpace.smd),
           ],
           Expanded(
             child: Text(
@@ -436,6 +436,7 @@ extension _SeciciAlanlari on _AddAssetScreenState {
                 fontWeight: hasValue ? FontWeight.w600 : FontWeight.w400,
                 color: hasValue ? context.c.text90 : context.c.text36,
               ),
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),

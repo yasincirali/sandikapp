@@ -85,7 +85,7 @@ class AlarmSeridi extends ConsumerWidget {
             children: [
               for (final a in alarmlar) ...[
                 if (a != alarmlar.first)
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                 _AlarmCipi(
                   alarm: a,
                   // Tetiklenmiş alarm dokununca yeniden kurulur; aktif alarm
@@ -120,7 +120,7 @@ class AlarmSeridi extends ConsumerWidget {
               // "yeniden kur" dalı yok, ertesi gün kendiliğinden nöbette.
               for (final y in yuzdeler) ...[
                 if (alarmlar.isNotEmpty || y != yuzdeler.first)
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                 _YuzdeCipi(
                   alarm: y,
                   onTap: () async {
@@ -146,7 +146,7 @@ class AlarmSeridi extends ConsumerWidget {
               ],
               if (seviyeSayisi > 0) ...[
                 if (alarmlar.isNotEmpty || yuzdeler.isNotEmpty)
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                 _Cip(
                   key: const ValueKey('alarmSeridiSeviyeOzeti'),
                   onTap: () => pushGuarded(
@@ -175,7 +175,7 @@ class AlarmSeridi extends ConsumerWidget {
                   ),
                 ),
               ],
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               // "+" — yalnızca ikon: metin app bar'daki zilin tooltip'inde
               // zaten var, burada tekrar edilse şerit yine ikinci bir "Alarm
               // kur" butonuna dönerdi.

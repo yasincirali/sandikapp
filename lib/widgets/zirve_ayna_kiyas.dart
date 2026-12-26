@@ -138,7 +138,7 @@ class ZirveAynaKiyas extends StatelessWidget {
                 alt: true,
                 orta: orta,
               ),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
             ],
         ],
       ],
@@ -227,7 +227,7 @@ class ZirveAynaSatiri extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               SizedBox(
                 width: deger,
                 child: Text(_yaz(v),
@@ -239,9 +239,9 @@ class ZirveAynaSatiri extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(etiket, style: etiketStili),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           satir('sen', sen, senRengi),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           satir('o', zirve, zirveRengi),
         ],
       );
@@ -252,7 +252,7 @@ class ZirveAynaSatiri extends StatelessWidget {
       child: ExcludeSemantics(
         child: LayoutBuilder(builder: (context, dis) {
           final yarimCubuk =
-              (dis.maxWidth - orta) / 2 - deger - SandikSpace.xs2;
+              (dis.maxWidth - orta) / 2 - deger - SandikSpace.sm;
           if (yarimCubuk < 40) return dikey();
           return Row(
             children: [
@@ -268,11 +268,11 @@ class ZirveAynaSatiri extends StatelessWidget {
                             textAlign: TextAlign.right,
                             style: degerStili),
                       ),
-                      const SizedBox(width: SandikSpace.xs2),
+                      const SizedBox(width: SandikSpace.sm),
                       cubuk(
                           sen,
                           senRengi,
-                          (c.maxWidth - deger - SandikSpace.xs2)
+                          (c.maxWidth - deger - SandikSpace.sm)
                               .clamp(0.0, double.infinity)
                               .toDouble()),
                     ],
@@ -296,10 +296,10 @@ class ZirveAynaSatiri extends StatelessWidget {
                       cubuk(
                           zirve,
                           zirveRengi,
-                          (c.maxWidth - deger - SandikSpace.xs2)
+                          (c.maxWidth - deger - SandikSpace.sm)
                               .clamp(0.0, double.infinity)
                               .toDouble()),
-                      const SizedBox(width: SandikSpace.xs2),
+                      const SizedBox(width: SandikSpace.sm),
                       SizedBox(
                         width: deger,
                         child:

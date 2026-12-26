@@ -178,8 +178,10 @@ class _YillikRaporScreenState extends ConsumerState<YillikRaporScreen> {
             child: Text(l.yrMusavireGonder),
           ),
           const SizedBox(height: SandikSpace.xs),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          // Dar ekran / büyük yazıda iki düğme alt alta iner, taşmaz.
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               SandikAsyncButton.kompakt(
                 key: _pdfKey,
@@ -361,7 +363,7 @@ class _KayitSatiri extends StatelessWidget {
                 Text(ad,
                     style: context.t.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600, color: c.text90)),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(altMetin,
                     style: context.t.bodySmall?.copyWith(color: c.text58)),
               ],

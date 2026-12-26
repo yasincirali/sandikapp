@@ -601,48 +601,47 @@ class SandikApp extends ConsumerWidget {
             letterSpacing: ls,
             color: p.text90);
 
+    // Yedi rol: 34 · 28 · 22 · 17 · 15 · 13 · 11 (Apple HIG iOS tablosu,
+    // "Large"; yasin 2026-12-26 tasarım şartnamesi). Önceki tema 9'dan 52'ye
+    // on dört boy kullanıyordu; yazıların yaklaşık yarısı 11 ve altındaydı,
+    // etiketler HIG alt sınırının (11) altında 9-10'du. Üç kural:
+    // - 11'in altı YOK (`yazi_olcegi_rolleri_test` kilitler);
+    // - ikincil metin 13, yoğun liste 15, okunan satır adı ve düğme 17;
+    // - hiyerarşi boy + ağırlık + renkle kurulur, ara boyla değil.
+    // Etiketlerde harf aralığı kalktı: 0.06 em 9 puntoyu okutmak içindi.
     final textTheme = baseText.copyWith(
       // Display — büyük sayılar
       displayLarge:
-          dm(52, FontWeight.w700, -0.03 * 52).copyWith(color: p.gold),
+          dm(34, FontWeight.w700, -0.02 * 34).copyWith(color: p.gold),
       displayMedium:
-          dm(40, FontWeight.w700, -0.03 * 40).copyWith(color: p.gold),
+          dm(34, FontWeight.w700, -0.02 * 34).copyWith(color: p.gold),
       displaySmall:
-          dm(32, FontWeight.w700, -0.02 * 32).copyWith(color: p.gold),
+          dm(34, FontWeight.w700, -0.02 * 34).copyWith(color: p.gold),
       // Headline — başlıklar
-      headlineLarge: dm(24, FontWeight.w700, -0.01 * 24),
-      headlineMedium: dm(20, FontWeight.w700, -0.01 * 20),
-      headlineSmall: dm(18, FontWeight.w600, -0.01 * 18),
+      headlineLarge: dm(28, FontWeight.w700, -0.01 * 28),
+      headlineMedium: dm(22, FontWeight.w700, -0.01 * 22),
+      headlineSmall: dm(17, FontWeight.w600, -0.01 * 17),
       // Title — navigasyon ve kart başlıkları
       titleLarge: sandikFont(
-          fontSize: 16, fontWeight: FontWeight.w600, color: p.text90),
+          fontSize: 17, fontWeight: FontWeight.w600, color: p.text90),
       titleMedium: sandikFont(
-          fontSize: 14, fontWeight: FontWeight.w500, color: p.text90),
+          fontSize: 15, fontWeight: FontWeight.w500, color: p.text90),
       titleSmall: sandikFont(
-          fontSize: 12, fontWeight: FontWeight.w500, color: p.text90),
+          fontSize: 13, fontWeight: FontWeight.w500, color: p.text90),
       // Body — gövde metin
       bodyLarge: sandikFont(
-          fontSize: 15, fontWeight: FontWeight.w500, color: p.text90),
+          fontSize: 17, fontWeight: FontWeight.w500, color: p.text90),
       bodyMedium: sandikFont(
-          fontSize: 13, fontWeight: FontWeight.w400, color: p.text90),
+          fontSize: 15, fontWeight: FontWeight.w400, color: p.text90),
       bodySmall: sandikFont(
-          fontSize: 11, fontWeight: FontWeight.w400, color: p.text58),
+          fontSize: 13, fontWeight: FontWeight.w400, color: p.text58),
       // Label — etiket
       labelLarge: sandikFont(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.06 * 11,
-          color: p.text90),
+          fontSize: 13, fontWeight: FontWeight.w600, color: p.text90),
       labelMedium: sandikFont(
-          fontSize: 10,
-          fontWeight: FontWeight.w500,
-          letterSpacing: 0.06 * 10,
-          color: p.text58),
+          fontSize: 11, fontWeight: FontWeight.w500, color: p.text58),
       labelSmall: sandikFont(
-          fontSize: 9,
-          fontWeight: FontWeight.w500,
-          letterSpacing: 0.06 * 9,
-          color: p.text36),
+          fontSize: 11, fontWeight: FontWeight.w500, color: p.text36),
     );
 
     return ThemeData(
@@ -714,7 +713,7 @@ class SandikApp extends ConsumerWidget {
         elevation: 0,
         color: p.surface1,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: SandikRadius.lgAll,
           // Paletten: dark'ta beyaz %7, light'ta siyah %9. Sabit beyaz
           // kenarlık AÇIK TEMADA görünmezdi — kart zeminden hiç ayrılmıyor,
           // arayüz "kutuları kaybolmuş" gibi okunuyordu.
@@ -745,9 +744,10 @@ class SandikApp extends ConsumerWidget {
           backgroundColor: p.amberFill,
           foregroundColor: p.onAmber,
           shape: RoundedRectangleBorder(borderRadius: SandikRadius.mdAll),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          minimumSize: const Size(64, SandikTouch.anaDugme),
           textStyle: sandikFont(
-              fontWeight: FontWeight.w600, fontSize: 14, letterSpacing: 0.2),
+              fontWeight: FontWeight.w600, fontSize: 17),
         ),
       ),
 
@@ -763,9 +763,10 @@ class SandikApp extends ConsumerWidget {
           foregroundColor: p.amberText,
           side: BorderSide(color: p.amberFill, width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: SandikRadius.mdAll),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          minimumSize: const Size(64, SandikTouch.anaDugme),
           textStyle:
-              sandikFont(fontWeight: FontWeight.w600, fontSize: 14),
+              sandikFont(fontWeight: FontWeight.w600, fontSize: 17),
         ),
       ),
 
@@ -774,7 +775,7 @@ class SandikApp extends ConsumerWidget {
         style: TextButton.styleFrom(
           foregroundColor: p.amberText,
           textStyle:
-              sandikFont(fontWeight: FontWeight.w600, fontSize: 14),
+              sandikFont(fontWeight: FontWeight.w600, fontSize: 15),
         ),
       ),
 
@@ -807,10 +808,10 @@ class SandikApp extends ConsumerWidget {
         backgroundColor: p.overlay,
         selectedColor: p.amberFill,
         labelStyle:
-            sandikFont(fontSize: 12, fontWeight: FontWeight.w500),
+            sandikFont(fontSize: 13, fontWeight: FontWeight.w500),
         side: BorderSide.none,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        shape: RoundedRectangleBorder(borderRadius: SandikRadius.lgAll),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 4),
       ),
 
       // Divider
@@ -824,7 +825,7 @@ class SandikApp extends ConsumerWidget {
 
       // ListTile
       listTileTheme: const ListTileThemeData(
-        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+        contentPadding: EdgeInsets.symmetric(horizontal: SandikSpace.md, vertical: 4),
         minVerticalPadding: 10,
         tileColor: Colors.transparent,
       ),
@@ -832,17 +833,17 @@ class SandikApp extends ConsumerWidget {
       // Dialog
       dialogTheme: DialogThemeData(
         backgroundColor: p.surface1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: SandikRadius.lgAll),
         titleTextStyle: sandikFont(
-            fontSize: 18, fontWeight: FontWeight.w700, color: p.text90),
-        contentTextStyle: sandikFont(fontSize: 14, color: p.text58),
+            fontSize: 17, fontWeight: FontWeight.w600, color: p.text90),
+        contentTextStyle: sandikFont(fontSize: 15, color: p.text58),
       ),
 
       // SnackBar
       snackBarTheme: SnackBarThemeData(
         backgroundColor: p.surface2,
-        contentTextStyle: sandikFont(color: p.text90, fontSize: 13),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        contentTextStyle: sandikFont(color: p.text90, fontSize: 15),
+        shape: RoundedRectangleBorder(borderRadius: SandikRadius.mdAll),
         behavior: SnackBarBehavior.floating,
       ),
 
@@ -858,7 +859,7 @@ class SandikApp extends ConsumerWidget {
         modalBackgroundColor: p.surface1,
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: SandikRadius.sheetTop,
         ),
       ),
 
@@ -866,7 +867,7 @@ class SandikApp extends ConsumerWidget {
       popupMenuTheme: PopupMenuThemeData(
         color: p.surface2,
         surfaceTintColor: Colors.transparent,
-        textStyle: sandikFont(color: p.text90, fontSize: 14),
+        textStyle: sandikFont(color: p.text90, fontSize: 15),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(SandikRadius.md),
         ),

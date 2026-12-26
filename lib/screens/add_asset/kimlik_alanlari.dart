@@ -48,7 +48,7 @@ extension _KimlikAlanlari on _AddAssetScreenState {
         children: [
           _kimlikOnbellek!,
           if (state.hasError) ...[
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
               child: Text(
@@ -260,7 +260,7 @@ extension _KimlikAlanlari on _AddAssetScreenState {
       children: [
         if (_s.abdAcik) ...[
           _hissePazariSecici(),
-          const SizedBox(height: SandikSpace.sm2),
+          const SizedBox(height: SandikSpace.smd),
         ],
         if (abd)
           _abdSelectorField(cs, hata: hata)
@@ -392,8 +392,8 @@ extension _KimlikAlanlari on _AddAssetScreenState {
             widthFactor: 1,
             heightFactor: 1,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(SandikSpace.md2,
-                  SandikSpace.sm2, SandikSpace.sm, SandikSpace.sm2),
+              padding: const EdgeInsets.fromLTRB(SandikSpace.smd,
+                  SandikSpace.smd, SandikSpace.sm, SandikSpace.smd),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(SandikRadius.md),
                 border: Border.all(
@@ -479,7 +479,7 @@ extension _KimlikAlanlari on _AddAssetScreenState {
           duration: SandikMotion.stateOf(context),
           curve: SandikMotion.enter,
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.md2, vertical: SandikSpace.sm2),
+              horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
           decoration: BoxDecoration(
             color: selected
                 ? AssetType.altin.color.withValues(alpha: 0.18)
@@ -501,7 +501,7 @@ extension _KimlikAlanlari on _AddAssetScreenState {
                   color: selected
                       ? AssetType.altin.onSurface(context)
                       : context.c.text58),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Text(g.label,
                   style: context.t.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,

@@ -364,7 +364,7 @@ class _RaporSatiri extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
           child: Row(
             children: [
-              Icon(ikon, color: c.amberText, size: SandikSpace.lgs),
+              Icon(ikon, color: c.amberText, size: SandikOlcu.ikon),
               const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Column(
@@ -375,7 +375,7 @@ class _RaporSatiri extends StatelessWidget {
                       style: context.t.titleSmall?.copyWith(
                           fontWeight: FontWeight.w600, color: c.text90),
                     ),
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       alt,
                       maxLines: 2,

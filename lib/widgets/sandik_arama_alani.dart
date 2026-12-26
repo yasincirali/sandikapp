@@ -69,7 +69,7 @@ class SandikAramaAlani extends StatelessWidget {
           ),
         ),
         prefix: Padding(
-          padding: const EdgeInsets.only(left: SandikSpace.sm2),
+          padding: const EdgeInsets.only(left: SandikSpace.smd),
           child:
               Icon(Icons.search_rounded, size: 18, color: context.c.text58),
         ),

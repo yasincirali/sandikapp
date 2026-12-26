@@ -470,14 +470,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       builder: (ctx) {
         return Padding(
           padding: EdgeInsets.only(
             left: SandikSpace.screenH(ctx),
             right: SandikSpace.screenH(ctx),
-            top: 20,
+            top: SandikSpace.md,
             bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
           ),
           child: StatefulBuilder(
@@ -548,7 +548,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   style: FilledButton.styleFrom(
                     backgroundColor: context.c.amberFill,
                     foregroundColor: context.c.onAmber,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                   ),
                   onPressed: controller.text.trim().isEmpty
                       ? null
@@ -618,7 +618,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 // iPad'de okunabilir sütun (Ar-Ge 2026-11-07 #3): `kenar`
                 // dar ekranda 0, liste birebir eskisi.
                 padding:
-                    EdgeInsets.symmetric(horizontal: 20 + kenar, vertical: 12),
+                    EdgeInsets.symmetric(
+                        horizontal: SandikSpace.screenH(context) + kenar,
+                        vertical: 12),
                 children: switch (bolum) {
                   null => _hub(),
                   SettingsBolum.gorunum => _gorunum(),
@@ -670,7 +672,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         const SizedBox(height: 4),
         const AyarGrupSatirlari(),
         ..._gelismisVeSurum(),
-            const SizedBox(height: 40),
+            const SizedBox(height: SandikSpace.xxl),
       ];
 
   /// Teknik bölümler — admin tanılama ve debug geliştirici. Eski düzende
@@ -1111,12 +1113,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(
-              SandikSpace.screenH(ctx), 20, SandikSpace.screenH(ctx), 12),
+              SandikSpace.screenH(ctx), SandikSpace.md, SandikSpace.screenH(ctx), 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1469,7 +1471,7 @@ class _AyarSegmenti extends StatelessWidget {
         MediaQuery.textScalerOf(context).scale(taban?.fontSize ?? 14) *
             (taban?.height ?? 1.3);
     final yukseklik =
-        _ikonKutusu + SandikSpace.xs + yaziBoyu + 2 * SandikSpace.sm2;
+        _ikonKutusu + SandikSpace.xs + yaziBoyu + 2 * SandikSpace.smd;
     return SandikSegment(
       adet: adet,
       secili: secili,
@@ -1519,13 +1521,13 @@ class _SubSectionTitle extends StatelessWidget {
       // ayrılmalı, sonrakiyle birlikte okunmalı.
       // Yatay iç boşluk 0 (Ar-Ge 26 Kas 02:03 #5): grup başlığı ve seçici
       // kutusuyla aynı sol kenar; eskiden 8 pt içeride, üçüncü bir kenardı.
-      padding: const EdgeInsets.only(top: 18, bottom: SandikSpace.xs2),
+      padding: const EdgeInsets.only(top: SandikSpace.md, bottom: SandikSpace.sm),
       child: Text(
         text,
-        style: context.t.bodySmall?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: context.c.text58,
-        ),
+        // Satır adı okunan metindir: 17 punto, tam ton. Grup başlığı 13 ve
+        // soluk kalır; ikisi eskiden aynı boy ve renkteydi, "Genel" ile
+        // "Tema" ayırt edilmiyordu (tasarım bulguları 2026-12-26, #6).
+        style: context.t.bodyLarge?.copyWith(color: context.c.text90),
       ),
     );
   }
@@ -1555,13 +1557,12 @@ class _AnaEkranWidgetBolumu extends ConsumerWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SubSectionTitle(l.anaEkranWidgetBaslik),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.sm),
-            child: Text(
-              l.anaEkranWidgetHowTo,
-              style: context.t.bodySmall?.copyWith(color: context.c.text58),
-            ),
+          const SizedBox(height: SandikSpace.xl),
+          SandikSectionHeader(title: l.anaEkranWidgetBaslik),
+          const SizedBox(height: SandikSpace.sm),
+          Text(
+            l.anaEkranWidgetHowTo,
+            style: context.t.bodySmall?.copyWith(color: context.c.text58),
           ),
           const _WidgetYenilemeSecimi(),
         ],
@@ -1576,7 +1577,9 @@ class _AnaEkranWidgetBolumu extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SubSectionTitle(l.anaEkranWidgetBaslik),
+        const SizedBox(height: SandikSpace.xl),
+        SandikSectionHeader(title: l.anaEkranWidgetBaslik),
+        const SizedBox(height: SandikSpace.sm),
         if (destek == true)
           _SettingsTile(
             icon: Icons.widgets_outlined,
@@ -1655,10 +1658,10 @@ class _YenilemeSecici extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-                SandikSpace.xs, SandikSpace.xs, SandikSpace.xs, SandikSpace.sm),
+                0, SandikSpace.xs, 0, SandikSpace.sm),
             child: Text(
               baslik,
-              style: context.t.titleMedium?.copyWith(color: context.c.text90),
+              style: context.t.bodyLarge?.copyWith(color: context.c.text90),
             ),
           ),
           SandikSegment(
@@ -1673,8 +1676,7 @@ class _YenilemeSecici extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                SandikSpace.xs, SandikSpace.sm, SandikSpace.xs, 0),
+            padding: const EdgeInsets.only(top: SandikSpace.sm),
             child: Text(
               dipnot,
               style: context.t.bodySmall?.copyWith(color: context.c.text58),
@@ -1748,7 +1750,7 @@ class _ThemeModePicker extends ConsumerWidget {
                 child: AnimatedContainer(
                   duration: SandikMotion.stateOf(context),
                   curve: SandikMotion.enter,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                   decoration: BoxDecoration(
                     color: current == mode
                         ? context.c.amberFill.withValues(alpha: 0.16)
@@ -1859,7 +1861,7 @@ class _BaseCurrencyPicker extends ConsumerWidget {
                     child: AnimatedContainer(
                       duration: SandikMotion.stateOf(context),
                       curve: SandikMotion.enter,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                       decoration: BoxDecoration(
                         color: current == birim
                             ? context.c.amberFill.withValues(alpha: 0.16)
@@ -1959,7 +1961,7 @@ class _InvestorLevelPicker extends ConsumerWidget {
                     child: AnimatedContainer(
                       duration: SandikMotion.stateOf(context),
                       curve: SandikMotion.enter,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                       decoration: BoxDecoration(
                         color: current == s
                             ? context.c.amberFill.withValues(alpha: 0.16)
@@ -1996,7 +1998,7 @@ class _InvestorLevelPicker extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           '${current.aciklama(context)} '
           '${context.l10n.investorLevelNote}',
@@ -2006,7 +2008,7 @@ class _InvestorLevelPicker extends ConsumerWidget {
         // hangi seviyede olduğundan emin olmayan kullanıcı etiket seçmek
         // yerine üç soruyu cevaplar.
         CupertinoButton(
-          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
+          padding: EdgeInsets.zero,
           minimumSize: SandikTouch.minSize,
           alignment: Alignment.centerLeft,
           onPressed: () => seviyeAnketiniAc(context),
@@ -2071,7 +2073,7 @@ class _LanguagePicker extends ConsumerWidget {
                     child: AnimatedContainer(
                       duration: SandikMotion.stateOf(context),
                       curve: SandikMotion.enter,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                       decoration: BoxDecoration(
                         color: current == kod
                             ? context.c.amberFill.withValues(alpha: 0.16)
@@ -2108,7 +2110,7 @@ class _LanguagePicker extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           l.languageNote,
           style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -2187,14 +2189,14 @@ class _SettingsTileState extends State<_SettingsTile> {
     return Padding(padding: const EdgeInsets.only(bottom: 8), child: SandikCard(
       padding: EdgeInsets.zero,
       child: CupertinoButton(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: SandikSpace.smd),
         onPressed: onTap,
         child: Row(
           children: [
             // Kutu ortak bileşende: Profil'in tek satırları da aynısını
             // kullanır (Ar-Ge 23 Kas 0203 #5).
             SandikIkonKutusu(icon, renk: color),
-            const SizedBox(width: 14),
+            const SizedBox(width: SandikSpace.smd),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2210,7 +2212,7 @@ class _SettingsTileState extends State<_SettingsTile> {
                         ?.copyWith(color: color, fontWeight: FontWeight.w600),
                   ),
                   if (subtitle != null) ...[
-                    const SizedBox(height: 2),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       subtitle,
                       style: context.t.titleSmall?.copyWith(
@@ -2224,7 +2226,7 @@ class _SettingsTileState extends State<_SettingsTile> {
                 // Ok `text58` (Ar-Ge 23 Kas 0203 #5): Profil'in tek
                 // satırlarıyla aynı; `text36` koyu zeminde zor seçiliyordu.
                 Icon(Icons.chevron_right_rounded,
-                    color: context.c.text58, size: SandikSpace.lgs),
+                    color: context.c.text58, size: SandikOlcu.ikon),
           ],
         ),
       ),
@@ -2366,7 +2368,7 @@ class _LiveActivitySection extends ConsumerWidget {
                   onTap: () => _pick(context, ref, isStart: true),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: _TimeBox(
                   label: context.l10n.endTime,
@@ -2484,8 +2486,8 @@ class _LiveActivitySection extends ConsumerWidget {
         // sanıyordu. Bu satır "şu an neden görünmüyor" sorusunu yanıtlar.
         if (!visibleNow)
           Container(
-            margin: const EdgeInsets.only(top: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            margin: const EdgeInsets.only(top: SandikSpace.smd),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: SandikSpace.smd),
             decoration: BoxDecoration(
               color: p.amberFill.withValues(alpha: 0.10),
               borderRadius: SandikRadius.mdAll,
@@ -2555,20 +2557,20 @@ class _TimeBox extends StatelessWidget {
     return SandikTappable(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
         decoration: context.surfaceCard(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label, style: TextStyle(color: p.text58, fontSize: 11)),
-            const SizedBox(height: 2),
+            const SizedBox(height: SandikSpace.xs),
             Text(
               value,
               // Tabular: iki kutu yan yana ve rakam genişliği değişirse
               // hizalama kayar.
               style: TextStyle(
                 color: p.text90,
-                fontSize: 20,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
@@ -2639,8 +2641,7 @@ class _BriefSlotTileState extends ConsumerState<_BriefSlotTile> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  SandikSpace.lg, SandikSpace.lg, SandikSpace.lg, SandikSpace.sm),
+              padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.lg, SandikSpace.md, SandikSpace.sm),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -2757,8 +2758,7 @@ class _BirikimHatirlatmaTileState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(SandikSpace.lg,
-                    SandikSpace.lg, SandikSpace.lg, SandikSpace.xs),
+                padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.lg, SandikSpace.md, SandikSpace.xs),
                 child: Text(
                   l10n.savingReminderTitle,
                   style: ctx.t.titleMedium?.copyWith(
@@ -2768,8 +2768,7 @@ class _BirikimHatirlatmaTileState
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(SandikSpace.lg, 0,
-                    SandikSpace.lg, SandikSpace.sm),
+                padding: const EdgeInsets.fromLTRB(SandikSpace.md, 0, SandikSpace.md, SandikSpace.sm),
                 child: Text(
                   l10n.savingReminderSheetBody,
                   style: ctx.t.bodySmall?.copyWith(color: ctx.c.text58),
@@ -2942,7 +2941,7 @@ class _SwitchTile extends StatelessWidget {
           // `_SettingsTile` ile aynı ikon kutusu: `overlay` açık temada
           // görünmüyordu (beyaz kutu), komşu satırlar gri.
           SandikIkonKutusu(icon),
-          const SizedBox(width: 14),
+          const SizedBox(width: SandikSpace.smd),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2952,7 +2951,7 @@ class _SwitchTile extends StatelessWidget {
                   style: context.t.bodyLarge?.copyWith(
                       color: context.c.text90, fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: SandikSpace.xs),
                 Text(
                   subtitle,
                   style: context.t.titleSmall?.copyWith(
@@ -3042,7 +3041,7 @@ class _QuietHoursTile extends ConsumerWidget {
                     onTap: () => _pick(context, ref, isStart: true),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: _TimeBox(
                     label: context.l10n.endTime,
@@ -3111,7 +3110,7 @@ class _YaziBoyutuPicker extends ConsumerWidget {
                     child: AnimatedContainer(
                       duration: SandikMotion.stateOf(context),
                       curve: SandikMotion.enter,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                       decoration: BoxDecoration(
                         color: current == boyut
                             ? context.c.amberFill.withValues(alpha: 0.16)

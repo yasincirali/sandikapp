@@ -132,7 +132,7 @@ class KilometreTasiSeridi extends ConsumerWidget {
                             ),
                           ),
                           Icon(Icons.chevron_right_rounded,
-                              color: c.text36, size: SandikSpace.lgs),
+                              color: c.text36, size: SandikOlcu.ikon),
                         ],
                       ),
                     ],
@@ -142,7 +142,7 @@ class KilometreTasiSeridi extends ConsumerWidget {
                     _IlerlemeCubugu(oran: oran),
                   ],
                   if (kalan != null) ...[
-                    const SizedBox(height: SandikSpace.xs2),
+                    const SizedBox(height: SandikSpace.sm),
                     Text(
                       l.kilometreTasiKalan(kalan),
                       style: context.t.bodySmall?.copyWith(color: c.text58),
@@ -151,8 +151,8 @@ class KilometreTasiSeridi extends ConsumerWidget {
                   if (vitrin.isNotEmpty) ...[
                     const SizedBox(height: SandikSpace.smd),
                     Wrap(
-                      spacing: SandikSpace.xs2,
-                      runSpacing: SandikSpace.xs2,
+                      spacing: SandikSpace.sm,
+                      runSpacing: SandikSpace.sm,
                       children: [
                         for (final m in vitrin) _Isaret(m: m),
                       ],
@@ -193,7 +193,7 @@ class _IlerlemeCubugu extends StatelessWidget {
     return ClipRRect(
       borderRadius: SandikRadius.smAll,
       child: SizedBox(
-        height: SandikSpace.xs2,
+        height: SandikOlcu.nokta,
         child: ColoredBox(
           color: context.c.overlay,
           child: FractionallySizedBox(
@@ -266,15 +266,14 @@ class _TumuSayfasi extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                SandikSpace.lg, SandikSpace.md, SandikSpace.lg, SandikSpace.xs),
+            padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.md, SandikSpace.md, SandikSpace.xs),
             child: Text(
               context.l10n.kilometreTaslariBaslik,
               style: context.t.headlineSmall?.copyWith(color: c.text90),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.lg),
+            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md),
             child: Text(
               context.l10n.kilometreTaslariNot,
               style: context.t.bodySmall?.copyWith(color: c.text58),
@@ -324,7 +323,7 @@ class _Satir extends StatelessWidget {
           children: [
             Icon(
               siradaki ? Icons.flag_outlined : MilestoneSheet.ikonu(m.kind),
-              size: SandikSpace.lgs,
+              size: SandikOlcu.ikon,
               color: siradaki ? c.text58 : c.amberText,
             ),
             const SizedBox(width: SandikSpace.smd),
@@ -340,7 +339,7 @@ class _Satir extends StatelessWidget {
                         color: siradaki ? c.text58 : c.text90,
                         fontWeight: FontWeight.w600),
                   ),
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(
                     m.body,
                     style: context.t.bodySmall?.copyWith(color: c.text58),

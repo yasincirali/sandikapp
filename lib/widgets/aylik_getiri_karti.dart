@@ -347,7 +347,7 @@ class _AcilirBaslik extends StatelessWidget {
           trailing: SandikAcilirOk(
             acik: acik,
             child: Icon(Icons.expand_more_rounded,
-                size: SandikSpace.lgs, color: context.c.text58),
+                size: SandikOlcu.ikon, color: context.c.text58),
           ),
         ),
       ),
@@ -440,7 +440,7 @@ class _Ilerleme extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: SandikRadius.smAll,
                     child: SizedBox(
-                      height: SandikSpace.xs2,
+                      height: SandikOlcu.nokta,
                       child: ColoredBox(
                           color: i < olculen ? c.amberText : c.overlay),
                     ),
@@ -535,7 +535,7 @@ class _YilBlogu extends StatelessWidget {
             for (var m = 1; m <= 12; m++)
               if (tablo.aralikta(yil, m)) ...[
                 hucre(m),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
               ],
           ],
         );
@@ -578,7 +578,7 @@ class _YilSatiri extends StatelessWidget {
       excludeSemantics: true,
       child: Wrap(
         spacing: SandikSpace.sm,
-        runSpacing: SandikSpace.xxs,
+        runSpacing: SandikSpace.xs,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text('$yil', style: stil?.copyWith(color: c.text90)),
@@ -664,7 +664,7 @@ class _Hucre extends StatelessWidget {
                   style: etiketStili,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis),
-              const SizedBox(height: SandikSpace.xxs),
+              const SizedBox(height: SandikSpace.xs),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text.rich(degerMetni, style: degerStili, maxLines: 1),
@@ -681,9 +681,9 @@ class _Hucre extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: SandikTouch.min),
       margin: satir
           ? EdgeInsets.zero
-          : const EdgeInsets.symmetric(horizontal: SandikSpace.xxs),
+          : const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
       padding: EdgeInsets.symmetric(
-          horizontal: satir ? SandikSpace.sm : SandikSpace.xxs,
+          horizontal: satir ? SandikSpace.sm : SandikSpace.xs,
           vertical: SandikSpace.xs),
       alignment: Alignment.center,
       decoration: BoxDecoration(
@@ -803,7 +803,7 @@ class _DipnotState extends State<_Dipnot> {
                   SandikAcilirOk(
                     acik: _acik,
                     child: Icon(Icons.expand_more_rounded,
-                        size: SandikSpace.lgs, color: c.text36),
+                        size: SandikOlcu.ikon, color: c.text36),
                   ),
                 ],
               ),

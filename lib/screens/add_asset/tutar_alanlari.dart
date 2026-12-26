@@ -267,7 +267,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                     ? context.l10n.eurobondCleanPrice
                     : context.l10n.purchasePrice)),
             if (!_s.isEurobond) ...[
-              const SizedBox(width: 6),
+              const SizedBox(width: SandikSpace.sm),
               Flexible(
                 child: Text(context.l10n.optional,
                     style:
@@ -316,7 +316,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
       child: !goster
           ? null
           : Padding(
-              padding: const EdgeInsets.only(top: SandikSpace.xs2),
+              padding: const EdgeInsets.only(top: SandikSpace.sm),
               child: Text(
                 context.l10n.fiyatBosIpucu,
                 key: const ValueKey('fiyat-bos-ipucu'),
@@ -371,7 +371,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                 child: _fieldLabel(altin
                     ? context.l10n.commissionGold
                     : context.l10n.commission)),
-            const SizedBox(width: 6),
+            const SizedBox(width: SandikSpace.sm),
             Flexible(
               child: Text(context.l10n.optional,
                   style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -400,7 +400,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                     color: context.c.text58, fontWeight: FontWeight.w600)),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           altin ? context.l10n.commissionNoteGold : context.l10n.commissionNote,
           style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -536,7 +536,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.end,
           spacing: SandikSpace.sm,
-          runSpacing: SandikSpace.xxs,
+          runSpacing: SandikSpace.xs,
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,11 +622,11 @@ extension _TutarAlanlari on _AddAssetScreenState {
     final userPrice = _parse(_price.text);
     // Kullanıcı fiyat yazmışsa preview gerekmez.
     if (userPrice != null && userPrice > 0) {
-      return const SizedBox(height: 6);
+      return const SizedBox(height: SandikSpace.sm);
     }
     final ticker = _resolveTickerForPreview();
     if (ticker == null || ticker.isEmpty) {
-      return const SizedBox(height: 6);
+      return const SizedBox(height: SandikSpace.sm);
     }
 
     final now = DateTime.now();
@@ -709,7 +709,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -744,7 +744,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(
                     subtitle,
                     style: context.t.bodySmall?.copyWith(
@@ -777,7 +777,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _fieldLabel(context.l10n.transactionDate),
-        const SizedBox(height: SandikSpace.xs2),
+        const SizedBox(height: SandikSpace.sm),
         TarihCipleri(
           secili: _addedDate,
           onSecildi: (gun) {

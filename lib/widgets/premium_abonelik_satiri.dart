@@ -210,7 +210,7 @@ class _YillikTasarrufSatiri extends StatelessWidget {
                           color: c.amberText, fontWeight: FontWeight.w600)),
                 ),
                 Icon(Icons.chevron_right_rounded,
-                    size: SandikSpace.md2, color: c.amberText),
+                    size: SandikOlcu.ikonKucuk, color: c.amberText),
               ],
             ),
           ),

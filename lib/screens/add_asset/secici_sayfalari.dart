@@ -39,7 +39,7 @@ class _QuickEntrySheetState extends State<_QuickEntrySheet> {
       padding: EdgeInsets.only(
         left: SandikSpace.screenH(context),
         right: SandikSpace.screenH(context),
-        top: 20,
+        top: SandikSpace.md,
         bottom: MediaQuery.of(context).viewInsets.bottom + 20,
       ),
       child: Column(
@@ -64,13 +64,13 @@ class _QuickEntrySheetState extends State<_QuickEntrySheet> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: SandikSpace.sm),
           Text(
             context.l10n.quickEntryHelp,
             style: context.t.titleSmall
                 ?.copyWith(color: context.c.text58, height: 1.5),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: SandikSpace.smd),
           TextField(
             controller: widget.ctrl,
             onTapOutside: _klavyeyiKapat,
@@ -100,7 +100,7 @@ class _QuickEntrySheetState extends State<_QuickEntrySheet> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
             ...(_previews.map((e) => Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
+                  padding: const EdgeInsets.only(bottom: SandikSpace.sm),
                   child: Row(
                     children: [
                       Container(
@@ -1132,7 +1132,7 @@ class _PickerRow extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: EdgeInsets.symmetric(
-              horizontal: yatay, vertical: SandikSpace.sm2),
+              horizontal: yatay, vertical: SandikSpace.smd),
           child: Row(
             children: [
               Container(
@@ -1172,7 +1172,7 @@ class _PickerRow extends StatelessWidget {
                         maxLines: baslikSatiri,
                         overflow: TextOverflow.ellipsis),
                     if (subtitle.isNotEmpty) ...[
-                      const SizedBox(height: SandikSpace.xxs),
+                      const SizedBox(height: SandikSpace.xs),
                       Text(subtitle,
                           style: context.t.bodyMedium
                               ?.copyWith(color: context.c.text58),

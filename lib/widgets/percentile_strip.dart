@@ -47,7 +47,7 @@ class PercentileStrip extends ConsumerStatefulWidget {
     super.key,
     required this.myAssets,
     required this.toTRY,
-    this.padding = const EdgeInsets.fromLTRB(20, 12, 20, 0),
+    this.padding = const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd, SandikSpace.md, 0),
   });
 
   /// Karşılaştırma penceresi. Plan "son 30 gün" diyor: 7 gün gürültülü,
@@ -137,7 +137,7 @@ class _PercentileStripState extends ConsumerState<PercentileStrip> {
         // kartlarla aynı kabuğu taşısın, tek başına farklı köşe olmasın.
         child: SandikCard(
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.md2, vertical: 11),
+              horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
           child: Row(
             children: [
               Icon(
@@ -145,7 +145,7 @@ class _PercentileStripState extends ConsumerState<PercentileStrip> {
                 size: 18,
                 color: iyiTaraf ? context.c.gain : context.c.text58,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(
                 // Stiller `context.t`'den türer: sistem "Kalın Metin"
                 // erişilebilirlik ayarı orada tek noktada çözülür; elle
@@ -175,7 +175,7 @@ class _PercentileStripState extends ConsumerState<PercentileStrip> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       altSatir,
                       style: context.t.bodySmall?.copyWith(

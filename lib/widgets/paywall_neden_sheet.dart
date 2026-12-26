@@ -130,7 +130,7 @@ class PaywallNedenSheet extends StatelessWidget {
                 },
                 child: Text(_etiket(context, n)),
               ),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
             ],
             const SizedBox(height: SandikSpace.xs),
             TextButton(

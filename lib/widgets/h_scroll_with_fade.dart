@@ -100,7 +100,7 @@ class _HScrollWithFadeState extends State<HScrollWithFade> {
                   DecoratedBox(
                     decoration: BoxDecoration(color: fadeColor),
                     child: Padding(
-                      padding: const EdgeInsets.only(right: 2),
+                      padding: const EdgeInsets.only(right: SandikSpace.xs),
                       child: Icon(
                         Icons.chevron_right_rounded,
                         size: 16,

@@ -172,7 +172,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: Material(
             color: Colors.transparent,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 28),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md),
               // AutofillGroup ŞART: `autofillHints` tek başına doldurmayı
               // açar ama iOS'un "şifreyi kaydet?" istemini tetiklemez.
               // Grup, alanların tek bir kimlik formu olduğunu sisteme söyler.
@@ -196,7 +196,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               color: context.c.gold,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: SandikSpace.sm),
                           Text(
                             context.l10n.loginTagline,
                             style: context.t.bodyMedium?.copyWith(color: context.c.text58),
@@ -234,7 +234,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         '',
                         labelText: context.l10n.email,
                         prefixIcon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                           child: Icon(Icons.email_outlined, color: context.c.text36, size: 20),
                         ),
                       ),
@@ -247,7 +247,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           : null,
                     ),
                     EPostaOneriSatiri(controller: _emailCtrl),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: SandikSpace.smd),
 
                     // Şifre
                     TextFormField(
@@ -264,7 +264,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         '',
                         labelText: context.l10n.password,
                         prefixIcon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                           child: Icon(Icons.lock_outline_rounded, color: context.c.text36, size: 20),
                         ),
                         suffixIcon: SandikTappable(
@@ -272,7 +272,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               _obscure ? context.l10n.passwordShow : context.l10n.passwordHide,
                           onTap: () => setState(() => _obscure = !_obscure),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                             child: Icon(
                               _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                               color: context.c.text36,
@@ -338,7 +338,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           foregroundIndicatorBuilder: (context, global) {
                             final t = global.position.clamp(0.0, 1.0);
                             return Container(
-                              margin: const EdgeInsets.all(2),
+                              margin: const EdgeInsets.all(SandikSpace.xs),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Color.lerp(
@@ -358,7 +358,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           },
                           iconBuilder: (context, local, global) => const SizedBox.shrink(),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: SandikSpace.smd),
                         Text(
                           context.l10n.rememberMe,
                           style: context.t.titleMedium?.copyWith(
@@ -390,7 +390,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: SandikSpace.md),
 
                     // Giriş butonu — amber glass.
                     //
@@ -418,7 +418,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: SandikSpace.smd),
 
                     // Apple / Google formun ÜSTÜNDE (yukarıda); 2026-10-05'e
                     // kadar bayrak kapalıyken burada, "Kayıt ol"un üstündeydi.
@@ -450,7 +450,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           style: OutlinedButton.styleFrom(
                             foregroundColor: context.c.amberText,
                             side: BorderSide(color: context.c.hairline),
-                            minimumSize: const Size.fromHeight(52),
+                            minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
                             shape: RoundedRectangleBorder(
                                 borderRadius: SandikRadius.mdAll),
                           ),

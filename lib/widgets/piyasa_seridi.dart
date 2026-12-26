@@ -370,7 +370,7 @@ class _AramaCipi extends StatelessWidget {
     const kose = Radius.circular(SandikRadius.md);
     return Container(
       height: KayanBant.seritYuksekligi,
-      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md2),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
       decoration: BoxDecoration(
         // Nötr yüzey, amber yalnız simgede (unslop 2026-11-05 #3, ui-ux-pro
         // "eşit vurgu yok"): Ana sayfada logo, toplam, dönem çipi ve "Ara"
@@ -392,7 +392,7 @@ class _AramaCipi extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.search_rounded, size: 16, color: context.c.amberText),
-            const SizedBox(width: SandikSpace.xs2),
+            const SizedBox(width: SandikSpace.sm),
             Text(
               context.l10n.searchChip,
               style: context.t.labelLarge?.copyWith(
@@ -847,7 +847,7 @@ class _Oge extends StatelessWidget {
     final d = oge.degisimPct;
     final renk = d == null || d == 0 ? context.c.text58 : context.signColor(d);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md2),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -876,7 +876,7 @@ class _Oge extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(width: SandikSpace.md2),
+          const SizedBox(width: SandikSpace.smd),
           Text('·',
               style: context.t.labelSmall?.copyWith(color: context.c.text36)),
         ],

@@ -87,7 +87,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
           KeyedSubtree(
             child: Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 20),
+              padding: EdgeInsets.symmetric(horizontal: hPad, vertical: SandikSpace.md),
               decoration: BoxDecoration(
                 // Hero kart sabit koyu yeşildi; light modda ekranın geri
                 // kalanına ait olmayan bir levha gibi duruyordu. Artık
@@ -147,7 +147,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
                       if (trailing != null) trailing!,
                     ],
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: SandikSpace.sm),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
@@ -170,7 +170,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: SandikSpace.smd),
                   // Satırın ADI (2026-10-01, kullanıcı kararı "tek getiri
                   // dili"): aşağıdaki tutar ve yüzde MALİYETE göre kâr —
                   // Özet'in dönem getirisi (para ağırlıklı) başka bir soru.
@@ -186,7 +186,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
                       style: context.t.labelSmall
                           ?.copyWith(color: context.c.text58),
                     ),
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                   ],
                   if (state.totalCost > 0)
                     Row(
@@ -210,7 +210,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: SandikSpace.smd),
                           // Flexible (yüzde ve gizli hâl): cihazda en büyük
                           // yazı (3,1×) açıkken tutar + yüzde kartı 30–118 px
                           // aşıyordu (büyük yazı taraması 2026-10-12). Normal
@@ -260,7 +260,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
                   // temettü o listede eksikti.
                   if (state.totalDividend.abs() >= 0.005 && !hideBalance)
                     Padding(
-                      padding: const EdgeInsets.only(top: 6),
+                      padding: const EdgeInsets.only(top: SandikSpace.sm),
                       child: Text(
                         '${context.l10n.includedDividend}'
                         '+${tryFmt.format(state.totalDividend)}',
@@ -272,7 +272,7 @@ class PortfolioSummaryWidget extends StatelessWidget {
                     ),
                   if (state.hasRealized && !hideBalance)
                     Padding(
-                      padding: const EdgeInsets.only(top: 6),
+                      padding: const EdgeInsets.only(top: SandikSpace.sm),
                       child: Text(
                         '${context.l10n.realisedFromSales}'
                         '${state.realizedGainLoss >= 0 ? '+' : ''}'

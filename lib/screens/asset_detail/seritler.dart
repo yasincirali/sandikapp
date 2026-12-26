@@ -372,7 +372,7 @@ class _CompareStrip extends StatelessWidget {
                 onTap: onAddPressed,
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(SandikRadius.md),
                     border: Border.all(
@@ -438,7 +438,7 @@ class _LegendBadge extends StatelessWidget {
   Widget _rozet(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-          left: 10, right: onRemove == null ? 10 : 6, top: 5, bottom: 5),
+          left: SandikSpace.smd, right: onRemove == null ? 10 : SandikSpace.sm, top: SandikSpace.xs, bottom: SandikSpace.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -455,7 +455,7 @@ class _LegendBadge extends StatelessWidget {
               shape: BoxShape.circle,
             ),
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: SandikSpace.sm),
           Text(
             label,
             style: context.t.labelLarge?.copyWith(
@@ -464,7 +464,7 @@ class _LegendBadge extends StatelessWidget {
             ),
           ),
           if (onRemove != null) ...[
-            const SizedBox(width: 6),
+            const SizedBox(width: SandikSpace.sm),
             Icon(Icons.close_rounded, size: 12, color: color),
           ],
         ],

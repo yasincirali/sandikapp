@@ -108,7 +108,7 @@ class _KapBaglantisiState extends State<KapBaglantisi> {
                   Text(context.l10n.kapLinkLabel,
                       style: context.t.bodyLarge?.copyWith(
                           color: c.text90, fontWeight: FontWeight.w600)),
-                  const SizedBox(height: SandikSpace.xs2),
+                  const SizedBox(height: SandikSpace.sm),
                   Text(context.l10n.kapLinkHint,
                       style: context.t.bodySmall?.copyWith(color: c.text58)),
                 ],

@@ -391,10 +391,10 @@ class _Madde extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: SandikSpace.xs2),
+          padding: const EdgeInsets.only(top: SandikSpace.sm),
           child: Container(
-            width: SandikSpace.xs2,
-            height: SandikSpace.xs2,
+            width: SandikOlcu.nokta,
+            height: SandikOlcu.nokta,
             decoration: BoxDecoration(color: c.text58, shape: BoxShape.circle),
           ),
         ),
@@ -440,7 +440,7 @@ class _KanitCipi extends StatelessWidget {
         : '${olcum.kaynak} ${gunAy.format(olcum.tarih!)}';
     return SandikCard(
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+          horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
       elevated: true,
       radius: SandikRadius.sm,
       child: Text.rich(

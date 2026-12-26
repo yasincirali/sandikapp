@@ -249,7 +249,7 @@ class BetikLejandi extends StatelessWidget {
 
     return Wrap(
       spacing: SandikSpace.md,
-      runSpacing: SandikSpace.xxs,
+      runSpacing: SandikSpace.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(baslik,
@@ -631,7 +631,7 @@ class OzelGostergeAltBolumu extends StatelessWidget {
               children: [
                 for (final r in ust)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: SandikSpace.xxs),
+                    padding: const EdgeInsets.only(bottom: SandikSpace.xs),
                     child: BetikLejandi(baslik: r.g.ad, sonuc: r.s),
                   ),
               ],

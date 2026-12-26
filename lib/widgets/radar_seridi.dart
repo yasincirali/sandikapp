@@ -61,7 +61,7 @@ class RadarSeridi extends ConsumerWidget {
           child: Row(
             children: [
               Icon(Icons.radar_rounded,
-                  color: c.amberText, size: SandikSpace.lgs),
+                  color: c.amberText, size: SandikOlcu.ikon),
               const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Text(

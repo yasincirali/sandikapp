@@ -261,7 +261,7 @@ class _Toplam extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: context.t.bodySmall?.copyWith(color: context.c.text58)),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Text(
             tutar == null ? '—' : _tl(baz, tutar!),
             maxLines: 1,

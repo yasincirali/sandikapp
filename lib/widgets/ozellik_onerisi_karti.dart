@@ -85,7 +85,7 @@ class OzellikOnerisiKarti extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: SandikTouch.min),
           child: Row(
             children: [
-              Icon(ikon, color: c.amberText, size: SandikSpace.lgs),
+              Icon(ikon, color: c.amberText, size: SandikOlcu.ikon),
               const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Padding(

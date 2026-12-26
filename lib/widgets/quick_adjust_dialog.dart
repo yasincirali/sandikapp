@@ -686,7 +686,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
                     SandikAcilirOk(
                       acik: _hedefAcik,
                       child: Icon(Icons.expand_more_rounded,
-                          size: SandikSpace.lgs, color: c.amberText),
+                          size: SandikOlcu.ikon, color: c.amberText),
                     ),
                   ],
                 ),
@@ -1016,7 +1016,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
-              SandikSpace.lgs, SandikSpace.lgs, SandikSpace.lgs, SandikSpace.md),
+              SandikSpace.md, SandikSpace.md, SandikSpace.md, SandikSpace.md),
           // Klavye açıkken (miktar alanı autofocus) diyalog ekranın
           // yarısına sığmak zorunda: başlık + iki alan + toplam + düğmeler
           // ~490px, iOS ondalık klavyeyle kalan ~410–490px. Gövde kayar,
@@ -1094,7 +1094,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
             // gibi etiket + değer. Kutular sayfada yalnız giriş alanlarına
             // kaldı — göz neyin yazılabilir olduğunu şekilden okur.
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm2),
+              padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
               child: Row(
                 children: [
                   Text(context.l10n.quickHolding,
@@ -1149,7 +1149,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
                 style: context.t.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: context.c.text58)),
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             TextField(
               // Kip değişince denetleyici değişir, alan (ve odak) aynı kalır.
               controller: _tutarKipinde ? _tutarCtrl : _qtyCtrl,
@@ -1186,7 +1186,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
               SandikAcilir(
                 acik: tumunuSatiyor,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: SandikSpace.xs2),
+                  padding: const EdgeInsets.only(top: SandikSpace.sm),
                   child: Text(
                     context.l10n.sellAllWarning,
                     key: const ValueKey('tumunu_sat_ipucu'),
@@ -1205,7 +1205,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
                   style: context.t.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: context.c.text58)),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
               TextField(
                 controller: _priceCtrl,
                 keyboardType:
@@ -1235,7 +1235,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
             // Mevduatta ve Tutar kipinde toplam yazılan tutarın kendisidir;
             // tekrar etmez.
             if (qty > 0 && !_tutarla && !_tutarKipinde) ...[
-              const SizedBox(height: SandikSpace.md2),
+              const SizedBox(height: SandikSpace.smd),
               // Düz satır (tasarım turu 2026-11-12): eskiden işlem renginde
               // dolgu + çerçeveli kutuydu. Toplam bir bilgi; renkli kutu onu
               // uyarı gibi okutuyordu ve işlemin rengi kenar vurgusunda ile
@@ -1315,7 +1315,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
             ],
 
             if (_error != null) ...[
-              const SizedBox(height: SandikSpace.sm2),
+              const SizedBox(height: SandikSpace.smd),
               Text(
                 _error!,
                 style: context.t.titleSmall?.copyWith(color: context.c.loss),
@@ -1327,7 +1327,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
             ),
            ),
 
-            const SizedBox(height: SandikSpace.lgs),
+            const SizedBox(height: SandikSpace.md),
 
             // ── Butonlar ──────────────────────────────────────────────
             Row(
@@ -1337,7 +1337,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
                     onPressed: _saving ? null : () => Navigator.pop(context),
                     style: TextButton.styleFrom(
                       padding:
-                          const EdgeInsets.symmetric(vertical: SandikSpace.md2),
+                          const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                       backgroundColor: context.c.overlay,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(SandikRadius.md)),
@@ -1348,7 +1348,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
                             color: context.c.text90)),
                   ),
                 ),
-                const SizedBox(width: SandikSpace.sm2),
+                const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   flex: 2,
                   // Gösterge + çift dokunuş kilidi standart bileşende (tek
@@ -1361,7 +1361,7 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
                     style: FilledButton.styleFrom(
                       backgroundColor: accent,
                       padding:
-                          const EdgeInsets.symmetric(vertical: SandikSpace.md2),
+                          const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(SandikRadius.md)),
                     ),

@@ -119,6 +119,10 @@ void main() {
     expect(find.text('Yaklaşan günler'), findsOneWidget);
     expect(find.text('22 Ekim Perşembe: TCMB faiz kararı'), findsOneWidget);
     expect(find.text('23 Ekim Cuma: THYAO temettü günü'), findsOneWidget);
+    // Test penceresi 600 pt: yazı rolleri büyüyünce üçüncü satır kıvrımın
+    // altında kaldı, liste kayar.
+    await t.drag(find.byType(ListTile).first, const Offset(0, -200));
+    await t.pumpAndSettle();
     expect(find.text('28 Ekim Çarşamba: Fed faiz kararı'), findsOneWidget);
     expect(t.takeException(), isNull);
   });

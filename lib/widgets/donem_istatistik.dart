@@ -348,7 +348,7 @@ class _AralikSatiri extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: context.t.labelSmall?.copyWith(color: context.c.text58)),
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
           LayoutBuilder(
             builder: (context, c) => SizedBox(
               height: SandikSpace.smd,
@@ -357,14 +357,14 @@ class _AralikSatiri extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 children: [
                   Container(
-                    height: SandikSpace.xs2,
+                    height: SandikOlcu.nokta,
                     decoration: BoxDecoration(
                       color: context.c.hairline,
                       borderRadius: BorderRadius.circular(SandikRadius.sm),
                     ),
                   ),
                   Positioned(
-                    left: (c.maxWidth * k - SandikSpace.xs2)
+                    left: (c.maxWidth * k - SandikOlcu.nokta)
                         .clamp(0.0, c.maxWidth - SandikSpace.smd),
                     child: Container(
                       width: SandikSpace.smd,
@@ -382,7 +382,7 @@ class _AralikSatiri extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
           // 320pt'de / büyük yazıda iki büyük tutar (ör. ₺1.234.567,89) yan
           // yana sığmaz; kırpılan fiyat yanlış okunur, küçülen okunur.
           Row(

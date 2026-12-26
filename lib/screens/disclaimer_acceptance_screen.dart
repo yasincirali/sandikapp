@@ -109,13 +109,13 @@ class _DisclaimerAcceptanceScreenState
   }
 
   Widget _liste(BuildContext context) {
-    const padding = EdgeInsets.symmetric(horizontal: 28, vertical: _altBosluk);
+    const padding = EdgeInsets.symmetric(horizontal: SandikSpace.md, vertical: _altBosluk);
     final ogeler = <Widget>[
         // Başlık
         Row(
           children: [
             Icon(Icons.gavel_rounded, size: 22, color: context.c.amberText),
-            const SizedBox(width: 10),
+            const SizedBox(width: SandikSpace.smd),
             // Flexible: başlık büyük yazıda/dar ekranda alt satıra iner;
             // eskiden satır taşıyordu (2026-10-04 taşma testi yakaladı).
             Flexible(
@@ -126,7 +126,7 @@ class _DisclaimerAcceptanceScreenState
                 ),
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: SandikSpace.sm),
             Text(
               'v$disclaimerVersion',
               style: context.t.bodySmall?.copyWith(
@@ -177,7 +177,7 @@ class _DisclaimerAcceptanceScreenState
                     if (_accepted) _showError = false;
                   }),
           child: Container(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(SandikSpace.smd),
             decoration: BoxDecoration(
               color: _showError
                   ? context.c.loss.withValues(alpha: 0.07)
@@ -235,7 +235,7 @@ class _DisclaimerAcceptanceScreenState
             style: context.t.bodySmall?.copyWith(color: context.c.loss),
           ),
         ],
-        const SizedBox(height: 28),
+        const SizedBox(height: SandikSpace.lg),
 
         // Onayla butonu — tek yükleniyor davranışı (2026-10-08):
         // [SandikAsyncButton]; eski cam görünüm (`Container` süslemesi)

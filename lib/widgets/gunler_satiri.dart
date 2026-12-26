@@ -55,7 +55,7 @@ class GunlerSatiri extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: SandikTouch.min),
           child: Row(
             children: [
-              Icon(gunIkonu(olay), color: c.amberText, size: SandikSpace.lgs),
+              Icon(gunIkonu(olay), color: c.amberText, size: SandikOlcu.ikon),
               const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Padding(
@@ -171,8 +171,7 @@ class _GunlerSayfasi extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: SandikSpace.sm),
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                SandikSpace.lg, SandikSpace.lg, SandikSpace.lg, SandikSpace.xs),
+            padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.lg, SandikSpace.md, SandikSpace.xs),
             child: Semantics(
               header: true,
               child: Text(
@@ -183,8 +182,7 @@ class _GunlerSayfasi extends ConsumerWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                SandikSpace.lg, 0, SandikSpace.lg, SandikSpace.sm),
+            padding: const EdgeInsets.fromLTRB(SandikSpace.md, 0, SandikSpace.md, SandikSpace.sm),
             child: Text(
               l.sigSayfaNot(listePenceresiGun),
               style: t.bodySmall?.copyWith(color: c.text58),

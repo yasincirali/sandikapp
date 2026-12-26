@@ -31,7 +31,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
         child: AnimatedContainer(
           duration: SandikMotion.stateOf(context),
           curve: SandikMotion.enter,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
           decoration: BoxDecoration(
             color:
                 selected ? color.withValues(alpha: 0.15) : context.c.surface1,
@@ -154,7 +154,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
               duration: SandikMotion.stateOf(context),
               curve: SandikMotion.enter,
               height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.sm2),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
               decoration: BoxDecoration(
                 // Varsayılan hâl `surface2` + `hairline`: yüzeyden ayrışan
                 // bir kabuk, "dokunulabilir" sinyali. Eski `surface1` +
@@ -174,7 +174,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.tune_rounded, size: 15, color: ton),
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                   Flexible(
                     child: Text(
                       _kapsamOzeti(),
@@ -389,7 +389,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
                   curve: SandikMotion.enter,
                   height: DonemSecici.tekSatirYukseklik,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: SandikSpace.sm2),
+                      const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                   // Kapsam çipiyle aynı kabuk: varsayılan `surface2` +
                   // `hairline`, filtreliyken amber (gerekçe `_buildScopeChip`).
                   decoration: BoxDecoration(
@@ -416,7 +416,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
                       else
                         Icon(Icons.tune_rounded, size: 15, color: ton),
                       if (metin != null) ...[
-                        const SizedBox(width: SandikSpace.xs2),
+                        const SizedBox(width: SandikSpace.sm),
                         Text(
                           metin,
                           maxLines: 1,
@@ -533,7 +533,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
                                       fontWeight: FontWeight.w600,
                                       color: context.c.text90),
                                 ),
-                                const SizedBox(height: SandikSpace.xxs),
+                                const SizedBox(height: SandikSpace.xs),
                                 Text(
                                   l.todaysPortfolioSettingSubtitle,
                                   style: context.t.bodySmall
@@ -799,7 +799,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
             onPressed: _showModeInfoSheet,
             child: Container(
               padding: const EdgeInsets.symmetric(
-                  horizontal: SandikSpace.sm2, vertical: SandikSpace.xs),
+                  horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
               decoration: BoxDecoration(
                 color: context.c.amberFill.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -811,7 +811,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
                 children: [
                   Icon(Icons.history_toggle_off_rounded,
                       size: 15, color: context.c.amberText),
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                   Flexible(
                     child: Text(
                       etiket,
@@ -821,7 +821,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
                       ),
                     ),
                   ),
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                   Icon(Icons.info_outline_rounded,
                       size: 15, color: context.c.amberText),
                 ],
@@ -851,7 +851,7 @@ extension _PerformansKontroller on _PortfolioPerformanceScreenState {
         style: sandikFont(
             color: context.c.text90, decoration: TextDecoration.none),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.md, SandikSpace.md, SandikSpace.lg),
           decoration: BoxDecoration(
             color: context.c.surface1,
             borderRadius:

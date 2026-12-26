@@ -120,7 +120,7 @@ class GecmisFiyatlarSatiri extends ConsumerWidget {
                       ?.copyWith(color: c.text90, fontWeight: FontWeight.w600)),
             ),
             Icon(Icons.chevron_right_rounded,
-                size: SandikSpace.lgs, color: c.text58),
+                size: SandikOlcu.ikon, color: c.text58),
           ],
         ),
       ),
@@ -248,7 +248,7 @@ class GecmisFiyatlarTablosu extends StatelessWidget {
             itemCount: satirlar.length + 1,
             separatorBuilder: (context, i) => i == satirlar.length - 1
                 ? const SizedBox.shrink()
-                : Divider(height: SandikSpace.xxs, color: c.hairline),
+                : Divider(height: SandikOlcu.cizgi, color: c.hairline),
             itemBuilder: (context, i) => i == satirlar.length
                 ? Padding(
                     padding: const EdgeInsets.only(
@@ -385,7 +385,7 @@ class _KapanisSatiri extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     tarihMetni,
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -395,7 +395,7 @@ class _KapanisSatiri extends StatelessWidget {
                                 : Icons.remove_circle_outline_rounded,
                             size: SandikSpace.smd,
                             color: c.amberText),
-                        const SizedBox(width: SandikSpace.xxs),
+                        const SizedBox(width: SandikSpace.xs),
                         // Flexible: iki satırlı düzende FittedBox yok, dar
                         // ekranda ×2'de etiket kesilmeden alta sarar.
                         Flexible(
@@ -412,7 +412,7 @@ class _KapanisSatiri extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(ikon, size: SandikSpace.md, color: renk),
-              const SizedBox(width: SandikSpace.xxs),
+              const SizedBox(width: SandikSpace.xs),
               Text(metin, style: sayi.copyWith(color: renk)),
             ],
           ),
@@ -453,10 +453,10 @@ class _SatirDuzeni extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           tarih,
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Wrap(
             spacing: SandikSpace.md,
-            runSpacing: SandikSpace.xxs,
+            runSpacing: SandikSpace.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [kapanis, degisim],
           ),

@@ -88,7 +88,7 @@ class WidgetInstallSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: c.surface1,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       padding: EdgeInsets.fromLTRB(
         24,
@@ -103,11 +103,11 @@ class WidgetInstallSheet extends StatelessWidget {
           Center(
             child: const SandikTutamac(),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: SandikSpace.md),
           Row(
             children: [
               Icon(Icons.widgets_rounded, size: 22, color: c.amberText),
-              const SizedBox(width: 10),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Text(
                   context.l10n.widgetInstallTitle,
@@ -121,7 +121,7 @@ class WidgetInstallSheet extends StatelessWidget {
             context.l10n.widgetInstallBody,
             style: context.t.bodyLarge?.copyWith(color: c.text58),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: SandikSpace.md),
           for (var i = 0; i < adimlar(context.l10n).length; i++) ...[
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -173,7 +173,7 @@ class WidgetInstallSheet extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: c.amberFill,
                 foregroundColor: c.onAmber,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
               ),
               onPressed: () => Navigator.of(context).pop(),
               child: Text(context.l10n.gotIt),

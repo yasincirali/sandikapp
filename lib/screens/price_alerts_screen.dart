@@ -227,7 +227,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
         // ekran görüntüsü, 2026-09-21). Uzatılmış biçim stadyum ister.
         shape: const StadiumBorder(),
         extendedPadding:
-            const EdgeInsets.symmetric(horizontal: SandikSpace.lgs),
+            const EdgeInsets.symmetric(horizontal: SandikSpace.md),
         onPressed: () {
           // Süzülmüş listede yeni alarm o sembol için kurulur; sembol aday
           // değilse (takipten çıkmış) genel seçime düşer.
@@ -394,7 +394,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.fromLTRB(sh, 8, sh, 96),
                       itemCount: ogeler.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      separatorBuilder: (_, __) => const SizedBox(height: SandikSpace.smd),
                       itemBuilder: (_, i) => ogeler[i],
                     ),
                   ),
@@ -519,7 +519,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
           header: true,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
-                SandikSpace.xs, SandikSpace.xs, SandikSpace.xs, SandikSpace.xs2),
+                SandikSpace.xs, SandikSpace.xs, SandikSpace.xs, SandikSpace.sm),
             child: SandikSectionHeader(
               title: ad,
               // Sağa yaslı; büyük yazıda adla yarı yarıya paylaşır, taşmaz
@@ -706,7 +706,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
               Divider(
                   height: 1,
                   thickness: 1,
-                  indent: SandikSpace.md2,
+                  indent: SandikSpace.smd,
                   color: c.hairline),
             Dismissible(
               key: ValueKey('kaydir_$anahtar'),
@@ -1232,13 +1232,13 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
               boyut: 44,
               renk: c.text36),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: SandikSpace.smd),
         Text(
           context.l10n.noAlertsYet,
           textAlign: TextAlign.center,
           style: context.t.headlineSmall?.copyWith(color: c.text90),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           context.l10n.noAlertsBody,
           textAlign: TextAlign.center,
@@ -1257,7 +1257,7 @@ class _PriceAlertsScreenState extends ConsumerState<PriceAlertsScreen> {
                     Divider(
                         height: 1,
                         thickness: 1,
-                        indent: SandikSpace.md2,
+                        indent: SandikSpace.smd,
                         color: c.hairline),
                   _OneriSatiri(
                     key: ValueKey('oneri_${oneriler[i].sembol}'),
@@ -1292,7 +1292,7 @@ class _OneriSatiri extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: SandikTouch.min),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.md2, vertical: SandikSpace.smd),
+            horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
         child: Row(
           children: [
             Icon(Icons.swap_vert_rounded, size: 20, color: c.text58),
@@ -1408,7 +1408,7 @@ class _AlarmSatiri extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: SandikTouch.min),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.md2, vertical: SandikSpace.smd),
+            horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
         child: Row(
           children: [
             ExcludeSemantics(
@@ -1482,7 +1482,7 @@ class _SilZemini extends StatelessWidget {
     return Container(
       color: c.loss,
       alignment: Alignment.centerRight,
-      padding: const EdgeInsets.only(right: SandikSpace.lgs),
+      padding: const EdgeInsets.only(right: SandikSpace.md),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1490,7 +1490,7 @@ class _SilZemini extends StatelessWidget {
             context.l10n.delete,
             style: context.t.labelLarge?.copyWith(color: c.onStatus),
           ),
-          const SizedBox(width: SandikSpace.xs2),
+          const SizedBox(width: SandikSpace.sm),
           Icon(Icons.delete_outline_rounded, color: c.onStatus, size: 20),
         ],
       ),
@@ -1506,7 +1506,7 @@ class _GrafikteAcSatiri extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     return Padding(
-      padding: const EdgeInsets.only(top: SandikSpace.xxs),
+      padding: const EdgeInsets.only(top: SandikSpace.xs),
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1577,7 +1577,7 @@ class _SinyalSatiri extends ConsumerWidget {
             constraints: const BoxConstraints(minHeight: SandikTouch.min),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                  horizontal: SandikSpace.md2, vertical: SandikSpace.smd),
+                  horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
               child: Row(
                 children: [
                   ExcludeSemantics(

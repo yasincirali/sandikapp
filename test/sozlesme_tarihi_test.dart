@@ -26,7 +26,7 @@ void main() {
       ),
       home: Scaffold(
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md2),
+          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
           child: Column(children: [
             SozlesmeTarihi(
               etiket: etiket,

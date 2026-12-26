@@ -367,7 +367,7 @@ class _BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.md, SandikSpace.md, SandikSpace.md),
       decoration: BoxDecoration(
         color: context.c.background,
         border: Border(
@@ -388,7 +388,6 @@ class _BottomBar extends StatelessWidget {
                 child: Semantics(
               value: busy ? context.l10n.loadingUpper : null,
               child: SandikAsyncButton(
-                height: 56,
                 onPressed: onSubscribe,
                 mesgul: busy,
                 style: FilledButton.styleFrom(

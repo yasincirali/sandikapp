@@ -704,7 +704,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
           if (kat.hedefAdi case final ad?)
             Padding(
               padding: const EdgeInsets.only(
-                  top: SandikSpace.xxs, bottom: SandikSpace.xs),
+                  top: SandikSpace.xs, bottom: SandikSpace.xs),
               child: Text(
                 context.l10n.cmpKatmanHedefi(ad),
                 textAlign: TextAlign.end,
@@ -1026,7 +1026,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: SandikSpace.smd),
       decoration: context.surfaceCard().copyWith(
             // Odaktaki satır kenarlığıyla da işaretlenir — grafikteki
             // solukluk tek başına hangi satırın odakta olduğunu söylemez.
@@ -1057,7 +1057,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                     child: Row(
                       children: [
                         Container(width: 3, height: 30, color: color),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: SandikSpace.smd),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1072,7 +1072,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                                             fontWeight: FontWeight.w600)),
                                   ),
                                   if (isOwned) ...[
-                                    const SizedBox(width: 6),
+                                    const SizedBox(width: SandikSpace.sm),
                                     // Kullanıcının sahip olduğu varlıklar işaretlenir:
                                     // grafikte "benim" ile "olsaydı" ayrımı kritik.
                                     // 9 → 11 pt (HIG alt sınırı, 2026-10-20).
@@ -1081,7 +1081,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                                     Flexible(
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 6, vertical: 2),
+                                            horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                                         decoration: BoxDecoration(
                                           color: p.amberFill
                                               .withValues(alpha: 0.18),
@@ -1265,7 +1265,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
         // işaretle de okunur, yalnız renkle değil.
         Text(isPos ? '▲' : '▼',
             style: context.t.bodySmall?.copyWith(color: color)),
-        const SizedBox(width: 3),
+        const SizedBox(width: SandikSpace.xs),
         Text(
           fmtPct(pct.abs(), digits: 2),
           // w700 → w600: unslop ağırlık tavanı (Ar-Ge 14 Kas 22:03 #8).
@@ -1516,7 +1516,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
         style: OutlinedButton.styleFrom(
           foregroundColor: p.amberText,
           side: BorderSide(color: p.hairline),
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
         ),
       ),
     );
@@ -1668,7 +1668,7 @@ class _SymbolSearchSheetState extends State<_SymbolSearchSheet> {
   }
 
   Widget _sectionLabel(SandikPalette p, String text) => Padding(
-        padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), 12, SandikSpace.screenH(context), 6),
+        padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), 12, SandikSpace.screenH(context), SandikSpace.sm),
         child: Text(
           text,
           style: context.t.labelMedium?.copyWith(
@@ -1724,7 +1724,7 @@ class _SymbolSearchSheetState extends State<_SymbolSearchSheet> {
         ),
         child: Column(
           children: [
-            const SizedBox(height: 10),
+            const SizedBox(height: SandikSpace.smd),
             const SandikTutamac(),
             // Sekme yalnızca kıyaslanabilecek bir portföy VARSA çizilir:
             // tek seçenekli bir seçici karar verecek bir şey sunmaz.

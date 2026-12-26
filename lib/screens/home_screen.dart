@@ -841,7 +841,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: EdgeInsets.fromLTRB(hp, SandikSpace.sm, hp, 0),
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
                   decoration: BoxDecoration(
                     color: context.c.amberFill.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -912,7 +912,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 // Eski üst 8 Ana'yı öteki sekmelerden 8pt aşağıda
                 // başlatıyordu; başlık→kart görsel boşluğu artık 4 + kutu
                 // payı 4 = 8pt.
-                padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.sm2),
+                padding: EdgeInsets.fromLTRB(hp, 0, hp, SandikSpace.smd),
                 onAra: () => _genelAramayiAc(
                   tumHareketleriAc: () => pushGuarded(
                     context,
@@ -1652,7 +1652,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                     if (tumAktif.isNotEmpty)
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
+                            horizontal: 8, vertical: SandikSpace.xs),
                         decoration: BoxDecoration(
                           color: context.c.amberFill.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1790,7 +1790,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                         children: [
                           Icon(Icons.notifications_none_rounded,
                               color: context.c.text58, size: 22),
-                          const SizedBox(width: SandikSpace.md2),
+                          const SizedBox(width: SandikSpace.smd),
                           Flexible(
                             child: Text(context.l10n.noActiveSignals,
                                 style: context.t.titleMedium?.copyWith(
@@ -1855,7 +1855,7 @@ class _SignalsBottomSheet extends ConsumerWidget {
                             // eylemi, sildiği şeyin YANINDA durmalı — ayrı bir
                             // menüye gömülürse bulunamaz.
                             Padding(
-                              padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
+                              padding: const EdgeInsets.fromLTRB(4, SandikSpace.sm, 4, 8),
                               child: Row(
                                 children: [
                                   Text(

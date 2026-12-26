@@ -201,7 +201,7 @@ class _Kalemler extends StatelessWidget {
         const SizedBox(height: SandikSpace.sm),
         for (final k in ilk)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: SandikSpace.xxs),
+            padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
@@ -365,7 +365,7 @@ class XrayKovaSatiri extends StatelessWidget {
     final l = context.l10n;
     final k = kova;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: SandikSpace.xxs),
+      padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

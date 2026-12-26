@@ -30,7 +30,7 @@ class AralikCipi extends StatelessWidget {
     final c = context.c;
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.xs2, vertical: SandikSpace.xxs),
+          horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
       decoration: BoxDecoration(
         // Zemin tonun kendisi değil, şeffaf bir izi: metin `info` rengiyle
         // okunur (light 5.17:1), zemin yalnızca etiketi gövdeden ayırır.

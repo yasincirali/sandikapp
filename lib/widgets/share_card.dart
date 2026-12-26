@@ -305,24 +305,24 @@ class ShareCard extends StatelessWidget {
                               renk: p.gold,
                             ),
                           if (d.enflasyonPuan != null) ...[
-                            const SizedBox(height: SandikSpace.xs2),
+                            const SizedBox(height: SandikSpace.sm),
                             _EnflasyonSatiri(
                               puan: d.enflasyonPuan!,
                               reelPct: d.reelGetiriPct,
                             ),
                           ],
                           if (kutular.isNotEmpty) ...[
-                            const SizedBox(height: SandikSpace.sm2),
+                            const SizedBox(height: SandikSpace.smd),
                             _KutuIzgarasi(kutular: kutular),
                           ],
                           if (dagilim.isNotEmpty) ...[
-                            const SizedBox(height: SandikSpace.sm2),
+                            const SizedBox(height: SandikSpace.smd),
                             _DagilimSeridi(
                                 oranlar: dagilim,
                                 oranGizli: d.dagilimOranGizli),
                           ],
                           if (d.dipnotlar.isNotEmpty) ...[
-                            const SizedBox(height: SandikSpace.sm2),
+                            const SizedBox(height: SandikSpace.smd),
                             for (final n in d.dipnotlar)
                               Text(
                                 n,
@@ -513,7 +513,7 @@ class _KarakterRozeti extends StatelessWidget {
     const p = SandikPalette.dark;
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.sm2, vertical: SandikSpace.xs2),
+          horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
       decoration: BoxDecoration(
         color: p.amberFill.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -633,7 +633,7 @@ class _KutuGorunumu extends StatelessWidget {
     const p = SandikPalette.dark;
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.sm2, vertical: SandikSpace.sm),
+          horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
       decoration: BoxDecoration(
         color: p.surface2.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -651,7 +651,7 @@ class _KutuGorunumu extends StatelessWidget {
               color: p.text58,
             ),
           ),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -666,7 +666,7 @@ class _KutuGorunumu extends StatelessWidget {
             ),
           ),
           if (kutu.alt != null) ...[
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             Text(
               kutu.alt!,
               maxLines: 1,
@@ -712,7 +712,7 @@ class _DagilimSeridi extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(SandikRadius.sm),
             child: SizedBox(
-              height: SandikSpace.xs2,
+              height: SandikOlcu.nokta,
               child: Row(
                 children: [
                   for (final o in oranlar)
@@ -734,8 +734,8 @@ class _DagilimSeridi extends StatelessWidget {
         const SizedBox(height: SandikSpace.xs),
         ],
         Wrap(
-          spacing: SandikSpace.sm2,
-          runSpacing: SandikSpace.xxs,
+          spacing: SandikSpace.smd,
+          runSpacing: SandikSpace.xs,
           children: [
             for (final o in oranlar)
               Row(
@@ -799,7 +799,7 @@ Future<void> showShareSheet(
     backgroundColor: context.c.surface1,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: SandikRadius.sheetTop,
     ),
     builder: (sheetCtx) => _ShareSheet(
       boundaryKey: key,
@@ -930,8 +930,7 @@ class _ShareSheetState extends State<_ShareSheet> {
     final c = context.c;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-            SandikSpace.lg, SandikSpace.smd, SandikSpace.lg, SandikSpace.lg),
+        padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd, SandikSpace.md, SandikSpace.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

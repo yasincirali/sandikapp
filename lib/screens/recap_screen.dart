@@ -340,7 +340,7 @@ class _RecapBannerState extends ConsumerState<RecapBanner> {
     final yil = RecapService.yearFor(DateTime.now());
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.only(bottom: SandikSpace.md),
       child: Material(
         color: Colors.transparent,
         child: SandikTappable(
@@ -349,13 +349,13 @@ class _RecapBannerState extends ConsumerState<RecapBanner> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: c.surface2,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(SandikRadius.lg),
               border: Border.all(color: c.amberFill.withValues(alpha: 0.4)),
             ),
             child: Row(
               children: [
                 Icon(Icons.auto_stories_rounded, color: c.gold, size: 26),
-                const SizedBox(width: 14),
+                const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -363,7 +363,7 @@ class _RecapBannerState extends ConsumerState<RecapBanner> {
                       Text(context.l10n.recapReady(yil),
                           style:
                               context.t.titleLarge?.copyWith(color: c.text90)),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: SandikSpace.xs),
                       Text(
                         context.l10n.recapCardSubtitle(d.character.label),
                         style: context.t.bodyMedium?.copyWith(color: c.text58),

@@ -129,7 +129,7 @@ class _BildirimOnAyarKartiState extends ConsumerState<BildirimOnAyarKarti> {
               if (yuklendi && secili == null)
                 Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+                      horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                   decoration: BoxDecoration(
                     color: context.c.amberFill.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(SandikRadius.sm),

@@ -143,7 +143,7 @@ class _LockScreenState extends State<LockScreen> {
     final gorunur = _kontrollerGorunur;
     final kontroller = Padding(
       padding: const EdgeInsets.fromLTRB(
-          SandikSpace.xl, 0, SandikSpace.xl, SandikSpace.lg),
+          SandikSpace.md, 0, SandikSpace.md, SandikSpace.lg),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -84,7 +84,6 @@ class _SoloHero extends StatelessWidget {
                 Text(
                   context.l10n.raceNoPartnerBody,
                   style: context.t.bodySmall?.copyWith(
-                    fontSize: 11.5,
                     color: context.c.text58,
                     height: 1.35,
                   ),
@@ -147,10 +146,10 @@ class _OptInHero extends StatelessWidget {
                         letterSpacing: 0.3,
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: SandikSpace.sm),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2),
+                          horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                       decoration: BoxDecoration(
                         color: context.c.gain.withValues(alpha: 0.18),
                         borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -158,7 +157,6 @@ class _OptInHero extends StatelessWidget {
                       child: Text(
                         context.l10n.newUpper,
                         style: context.t.labelSmall?.copyWith(
-                          fontSize: 8,
                           fontWeight: FontWeight.w900,
                           color: context.c.gain,
                           letterSpacing: 0.8,
@@ -171,7 +169,6 @@ class _OptInHero extends StatelessWidget {
                 Text(
                   context.l10n.racePitch,
                   style: context.t.bodySmall?.copyWith(
-                    fontSize: 11.5,
                     color: context.c.text58,
                     height: 1.35,
                   ),
@@ -470,11 +467,10 @@ class _RankPreviewHeroState extends ConsumerState<_RankPreviewHero> {
                   color: context.c.text58,
                 ),
               ),
-              const SizedBox(height: 3),
+              const SizedBox(height: SandikSpace.xs),
               Text(
                 subLine,
                 style: context.t.bodySmall?.copyWith(
-                  fontSize: 11.5,
                   color: context.c.text58,
                   height: 1.3,
                 ),
@@ -484,7 +480,7 @@ class _RankPreviewHeroState extends ConsumerState<_RankPreviewHero> {
             ],
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: SandikSpace.sm),
         Icon(Icons.chevron_right_rounded, color: context.c.text58, size: 22),
       ],
     );
@@ -692,7 +688,6 @@ class _RankMedal extends StatelessWidget {
           Text(
             '/$total',
             style: context.t.labelSmall?.copyWith(
-              fontSize: 8,
               fontWeight: FontWeight.w700,
               color: context.c.onAmber.withValues(alpha: 0.65),
               height: 1.2,

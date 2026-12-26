@@ -128,7 +128,7 @@ extension _DetayEylemler on _AssetDetailScreenState {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       builder: (sheetCtx) {
         return _ComparePickerSheet(

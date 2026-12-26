@@ -235,7 +235,7 @@ class _IlkVarlikVitriniState extends ConsumerState<IlkVarlikVitrini>
         return Opacity(
           opacity: t,
           child: Transform.translate(
-            offset: Offset(0, (1 - t) * SandikSpace.sm2),
+            offset: Offset(0, (1 - t) * SandikOlcu.rozet),
             child: c,
           ),
         );
@@ -299,7 +299,7 @@ class _IlkVarlikVitriniState extends ConsumerState<IlkVarlikVitrini>
         _kademe(0, _baslik(context)),
         const SizedBox(height: SandikSpace.md),
         for (var r = 0; r < kutular.length; r += 2) ...[
-          if (r > 0) const SizedBox(height: SandikSpace.sm2),
+          if (r > 0) const SizedBox(height: SandikSpace.smd),
           // IntrinsicHeight: aynı satırdaki iki kutu eşit boyda — fiyat
           // satırı dar ekranda alta kırılınca komşu kutu kısa kalmasın.
           IntrinsicHeight(
@@ -307,7 +307,7 @@ class _IlkVarlikVitriniState extends ConsumerState<IlkVarlikVitrini>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: kutular[r]),
-                const SizedBox(width: SandikSpace.sm2),
+                const SizedBox(width: SandikSpace.smd),
                 Expanded(child: kutular[r + 1]),
               ],
             ),
@@ -345,7 +345,7 @@ class _IlkVarlikVitriniState extends ConsumerState<IlkVarlikVitrini>
           style: context.t.headlineLarge
               ?.copyWith(fontWeight: FontWeight.w700, color: context.c.text90),
         ),
-        const SizedBox(height: SandikSpace.xs2),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           l10n.vitrinHint,
           style: context.t.bodyMedium?.copyWith(color: context.c.text58),
@@ -418,7 +418,7 @@ class _IlkVarlikVitriniState extends ConsumerState<IlkVarlikVitrini>
                     style: context.t.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700, color: context.c.text90),
                   ),
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   SiganMetin(
                     // Tek satır tercih; 320pt'te kısa yazım, o da
                     // sığmazsa (büyük yazı) iki satıra kırılır.
@@ -548,7 +548,7 @@ class _VitrinKutusu extends StatelessWidget {
                     style: context.t.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700, color: context.c.text90),
                   ),
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   if (fiyatli)
                     _fiyatSatiri(context, fiyatMetni, d)
                   else
@@ -576,7 +576,7 @@ class _VitrinKutusu extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs),
           child: Container(
             width: SandikSpace.xxl + SandikSpace.md,
-            height: SandikSpace.sm2,
+            height: SandikOlcu.rozet,
             decoration: BoxDecoration(
               color: context.c.hairline,
               borderRadius: SandikRadius.smAll,
@@ -589,7 +589,7 @@ class _VitrinKutusu extends StatelessWidget {
     }
     final renk = d == null || d == 0 ? context.c.text58 : context.signColor(d);
     return Wrap(
-      spacing: SandikSpace.xs2,
+      spacing: SandikSpace.sm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         _KayanFiyat(
@@ -642,7 +642,7 @@ class _KayanFiyat extends StatelessWidget {
           builder: (_, c) => Opacity(
             opacity: anim.value,
             child: Transform.translate(
-              offset: Offset(0, (1 - anim.value) * SandikSpace.xs2 * yon),
+              offset: Offset(0, (1 - anim.value) * SandikOlcu.nokta * yon),
               child: c,
             ),
           ),
@@ -701,7 +701,7 @@ class _CanliEtiketi extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: SandikSpace.xs2),
+        const SizedBox(width: SandikSpace.sm),
         Text(
           context.l10n.vitrinLive,
           style: context.t.bodySmall

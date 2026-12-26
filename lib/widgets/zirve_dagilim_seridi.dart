@@ -126,7 +126,7 @@ class ZirveDagilimSeridi extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: SandikSpace.xs2),
+        const SizedBox(height: SandikSpace.sm),
         Wrap(
           spacing: SandikSpace.smd,
           runSpacing: SandikSpace.xs,
@@ -143,7 +143,7 @@ class ZirveDagilimSeridi extends StatelessWidget {
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                   Text(
                     '${etiket(context, d.tur)} %${fmtNum(d.pay, digits: 0)}',
                     style: context.t.labelMedium?.copyWith(

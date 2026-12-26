@@ -555,6 +555,9 @@ void main() {
         await t.pumpWidget(vitrin(parlaklik: parlaklik));
         await t.pump();
         expect(dugmeler, findsNWidgets(2));
+        // Yazı rolleri büyüyünce (2026-12-26) düğme kıvrımın altına indi.
+        await t.ensureVisible(dugmeler.at(i));
+        await t.pump();
         await t.tap(dugmeler.at(i));
         await t.pumpAndSettle();
         expect(find.byIcon(Icons.check_rounded), findsOneWidget,

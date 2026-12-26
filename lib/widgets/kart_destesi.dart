@@ -416,7 +416,7 @@ class KartDestesiState extends State<KartDestesi>
                         duration: SandikMotion.stateOf(context),
                         curve: SandikMotion.enter,
                         margin: const EdgeInsets.symmetric(
-                            horizontal: SandikSpace.xxs),
+                            horizontal: SandikSpace.xs),
                         width: i == _on ? 22 : 8,
                         height: 8,
                         decoration: BoxDecoration(
@@ -530,7 +530,7 @@ class _KartKabugu extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(SandikSpace.lgs),
+        padding: const EdgeInsets.all(SandikSpace.md),
         child: kart.child,
       ),
     );

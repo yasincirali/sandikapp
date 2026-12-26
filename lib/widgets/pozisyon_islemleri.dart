@@ -171,8 +171,9 @@ class _Dugme extends StatelessWidget {
     final sekil = RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(SandikRadius.md));
     const dolgu = EdgeInsets.symmetric(horizontal: SandikSpace.sm);
-    return SizedBox(
-      height: 48,
+    // En az boy: ×2 yazıda etiket kesilmez, düğme büyür (2026-12-26).
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: SandikTouch.anaDugme),
       child: birincil
           ? FilledButton(
               onPressed: onPressed,
@@ -181,7 +182,7 @@ class _Dugme extends StatelessWidget {
                 foregroundColor: context.c.onAmber,
                 padding: dolgu,
                 textStyle:
-                    context.t.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    context.t.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 shape: sekil,
               ),
               child: icerik,
@@ -193,7 +194,7 @@ class _Dugme extends StatelessWidget {
                 side: BorderSide(color: context.c.hairline),
                 padding: dolgu,
                 textStyle:
-                    context.t.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                    context.t.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 shape: sekil,
               ),
               child: icerik,

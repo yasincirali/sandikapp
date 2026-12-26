@@ -64,7 +64,7 @@ class PremiumHediyeSayfasi extends StatelessWidget {
             const SizedBox(height: SandikSpace.lg),
             FilledButton(
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(SandikTouch.min),
+                minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
                 backgroundColor: c.amberFill,
                 foregroundColor: c.onAmber,
               ),
@@ -152,7 +152,7 @@ class PremiumBittiSayfasi extends StatelessWidget {
             const SizedBox(height: SandikSpace.lg),
             FilledButton(
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(SandikTouch.min),
+                minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
                 backgroundColor: c.amberFill,
                 foregroundColor: c.onAmber,
               ),

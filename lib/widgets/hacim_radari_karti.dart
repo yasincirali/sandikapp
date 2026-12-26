@@ -247,7 +247,7 @@ class GunCubuklari extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               for (var i = 0; i < gunler.length; i++) ...[
-                if (i > 0) const SizedBox(width: SandikSpace.xxs),
+                if (i > 0) const SizedBox(width: SandikSpace.xs),
                 Expanded(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -263,7 +263,7 @@ class GunCubuklari extends StatelessWidget {
                                   : i == secili)
                               ? c.text90
                               : c.text20,
-                          borderRadius: BorderRadius.circular(SandikSpace.xxs),
+                          borderRadius: BorderRadius.circular(SandikOlcu.cizgi),
                         ),
                       ),
                     ),
@@ -440,7 +440,7 @@ class KriptoBaskiKarti extends ConsumerWidget {
                             color: c.text58,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: SandikSpace.sm),
-                    SaatlikCubuklar(akis: saatlik, yari: SandikSpace.lgs),
+                    SaatlikCubuklar(akis: saatlik, yari: SandikOlcu.ikon),
                     const SizedBox(height: SandikSpace.xs),
                     EnIstekliSaat(akis: saatlik),
                   ],

@@ -111,7 +111,7 @@ class SandikSkeletonList extends StatelessWidget {
   const SandikSkeletonList({
     super.key,
     this.rows = 6,
-    this.padding = const EdgeInsets.fromLTRB(20, 12, 20, 24),
+    this.padding = const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd, SandikSpace.md, SandikSpace.lg),
   });
 
   final int rows;

@@ -89,7 +89,7 @@ class _SocialSignInButtonsState extends ConsumerState<SocialSignInButtons> {
           enabled: _busy == null,
           onTap: () => _tap(p),
         ),
-        const SizedBox(height: SandikSpace.sm2),
+        const SizedBox(height: SandikSpace.smd),
       ],
     ];
     return Column(
@@ -149,7 +149,6 @@ class _SocialButton extends StatelessWidget {
         curve: SandikMotion.enter,
         opacity: enabled || busy ? 1 : 0.5,
         child: SandikAsyncButton(
-          height: 48,
           tur: SandikAsyncTur.cerceve,
           onPressed: enabled ? onTap : null,
           style: OutlinedButton.styleFrom(

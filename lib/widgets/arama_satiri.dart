@@ -41,10 +41,10 @@ class AramaSatirKutusu extends StatelessWidget {
           children: [
             // Bayrak `goz_alici`: sembol rozeti; kapalıyken tür noktası.
             VarlikRozeti(type: c.type, ticker: c.ticker),
-            const SizedBox(width: SandikSpace.sm2),
+            const SizedBox(width: SandikSpace.smd),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm2),
+                padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

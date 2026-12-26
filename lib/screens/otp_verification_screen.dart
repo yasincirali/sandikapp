@@ -312,18 +312,17 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
             children: [
               const SizedBox(height: 16),
               _iconBadge(),
-              const SizedBox(height: 28),
+              const SizedBox(height: SandikSpace.lg),
               Text(
                 _cihaz ? context.l10n.cihazOtpBaslik : context.l10n.otpTitle,
                 textAlign: TextAlign.center,
                 style: context.t.headlineLarge?.copyWith(
-                  fontSize: 26,
                   fontWeight: FontWeight.w600,
                   color: context.c.text90,
                   letterSpacing: -0.5,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: SandikSpace.smd),
               if (_cihaz) ...[
                 Text(
                   context.l10n.cihazOtpAciklama,
@@ -338,9 +337,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
               _emailIntro(),
               const SizedBox(height: 32),
               _otpRow(),
-              const SizedBox(height: 20),
+              const SizedBox(height: SandikSpace.md),
               _expiryChip(),
-              const SizedBox(height: 20),
+              const SizedBox(height: SandikSpace.md),
               _primaryButton(),
               const SizedBox(height: 16),
               _resendRow(canResend: canResend),
@@ -358,7 +357,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
               // göster (2026-11-14). Cihaz kipinde adres hesabın kendisi,
               // değiştirilemez; orada gösterilmez.
               if (!_cihaz && (_cooldown <= 0 || _isExpired)) ...[
-                const SizedBox(height: SandikSpace.xs2),
+                const SizedBox(height: SandikSpace.sm),
                 Text(
                   context.l10n.otpAdresKontrol(widget.email),
                   textAlign: TextAlign.center,
@@ -367,7 +366,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
               ],
               const SizedBox(height: 24),
               _footerHint(),
-              const SizedBox(height: 20),
+              const SizedBox(height: SandikSpace.md),
             ],
           ),
         ),
@@ -521,7 +520,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
     if (_isExpired) {
       return Center(
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: SandikSpace.sm),
           decoration: BoxDecoration(
             color: context.c.loss.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(SandikRadius.lg),
@@ -535,7 +534,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
             children: [
               Icon(Icons.error_outline_rounded,
                   color: context.c.loss, size: 14),
-              const SizedBox(width: 6),
+              const SizedBox(width: SandikSpace.sm),
               Text(
                 context.l10n.otpExpiredShort,
                 style: context.t.titleSmall?.copyWith(
@@ -553,7 +552,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.schedule_rounded, color: context.c.text58, size: 14),
-          const SizedBox(width: 6),
+          const SizedBox(width: SandikSpace.sm),
           // Flexible: dar Android ekranında büyük yazı boyutuyla satır
           // taşıyordu (360 dp, 2026-09-29).
           Flexible(

@@ -131,10 +131,15 @@ void main() {
 
   final cip = find.byKey(const ValueKey('tamEkranOzelGosterge'));
   // Üst çubuk yatay kayar (aralıklar + ortalamalar); çip sonda.
-  Future<void> cipeKaydir(WidgetTester tester) => tester.scrollUntilVisible(
-      cip, 120,
-      scrollable: find.byWidgetPredicate(
-          (w) => w is Scrollable && w.axisDirection == AxisDirection.right));
+  // Çip şeridin kenarında yarım görünürken durabilir: tümü görünene dek kaydır.
+  Future<void> cipeKaydir(WidgetTester tester) async {
+    await tester.scrollUntilVisible(cip, 120,
+        scrollable: find.byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.right));
+    await tester.ensureVisible(cip);
+    await tester.pumpAndSettle();
+  }
+
   Future<void> bitir(WidgetTester tester) =>
       tester.pump(const Duration(seconds: 5));
 

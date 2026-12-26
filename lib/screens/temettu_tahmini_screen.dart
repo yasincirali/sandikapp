@@ -152,7 +152,7 @@ class _GovdeState extends State<_Govde> {
                       widget.gizli),
                   style: context.t.numLarge
                       .copyWith(fontWeight: FontWeight.w600, color: c.gold)),
-              const SizedBox(height: SandikSpace.xxs),
+              const SizedBox(height: SandikSpace.xs),
               Text(
                 // Aylık dağılım brüt tutulur (`TemettuTahmini.aylik`); ay
                 // seçiliyken net iddia edilmez.
@@ -300,7 +300,7 @@ class _AyCubuklari extends StatelessWidget {
                         const BoxConstraints(minHeight: SandikTouch.min),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: SandikSpace.xxs),
+                          horizontal: SandikSpace.xs),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.end,
@@ -377,7 +377,7 @@ class _Satir extends StatelessWidget {
                 Text(s.ad,
                     style: context.t.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600, color: c.text90)),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(l.ttSatirAlt(fmtTRYFiyat(s.brutPay), aylar),
                     style: context.t.bodySmall?.copyWith(color: c.text58)),
               ],

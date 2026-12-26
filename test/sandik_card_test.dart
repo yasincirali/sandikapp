@@ -83,7 +83,7 @@ void main() {
       final dec = box.decoration! as BoxDecoration;
       expect(dec.border, isNotNull, reason: 'düz kart kenarlı olmalı');
       expect(dec.borderRadius,
-          BorderRadius.circular(SandikRadius.md));
+          BorderRadius.circular(SandikRadius.lg));
     });
 
     testWidgets('bordered:false kenarı kaldırır', (t) async {

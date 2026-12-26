@@ -1092,6 +1092,20 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
     // (çıkarabilmek için); yeni takip önerilmez — ikisi aynı şeyi izler.
     final takipDugmesi = !sahip || takipte || widget.onSec != null;
 
+    // Büyük yazıda iki düğme yan yana sığmaz: birincilin yazısı tümüyle
+    // kesilip ikon taşıyordu (390 pt × 2.0). Alt alta geçer.
+    if (takipDugmesi && MediaQuery.textScalerOf(context).scale(10) > 14) {
+      return _altCubukKabugu(Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          birincil,
+          const SizedBox(height: SandikSpace.sm),
+          _takipDugmesi(takipte),
+        ],
+      ));
+    }
+
     return _altCubukKabugu(Row(
       children: [
         if (takipDugmesi) ...[
@@ -1130,8 +1144,9 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
     required IconData ikon,
     required VoidCallback? onPressed,
   }) {
-    return SizedBox(
-      height: 48,
+    // En az boy: ×2 yazıda etiket kesilmez, düğme büyür (2026-12-26).
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: SandikTouch.anaDugme),
       child: FilledButton.icon(
         onPressed: onPressed,
         icon: Icon(ikon, size: 18),
@@ -1140,7 +1155,7 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
           backgroundColor: context.c.amberFill,
           foregroundColor: context.c.onAmber,
           textStyle:
-              context.t.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+              context.t.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(SandikRadius.md)),
         ),
@@ -1156,8 +1171,8 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
     return Semantics(
       toggled: takipte,
       label: takipte ? l.vsUnwatchSemantics(k.name) : l.vsWatchSemantics(k.name),
-      child: SizedBox(
-        height: 48,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: SandikTouch.anaDugme),
         // Kilit + gösterge standart bileşende (tek yükleniyor davranışı,
         // 2026-10-08); eski `_takipIslemi` bayrağı yalnızca düğmeyi
         // pasifleştiriyordu, gösterge yoktu.
@@ -1171,7 +1186,7 @@ class _VarlikSayfasiState extends ConsumerState<VarlikSayfasi> {
             foregroundColor: context.c.text90,
             side: BorderSide(color: context.c.hairline),
             textStyle:
-                context.t.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                context.t.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(SandikRadius.md)),
           ),

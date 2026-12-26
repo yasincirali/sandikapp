@@ -198,7 +198,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         child: Material(
           color: Colors.transparent,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md, vertical: 16),
             child: _codeSent ? _buildOtpStep() : _buildEmailStep(),
           ),
         ),
@@ -237,7 +237,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               '',
               labelText: context.l10n.email,
               prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                 child:
                     Icon(Icons.email_outlined, color: context.c.text36, size: 20),
               ),
@@ -291,7 +291,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             maxLength: 8,
             style: context.t.numLarge.copyWith(
               color: context.c.text90,
-              fontSize: 20,
+              fontSize: 22,
               letterSpacing: 6,
               fontWeight: FontWeight.w600,
             ),
@@ -299,7 +299,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               '',
               labelText: context.l10n.code,
               prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                 child: Icon(Icons.pin_outlined,
                     color: context.c.text36, size: 20),
               ),
@@ -308,7 +308,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 ? context.l10n.codeInvalid
                 : null,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: SandikSpace.smd),
 
           // Yeni şifre
           TextFormField(
@@ -326,13 +326,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   ? null
                   : AuthService.validatePassword(_passCtrl.text),
               prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                 child: Icon(Icons.lock_outline_rounded,
                     color: context.c.text36, size: 20),
               ),
               suffixIcon: CupertinoButton(
                 minimumSize: SandikTouch.minSize,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                 onPressed: () => setState(() => _obscure = !_obscure),
                 child: Icon(
                   _obscure
@@ -348,7 +348,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 : AuthService.validatePassword(v),
             onChanged: (_) => setState(() {}),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: SandikSpace.smd),
 
           // Yeni şifre tekrar
           TextFormField(
@@ -368,7 +368,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   ? context.l10n.passwordsMismatch
                   : null,
               prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                 child: Icon(Icons.lock_outline_rounded,
                     color: context.c.text36, size: 20),
               ),

@@ -145,8 +145,8 @@ class _DegisimParlamasiState extends State<DegisimParlamasi>
         Positioned(
           left: -SandikSpace.xs,
           right: -SandikSpace.xs,
-          top: -SandikSpace.xxs,
-          bottom: -SandikSpace.xxs,
+          top: -SandikOlcu.cizgi,
+          bottom: -SandikOlcu.cizgi,
           child: aktif && !azalt
               ? DecoratedBox(
                   key: const ValueKey('degisim-parlamasi-ton'),

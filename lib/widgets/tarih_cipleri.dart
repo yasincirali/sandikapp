@@ -135,7 +135,7 @@ class TarihCipleri extends StatelessWidget {
       child: Row(
         children: [
           for (final (i, cip) in cipler.indexed) ...[
-            if (i > 0) const SizedBox(width: SandikSpace.xs2),
+            if (i > 0) const SizedBox(width: SandikSpace.sm),
             // Yatay kaydırmada genişlik sınırsız; çipin içindeki `Flexible`
             // sınır ister (alarm hızlı çipleriyle aynı tavan).
             ConstrainedBox(

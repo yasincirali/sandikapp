@@ -247,7 +247,7 @@ class _BedelliArtirimSheetState extends State<BedelliArtirimSheet> {
             style: FilledButton.styleFrom(
               backgroundColor: context.c.amberFill,
               foregroundColor: context.c.onAmber,
-              minimumSize: const Size.fromHeight(SandikTouch.min),
+              minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
             ),
             // Oran yazılmadan ya da lot çıkmıyorsa kapalı.
             onPressed: hesap.kaydedilebilir ? () => _kaydet(hesap) : null,

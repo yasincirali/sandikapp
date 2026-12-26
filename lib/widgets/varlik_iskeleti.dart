@@ -52,7 +52,7 @@ class VarlikIskeleti extends StatelessWidget {
             for (var i = 0; i < 6; i++)
               const Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: SandikSpace.xxs),
+                  padding: EdgeInsets.symmetric(horizontal: SandikSpace.xs),
                   child: SandikSkeleton(
                       height: SandikTouch.min, radius: SandikRadius.sm),
                 ),

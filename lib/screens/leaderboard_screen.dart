@@ -87,7 +87,7 @@ Future<void> _roiBilgiAc(BuildContext context, {required bool ortakli}) =>
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       builder: (_) => _RoiInfoSheet(ortakli: ortakli),
     );
@@ -401,7 +401,7 @@ class _RoiInfoSheet extends StatelessWidget {
     return SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), 14, SandikSpace.screenH(context), 24),
+        padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), SandikSpace.smd, SandikSpace.screenH(context), 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -441,7 +441,7 @@ class _RoiInfoSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: SandikSpace.smd),
             _InfoBlock(
               icon: Icons.emoji_events_outlined,
               title: context.l10n.selectedPeriodReturn,
@@ -476,7 +476,7 @@ class _RoiInfoSheet extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Container(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(SandikSpace.smd),
               decoration: BoxDecoration(
                 color: context.c.amberFill.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -488,7 +488,7 @@ class _RoiInfoSheet extends StatelessWidget {
                 children: [
                   Icon(Icons.lightbulb_outline_rounded,
                       size: 18, color: context.c.amberText),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: SandikSpace.smd),
                   Expanded(
                     child: Text(
                       context.l10n.rankVsPortfolioNote,
@@ -501,7 +501,7 @@ class _RoiInfoSheet extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: SandikSpace.smd),
             Text(
               context.l10n.rankSwapNote,
               style: context.t.labelMedium?.copyWith(
@@ -531,7 +531,7 @@ class _InfoBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SandikCard(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(SandikSpace.smd),
       elevated: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -728,7 +728,7 @@ class _SoloPanelState extends State<_SoloPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _SoloRoiCard(roi: _myRoi, computing: _computing),
-          const SizedBox(height: 14),
+          const SizedBox(height: SandikSpace.smd),
           SandikCard(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Row(
@@ -747,7 +747,7 @@ class _SoloPanelState extends State<_SoloPanel> {
                           color: context.c.text90,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: SandikSpace.xs),
                       Text(
                         context.l10n.raceNoListShared,
                         style: context.t.bodySmall?.copyWith(
@@ -784,7 +784,7 @@ class _SoloRoiCard extends StatelessWidget {
         : fmtPctIsaretli(r);
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+      padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.md, SandikSpace.md, SandikSpace.md),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -818,7 +818,7 @@ class _SoloRoiCard extends StatelessWidget {
               size: 22,
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: SandikSpace.smd),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1105,7 +1105,7 @@ class _LeaderboardListState extends State<_LeaderboardList> {
             // — kullanıcı kararı 2026-09-29, gerekçe orada.
             ListView(
               padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context),
-                  SandikSpace.smd, SandikSpace.screenH(context), SandikSpace.lgs),
+                  SandikSpace.smd, SandikSpace.screenH(context), SandikSpace.md),
               children: [
                 YarisSahnesi(
                   katilimcilar: [
@@ -1256,7 +1256,7 @@ class _GlobalPercentileTeaserState extends State<_GlobalPercentileTeaser> {
 
   Widget _shell({required Widget child}) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -1370,11 +1370,11 @@ class _GlobalPercentileTeaserState extends State<_GlobalPercentileTeaser> {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: SandikSpace.sm),
                   badge,
                 ],
               ),
-              const SizedBox(height: 3),
+              const SizedBox(height: SandikSpace.xs),
               Text(
                 subtitle,
                 style: context.t.bodySmall?.copyWith(
@@ -1420,7 +1420,7 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1428,7 +1428,6 @@ class _Badge extends StatelessWidget {
       child: Text(
         text,
         style: context.t.labelSmall?.copyWith(
-          fontSize: 8,
           fontWeight: FontWeight.w900,
           color: color,
         ),

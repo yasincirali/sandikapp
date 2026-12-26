@@ -2485,7 +2485,7 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
                                   context.c.surface1.withValues(alpha: 0.95),
                               tooltipRoundedRadius: 10,
                               tooltipPadding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 8),
+                                  horizontal: SandikSpace.smd, vertical: 8),
                               fitInsideHorizontally: true,
                               fitInsideVertically: true,
                               getTooltipItems: (touchedSpots) {

@@ -248,7 +248,7 @@ class _TemettuGecmisiKartiState extends ConsumerState<TemettuGecmisiKarti> {
                 style: context.t.bodyMedium
                     ?.copyWith(color: c.text90, fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: SandikSpace.xxs),
+              const SizedBox(height: SandikSpace.xs),
               // Pay tutarı ondalığı KIRPILMAZ: 3,442 → 3,44 yazılsa kullanıcı
               // KAP'taki rakamla karşılaştırınca tutmaz.
               Text(
