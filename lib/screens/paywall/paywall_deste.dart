@@ -993,7 +993,9 @@ class _DesteBaslik extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: SandikSpace.md),
+                      // Sağ pay: slogan sandık çizimine değmesin.
+                      padding: const EdgeInsets.only(
+                          right: SandikSpace.md, bottom: SandikSpace.md),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -1009,10 +1011,10 @@ class _DesteBaslik extends StatelessWidget {
                           Text(l.pwdSlogan,
                               textScaler: MediaQuery.textScalerOf(context)
                                   .clamp(maxScaleFactor: 1.3),
-                              style: t.headlineLarge?.copyWith(
+                              style: t.headlineMedium?.copyWith(
                                   color: c.onAmber,
                                   fontWeight: FontWeight.w600,
-                                  height: 1.05,
+                                  height: 1.15,
                                   letterSpacing: -0.6)),
                         ],
                       ),
@@ -1281,13 +1283,13 @@ class _KartIcerik extends StatelessWidget {
             if (ucretsiz != null)
               Expanded(
                 child: Text(ucretsiz!,
-                    maxLines: 3, overflow: TextOverflow.ellipsis, style: kucuk),
+                    maxLines: 4, overflow: TextOverflow.ellipsis, style: kucuk),
               ),
             const SizedBox(width: SandikSpace.smd),
             Expanded(
               child: Text(premium,
                   textAlign: TextAlign.end,
-                  maxLines: 3,
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: kucuk?.copyWith(color: renk.vurgu)),
             ),

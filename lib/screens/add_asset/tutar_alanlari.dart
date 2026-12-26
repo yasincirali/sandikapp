@@ -525,14 +525,24 @@ extension _TutarAlanlari on _AddAssetScreenState {
         : l.totalCostTlEquivalent(fmtTRY(toplam * tlKuru, digits: 2),
             _currency, fmtNum(tlKuru, digits: 4));
 
-    return Semantics(
+    // Büyük yazıda çubuk formu örtmesin (320 pt × 2.0'da ekranın üçte birini
+    // tutuyordu): döküm satırı düşer (adet ve fiyat hemen üstteki alanlarda)
+    // ve toplamın yazısı 1,5 katta durur. Ekran okuyucu hepsini okur.
+    final buyukYazi = MediaQuery.textScalerOf(context).scale(10) > 14;
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: Semantics(
       container: true,
       excludeSemantics: true,
       label: [l.totalCostUpper, tutar, ayrinti, if (tl != null) tl].join(', '),
       child: Padding(
         key: const ValueKey('alt-cubuk-toplam'),
         padding: const EdgeInsets.only(bottom: SandikSpace.sm),
-        child: Wrap(
+        // Tam en: açıklama solda, tutar sağda dursun (sarmalayan
+        // `_Beliren` eni içeriğe göre daraltıp ikisini ortalıyordu).
+        child: SizedBox(
+          width: double.infinity,
+          child: Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.end,
           spacing: SandikSpace.sm,
@@ -543,9 +553,10 @@ extension _TutarAlanlari on _AddAssetScreenState {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(l.totalCostUpper, style: _etiketStili),
-                Text(ayrinti,
-                    style: context.t.bodySmall
-                        ?.copyWith(color: context.c.text58)),
+                if (!buyukYazi)
+                  Text(ayrinti,
+                      style: context.t.bodySmall
+                          ?.copyWith(color: context.c.text58)),
               ],
             ),
             Column(
@@ -580,8 +591,9 @@ extension _TutarAlanlari on _AddAssetScreenState {
             ),
           ],
         ),
+        ),
       ),
-    );
+    ));
   }
 
   /// Alt çubuk toplamındaki TL satırının kuru; TRY'de ya da kur bilinmiyorken

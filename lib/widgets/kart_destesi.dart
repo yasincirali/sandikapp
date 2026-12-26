@@ -408,23 +408,17 @@ class KartDestesiState extends State<KartDestesi>
             ),
             Expanded(
               child: ExcludeSemantics(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (var i = 0; i < _n; i++)
-                      AnimatedContainer(
-                        duration: SandikMotion.stateOf(context),
-                        curve: SandikMotion.enter,
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: SandikSpace.xs),
-                        width: i == _on ? 22 : 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: i == _on ? c.amberFill : c.text20,
-                          borderRadius: BorderRadius.circular(SandikSpace.xs),
-                        ),
-                      ),
-                  ],
+                // On beş nokta iki okun arasını dolduruyor, dar telefonda
+                // sığmıyordu ve sayılamıyordu. Uygulamanın kuralı:
+                // dörtten çoksa "3 / 14" yazısı (`SayfaNoktalari`).
+                child: Text(
+                  '${_on + 1} / $_n',
+                  textAlign: TextAlign.center,
+                  style: context.t.bodySmall?.copyWith(
+                    color: c.text58,
+                    fontWeight: FontWeight.w600,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
             ),
