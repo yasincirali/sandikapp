@@ -43,7 +43,7 @@ abstract final class GrafikStili {
   /// Kartın dış yüksekliği: çizim alanı + üst/alt dolgu. Yükleme ve hata
   /// durumları da bu yükseklikte çizilir — veri gelince yerleşim zıplamaz.
   static const kartYuksekligi =
-      grafikYuksekligi + SandikSpace.lgs + SandikSpace.smd;
+      grafikYuksekligi + SandikSpace.lg + SandikSpace.smd;
 
   /// Alttaki zaman ekseni bandı.
   static const altEksenYuksekligi = 40.0;
@@ -51,7 +51,7 @@ abstract final class GrafikStili {
   /// Kartın iç boşluğu: sağ eksen etiketleri kartın kenarına yapışmasın,
   /// solda çizgi kartın kenarına kadar uzasın.
   static const kartDolgusu = EdgeInsets.fromLTRB(
-      SandikSpace.xs, SandikSpace.lgs, SandikSpace.md, SandikSpace.smd);
+      SandikSpace.xs, SandikSpace.lg, SandikSpace.md, SandikSpace.smd);
 
   /// Grafik kartı.
   static BoxDecoration kart(BuildContext context) => BoxDecoration(
@@ -174,7 +174,7 @@ abstract final class GrafikStili {
     String metin, {
     required TextStyle stil,
     double genislik = xEtiketGenisligi,
-    EdgeInsets dolgu = const EdgeInsets.only(top: SandikSpace.sm2),
+    EdgeInsets dolgu = const EdgeInsets.only(top: SandikSpace.smd),
   }) =>
       Padding(
         padding: dolgu,
@@ -209,7 +209,7 @@ abstract final class GrafikStili {
       );
 
   /// [grafik]'in üstüne, kartın üst dolgusuna ([kartDolgusu] üstü,
-  /// [SandikSpace.lgs]) dönem başı açıklamasını koyar: kesikli çizgi
+  /// [SandikSpace.lg]) dönem başı açıklamasını koyar: kesikli çizgi
   /// işareti + [etiket]. Çizim alanına girmez; grafiğin boyu değişmez.
   /// [etiket] ve [sag] boşsa yazı katmanı boş kalır.
   ///
@@ -234,10 +234,13 @@ abstract final class GrafikStili {
         grafik,
         if (donemVar || sag != null)
         Positioned(
-          top: -SandikSpace.lgs,
+          top: -SandikSpace.lg,
           left: SandikSpace.sm,
-          right: yEkseniGenisligi,
-          height: SandikSpace.lgs,
+          // Kartın üst boşluğunda Y ekseni yok: satır kartın sağına kadar
+          // uzanır. Eksen genişliği kadar içeride bitince 11 punto yazı
+          // "₺3…" diye kesiliyordu (2026-12-26).
+          right: SandikSpace.sm,
+          height: SandikSpace.lg,
           child: LayoutBuilder(builder: (context, kutu) {
             final genislik = kutu.maxWidth;
             return IgnorePointer(
@@ -253,7 +256,7 @@ abstract final class GrafikStili {
                             size: const Size(14, 1),
                             painter: _KesikliCizgi(context.c.text36),
                           ),
-                          const SizedBox(width: SandikSpace.xs2),
+                          const SizedBox(width: SandikSpace.sm),
                           Flexible(
                             child: Text(
                               etiket,
@@ -371,7 +374,7 @@ abstract final class GrafikStili {
             size: const Size(14, 1),
             painter: _KesikliCizgi(context.c.info),
           ),
-          const SizedBox(width: SandikSpace.xs2),
+          const SizedBox(width: SandikSpace.sm),
           Flexible(
             child: Text(
               metin,
@@ -427,7 +430,7 @@ abstract final class GrafikStili {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.notifications_none_rounded, size: 14, color: renk),
-          const SizedBox(width: SandikSpace.xs2),
+          const SizedBox(width: SandikSpace.sm),
           Flexible(
             child: Text(
               metin,
@@ -437,7 +440,7 @@ abstract final class GrafikStili {
             ),
           ),
           if (alarmlar.length > 1) ...[
-            const SizedBox(width: SandikSpace.xs2),
+            const SizedBox(width: SandikSpace.sm),
             Text(l.chartAlarmMore(alarmlar.length - 1), style: stil),
           ],
         ],
@@ -496,7 +499,7 @@ abstract final class GrafikStili {
         label: VerticalLineLabel(
           show: true,
           alignment: Alignment.topLeft,
-          padding: const EdgeInsets.only(bottom: 8, right: 6),
+          padding: const EdgeInsets.only(bottom: 8, right: SandikSpace.sm),
           style: context.t.labelMedium?.copyWith(
             letterSpacing: 0,
             fontWeight: FontWeight.w700,

@@ -305,7 +305,7 @@ class _Onizleme extends StatelessWidget {
                             : (d.pay / hepsi * 1000).round().clamp(1, 1000),
                         child: Padding(
                           padding: EdgeInsets.only(
-                              left: i == 0 ? 0 : SandikSpace.xxs),
+                              left: i == 0 ? 0 : SandikSpace.xs),
                           child: AnimatedContainer(
                             duration: SandikMotion.stateOf(context),
                             curve: SandikMotion.enter,

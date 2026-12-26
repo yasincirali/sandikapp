@@ -333,7 +333,7 @@ class VarlikFiyatBlogu extends StatelessWidget {
             ],
           ),
         if (alt != null) ...[
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
           alt,
         ],
       ],

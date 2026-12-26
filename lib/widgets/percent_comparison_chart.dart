@@ -475,7 +475,7 @@ class PercentComparisonChart extends StatelessWidget {
     final span = maxX - minX;
     final spanGun = span / const Duration(days: 1).inMilliseconds;
     // Etiketler ekran genişliğine göre seyrelir (`xEtiketiAtlanir`).
-    final xStil = TextStyle(fontSize: 9, color: p.text36);
+    final xStil = TextStyle(fontSize: 11, color: p.text36);
     final etiketPx = GrafikStili.xEtiketAraligi(
       zamanEtiketiOrnegi(spanGun: spanGun, gunIci: ciz.eksenX.gunIci),
       stil: xStil,
@@ -572,7 +572,7 @@ class PercentComparisonChart extends StatelessWidget {
               final t = DateTime.fromMillisecondsSinceEpoch(value.round());
               return GrafikStili.xEtiketi(
                 zamanEtiketi(t, spanGun: spanGun, gunIci: ciz.eksenX.gunIci),
-                dolgu: const EdgeInsets.only(top: 6),
+                dolgu: const EdgeInsets.only(top: SandikSpace.sm),
                 stil: xStil,
               );
             },
@@ -599,7 +599,7 @@ class PercentComparisonChart extends StatelessWidget {
               return GrafikStili.yEtiketi(
                 fmtPctIsaretli(v, digits: eksen.ondalik),
                 dolgu: EdgeInsets.zero,
-                stil: TextStyle(fontSize: 10, color: p.text58),
+                stil: TextStyle(fontSize: 11, color: p.text58),
               );
             },
           ),

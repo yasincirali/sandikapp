@@ -366,7 +366,7 @@ class _AyristirmaCubugu extends StatelessWidget {
       child: Row(
         children: [
           if (f > 0) parca(f, c.info, (fiyat >= 0) == toplamYon),
-          if (f > 0 && p > 0) const SizedBox(width: SandikSpace.xxs),
+          if (f > 0 && p > 0) const SizedBox(width: SandikSpace.xs),
           if (p > 0) parca(p, c.amberFill, (para >= 0) == toplamYon),
         ],
       ),
@@ -513,7 +513,7 @@ class _OlaySatiri extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: SandikSpace.xs2),
+          padding: const EdgeInsets.only(top: SandikSpace.sm),
           child: Container(
             width: SandikSpace.sm,
             height: SandikSpace.sm,
@@ -533,7 +533,7 @@ class _OlaySatiri extends StatelessWidget {
                 style: t.bodyMedium
                     ?.copyWith(fontWeight: FontWeight.w600, color: c.text90),
               ),
-              const SizedBox(height: SandikSpace.xxs),
+              const SizedBox(height: SandikSpace.xs),
               Text(
                 cokGun
                     ? l10n.flowEventEvidenceMulti(
@@ -543,7 +543,7 @@ class _OlaySatiri extends StatelessWidget {
                 style: t.bodySmall?.copyWith(color: c.text58),
               ),
               if (olay.yatirimciDegisimi != null) ...[
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(
                   l10n.flowEventInvestors(
                       isaretliAdet(olay.yatirimciDegisimi!)),

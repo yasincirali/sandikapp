@@ -136,7 +136,7 @@ class SignalSettingsScreen extends ConsumerWidget {
               .read(gostergeParametreleriProvider.notifier)
               .ayarla(type, id, ayar),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: SandikSpace.md),
       ],
     ];
 
@@ -203,7 +203,7 @@ class SignalSettingsScreen extends ConsumerWidget {
                               style: context.t.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: context.c.text90)),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: SandikSpace.xs),
                           Text(
                             'Kapalıyken sadece AL/SAT bildirimi gelir. Nötr sinyaller yine geçmişe yazılır.',
                             style: context.t.bodySmall?.copyWith(
@@ -361,11 +361,11 @@ class _CategorySection extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+            padding: const EdgeInsets.fromLTRB(16, SandikSpace.smd, 16, SandikSpace.smd),
             child: Row(
               children: [
                 Icon(type.icon, size: 18, color: type.onSurface(context)),
-                const SizedBox(width: 10),
+                const SizedBox(width: SandikSpace.smd),
                 Text(
                   type.labelOf(context.l10n),
                   style: context.t.bodyLarge?.copyWith(
@@ -377,7 +377,7 @@ class _CategorySection extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, SandikSpace.smd),
             child: Row(
               children: [
                 Text(
@@ -557,7 +557,7 @@ class _ParametreSayfasiState extends State<_ParametreSayfasi> {
                     style: FilledButton.styleFrom(
                         backgroundColor: c.amberFill,
                         foregroundColor: c.onAmber,
-                        minimumSize: const Size.fromHeight(SandikTouch.min)),
+                        minimumSize: const Size.fromHeight(SandikTouch.anaDugme)),
                     onPressed: _gecerli
                         ? () => Navigator.pop<_ParametreSonucu>(
                             context, (ayar: _varsayilanMi ? null : {..._deger}))
@@ -605,7 +605,7 @@ class _FrequencyRow extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
@@ -613,7 +613,7 @@ class _FrequencyRow extends StatelessWidget {
           return SafeArea(
             top: false,
             child: Padding(
-              padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), 14, SandikSpace.screenH(context), 20),
+              padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context), SandikSpace.smd, SandikSpace.screenH(context), SandikSpace.md),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -633,7 +633,7 @@ class _FrequencyRow extends StatelessWidget {
                     style: context.t.bodySmall
                         ?.copyWith(color: context.c.text58, height: 1.4),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: SandikSpace.sm),
                   // Seçili saatler her zaman görünür — kapasite dolduğunda
                   // hangi saatin değişeceği tahmin edilmesin diye.
                   Text(
@@ -648,7 +648,7 @@ class _FrequencyRow extends StatelessWidget {
                             : context.c.amberText,
                         fontWeight: FontWeight.w600),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: SandikSpace.smd),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -678,7 +678,7 @@ class _FrequencyRow extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: SandikSpace.md),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
@@ -719,7 +719,7 @@ class _FrequencyRow extends StatelessWidget {
             style: context.t.titleSmall?.copyWith(
                 color: context.c.text58, fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: SandikSpace.smd),
           // Liste seçimi (Wrap+chip DEĞİL).
           //
           // Chip'ler iki sorun çıkarıyordu:
@@ -836,7 +836,7 @@ class _FrequencyOption extends StatelessWidget {
               Container(
                 constraints: const BoxConstraints(minHeight: 44),
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: SandikSpace.smd),
                 child: Row(
                   children: [
                     // Onay işareti sabit genişlikte bir kutuda durur; görünüp
@@ -873,7 +873,7 @@ class _FrequencyOption extends StatelessWidget {
                   onTap: onHoursTap,
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 44),
-                    padding: const EdgeInsets.fromLTRB(34, 0, 12, 10),
+                    padding: const EdgeInsets.fromLTRB(34, 0, 12, SandikSpace.smd),
                     child: Row(
                       children: [
                         Icon(Icons.schedule_rounded,
@@ -934,7 +934,7 @@ class _SaatChip extends StatelessWidget {
           // 44pt HIG minimum dokunma hedefi.
           constraints: const BoxConstraints(minHeight: 44, minWidth: 72),
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 8),
           decoration: BoxDecoration(
             color: secili
                 ? context.c.amberFill.withValues(alpha: 0.18)
@@ -1027,7 +1027,7 @@ class _IndicatorRow extends StatelessWidget {
     return SandikTappable(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: SandikSpace.smd),
         child: Row(
           children: [
             Icon(
@@ -1072,7 +1072,7 @@ class _IndicatorRow extends StatelessWidget {
               // metin kırılır ama aralık hiç yoktu.
               const SizedBox(width: SandikSpace.sm),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: SandikSpace.xs),
                 decoration: BoxDecoration(
                   color: context.c.gain.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1089,10 +1089,10 @@ class _IndicatorRow extends StatelessWidget {
             if (showPremiumChip) ...[
               // Boşluğu PREMIUM çipi kendi sahiplenir — "ÖNERİLEN" tarafına da
               // koyarsak, ikisi birlikte göründüğünde araya çift boşluk girer.
-              if (showPremiumChip && recommended) const SizedBox(width: 6),
+              if (showPremiumChip && recommended) const SizedBox(width: SandikSpace.sm),
                 Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: SandikSpace.xs),
                   decoration: BoxDecoration(
                     color: context.c.amberFill.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1186,7 +1186,7 @@ class _OnAyarKarti extends ConsumerWidget {
               if (secili == null)
                 Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+                      horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                   decoration: BoxDecoration(
                     color: context.c.amberFill.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1397,7 +1397,7 @@ class _OrnekBildirimSatiriState extends State<_OrnekBildirimSatiri>
                         ? Icons.notifications_active_outlined
                         : Icons.notifications_off_outlined,
                     color: renk,
-                    size: SandikSpace.lgs),
+                    size: SandikOlcu.ikon),
                 const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: Text(metin,
@@ -1405,7 +1405,7 @@ class _OrnekBildirimSatiriState extends State<_OrnekBildirimSatiri>
                           color: renk, fontWeight: FontWeight.w600)),
                 ),
                 Icon(Icons.chevron_right_rounded,
-                    color: context.c.text36, size: SandikSpace.lgs),
+                    color: context.c.text36, size: SandikOlcu.ikon),
               ],
             ),
           ),

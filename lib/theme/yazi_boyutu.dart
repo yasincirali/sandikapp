@@ -60,6 +60,9 @@ class KullaniciYaziOlcegi extends TextScaler {
   /// aşıyorsa cihaz ölçeği tavandır). Gerekçe dosya başında.
   static const double ustSinirVarsayilan = 1.3;
 
+  /// Uygulama ayarının inebileceği en küçük punto.
+  static const double altSinir = 11;
+
   final TextScaler cihaz;
   final double carpan;
   final double ustSinir;
@@ -68,7 +71,9 @@ class KullaniciYaziOlcegi extends TextScaler {
   double scale(double fontSize) {
     final temel = cihaz.scale(fontSize);
     final istenen = temel * carpan;
-    if (carpan <= 1.0) return istenen;
+    // "Küçük" en küçük rolü (11) daha da küçültmez: 11 HIG alt sınırıdır.
+    // Cihaz ölçeği zaten altına indiyse onunki korunur (yukarı itilmez).
+    if (carpan <= 1.0) return math.max(istenen, math.min(temel, altSinir));
     return math.min(istenen, math.max(temel, fontSize * ustSinir));
   }
 

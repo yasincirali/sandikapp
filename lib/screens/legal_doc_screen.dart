@@ -291,12 +291,12 @@ class _LegalDocScreenState extends State<LegalDocScreen> {
             // `Wrap` gerektiğinde alt satıra iner, taşma çizgisi çıkmaz.
             child: Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 10,
-              runSpacing: 6,
+              spacing: SandikSpace.smd,
+              runSpacing: SandikSpace.sm,
               children: [
                 Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 4),
                   decoration: BoxDecoration(
                     color: context.c.amberFill.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -406,7 +406,7 @@ class _LegalDocScreenState extends State<LegalDocScreen> {
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(
-                      horizontal: SandikSpace.md, vertical: SandikSpace.sm2),
+                      horizontal: SandikSpace.md, vertical: SandikSpace.smd),
                   decoration: BoxDecoration(
                     color: active
                         ? context.c.amberFill
@@ -475,14 +475,14 @@ class _LegalDocScreenState extends State<LegalDocScreen> {
 // hiyerarşisi renkle DEĞİL, ağırlık + boyut + amber vurgu çizgisiyle
 // kurulur — bu, iki temada da aynı şekilde çalışan tek yoldur.
 
-const _kPH = 20.0;
+const _kPH = SandikSpace.md;
 
 class _DocH1 extends StatelessWidget {
   final String text;
   const _DocH1(this.text);
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(_kPH, 28, _kPH, 8),
+        padding: const EdgeInsets.fromLTRB(_kPH, SandikSpace.lg, _kPH, 8),
         child: Text(
           text,
           style: context.t.headlineLarge?.copyWith(
@@ -510,7 +510,7 @@ class _DocH2 extends StatelessWidget {
                 color: context.c.text90,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: SandikSpace.sm),
             Container(height: 2, width: 32, color: context.c.amberText),
           ],
         ),
@@ -579,7 +579,7 @@ class _DocDivider extends StatelessWidget {
   const _DocDivider();
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(_kPH, 20, _kPH, 4),
+        padding: const EdgeInsets.fromLTRB(_kPH, SandikSpace.md, _kPH, 4),
         child: Divider(color: context.c.hairline, height: 1),
       );
 }
@@ -631,7 +631,7 @@ class _DocTableRow extends StatelessWidget {
               flex: i == 0 ? 2 : 3,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 8),
                 decoration: isLast
                     ? null
                     : BoxDecoration(

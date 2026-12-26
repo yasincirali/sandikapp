@@ -602,7 +602,7 @@ class _AnaRakamKarti extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.md, vertical: SandikSpace.md2),
+          horizontal: SandikSpace.md, vertical: SandikSpace.smd),
       decoration: context.surfaceCard(radius: SandikRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -635,7 +635,7 @@ class _AnaRakamKarti extends StatelessWidget {
                 // Yön ikonu renge EK bir sinyal: renk körlüğünde de okunur.
                 Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: SandikSpace.sm2, vertical: 5),
+                      horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
                   decoration: BoxDecoration(
                     color: renk.withValues(alpha: 0.14),
                     borderRadius: SandikRadius.smAll,
@@ -650,7 +650,7 @@ class _AnaRakamKarti extends StatelessWidget {
                         size: 13,
                         color: renk,
                       ),
-                      const SizedBox(width: SandikSpace.xxs),
+                      const SizedBox(width: SandikSpace.xs),
                       // Yönlü yüzde (2026-09-29 emülatör testi): tutar
                       // "−₺48.092" yazarken rozet "%3,35" diyordu — yön
                       // yalnızca ok ve renkte kalıyordu. Tutarla aynı dil
@@ -669,7 +669,7 @@ class _AnaRakamKarti extends StatelessWidget {
             ],
           ),
           if (yillik != null && pct != null && !s.isFlat) ...[
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             Text(
               context.l10n.periodTotalPct(fmtPctIsaretli(pct, digits: 2)),
               style: context.t.bodySmall?.copyWith(color: context.c.text58),
@@ -786,7 +786,7 @@ class _KopruKarti extends StatelessWidget {
     );
     final kabuk = context.surfaceCard(radius: SandikRadius.lg);
     const dolgu = EdgeInsets.symmetric(
-        horizontal: SandikSpace.md, vertical: SandikSpace.md2);
+        horizontal: SandikSpace.md, vertical: SandikSpace.smd);
 
     // Hiçbir şey değişmediyse köprü YOK (Ar-Ge 2026-11-07 12:15 #2). Hafta
     // sonu ve açılıştan önce Bugün'de üç çubuk çiziliyordu: dönem başı
@@ -904,7 +904,7 @@ class _KopruKarti extends StatelessWidget {
             children: [
               Icon(Icons.info_outline_rounded,
                   size: 13, color: context.c.text36),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Expanded(
                 // Dipnot yatırılan parayı ve temettüyü açıklar; ikisi de
                 // yoksa tek cümle: değişimin tamamı fiyattan.
@@ -1365,7 +1365,7 @@ class _GunSatiri extends StatelessWidget {
     ];
     final ok = Icon(
       yukari ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-      size: SandikSpace.md2,
+      size: SandikOlcu.ikonKucuk,
       color: renk,
     );
     final yuzde = Text(
@@ -1395,7 +1395,7 @@ class _GunSatiri extends StatelessWidget {
       children: [
         // Nokta da ok kadar yer tutar: kilitli ve açık hâlde etiket aynı
         // hizada başlar.
-        SizedBox(width: SandikSpace.md2, child: Center(child: isaret)),
+        SizedBox(width: SandikOlcu.ikonKucuk, child: Center(child: isaret)),
         const SizedBox(width: SandikSpace.sm),
         Expanded(
           child: Column(
@@ -1779,17 +1779,17 @@ class _ReelGetiriKartiState extends State<_ReelGetiriKarti> {
                     etiket: l.compoundRealReturn,
                     deger: fmtPctIsaretli(w.reel)),
                 if (w.nominal != null && w.tufe != null) ...[
-                  const SizedBox(height: SandikSpace.xs2),
+                  const SizedBox(height: SandikSpace.sm),
                   _KucukSatir(
                       etiket: pencereBelli
                           ? l.nominalReturnInWindow
                           : l.nominalReturn,
                       deger: fmtPctIsaretli(w.nominal!)),
-                  const SizedBox(height: SandikSpace.xs2),
+                  const SizedBox(height: SandikSpace.sm),
                   _KucukSatir(etiket: l.periodCpi, deger: fmtPct(w.tufe!)),
                 ],
                 if (pencereBelli) ...[
-                  const SizedBox(height: SandikSpace.xs2),
+                  const SizedBox(height: SandikSpace.sm),
                   Text(
                     // Çiple aynı kural (`AralikMetni.olculenAylar`): tek ay
                     // adıyla, on iki ay TÜİK diliyle (Ağustos → Ağustos),
@@ -1809,7 +1809,7 @@ class _ReelGetiriKartiState extends State<_ReelGetiriKarti> {
                   ),
                 ],
                 if (pencereBelli && w.kopru != null) ...[
-                  const SizedBox(height: SandikSpace.xs2),
+                  const SizedBox(height: SandikSpace.sm),
                   _KucukSatir(
                     etiket: l.sinceCpiWindowEnd(
                         DateFormat('MMM', dil).format(w.kopru!.pencereSonu)),
@@ -1817,7 +1817,7 @@ class _ReelGetiriKartiState extends State<_ReelGetiriKarti> {
                     ton: context.signColor(w.kopru!.getiriPct),
                   ),
                 ],
-                const SizedBox(height: SandikSpace.xs2),
+                const SizedBox(height: SandikSpace.sm),
                 _KucukSatir(etiket: l.cpiSourceLabel, deger: l.cpiSourceValue),
                 const SizedBox(height: SandikSpace.xs),
               ],
@@ -1973,7 +1973,7 @@ class _DagilimSatiri extends StatelessWidget {
           style: context.t.numSmall.copyWith(color: context.c.text58),
         ),
         if (anlamli) ...[
-          const SizedBox(width: SandikSpace.xs2),
+          const SizedBox(width: SandikSpace.sm),
           // Dağılım kayması bir KAZANÇ değil; yeşil/kırmızı vermek
           // "altına kayman iyi oldu" gibi bir yargı üretirdi (SPK: durum
           // bildir, eylem/yargı önerme). Nötr ton.
@@ -2118,7 +2118,7 @@ class _BaglamKarti extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.md, vertical: SandikSpace.md2),
+            horizontal: SandikSpace.md, vertical: SandikSpace.smd),
         decoration: context.surfaceCard(radius: SandikRadius.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2292,7 +2292,7 @@ class ContributionKarti extends StatelessWidget {
                 color: ozet.toplamTRY >= 0 ? c.amberText : c.loss,
               ),
             ),
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             Text(
               aralik.sonNDonem(context.l10n, ozet.kovalar.length),
               style: context.t.bodySmall?.copyWith(color: c.text36),
@@ -2307,7 +2307,7 @@ class ContributionKarti extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   for (var i = 0; i < ozet.kovalar.length; i++) ...[
-                    if (i > 0) const SizedBox(width: SandikSpace.xs2),
+                    if (i > 0) const SizedBox(width: SandikSpace.sm),
                     Expanded(
                       child: _KatkiCubugu(
                         baz: baz,
@@ -2345,19 +2345,19 @@ class ContributionKarti extends StatelessWidget {
                 deger: baz.fmt(ozet.ortalamaTRY!),
               ),
             if (ozet.zirve != null) ...[
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
               _KucukSatir(
                 etiket: context.l10n.highestWord,
                 deger: baz.fmt(ozet.zirve!.netTRY),
               ),
             ],
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             _KucukSatir(
               etiket: context.l10n.contributingPeriods,
               deger: '${ozet.katkiliKovaSayisi} / ${ozet.kovalar.length}',
             ),
             if (ozet.sonFarkTRY != null) ...[
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
               _KucukSatir(
                 etiket: aralik.gecenDonemeGore(context.l10n),
                 deger: '${ozet.sonFarkTRY! >= 0 ? '+' : '−'}'
@@ -2422,7 +2422,7 @@ class _SeriBolumu extends StatelessWidget {
           l.streakTitle,
           style: context.t.bodySmall?.copyWith(color: c.text36),
         ),
-        const SizedBox(height: SandikSpace.xxs),
+        const SizedBox(height: SandikSpace.xs),
         Text(
           seri.yenidenBasladi
               ? l.streakRestarted
@@ -2470,7 +2470,7 @@ class _SeriBolumu extends StatelessWidget {
           etiket: l.streakLongest,
           deger: l.streakMonthsValue('${seri.enUzun}'),
         ),
-        const SizedBox(height: SandikSpace.xs2),
+        const SizedBox(height: SandikSpace.sm),
         _SeriSatiri(
           etiket: l.streakPause,
           deger: seri.kalanMola > 0 || seri.molaAcilisAyi == null
@@ -2523,7 +2523,7 @@ class _SeriNoktasi extends StatelessWidget {
         color: dolgu,
         border: cerceve == null
             ? null
-            : Border.all(color: cerceve, width: SandikSpace.xxs),
+            : Border.all(color: cerceve, width: SandikOlcu.cizgi),
       ),
     );
   }
@@ -2571,7 +2571,7 @@ class _SeriLejant extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _SeriNoktasi(durum: durum, boyut: SandikSpace.sm2),
+          _SeriNoktasi(durum: durum, boyut: SandikOlcu.rozet),
           const SizedBox(width: SandikSpace.xs),
           Text(
             etiket,
@@ -2804,7 +2804,7 @@ class _SaglikSatiri extends StatelessWidget {
               Text(deger, style: context.t.numSmall.copyWith(color: ton)),
             ],
           ),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Text(
             aciklama,
             style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -2870,7 +2870,7 @@ class XirrKarti extends StatelessWidget {
               etiket: context.l10n.periodMarketReturnLabel,
               deger: fmtPct(piyasaGetirisi!),
             ),
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             Text(
               context.l10n.xirrVsMarketBody,
               style: context.t.bodySmall?.copyWith(color: c.text36),
@@ -2906,7 +2906,7 @@ class IleriMetrikKarti extends StatelessWidget {
         satirlar.add(const SizedBox(height: SandikSpace.smd));
       }
       satirlar.add(_KucukSatir(etiket: etiket, deger: deger, ton: ton));
-      satirlar.add(const SizedBox(height: SandikSpace.xs2));
+      satirlar.add(const SizedBox(height: SandikSpace.sm));
       satirlar.add(Text(aciklama,
           style: context.t.bodySmall?.copyWith(color: c.text36)));
     }

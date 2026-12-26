@@ -1554,7 +1554,7 @@ class _TurKatmaniState extends State<_TurKatmani>
     // ve kenar halkası hedefe yapışmamalı.
     final mq = MediaQuery.of(context);
     final oyuk =
-        rect == null ? null : turSpotu(rect.inflate(SandikSpace.xs2), mq);
+        rect == null ? null : turSpotu(rect.inflate(SandikOlcu.nokta), mq);
 
     return FadeTransition(
       // Bütün katman (karartma + bulanıklık + kart) birlikte solar — bkz.
@@ -1803,13 +1803,13 @@ class _AdimKarti extends StatelessWidget {
             Flexible(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
-                    SandikSpace.lgs, SandikSpace.xs, SandikSpace.lgs, 0),
+                    SandikSpace.md, SandikSpace.xs, SandikSpace.md, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (adim.rozet case final r?) ...[
                       _Rozet(metin: r),
-                      const SizedBox(height: SandikSpace.sm2),
+                      const SizedBox(height: SandikSpace.smd),
                     ],
                     Text(
                       adim.baslik,
@@ -1869,7 +1869,7 @@ class _AdimKarti extends StatelessWidget {
                     child: Container(
                       height: _higHedef,
                       padding: const EdgeInsets.symmetric(
-                          horizontal: SandikSpace.lgs),
+                          horizontal: SandikSpace.md),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         gradient: p.amberGradient,
@@ -1893,7 +1893,7 @@ class _AdimKarti extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: SandikSpace.xs2),
+                          const SizedBox(width: SandikSpace.sm),
                           Icon(
                             sonAdim
                                 ? Icons.lock_open_rounded
@@ -1922,7 +1922,7 @@ extension on _AdimKarti {
   Widget _ilerleme(BuildContext context) {
     final p = context.c;
     return Padding(
-      padding: const EdgeInsets.only(left: SandikSpace.lgs),
+      padding: const EdgeInsets.only(left: SandikSpace.md),
       child: SizedBox(
         height: _higHedef,
         child: Row(
@@ -1935,7 +1935,7 @@ extension on _AdimKarti {
                     return Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: SandikSpace.xxs / 2),
+                            horizontal: SandikSpace.xs / 2),
                         child: ClipRRect(
                           borderRadius:
                               BorderRadius.circular(SandikRadius.sm),
@@ -2003,7 +2003,7 @@ class _GorevSeridi extends StatelessWidget {
       child: Container(
         key: ValueKey(bitti),
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.sm2, vertical: SandikSpace.sm),
+            horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
         decoration: BoxDecoration(
           color: bitti
               ? p.gain.withValues(alpha: 0.12)

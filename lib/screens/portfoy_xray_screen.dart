@@ -495,8 +495,7 @@ class _KaynakSayfasi extends StatelessWidget {
             maxHeight: MediaQuery.sizeOf(context).height * 0.75),
         child: ListView(
           shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(
-              SandikSpace.lg, SandikSpace.md, SandikSpace.lg, SandikSpace.lg),
+          padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.md, SandikSpace.md, SandikSpace.lg),
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -627,7 +626,7 @@ class _OrtusmeSatiri extends StatelessWidget {
                   style: context.t.bodyMedium
                       ?.copyWith(color: c.text90, fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(
                   '${l.xrOrtusmeKaynak(o.kaynakSayisi)}: $kaynaklar',
                   style: context.t.bodySmall?.copyWith(color: c.text58),

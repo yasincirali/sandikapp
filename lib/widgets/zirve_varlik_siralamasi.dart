@@ -189,7 +189,7 @@ class _ZirveVarlikSiralamasiState extends State<ZirveVarlikSiralamasi> {
     final govde = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: SandikTouch.min),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs2),
+        padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -198,7 +198,7 @@ class _ZirveVarlikSiralamasiState extends State<ZirveVarlikSiralamasi> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: SandikSpace.xs2),
+                  padding: const EdgeInsets.only(top: SandikSpace.sm),
                   child: kilitli
                       // Premium kilidi tek biçim (tur 22): `KilitSatiri` ile
                       // aynı dış hatlı kilit, 16 pt.
@@ -207,15 +207,15 @@ class _ZirveVarlikSiralamasiState extends State<ZirveVarlikSiralamasi> {
                           color: context.c.amberText,
                           semanticLabel: context.l10n.kilitli)
                       : Container(
-                          width: SandikSpace.sm2,
-                          height: SandikSpace.sm2,
+                          width: SandikOlcu.rozet,
+                          height: SandikOlcu.rozet,
                           decoration: BoxDecoration(
                             color: diger ? renk.withValues(alpha: 0.45) : renk,
                             shape: BoxShape.circle,
                           ),
                         ),
                 ),
-                const SizedBox(width: SandikSpace.sm2),
+                const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,10 +248,10 @@ class _ZirveVarlikSiralamasiState extends State<ZirveVarlikSiralamasi> {
                 ),
               ],
             ),
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             Padding(
               padding: const EdgeInsets.only(
-                  left: SandikSpace.sm2 + SandikSpace.sm2),
+                  left: SandikSpace.smd + SandikSpace.smd),
               child: _Cubuk(
                 oran: enBuyuk <= 0 ? 0 : (pay / enBuyuk).clamp(0.0, 1.0),
                 renk: diger ? renk.withValues(alpha: 0.45) : renk,
@@ -319,7 +319,7 @@ class _TurBasligi extends StatelessWidget {
               height: SandikSpace.smd,
               decoration: BoxDecoration(
                 color: ZirveDagilimSeridi.renk(context, tur),
-                borderRadius: BorderRadius.circular(SandikSpace.xxs),
+                borderRadius: BorderRadius.circular(SandikOlcu.cizgi),
               ),
             ),
             const SizedBox(width: SandikSpace.sm),

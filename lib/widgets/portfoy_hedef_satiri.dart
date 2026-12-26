@@ -151,7 +151,7 @@ class PortfoyHedefCizgisi extends StatelessWidget {
         borderRadius: SandikRadius.smAll,
         child: LinearProgressIndicator(
           value: oran,
-          minHeight: SandikSpace.xxs,
+          minHeight: SandikOlcu.cizgi,
           backgroundColor: context.c.hairline,
           valueColor: AlwaysStoppedAnimation(context.c.amberText),
         ),

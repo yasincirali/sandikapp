@@ -262,7 +262,7 @@ class GorunumCipi extends StatelessWidget {
           onTap: () => _ac(context),
           child: Container(
             constraints: const BoxConstraints(minHeight: SandikTouch.min),
-            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.sm2),
+            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
             alignment: Alignment.centerRight,
             child: Container(
               padding: const EdgeInsets.fromLTRB(SandikSpace.xs, SandikSpace.xs,
@@ -276,7 +276,7 @@ class GorunumCipi extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   avatar,
-                  const SizedBox(width: SandikSpace.xs2),
+                  const SizedBox(width: SandikSpace.sm),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 88),
                     child: Text(
@@ -448,8 +448,7 @@ class _GorunumSayfasiState extends State<_GorunumSayfasi> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(SandikSpace.lg,
-                    SandikSpace.lg, SandikSpace.lg, SandikSpace.xs),
+                padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.lg, SandikSpace.md, SandikSpace.xs),
                 child: Row(
                   children: [
                     Expanded(
@@ -470,8 +469,7 @@ class _GorunumSayfasiState extends State<_GorunumSayfasi> {
               ),
               if (aramaVar)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(SandikSpace.lg,
-                      SandikSpace.xs, SandikSpace.lg, SandikSpace.xs),
+                  padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.xs, SandikSpace.md, SandikSpace.xs),
                   child: TextField(
                     autofocus: false,
                     onChanged: (v) => setState(() => _arama = v),
@@ -544,12 +542,11 @@ class _GorunumSayfasiState extends State<_GorunumSayfasi> {
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(SandikSpace.lg,
-                    SandikSpace.xs, SandikSpace.lg, SandikSpace.smd),
+                padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.xs, SandikSpace.md, SandikSpace.smd),
                 child: Row(
                   children: [
                     Icon(Icons.swipe_rounded, size: 14, color: c.text36),
-                    const SizedBox(width: SandikSpace.xs2),
+                    const SizedBox(width: SandikSpace.sm),
                     Expanded(
                       child: Text(
                         l.scopeSwipeHint,
@@ -600,7 +597,7 @@ class _Satir extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.lg, vertical: SandikSpace.sm),
+              horizontal: SandikSpace.md, vertical: SandikSpace.sm),
           color: secili ? c.amberFill.withValues(alpha: 0.10) : null,
           child: Row(
             children: [

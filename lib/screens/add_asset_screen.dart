@@ -593,7 +593,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                           ),
                         ),
                         Icon(Icons.chevron_right_rounded,
-                            size: SandikSpace.lgs, color: context.c.text58),
+                            size: SandikOlcu.ikon, color: context.c.text58),
                       ],
                     ),
                   ),
@@ -751,14 +751,14 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                       const SizedBox(height: SandikSpace.sm),
                       VarlikGuncelleUyarisi(
                           hareketSayisi: widget.yerineGecenLotlar!.length),
-                      const SizedBox(height: SandikSpace.lgs),
+                      const SizedBox(height: SandikSpace.md),
                     ],
                     if (!_isEditing && !_yenidenKur && !widget.cartMode)
                       _kotaSatiri(),
                     _sectionLabel(context.l10n.assetType),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: SandikSpace.smd),
                     _turIzgarasi(),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: SandikSpace.lg),
 
                     // Izgara açıkken form gövdesi yok: önce "ne ekliyorsun"
                     // (gerekçe `AddAssetFormState.turIzgarasiAcik`).
@@ -783,9 +783,9 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                     ] else ...[
                     // ── Kimlik: Bağlama göre TEK giriş alanı ──────────────
                     _sectionLabel(_identityLabel()),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: SandikSpace.smd),
                     _identitySection(cs),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: SandikSpace.lg),
 
                     // ── Adet / Tutar kipi (2026-10-24) ────────────────────
                     if (_tutarKipiVar) ...[
@@ -811,7 +811,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                       _metinle(Listenable.merge([_tutar, _price]),
                           (_) => _tutardanAdetSatiri())
                     else ...[
-                      const SizedBox(height: 10),
+                      const SizedBox(height: SandikSpace.smd),
                       _metinle(_quantity, (_) => _quantityPresetsRow(cs)),
                     ],
                     // ── Bu alımla ortalama maliyet (Ar-Ge 2026-11-12 #5) ──
@@ -819,7 +819,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                         (_) => _Beliren(child: _ortalamaSatiri(eldeki, gizli))),
                     // Toplam maliyet 2026-11-12'de alt çubuğa indi
                     // (`_toplamSatiri`, kaydet düğmesinin üstünde).
-                    const SizedBox(height: 20),
+                    const SizedBox(height: SandikSpace.md),
 
                     // ── Tahmini birim fiyat preview ──────────────────────
                     _metinle(Listenable.merge([_price, _quantity, _tutar]),
@@ -861,7 +861,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                         onSec: (v) => ref
                             .read(formPortfoyuProvider.notifier)
                             .state = (id: v),
-                        bosluk: const EdgeInsets.only(top: SandikSpace.lgs),
+                        bosluk: const EdgeInsets.only(top: SandikSpace.md),
                       ),
                     if (_kolay) ...[
                       SizedBox(
@@ -1025,7 +1025,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                       style: context.t.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: context.c.text90)),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(alt,
                       style: context.t.bodySmall
                           ?.copyWith(color: context.c.text58)),
@@ -1065,11 +1065,11 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
           SandikTappable(
             onTap: _n.toggleNotes,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
               child: Row(
                 children: [
                   Icon(Icons.notes_rounded, size: 16, color: context.c.text58),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: SandikSpace.smd),
                   // Esnek (2026-09-30): 320pt × 2.0 metin ölçeğinde 6px
                   // taşıyordu. Tembel liste bu satırı ekran dışında hiç
                   // kurmadığı için `text_scale_overflow_test` görmüyordu;
@@ -1096,7 +1096,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
                       (_) => !doluIcerik()
                           ? const SizedBox.shrink()
                           : Padding(
-                              padding: const EdgeInsets.only(right: 6),
+                              padding: const EdgeInsets.only(right: SandikSpace.sm),
                               child: Container(
                                 width: 6,
                                 height: 6,
@@ -1155,7 +1155,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
     return SafeArea(
       top: false,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+        padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd, SandikSpace.md, SandikSpace.smd),
         decoration: BoxDecoration(
           color: context.c.background,
           border: Border(
@@ -1179,7 +1179,7 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
           children: [
             _metinle(_metinler, (_) => _Beliren(child: _toplamSatiri(tlKuru))),
             SandikAsyncButton(
-          height: 54,
+          height: SandikTouch.anaDugme,
           onPressed: _sozlesmeFormuAcik ? _sozlesmeKaydet : _save,
           mesgul: _saving,
           basari: _basari,
@@ -1231,7 +1231,11 @@ class _AddAssetScreenState extends ConsumerState<AddAssetScreen> {
             suffixText: suffixText,
             suffixStyle: context.t.titleSmall?.copyWith(
                 color: context.c.text58, fontWeight: FontWeight.w600),
-            suffixIcon: suffix,
+            // Ortalanır: çıplak metin ek kutusunun üstüne yapışıyor, "TRY"
+            // sayıdan yukarıda duruyordu.
+            suffixIcon: suffix == null
+                ? null
+                : Center(widthFactor: 1, heightFactor: 1, child: suffix),
             suffixIconConstraints:
                 const BoxConstraints(minWidth: 60, minHeight: 40),
           ),

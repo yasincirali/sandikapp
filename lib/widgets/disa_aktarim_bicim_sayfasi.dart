@@ -19,8 +19,7 @@ Future<DisaAktarimBicimi?> disaAktarimBicimiSor(BuildContext context) {
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                SandikSpace.lg, SandikSpace.lg, SandikSpace.lg, SandikSpace.sm),
+            padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.lg, SandikSpace.md, SandikSpace.sm),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(

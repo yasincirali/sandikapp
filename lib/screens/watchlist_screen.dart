@@ -626,7 +626,7 @@ class _ChartCard extends ConsumerWidget {
     final focused = ref.watch(watchlistFocusProvider);
 
     return SandikCard(
-      padding: const EdgeInsets.fromLTRB(8, 14, 14, 12),
+      padding: const EdgeInsets.fromLTRB(8, SandikSpace.smd, SandikSpace.smd, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -634,7 +634,7 @@ class _ChartCard extends ConsumerWidget {
           // seçici karar verecek bir şey sunmaz, yalnızca yer kaplar.
           if (partners.isNotEmpty) ...[
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 0, 10),
+              padding: const EdgeInsets.fromLTRB(12, 0, 0, SandikSpace.smd),
               child: OrtakSecici(
                 partners: partners,
                 selectedId: view,
@@ -960,7 +960,7 @@ class _Row extends ConsumerWidget {
           direction: DismissDirection.endToStart,
           background: Container(
             alignment: Alignment.centerRight,
-            padding: const EdgeInsets.only(right: 18),
+            padding: const EdgeInsets.only(right: SandikSpace.md),
             decoration: BoxDecoration(
               color: context.c.loss,
               borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -982,7 +982,7 @@ class _Row extends ConsumerWidget {
                         ?.copyWith(color: context.c.onStatus),
                   ),
                 ),
-                const SizedBox(width: SandikSpace.xs2),
+                const SizedBox(width: SandikSpace.sm),
                 Icon(Icons.visibility_off_outlined,
                     color: context.c.onStatus, size: 20),
               ],
@@ -1032,7 +1032,7 @@ class _Row extends ConsumerWidget {
               ref.read(seciliDonemProvider),
             ),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: SandikSpace.smd),
               decoration: BoxDecoration(
                 // KESİKLİ kenarlık yerine düşük opaklıklı amber: Flutter'ın
                 // `Border`'ı kesikli çizgi desteklemiyor ve bunun için
@@ -1056,7 +1056,7 @@ class _Row extends ConsumerWidget {
                   // Bayrak `goz_alici` açıkken sembol rozeti, kapalıyken
                   // birebir eski tür noktası.
                   VarlikRozeti(type: item.type, ticker: item.ticker),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: SandikSpace.smd),
                   Expanded(
                     child: alarm == null
                         ? ExcludeSemantics(
@@ -1621,7 +1621,7 @@ class _TakipAlarmCani extends StatelessWidget {
                         : Icons.notifications_active_rounded,
                     size: 14,
                     color: renk),
-                const SizedBox(width: SandikSpace.xxs),
+                const SizedBox(width: SandikSpace.xs),
                 Flexible(
                   child: Text(
                     metin,
@@ -1718,7 +1718,7 @@ class _EmptyStateState extends ConsumerState<_EmptyState> {
     ];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(28, 32, 28, 24),
+      padding: const EdgeInsets.fromLTRB(SandikSpace.lg, 32, SandikSpace.lg, 24),
       child: Column(
         children: [
           // Bayrak `goz_alici`: kapalı sandık; kapalıyken eski ikon.
@@ -1769,7 +1769,7 @@ class _EmptyStateState extends ConsumerState<_EmptyState> {
                   ),
             child: Container(
               constraints: const BoxConstraints(minHeight: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: context.c.amberFill,
@@ -1834,7 +1834,7 @@ class _OneriCipi extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.add_rounded, size: 16, color: c.text58),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Flexible(
                 child: Text(
                   ad,
@@ -1891,23 +1891,35 @@ class _AddHeader extends ConsumerWidget {
     final limit = ref.watch(watchlistLimitProvider);
     final sinirli = limit < (1 << 30);
     final dolu = sinirli && n >= limit;
+    // Büyük yazıda sayaç ile düğme yan yana sığmaz ("Listen…", 320 pt ×3.1
+    // taşıyordu): düğme sayacın altına iner, kart boyu içerikten gelir.
+    final dikey = MediaQuery.textScalerOf(context).scale(1) > 1.6;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: SandikSpace.screenH(context)),
-      // Ölçüler kanvastaki C taslağıyla birebir (kullanıcı, 2026-09-25:
-      // "C seçeneği buradaki"): kart 56 pt, sol 14 / sağ 6 pt iç boşluk,
+      // Ölçüler kanvastaki C taslağından (kullanıcı, 2026-09-25: "C
+      // seçeneği buradaki"; 2026-12-26'da yazı ve boşluk şartnameye
+      // geçti): kart en az 56 pt, sol 14 / sağ 6 pt iç boşluk,
       // düğme 44 pt, etiketler `bodySmall`, şerit 4 pt. Bir ara segment
       // seçicinin 48/40 ölçüsüne indirilmişti; kullanıcı taslağı istedi —
       // kart bir seçici değil, bilgi + eylem kartı; kendi ölçüsü olabilir.
       // Kabuk kenarsız `SandikCard` (2. tur, 2026-10-08) — piksel aynı.
-      child: SizedBox(
-        height: 56,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
         child: SandikCard(
           bordered: false,
-          padding: const EdgeInsets.only(
-              left: SandikSpace.md2, right: SandikSpace.xs2),
-          child: Row(
+          padding: dikey
+              ? const EdgeInsets.all(SandikSpace.smd)
+              : const EdgeInsets.only(
+                  left: SandikSpace.smd, right: SandikSpace.sm),
+          child: Flex(
+            direction: dikey ? Axis.vertical : Axis.horizontal,
+            mainAxisSize: dikey ? MainAxisSize.min : MainAxisSize.max,
+            crossAxisAlignment:
+                dikey ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
             children: [
-              Expanded(
+              Flexible(
+                flex: dikey ? 0 : 1,
+                fit: dikey ? FlexFit.loose : FlexFit.tight,
                 child: Semantics(
                   label: sinirli
                       ? context.l10n.watchlistCountOfLimit(n, limit)
@@ -1949,14 +1961,15 @@ class _AddHeader extends ConsumerWidget {
                         ],
                       ),
                       if (sinirli) ...[
-                        const SizedBox(height: SandikSpace.xs2 + 1),
+                        const SizedBox(height: SandikSpace.sm),
                         _KapasiteSeridi(dolu: n, toplam: limit),
                       ],
                     ],
                   ),
                 ),
               ),
-              const SizedBox(width: SandikSpace.smd),
+              const SizedBox(
+                  width: SandikSpace.smd, height: SandikSpace.sm),
               SandikTappable(
                 // Dokunuş paywall açıyorsa etiket de bunu söyler (2026-11-21):
                 // eskiden "birini çıkar" okunuyor, Premium açılıyordu.
@@ -1979,19 +1992,21 @@ class _AddHeader extends ConsumerWidget {
                       }
                     : () => _ekle(context),
                 // Dokunma hedefi 56 pt (kartın tamamı); görsel kutu 44 pt
-                // (taslak), 6 pt dikey pay.
-                child: SizedBox(
-                  height: 56,
+                // (taslak).
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 56),
                   child: Padding(
                     padding:
-                        const EdgeInsets.symmetric(vertical: SandikSpace.xs2),
+                        const EdgeInsets.symmetric(vertical: SandikSpace.xs),
                     child: Container(
+                      constraints:
+                          const BoxConstraints(minHeight: SandikTouch.min),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: SandikSpace.md2),
+                          horizontal: SandikSpace.smd),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: dolu ? Colors.transparent : c.amberFill,
-                        borderRadius: BorderRadius.circular(SandikSpace.sm2),
+                        borderRadius: BorderRadius.circular(SandikRadius.md),
                         border: dolu ? Border.all(color: c.hairline) : null,
                       ),
                       child: Row(
@@ -2049,7 +2064,7 @@ class _KapasiteSeridi extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var i = 0; i < toplam; i++) ...[
-            if (i > 0) const SizedBox(width: SandikSpace.xxs + 1),
+            if (i > 0) const SizedBox(width: SandikSpace.xs),
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -2059,7 +2074,7 @@ class _KapasiteSeridi extends StatelessWidget {
                   color: i < dolu
                       ? c.amberFill
                       : c.text36.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(SandikSpace.xxs),
+                  borderRadius: BorderRadius.circular(SandikOlcu.cizgi),
                 ),
               ),
             ),

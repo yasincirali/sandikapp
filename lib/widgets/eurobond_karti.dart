@@ -145,7 +145,7 @@ class EurobondKarti extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: SandikSpace.xxs),
+              const SizedBox(height: SandikSpace.xs),
               Text('${s.isin} · ${l.bondPerNominalNote}',
                   style:
                       context.t.bodySmall?.copyWith(color: context.c.text58)),
@@ -201,7 +201,7 @@ class _Satir extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm2),
+        padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

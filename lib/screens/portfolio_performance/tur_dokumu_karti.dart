@@ -363,7 +363,7 @@ class _TypeBreakdownCardState extends State<_TypeBreakdownCard> {
 
     return Container(
       padding:
-          const EdgeInsets.symmetric(horizontal: SandikSpace.md, vertical: 14),
+          const EdgeInsets.symmetric(horizontal: SandikSpace.md, vertical: SandikSpace.smd),
       decoration: context.surfaceCard(radius: SandikRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -380,7 +380,7 @@ class _TypeBreakdownCardState extends State<_TypeBreakdownCard> {
           const SizedBox(height: SandikSpace.sm),
           for (final entry in typeRows) ...[
             _typeTile(context, entry.type, entry.row, childrenOf, tryFmt),
-            if (entry != typeRows.last) const SizedBox(height: 10),
+            if (entry != typeRows.last) const SizedBox(height: SandikSpace.smd),
           ],
         ],
       ),
@@ -459,7 +459,7 @@ class _TypeBreakdownCardState extends State<_TypeBreakdownCard> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
+                padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
                 child: header,
               ),
             ),
@@ -622,7 +622,7 @@ class _TypeBreakdownCardState extends State<_TypeBreakdownCard> {
         Container(
           width: dense ? 6 : 8,
           height: dense ? 6 : 8,
-          margin: EdgeInsets.only(top: dense ? 6 : 5, right: 8),
+          margin: EdgeInsets.only(top: dense ? 6 : SandikSpace.xs, right: 8),
           decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
         ),
         Expanded(
@@ -699,7 +699,7 @@ class _TypeBreakdownCardState extends State<_TypeBreakdownCard> {
                     fmtPctIsaretli(pct, digits: 2),
                     maxLines: 1,
                     style: context.t.numSmall.copyWith(
-                        color: color.withValues(alpha: 0.85), fontSize: 10),
+                        color: color.withValues(alpha: 0.85), fontSize: 11),
                   ),
               ],
             ),

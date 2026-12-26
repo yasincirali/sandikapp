@@ -121,7 +121,7 @@ class ZirveRizaKarti extends StatelessWidget {
                 color: c.amberText,
               ),
             ),
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             Text(
               m,
               style:

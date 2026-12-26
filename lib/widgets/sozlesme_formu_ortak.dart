@@ -54,7 +54,7 @@ class SozlesmeEtiketi extends StatelessWidget {
               ),
             ),
             if (ek != null) ...[
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Flexible(
                 child: Text(
                   ek!,
@@ -76,7 +76,7 @@ class SozlesmeNotu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: SandikSpace.xs2),
+        padding: const EdgeInsets.only(top: SandikSpace.sm),
         child: Text(
           metin,
           style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -219,7 +219,7 @@ class SozlesmeTarihi extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: SandikTouch.min),
               padding: const EdgeInsets.symmetric(
-                  horizontal: SandikSpace.md2, vertical: SandikSpace.smd),
+                  horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
               decoration: BoxDecoration(
                 color: context.c.surface1,
                 borderRadius: SandikRadius.mdAll,
@@ -228,7 +228,7 @@ class SozlesmeTarihi extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(Icons.event_rounded, size: 16, color: context.c.text58),
-                  const SizedBox(width: SandikSpace.sm2),
+                  const SizedBox(width: SandikSpace.smd),
                   Expanded(
                     child: Text(metin,
                         style: context.t.bodyMedium?.copyWith(
@@ -292,7 +292,7 @@ class SozlesmeCipi extends StatelessWidget {
             curve: SandikMotion.enter,
             constraints: const BoxConstraints(minHeight: SandikTouch.min),
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md2),
+            padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
             decoration: BoxDecoration(
               color: secili ? renk.withValues(alpha: 0.18) : context.c.surface1,
               borderRadius: SandikRadius.mdAll,
@@ -330,7 +330,7 @@ class SozlesmeOzetSatiri extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: SandikSpace.xxs),
+        padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,

@@ -83,7 +83,7 @@ void main() {
       locale: locale,
       home: Scaffold(
         body: SingleChildScrollView(
-          padding: const EdgeInsets.all(SandikSpace.lgs),
+          padding: const EdgeInsets.all(SandikSpace.md),
           child: child,
         ),
       ),

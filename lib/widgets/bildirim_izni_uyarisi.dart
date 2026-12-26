@@ -67,9 +67,9 @@ class _BildirimIzniUyarisiState extends State<BildirimIzniUyarisi>
           children: [
             // Renk tek başına anlam taşımaz: ikon + cümle de "kapalı" der.
             Padding(
-              padding: const EdgeInsets.only(top: SandikSpace.xs2),
+              padding: const EdgeInsets.only(top: SandikSpace.sm),
               child: Icon(Icons.notifications_off_outlined,
-                  color: c.amberText, size: SandikSpace.lgs),
+                  color: c.amberText, size: SandikOlcu.ikon),
             ),
             const SizedBox(width: SandikSpace.smd),
             Expanded(

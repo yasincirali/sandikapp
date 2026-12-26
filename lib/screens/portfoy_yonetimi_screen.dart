@@ -610,7 +610,7 @@ class _Satir extends StatelessWidget {
                   style: context.t.titleSmall?.copyWith(
                       color: context.c.text90, fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(
                   deger,
                   style:
@@ -619,7 +619,7 @@ class _Satir extends StatelessWidget {
                 // Tur 24 #4: açıklama değerin hemen altında, dokunulan hedef
                 // satırı en sonda; ekran okuyucu açıklamayı eylemden önce okur.
                 if (alt != null) ...[
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(
                     alt!,
                     style:
@@ -627,7 +627,7 @@ class _Satir extends StatelessWidget {
                   ),
                 ],
                 if (ayrinti != null) ...[
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(
                     ayrinti!,
                     style:
@@ -640,7 +640,7 @@ class _Satir extends StatelessWidget {
                   // taranınca "neyi gizliyorum" tek bakışta okunur.
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+                        horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                     decoration: context.chip(
                         selected: d.gizli, radius: SandikRadius.sm),
                     child: Row(

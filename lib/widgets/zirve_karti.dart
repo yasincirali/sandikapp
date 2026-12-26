@@ -108,7 +108,7 @@ class _ZirveKartiState extends State<ZirveKarti> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SandikSkeleton(height: 14),
-                      SizedBox(height: SandikSpace.xs2),
+                      SizedBox(height: SandikSpace.sm),
                       SandikSkeleton(width: 180, height: 14),
                       SizedBox(height: SandikSpace.smd),
                       SandikSkeleton(height: 14),

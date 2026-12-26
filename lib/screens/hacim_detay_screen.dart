@@ -389,7 +389,7 @@ class _OlaySatiri extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: SandikSpace.xs2),
+          padding: const EdgeInsets.only(top: SandikSpace.sm),
           child: Container(
             width: SandikSpace.sm,
             height: SandikSpace.sm,
@@ -405,7 +405,7 @@ class _OlaySatiri extends StatelessWidget {
               Text(l10n.volEventTitle(gunAy.format(olay.tarih)),
                   style: t.bodyMedium
                       ?.copyWith(fontWeight: FontWeight.w600, color: c.text90)),
-              const SizedBox(height: SandikSpace.xxs),
+              const SizedBox(height: SandikSpace.xs),
               Text(kanit, style: t.bodySmall?.copyWith(color: c.text58)),
             ],
           ),

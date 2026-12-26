@@ -141,7 +141,7 @@ class TransactionRow extends StatelessWidget {
   static const double avatarCap = 36;
 
   /// Yatay iç boşluk — [HareketAyraci] girintisi buradan hesaplanır.
-  static const double yatayBosluk = SandikSpace.md2;
+  static const double yatayBosluk = SandikSpace.smd;
 
   /// Avatar ile metin bloğu arası.
   static const double avatarAraligi = SandikSpace.smd;
@@ -241,7 +241,7 @@ class TransactionRow extends StatelessWidget {
                     color: context.c.text90,
                   ),
                 ),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 // Saat de yazılır (kullanıcı isteği 2026-09-24); tarih
                 // seçiciyle girilen işlemde saat bilinmediği için yalnızca
                 // tarih kalır (`fmtTarihSaat`).
@@ -307,7 +307,7 @@ class TransactionRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
@@ -328,13 +328,13 @@ class TransactionRow extends StatelessWidget {
           if (notParcasi case final p?)
             Padding(
               padding: const EdgeInsets.only(
-                  left: avatarCap + avatarAraligi, top: SandikSpace.xxs),
+                  left: avatarCap + avatarAraligi, top: SandikSpace.xs),
               child: _notParcasiSatiri(context, p),
             ),
           if (portfoySatiri != null)
             Padding(
               padding: const EdgeInsets.only(
-                  left: avatarCap + avatarAraligi, top: SandikSpace.xxs),
+                  left: avatarCap + avatarAraligi, top: SandikSpace.xs),
               child: portfoySatiri,
             ),
         ],
@@ -425,7 +425,7 @@ class TransactionRow extends StatelessWidget {
   Widget _bakiyeSatiri(
           BuildContext context, ({String gorunen, String okunan}) m) =>
       Padding(
-        padding: const EdgeInsets.only(top: SandikSpace.xxs),
+        padding: const EdgeInsets.only(top: SandikSpace.xs),
         child: Semantics(
           label: m.okunan,
           excludeSemantics: true,

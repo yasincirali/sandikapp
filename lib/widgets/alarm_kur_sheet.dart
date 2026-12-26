@@ -325,7 +325,7 @@ Future<PriceAlert?> alarmKurAkisi(
     isScrollControlled: true,
     useSafeArea: true,
     shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        borderRadius: SandikRadius.sheetTop),
     builder: (_) => AlarmKurSheet(
       adaylar: liste,
       sabit: sabit != null,
@@ -585,7 +585,7 @@ Future<bool> alarmDuzenleAkisi(
     isScrollControlled: true,
     useSafeArea: true,
     shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        borderRadius: SandikRadius.sheetTop),
     builder: (sayfa) => AlarmKurSheet(
       adaylar: [aday],
       sabit: true,
@@ -889,7 +889,7 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
       child: Row(
         children: [
           for (final (i, cip) in cipler.indexed) ...[
-            if (i > 0) const SizedBox(width: SandikSpace.xs2),
+            if (i > 0) const SizedBox(width: SandikSpace.sm),
             // Yatay kaydırmada genişlik sınırsız; ortak çipin içindeki
             // `Flexible` sınır ister. Çip yazısı kısa, tavan yalnız güvenlik.
             ConstrainedBox(
@@ -1010,8 +1010,8 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
           style: context.t.labelMedium?.copyWith(color: c.text58)),
       const SizedBox(height: SandikSpace.xs),
       Wrap(
-        spacing: SandikSpace.xs2,
-        runSpacing: SandikSpace.xs2,
+        spacing: SandikSpace.sm,
+        runSpacing: SandikSpace.sm,
         children: [
           for (final g in GostergeKodu.values)
             SandikFiltreCipi(
@@ -1030,8 +1030,8 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
           style: context.t.labelMedium?.copyWith(color: c.text58)),
       const SizedBox(height: SandikSpace.xs),
       Wrap(
-        spacing: SandikSpace.xs2,
-        runSpacing: SandikSpace.xs2,
+        spacing: SandikSpace.sm,
+        runSpacing: SandikSpace.sm,
         children: [
           for (final y in SeviyeYon.values)
             SandikFiltreCipi(
@@ -1130,7 +1130,7 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
                       style: context.t.bodyMedium?.copyWith(
                           color: c.text90, fontWeight: FontWeight.w600),
                     ),
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                     // Tek satır (Ar-Ge 6 Kas, tasarım 4): yalnız sınır. Sınır
                     // sunucuda `GUNLUK_TAVAN = 3` (_shared/fiyat_alarmi_tekrar.ts);
                     // "geri dönüp yeniden geçerse" ayrıntısı alarm satırında.
@@ -1220,8 +1220,8 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
           style: context.t.labelMedium?.copyWith(color: c.text58)),
       const SizedBox(height: SandikSpace.xs),
       Wrap(
-        spacing: SandikSpace.xs2,
-        runSpacing: SandikSpace.xs2,
+        spacing: SandikSpace.sm,
+        runSpacing: SandikSpace.sm,
         children: [
           for (final e in YuzdeAlarmi.esikler)
             SandikFiltreCipi(
@@ -1240,8 +1240,8 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
           style: context.t.labelMedium?.copyWith(color: c.text58)),
       const SizedBox(height: SandikSpace.xs),
       Wrap(
-        spacing: SandikSpace.xs2,
-        runSpacing: SandikSpace.xs2,
+        spacing: SandikSpace.sm,
+        runSpacing: SandikSpace.sm,
         children: [
           for (final y in YuzdeYon.values)
             SandikFiltreCipi(
@@ -1357,7 +1357,7 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: SandikSpace.xs2),
+                  const SizedBox(height: SandikSpace.sm),
                 ],
                 // Maliyet bu satırda (tek çip satırı, 6 Kas): eskiden ikinci
                 // çip satırının başlığıydı ("Maliyetine göre · ₺200,00").
@@ -1496,7 +1496,7 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
                 style: FilledButton.styleFrom(
                   backgroundColor: c.amberFill,
                   foregroundColor: c.onAmber,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                 ),
                 onPressed: _yuzdeAcik
                     ? _kaydetYuzde

@@ -110,9 +110,9 @@ const _olcumSon = 0.9;
 const double _avatarCap = SandikSpace.xxl + SandikSpace.lg + SandikSpace.xs;
 const double _tacGenislik = SandikSpace.lg + SandikSpace.xs;
 const double _tacYukseklik = _tacGenislik * 0.66;
-const double _tacZiplama = SandikSpace.lg + SandikSpace.xxs;
+const double _tacZiplama = SandikSpace.lg + SandikOlcu.cizgi;
 const double _kivilcimMenzil = SandikSpace.xxl + SandikSpace.sm;
-const double _halatKalinlik = SandikSpace.md + SandikSpace.xxs;
+const double _halatKalinlik = SandikSpace.md + SandikOlcu.cizgi;
 const double _pilYukseklik = SandikSpace.xl + SandikSpace.xs;
 const double _pilEnAz = SandikSpace.xl + SandikSpace.sm;
 const double _kartKose = SandikRadius.lg + SandikSpace.xs;
@@ -328,10 +328,10 @@ class _DuelloArenasiState extends State<DuelloArenasi>
         child: RepaintBoundary(
           child: Container(
             padding: const EdgeInsets.fromLTRB(
-              SandikSpace.md + SandikSpace.xxs,
-              SandikSpace.lgs + SandikSpace.xxs,
-              SandikSpace.md + SandikSpace.xxs,
-              SandikSpace.lgs,
+              SandikSpace.md + SandikSpace.xs,
+              SandikSpace.md + SandikSpace.xs,
+              SandikSpace.md + SandikSpace.xs,
+              SandikSpace.md,
             ),
             decoration: BoxDecoration(
               gradient: RadialGradient(
@@ -368,9 +368,9 @@ class _DuelloArenasiState extends State<DuelloArenasi>
                     ),
                   ],
                 ),
-                const SizedBox(height: SandikSpace.lgs + SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.md + SandikSpace.xs),
                 _halat(context, rakipRenk),
-                const SizedBox(height: SandikSpace.lgs + SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.md + SandikSpace.xs),
                 ValueListenableBuilder<bool>(
                   valueListenable: _olcuyor,
                   builder: (context, olcuyor, _) {
@@ -446,7 +446,7 @@ class _DuelloArenasiState extends State<DuelloArenasi>
                         boxShadow: [
                           BoxShadow(
                             color: renk.withValues(alpha: 0.55),
-                            blurRadius: SandikSpace.xl - SandikSpace.xxs,
+                            blurRadius: SandikSpace.xl - SandikOlcu.cizgi,
                           ),
                         ],
                       ),
@@ -495,7 +495,7 @@ class _DuelloArenasiState extends State<DuelloArenasi>
             ),
           ),
         ),
-        const SizedBox(height: SandikSpace.xxs),
+        const SizedBox(height: SandikSpace.xs),
         if (roi == null)
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -658,7 +658,7 @@ class _FarkPili extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: c.golge.withValues(alpha: 0.35),
-            blurRadius: SandikSpace.md2,
+            blurRadius: SandikOlcu.ikonKucuk,
             offset: const Offset(0, SandikSpace.xs),
           ),
         ],
@@ -703,7 +703,7 @@ class _KivilcimBoyaci extends CustomPainter {
           (j.isOdd ? Sandik.medalGold : renk).withValues(alpha: 1 - t);
       canvas.drawCircle(
         merkez + Offset(math.cos(a) * r, math.sin(a) * r),
-        SandikSpace.xs2 / 2,
+        SandikOlcu.nokta / 2,
         boya,
       );
     }
@@ -790,7 +790,7 @@ class _LiderSeridiKartiState extends State<LiderSeridiKarti>
         child: SandikCard(
           radius: SandikRadius.md + SandikSpace.xs,
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.md, vertical: SandikSpace.md2),
+              horizontal: SandikSpace.md, vertical: SandikSpace.smd),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -811,9 +811,9 @@ class _LiderSeridiKartiState extends State<LiderSeridiKarti>
                   ),
                 ],
               ),
-              const SizedBox(height: SandikSpace.sm2),
+              const SizedBox(height: SandikSpace.smd),
               SizedBox(
-                height: SandikSpace.lgs + SandikSpace.xxs,
+                height: SandikOlcu.ikon + SandikOlcu.cizgi,
                 child: RepaintBoundary(
                   child: CustomPaint(
                     size: Size.infinite,
@@ -830,7 +830,7 @@ class _LiderSeridiKartiState extends State<LiderSeridiKarti>
                   ),
                 ),
               ),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
               // Uçlar: büyük yazıda kırpılmaz, küçülür (metin tam okunur).
               Row(
                 children: [
@@ -876,7 +876,7 @@ class _SeritBoyaci extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final n = cubuklar.length;
     if (n == 0) return;
-    const ara = SandikSpace.xxs;
+    const ara = SandikOlcu.cizgi;
     final w = (size.width - ara * (n - 1)) / n;
     if (w <= 0) return;
     final p = anim.value;

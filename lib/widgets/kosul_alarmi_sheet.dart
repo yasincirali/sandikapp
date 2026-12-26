@@ -620,8 +620,8 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                   const SizedBox(height: SandikSpace.md),
                   baslik(l.kosulGosterge),
                   Wrap(
-                    spacing: SandikSpace.xs2,
-                    runSpacing: SandikSpace.xs2,
+                    spacing: SandikSpace.sm,
+                    runSpacing: SandikSpace.sm,
                     children: [
                       for (final g in YerlesikKosul.hepsi)
                         kaynakCipi((yerlesik: g, pine: null)),
@@ -635,8 +635,8 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                           style: context.t.bodySmall?.copyWith(color: c.text58))
                     else
                       Wrap(
-                        spacing: SandikSpace.xs2,
-                        runSpacing: SandikSpace.xs2,
+                        spacing: SandikSpace.sm,
+                        runSpacing: SandikSpace.sm,
                         children: [
                           for (final g in pineler)
                             kaynakCipi((yerlesik: null, pine: g)),
@@ -685,8 +685,8 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                     )
                   else
                     Wrap(
-                      spacing: SandikSpace.xs2,
-                      runSpacing: SandikSpace.xs2,
+                      spacing: SandikSpace.sm,
+                      runSpacing: SandikSpace.sm,
                       children: [
                         for (var i = 0; i < secenekler.length; i++)
                           SandikFiltreCipi(
@@ -751,7 +751,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                     ),
                   ],
                   if (gecis != null && (_kapanislar?.length ?? 0) >= 252) ...[
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       l.kosulGecis(gecis),
                       key: const ValueKey('kosulGecis'),
@@ -788,7 +788,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
               style: FilledButton.styleFrom(
                 backgroundColor: c.amberFill,
                 foregroundColor: c.onAmber,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
               ),
               onPressed: etkin == null ? null : _kaydet,
               child: Text(l.setAlert),
@@ -822,7 +822,7 @@ class _KosulAlarmiSayfasiState extends ConsumerState<KosulAlarmiSayfasi> {
                     Text(l.alarmTekrarAnahtar,
                         style: context.t.bodyMedium?.copyWith(
                             color: c.text90, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: SandikSpace.xxs),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(l.kosulTekrarAciklama,
                         style: context.t.bodySmall?.copyWith(color: c.text58)),
                   ],

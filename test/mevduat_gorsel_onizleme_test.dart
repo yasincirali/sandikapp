@@ -89,7 +89,7 @@ void main() {
           home: const Scaffold(
             body: SafeArea(
               child: SingleChildScrollView(
-                padding: EdgeInsets.all(SandikSpace.lgs),
+                padding: EdgeInsets.all(SandikSpace.md),
                 child: MevduatFormu(),
               ),
             ),

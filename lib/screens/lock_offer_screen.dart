@@ -114,7 +114,7 @@ class _LockOfferScreenState extends State<LockOfferScreen> {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: SandikSpace.xl, vertical: SandikSpace.xl),
+                    horizontal: SandikSpace.md, vertical: SandikSpace.xl),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -157,8 +157,7 @@ class _LockOfferScreenState extends State<LockOfferScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  SandikSpace.xl, 0, SandikSpace.xl, SandikSpace.lg),
+              padding: const EdgeInsets.fromLTRB(SandikSpace.md, 0, SandikSpace.md, SandikSpace.lg),
               child: Column(
                 children: [
                   SizedBox(
@@ -223,7 +222,7 @@ class _Fayda extends StatelessWidget {
                   color: c.text90,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: SandikSpace.xs),
               Text(
                 govde,
                 style: context.t.bodySmall?.copyWith(color: c.text58),

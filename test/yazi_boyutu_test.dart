@@ -23,10 +23,20 @@ void main() {
         ).scale(10);
 
     test('cihaz 1.0: kademe çarpanı aynen uygulanır', () {
-      expect(olc(1.0, YaziBoyutu.kucuk), closeTo(9, 1e-9));
       expect(olc(1.0, YaziBoyutu.normal), closeTo(10, 1e-9));
       expect(olc(1.0, YaziBoyutu.buyuk), closeTo(11, 1e-9));
       expect(olc(1.0, YaziBoyutu.cokBuyuk), closeTo(12, 1e-9));
+    });
+
+    test('"Küçük" 13 puntoyu küçültür, 11\'in altına inmez', () {
+      double kucuk(double cihaz, double punto) => KullaniciYaziOlcegi(
+            cihaz: TextScaler.linear(cihaz),
+            carpan: YaziBoyutu.kucuk.carpan,
+          ).scale(punto);
+      expect(kucuk(1.0, 17), closeTo(15.3, 1e-9));
+      expect(kucuk(1.0, 11), closeTo(11, 1e-9));
+      // Cihaz zaten altına indiyse yukarı itilmez, bir kez daha inmez.
+      expect(kucuk(0.8, 11), closeTo(8.8, 1e-9));
     });
 
     test('büyütme birleşik 1.3×\'te durur', () {

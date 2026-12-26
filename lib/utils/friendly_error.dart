@@ -400,7 +400,7 @@ Future<T?> showSandikGecisli<T>({
 BoxDecoration _diyalogKarti(BuildContext context, Color accent) =>
     BoxDecoration(
       color: context.isLight ? context.c.surface2 : context.c.surface1,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(SandikRadius.lg),
       border: Border.all(color: accent.withValues(alpha: 0.30)),
       boxShadow: [
         BoxShadow(
@@ -551,7 +551,7 @@ class _SandikDialogShell extends StatelessWidget {
               color: Colors.transparent,
               child: Container(
                 constraints: const BoxConstraints(maxWidth: 360),
-                padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
+                padding: const EdgeInsets.fromLTRB(24, SandikSpace.lg, 24, 16),
                 decoration: _diyalogKarti(context, accent),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -576,7 +576,7 @@ class _SandikDialogShell extends StatelessWidget {
                         color: context.c.text90,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: SandikSpace.smd),
                     Text(
                       message,
                       textAlign: TextAlign.center,
@@ -586,10 +586,10 @@ class _SandikDialogShell extends StatelessWidget {
                       ),
                     ),
                     if (detail != null) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: SandikSpace.smd),
                       detail!,
                     ],
-                    const SizedBox(height: 20),
+                    const SizedBox(height: SandikSpace.md),
                     asyncActions ??
                         _EylemSatiri(
                           actions: actions ?? const [],
@@ -623,7 +623,7 @@ class _EylemSatiri extends StatelessWidget {
   /// [actions] ile aynı sırada etiketler — sığma ölçümü için.
   final List<String> labels;
 
-  static const double _aralik = SandikSpace.sm2;
+  static const double _aralik = SandikSpace.smd;
 
   @override
   Widget build(BuildContext context) {

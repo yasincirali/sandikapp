@@ -116,7 +116,7 @@ class _PartnershipRequestsScreenState
         color: context.c.amberText,
         onRefresh: _load,
         child: ListView(
-          padding: EdgeInsets.symmetric(horizontal: SandikSpace.screenH(context), vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: SandikSpace.screenH(context), vertical: SandikSpace.md),
           children: [
             Text(
               context.l10n.partnershipApprovalBody,
@@ -124,7 +124,7 @@ class _PartnershipRequestsScreenState
                 color: context.c.text36,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: SandikSpace.md),
             if (loading)
               // Kaydırılan sütunda: iskelet sabit yükseklikte (liste
               // iskeleti kendi kaydırmasını yönetir, sınırsız yükseklik almaz).
@@ -197,8 +197,8 @@ class _ApprovalInviteCard extends StatelessWidget {
         rawRequesterName.isEmpty ? context.l10n.userWord : rawRequesterName;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(18),
+      margin: const EdgeInsets.only(bottom: SandikSpace.smd),
+      padding: const EdgeInsets.all(SandikSpace.md),
       decoration: BoxDecoration(
         color: highlighted
             ? context.c.amberFill.withValues(alpha: 0.1)
@@ -216,7 +216,7 @@ class _ApprovalInviteCard extends StatelessWidget {
         children: [
           if (highlighted) ...[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
               decoration: BoxDecoration(
                 color: context.c.amberFill.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(999),
@@ -229,7 +229,7 @@ class _ApprovalInviteCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: SandikSpace.smd),
           ],
           Row(
             children: [
@@ -246,7 +246,7 @@ class _ApprovalInviteCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

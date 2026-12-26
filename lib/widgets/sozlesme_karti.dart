@@ -262,7 +262,7 @@ class _MevduatGovdesi extends ConsumerWidget {
             ),
             if (kalan != null)
               Padding(
-                padding: const EdgeInsets.only(top: SandikSpace.xs2),
+                padding: const EdgeInsets.only(top: SandikSpace.sm),
                 child: Text(l10n.depositDaysLeft(kalan),
                     style: context.t.bodySmall
                         ?.copyWith(color: context.c.text58)),
@@ -518,7 +518,7 @@ class _YenilemeSayfasiState extends State<_YenilemeSayfasi> {
       padding: EdgeInsets.only(
           bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(SandikSpace.lgs),
+        padding: const EdgeInsets.all(SandikSpace.md),
         child: Form(
           key: _form,
           child: Column(
@@ -1089,7 +1089,7 @@ class _OtomatikGuncelleSayfasiState extends State<_OtomatikGuncelleSayfasi> {
       padding:
           EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(SandikSpace.lgs),
+        padding: const EdgeInsets.all(SandikSpace.md),
         child: Form(
           key: _form,
           child: Column(
@@ -1251,7 +1251,7 @@ class _FonDegisimSayfasiState extends State<_FonDegisimSayfasi> {
       padding:
           EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(SandikSpace.lgs),
+        padding: const EdgeInsets.all(SandikSpace.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -1339,7 +1339,7 @@ class _KatkiSayfasiState extends State<_KatkiSayfasi> {
       padding: EdgeInsets.only(
           bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(SandikSpace.lgs),
+        padding: const EdgeInsets.all(SandikSpace.md),
         child: Form(
           key: _form,
           child: Column(

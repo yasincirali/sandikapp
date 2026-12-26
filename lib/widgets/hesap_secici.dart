@@ -369,8 +369,7 @@ class _HesapSeciciSayfasiState extends ConsumerState<HesapSeciciSayfasi> {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-            SandikSpace.lg, SandikSpace.sm, SandikSpace.lg, SandikSpace.md),
+        padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.sm, SandikSpace.md, SandikSpace.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -713,8 +712,7 @@ class CokluCikisSayfasi extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-            SandikSpace.lg, SandikSpace.sm, SandikSpace.lg, SandikSpace.md),
+        padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.sm, SandikSpace.md, SandikSpace.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -736,7 +734,7 @@ class CokluCikisSayfasi extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: c.loss,
                 side: BorderSide(color: c.loss.withValues(alpha: 0.5)),
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
               ),
               child: Text('$ad hesabından çık'),
             ),
@@ -744,7 +742,7 @@ class CokluCikisSayfasi extends StatelessWidget {
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(CokluCikis.tumu),
               style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48)),
+                  minimumSize: const Size.fromHeight(SandikTouch.anaDugme)),
               child: const Text('Tüm hesaplardan çık'),
             ),
             const SizedBox(height: SandikSpace.xs),

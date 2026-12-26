@@ -218,7 +218,7 @@ class _Satir extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             Text(
               arz.sirket,
               maxLines: 1,
@@ -404,10 +404,10 @@ class HalkaArzDetay extends ConsumerWidget {
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
-        SandikSpace.lgs,
-        SandikSpace.lgs,
-        SandikSpace.lgs,
-        SandikSpace.lgs + MediaQuery.paddingOf(context).bottom,
+        SandikSpace.md,
+        SandikSpace.md,
+        SandikSpace.md,
+        SandikSpace.md + MediaQuery.paddingOf(context).bottom,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -420,7 +420,7 @@ class HalkaArzDetay extends ConsumerWidget {
               color: context.c.text90,
             ),
           ),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Text(
             arz.sirket,
             style: context.t.bodyLarge?.copyWith(color: context.c.text58),
@@ -460,8 +460,9 @@ class HalkaArzDetay extends ConsumerWidget {
           ),
           if (kaydedilebilir) ...[
             const SizedBox(height: SandikSpace.md),
-            SizedBox(
-              height: SandikTouch.min + SandikSpace.sm2,
+            ConstrainedBox(
+              constraints:
+                  const BoxConstraints(minHeight: SandikTouch.anaDugme),
               child: FilledButton(
                 onPressed: () => _katildim(context, ref),
                 style: FilledButton.styleFrom(
@@ -538,7 +539,7 @@ class _Alan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs2),
+      padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -628,7 +629,7 @@ class HalkaArzProfilSatiri extends ConsumerWidget {
                 ),
               ),
               Icon(Icons.chevron_right_rounded,
-                  color: context.c.text58, size: SandikSpace.lgs),
+                  color: context.c.text58, size: SandikOlcu.ikon),
             ],
           ),
         ),

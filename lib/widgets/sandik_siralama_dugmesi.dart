@@ -118,7 +118,7 @@ class SandikSiralamaDugmesi<T> extends StatelessWidget {
           child: Icon(
             Icons.sort_rounded,
             semanticLabel: semantikEtiket,
-            size: SandikSpace.lgs,
+            size: SandikOlcu.ikon,
             color: vurgulu ? c.amberText : c.text58,
           ),
         ),
@@ -181,8 +181,8 @@ class _SiralamaSayfasi<T> extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(SandikSpace.lgs,
-                SandikSpace.lgs, SandikSpace.lgs, SandikSpace.xs),
+            padding: const EdgeInsets.fromLTRB(SandikSpace.md,
+                SandikSpace.md, SandikSpace.md, SandikSpace.xs),
             child: Text(
               context.l10n.sortCriterion,
               style: context.t.labelLarge?.copyWith(

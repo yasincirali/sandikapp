@@ -103,7 +103,7 @@ class _Kabuk extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.md, vertical: SandikSpace.md2),
+          horizontal: SandikSpace.md, vertical: SandikSpace.smd),
       decoration: context.surfaceCard(radius: SandikRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +112,7 @@ class _Kabuk extends StatelessWidget {
             context.l10n.kiyasBaslik,
             style: context.t.titleSmall?.copyWith(color: context.c.text58),
           ),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Text(
             aralik,
             style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -212,7 +212,7 @@ class _Satir extends StatelessWidget {
                     fontWeight: vurgulu ? FontWeight.w600 : null,
                   ),
                 ),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(
                   fmtTRY(sonTRY),
                   style: context.t.bodySmall?.copyWith(color: c.text36),
@@ -236,7 +236,7 @@ class _Satir extends StatelessWidget {
                 ),
               ),
               if (fark != null) ...[
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 _FarkEtiketi(farkPuan: fark),
               ],
             ],

@@ -642,7 +642,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
           _Cubuklar(
               degerler: const [40, 62, 30, 74, 55, 82, 66, 96],
               vurgulu: 1,
-              aralik: SandikSpace.xs2,
+              aralik: SandikSpace.sm,
               renk: _KartRengi.amber),
           l.prmAkisUcretsiz,
           l.prmAkisPremium,
@@ -737,7 +737,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
           : l.pwdYillikAlt(widget.aylikKarsiligi!),
       (false, null) => l.pwdAylikAlt,
     };
-    final yan = SandikSpace.lgs;
+    final yan = SandikSpace.md;
 
     return Scaffold(
       backgroundColor: c.background,
@@ -764,14 +764,14 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                     ipucu: l.pwdIpucu,
                   ),
                 ),
-                const SizedBox(height: SandikSpace.lgs),
+                const SizedBox(height: SandikSpace.md),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: yan),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _PlanSekmeleri(yillik: yillik, onPlan: widget.onPlan),
-                      const SizedBox(height: SandikSpace.md2),
+                      const SizedBox(height: SandikSpace.smd),
                       // Fiyat tek satır (Premium dengesi turu, 29 Kas):
                       // rozet `Flexible`, fiyat `Expanded` iken satır ikiye
                       // bölünüyordu, fiyat yarı genişliğe düşüp "649,99₺/"
@@ -811,7 +811,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: SandikSpace.sm,
-                                      vertical: SandikSpace.xxs),
+                                      vertical: SandikSpace.xs),
                                   decoration: BoxDecoration(
                                     color: c.gain,
                                     borderRadius: BorderRadius.circular(
@@ -861,10 +861,10 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                           ),
                         ),
                       if (deneme != null) ...[
-                        const SizedBox(height: SandikSpace.md2),
+                        const SizedBox(height: SandikSpace.smd),
                         DenemeCizelgesi(gun: deneme),
                       ],
-                      const SizedBox(height: SandikSpace.md2),
+                      const SizedBox(height: SandikSpace.smd),
                       // Varlık kartındaki "N varlık ücretsiz" ile aynı sayı:
                       // "takip her zaman ücretsiz" cümlesi sınırla
                       // çelişiyordu (paywall incelemesi, 2026-10-20).
@@ -873,7 +873,7 @@ class _DesteGovdesiState extends State<_DesteGovdesi> {
                               RemoteConfigService.instance.freeAssetLimit)),
                       const SizedBox(height: SandikSpace.sm),
                       _GuvenSatiri(metin: l.pwdGuvenIptal),
-                      const SizedBox(height: SandikSpace.lgs),
+                      const SizedBox(height: SandikSpace.md),
                       // Mağaza kuralı: yenileme/iptal, varsa deneme koşulu,
                       // Koşullar + Gizlilik bağlantıları satın alma ekranında.
                       Text(
@@ -993,7 +993,9 @@ class _DesteBaslik extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: SandikSpace.lgs),
+                      // Sağ pay: slogan sandık çizimine değmesin.
+                      padding: const EdgeInsets.only(
+                          right: SandikSpace.md, bottom: SandikSpace.md),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -1001,7 +1003,7 @@ class _DesteBaslik extends StatelessWidget {
                               style: t.labelMedium?.copyWith(
                                   color: c.onAmber,
                                   fontWeight: FontWeight.w600)),
-                          const SizedBox(height: SandikSpace.xs2),
+                          const SizedBox(height: SandikSpace.sm),
                           // Slogan süs başlığıdır: büyük yazıda sandık
                           // çiziminin açılan kapağı metnin üstüne biniyordu
                           // (Premium dengesi turu 3). Bilgi taşıyan metinler
@@ -1009,10 +1011,10 @@ class _DesteBaslik extends StatelessWidget {
                           Text(l.pwdSlogan,
                               textScaler: MediaQuery.textScalerOf(context)
                                   .clamp(maxScaleFactor: 1.3),
-                              style: t.headlineLarge?.copyWith(
+                              style: t.headlineMedium?.copyWith(
                                   color: c.onAmber,
                                   fontWeight: FontWeight.w600,
-                                  height: 1.05,
+                                  height: 1.15,
                                   letterSpacing: -0.6)),
                         ],
                       ),
@@ -1075,7 +1077,7 @@ class _PlanSekmeleri extends StatelessWidget {
                 decoration: BoxDecoration(
                   color:
                       secili ? c.amberFill : c.amberFill.withValues(alpha: 0),
-                  borderRadius: BorderRadius.circular(SandikSpace.sm2),
+                  borderRadius: BorderRadius.circular(SandikOlcu.rozet),
                 ),
                 child: Text(metin,
                     style: context.t.titleSmall?.copyWith(
@@ -1130,14 +1132,14 @@ class DenemeCizelgesi extends StatelessWidget {
     Widget hucre(String ust, String alt) {
       final icerik = Padding(
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.smd, vertical: SandikSpace.sm2),
+            horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(ust,
                 style: t.labelMedium?.copyWith(
                     color: c.amberText, fontWeight: FontWeight.w600)),
-            const SizedBox(height: SandikSpace.xxs),
+            const SizedBox(height: SandikSpace.xs),
             Text(alt,
                 style: t.bodyMedium
                     ?.copyWith(color: c.text90, fontWeight: FontWeight.w600)),
@@ -1188,7 +1190,7 @@ class _GuvenSatiri extends StatelessWidget {
     return Row(
       children: [
         Icon(Icons.check_rounded, size: 18, color: context.c.gain),
-        const SizedBox(width: SandikSpace.sm2),
+        const SizedBox(width: SandikSpace.smd),
         Expanded(
           child: Text(metin,
               style: context.t.bodyMedium?.copyWith(color: context.c.text90)),
@@ -1241,7 +1243,7 @@ class _KartIcerik extends StatelessWidget {
             if (rozet != null)
               Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: SandikSpace.sm, vertical: SandikSpace.xxs),
+                    horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
                 decoration: BoxDecoration(
                   color: renk.metin.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1266,10 +1268,16 @@ class _KartIcerik extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, k) => Align(
               alignment: Alignment.bottomCenter,
-              child: SizedBox(
-                height: math.min(k.maxHeight, 100),
-                width: double.infinity,
-                child: gorsel,
+              // Çizim 84 pt'den kısaysa kendi içinde taşar; metin uzayınca
+              // yer 84'ün altına düşerse çizim oranıyla küçülür.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.bottomCenter,
+                child: SizedBox(
+                  height: k.maxHeight.clamp(84.0, 100.0).toDouble(),
+                  width: k.maxWidth,
+                  child: gorsel,
+                ),
               ),
             ),
           ),
@@ -1281,13 +1289,13 @@ class _KartIcerik extends StatelessWidget {
             if (ucretsiz != null)
               Expanded(
                 child: Text(ucretsiz!,
-                    maxLines: 2, overflow: TextOverflow.ellipsis, style: kucuk),
+                    maxLines: 4, overflow: TextOverflow.ellipsis, style: kucuk),
               ),
-            const SizedBox(width: SandikSpace.sm2),
+            const SizedBox(width: SandikSpace.smd),
             Expanded(
               child: Text(premium,
                   textAlign: TextAlign.end,
-                  maxLines: 2,
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: kucuk?.copyWith(color: renk.vurgu)),
             ),
@@ -1367,7 +1375,7 @@ class _VarlikGorseli extends StatelessWidget {
         ),
         const SizedBox(height: SandikSpace.sm),
         ClipRRect(
-          borderRadius: BorderRadius.circular(SandikSpace.xs2),
+          borderRadius: BorderRadius.circular(SandikOlcu.nokta),
           child: SizedBox(
             height: 10,
             child: Stack(
@@ -1416,7 +1424,7 @@ class _SaatGorseli extends StatelessWidget {
                       borderRadius: BorderRadius.circular(SandikSpace.xs),
                     ),
                   ),
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   Text('$s', style: stil, maxLines: 1),
                 ],
               ),
@@ -1629,7 +1637,7 @@ class _NotGorseli extends StatelessWidget {
     final l = context.l10n;
     final stil = context.t.bodyMedium?.copyWith(height: 1.45, color: a.text90);
     return Container(
-      padding: const EdgeInsets.all(SandikSpace.md2),
+      padding: const EdgeInsets.all(SandikSpace.smd),
       decoration: BoxDecoration(
         color: a.background,
         borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -1673,7 +1681,7 @@ class _BelgeGorseli extends StatelessWidget {
           child: Row(
             children: [
               Expanded(flex: 3, child: cubuk(sol, renk.soluk)),
-              const SizedBox(width: SandikSpace.sm2),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(flex: 2, child: cubuk(sag, renk.vurgu)),
             ],
           ),
@@ -1757,7 +1765,7 @@ class _EkstreGorseli extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: SandikSpace.sm2),
+              const SizedBox(width: SandikSpace.smd),
               Icon(tamam ? Icons.check_circle_rounded : Icons.auto_awesome,
                   size: 18, color: renk.vurgu),
             ],

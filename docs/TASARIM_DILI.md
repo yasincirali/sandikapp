@@ -1,6 +1,6 @@
 # sandık tasarım dili ve bileşen standartları
 
-Sürüm 1.1 · 2026-10-10 (§7 Apple HIG kontrol listesi) · ilk sürüm 2026-10-08, PR #111
+Sürüm 1.2 · 2026-12-26 (yedi yazı rolü, kenar 16, ana düğme 52) · 1.1 2026-10-10 (§7 Apple HIG kontrol listesi) · ilk sürüm 2026-10-08, PR #111
 
 > yasin, 2026-10-08: "Tutarlı, smooth animasyonları olan rigid bir app
 > istiyoruz; güvenilir ve tutarlı, aynı zamanda göze de hoş gelmeli."
@@ -34,14 +34,26 @@ gerekçeyi taşır; burada yalnızca karar ve nereye bakılacağı yazar.
 |---|---|---|
 | Renk | `context.c.*` (`SandikPalette`, açık + koyu) | `Colors.*`, `Color(0x…)` |
 | Yazı | `context.t.*` (DM Sans; sayılar `sandikNumber`) | `fontSize:`, ham `TextStyle(` |
-| Boşluk | `SandikSpace` (2 pt adımlı), ekran kenarı `SandikSpace.screenH` | ölçek dışı sayı |
-| Köşe | `SandikRadius.sm` 8 / `md` 14 / `lg` 20, sheet `sheetTop` | 12, 24, 28 gibi ara değer |
-| Dokunma | `SandikTouch.min` 44 | `minimumSize: Size.zero`, 32 pt kutu |
+| Boşluk | `SandikSpace`: 4 · 8 · 12 · 16 · 24 · 32 · 48 (tek ölçek), ekran kenarı `SandikSpace.screenH` = 16 | ölçek dışı sayı, 6/10/14/20 gibi ara değer |
+| Küçük parça boyu | `SandikOlcu` (nokta, çizgi, ikon): boşluk DEĞİL | bu değerleri boşluk olarak kullanmak |
+| Köşe | `SandikRadius.sm` 8 / `md` 12 / `lg` 16 / `sayfa` 24, sheet `sheetTop` | 10, 14, 20, 28 gibi ara değer |
+| Dokunma | `SandikTouch.min` 44, ana düğme en az `SandikTouch.anaDugme` 52 | `minimumSize: Size.zero`, 32 pt kutu |
 | Hareket | `SandikMotion` (aşağıda) | `Duration(milliseconds:)`, `Curves.*` |
 | Titreşim | `SandikHaptic` | doğrudan `HapticFeedback` |
 
-**Köşe kuralı:** kart, düğme, giriş alanı ve diyalog düğmesi `md` (14).
-Çip ve rozet `sm` (8). Sheet, büyük kart ve diyalog kabuğu `lg` (20).
+**Yazı rolleri (2026-12-26).** Tema yalnız yedi boy kullanır: 34 büyük tutar ·
+28 ekran başlığı · 22 bölüm/kart başlığı · 17 satır adı, form ve ana düğme ·
+15 yoğun liste ve açıklama · 13 ikincil bilgi ve grup başlığı · 11 grafik ekseni
+ve rozet. 11'in altı yok; "Yazı boyutu › Küçük" de 11'de durur (kilit
+`yazi_olcegi_rolleri_test`, `yazi_boyutu_test`). Ara boy yazılmaz.
+
+**Kenar kuralı (2026-12-26).** `SandikSpace.screenH` 16: üst çubuk başlığı,
+içerik ve alt düğme aynı sol çizgide başlar. Giriş, kayıt, paywall, kilit ve
+Ayarlar dahil istisna yok.
+
+**Köşe kuralı:** köşe öğenin türüne bağlıdır. Düğme ve giriş alanı `md`
+(12). Kart ve diyalog `lg` (16). Alttan açılan sayfa `sayfa` (24). Etiket ve
+rozet `sm` (8), filtre çipi tam yuvarlak.
 
 **Renk kuralı:** metin `text90` (başlık) / `text58` (ikincil) / `text36`
 (üçüncül) / `text20` (pasif). Amber dolgu üstünde metin `onAmber`. Metin
@@ -95,7 +107,7 @@ Süre ve eğri **birlikte** seçilir:
 | **İstek atan** her düğme | `SandikAsyncButton` (`tur`: `dolu` / `cerceve` / `metin`; diyalog ve kart içi `.kompakt`) |
 | İşi bitince sayfayı kapatan kaydet/onay düğmesi ("oldu" anı) | `SandikAsyncButton(basari: SandikBasariSinyali())` — çağıran başarı yolunda kapatmadan önce `await basari.goster()`: gösterge ✓'ye döner, başarı titreşimi, ✓ `modal` kadar görünür, sonra kapanış |
 | İstek atan ikon / satır | `SandikAsyncTap` |
-| İstek atmayan ana eylem | `FilledButton` (tema: amber, köşe 14, ~48 pt) |
+| İstek atmayan ana eylem | `FilledButton` (tema: amber, köşe 12, en az 52 pt) |
 | İkincil | `OutlinedButton` |
 | Metin bağlantısı | `TextButton` |
 | Basılabilir yüzey (kart, satır, çip) | `SandikTappable` (solma isteyen yüzey `soluk: true`; eski `SandikBasma` buna katıldı, `sandik_basma_ratchet_test`) |
@@ -280,8 +292,9 @@ eklenir.
     `visibility_off`, `savings`, `notifications_active`, `add_alert` çiftleri.
 12. ~~**Üst çubuk:**~~ Yapıldı (Ar-Ge 5 Kas 22:40 #7): kayıt ve şifre
     sıfırlama `CupertinoNavigationBar`'dan `SandikAppBar`'a geçti.
-13. **Düğme yüksekliği:** istek atmayan ana düğmeler 36–56 pt arasında
-    dağınık. Kural önerisi: tam genişlik ana eylem 52, sheet/kart içi 48.
+13. ~~**Düğme yüksekliği:**~~ Yapıldı (2026-12-26): ana eylem en az 52
+    (`SandikTouch.anaDugme`, tema), kompakt/kart içi en az 44. Sabit yükseklik
+    yok, düğme yazıyla büyür; ×2 yazıda etiket kesiliyordu.
 
 ## 7. Apple HIG kontrol listesi (her UI değişikliğinde)
 

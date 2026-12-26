@@ -110,7 +110,7 @@ class MilestoneSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: c.surface1,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: SandikRadius.sheetTop,
       ),
       padding: EdgeInsets.fromLTRB(
           24, 12, 24, 24 + MediaQuery.of(context).padding.bottom),
@@ -148,7 +148,7 @@ class MilestoneSheet extends StatelessWidget {
             style: FilledButton.styleFrom(
               backgroundColor: c.amberFill,
               foregroundColor: c.onAmber,
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
             ),
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Devam'),

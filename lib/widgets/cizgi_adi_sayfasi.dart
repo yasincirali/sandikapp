@@ -150,7 +150,7 @@ class _CizgiAdiSayfasiState extends State<CizgiAdiSayfasi> {
         foregroundColor: c.onAmber,
         minimumSize: kisa
             ? const Size(0, SandikTouch.min)
-            : const Size.fromHeight(SandikTouch.min),
+            : const Size.fromHeight(SandikTouch.anaDugme),
       ),
       basari: _basari,
       onPressed: _kaydet,
@@ -162,7 +162,7 @@ class _CizgiAdiSayfasiState extends State<CizgiAdiSayfasi> {
       child: Padding(
         padding: EdgeInsets.fromLTRB(
             sh,
-            kisa ? SandikSpace.xs : SandikSpace.sm2,
+            kisa ? SandikSpace.xs : SandikSpace.smd,
             sh,
             MediaQuery.of(context).viewInsets.bottom +
                 (kisa ? SandikSpace.md : SandikSpace.lg)),

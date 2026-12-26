@@ -254,7 +254,7 @@ class _AddWatchlistScreenState extends ConsumerState<AddWatchlistScreen> {
                 if (turler.length > 1) _turCipleri(context, turler),
                 if (_loading && !bos)
                   Padding(
-                    padding: const EdgeInsets.only(top: SandikSpace.xs2),
+                    padding: const EdgeInsets.only(top: SandikSpace.sm),
                     child: Text(context.l10n.searchingEllipsis,
                         style: context.t.bodySmall
                             ?.copyWith(color: context.c.text36)),
@@ -263,7 +263,7 @@ class _AddWatchlistScreenState extends ConsumerState<AddWatchlistScreen> {
                   child: ListView(
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: EdgeInsets.fromLTRB(hp, SandikSpace.sm, hp, SandikSpace.lgs),
+                    padding: EdgeInsets.fromLTRB(hp, SandikSpace.sm, hp, SandikSpace.md),
                     children: [
                       if (bos) ...[
                         ValueListenableBuilder<List<VarlikKimligi>>(
@@ -526,7 +526,7 @@ class _TurCipi extends StatelessWidget {
     // `goz_alici` (seçici denetimi 2026-10-12): uygulamanın tek süzme çipi.
     if (RemoteConfigService.instance.gozAlici) {
       return Padding(
-        padding: const EdgeInsets.only(right: SandikSpace.xs2),
+        padding: const EdgeInsets.only(right: SandikSpace.sm),
         child: SandikFiltreCipi(ad: metin, secili: secili, onTap: onTap),
       );
     }
@@ -538,7 +538,7 @@ class _TurCipi extends StatelessWidget {
       semanticLabel: metin,
       child: Container(
         constraints: const BoxConstraints(minHeight: SandikTouch.min),
-        padding: const EdgeInsets.only(right: SandikSpace.xs2),
+        padding: const EdgeInsets.only(right: SandikSpace.sm),
         alignment: Alignment.center,
         child: ExcludeSemantics(
             child: _CipGovdesi(metin: metin, secili: secili)),
@@ -557,7 +557,7 @@ class _CipGovdesi extends StatelessWidget {
         duration: SandikMotion.stateOf(context),
         curve: SandikMotion.move,
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.smd, vertical: SandikSpace.xs2),
+            horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
         decoration: BoxDecoration(
           color: secili ? context.c.amberFill : context.c.surface1,
           borderRadius: BorderRadius.circular(SandikRadius.lg),

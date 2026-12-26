@@ -107,7 +107,7 @@ class _BesSozlesmeSatiriState extends ConsumerState<_BesSozlesmeSatiri> {
                 return Row(
                   children: [
                     _AssetLeadingIcon(asset: a),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: SandikSpace.smd),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +124,7 @@ class _BesSozlesmeSatiriState extends ConsumerState<_BesSozlesmeSatiri> {
                               letterSpacing: -0.2,
                             ),
                           ),
-                          const SizedBox(height: SandikSpace.xxs),
+                          const SizedBox(height: SandikSpace.xs),
                           Text(
                             alt,
                             maxLines: 1,
@@ -136,7 +136,7 @@ class _BesSozlesmeSatiriState extends ConsumerState<_BesSozlesmeSatiri> {
                             const SizedBox(height: SandikSpace.xs),
                             tutar,
                             if (karZarar != null) ...[
-                              const SizedBox(height: SandikSpace.xxs),
+                              const SizedBox(height: SandikSpace.xs),
                               karZarar,
                             ],
                           ],

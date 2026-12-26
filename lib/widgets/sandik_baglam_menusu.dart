@@ -93,7 +93,7 @@ Future<void> showSandikAcilirMenu(
               child: Row(
                 children: [
                   Icon(e.ikon,
-                      size: SandikSpace.lgs,
+                      size: SandikOlcu.ikon,
                       color: e.yikici ? c.danger : c.text90),
                   const SizedBox(width: SandikSpace.smd),
                   Flexible(
@@ -105,7 +105,7 @@ Future<void> showSandikAcilirMenu(
                             style: t.bodyLarge?.copyWith(
                                 color: e.yikici ? c.danger : c.text90)),
                         if (e.altMetin != null) ...[
-                          const SizedBox(height: SandikSpace.xxs),
+                          const SizedBox(height: SandikSpace.xs),
                           Text(e.altMetin!,
                               style: t.bodySmall?.copyWith(color: c.text58)),
                         ],

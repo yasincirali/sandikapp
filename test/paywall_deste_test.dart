@@ -408,7 +408,7 @@ void main() {
                 size: const Size(400, 800), disableAnimations: hareketAz),
             child: Scaffold(
               body: Padding(
-                padding: const EdgeInsets.all(SandikSpace.lgs),
+                padding: const EdgeInsets.all(SandikSpace.md),
                 child: KartDestesi(
                   key: key,
                   oncekiEtiketi: 'önceki',

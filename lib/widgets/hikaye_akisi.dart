@@ -230,12 +230,12 @@ class _HikayeAkisiState extends State<HikayeAkisi>
                   for (var i = 0; i < sayfalar.length; i++)
                     Expanded(
                       child: Container(
-                        height: SandikSpace.xxs + 1,
+                        height: SandikOlcu.cizgi + 1,
                         margin: const EdgeInsets.symmetric(
-                            horizontal: SandikSpace.xxs),
+                            horizontal: SandikSpace.xs),
                         decoration: BoxDecoration(
                           color: c.text20,
-                          borderRadius: BorderRadius.circular(SandikSpace.xxs),
+                          borderRadius: BorderRadius.circular(SandikOlcu.cizgi),
                         ),
                         alignment: Alignment.centerLeft,
                         child: FractionallySizedBox(
@@ -245,7 +245,7 @@ class _HikayeAkisiState extends State<HikayeAkisi>
                             decoration: BoxDecoration(
                               color: c.amberFill,
                               borderRadius:
-                                  BorderRadius.circular(SandikSpace.xxs),
+                                  BorderRadius.circular(SandikOlcu.cizgi),
                             ),
                           ),
                         ),
@@ -281,7 +281,7 @@ class _HikayeAkisiState extends State<HikayeAkisi>
                   backgroundColor: c.amberFill,
                   foregroundColor: c.onAmber,
                   minimumSize: SandikTouch.minSize,
-                  padding: const EdgeInsets.symmetric(vertical: SandikSpace.md2),
+                  padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                 ),
                 onPressed: sonSayfa
                     ? widget.onBitti
@@ -375,7 +375,7 @@ class HikayeSayfasi extends StatelessWidget {
               ],
               Text(ust,
                   style: context.t.titleMedium?.copyWith(color: c.text58)),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
               Text(
                 baslik,
                 style: context.t.displaySmall?.copyWith(

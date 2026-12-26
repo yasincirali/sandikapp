@@ -795,7 +795,7 @@ class _EslemeKarti extends StatelessWidget {
             for (final r in EkstreRol.values)
               if (a.roller[r] != null)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: SandikSpace.xxs),
+                  padding: const EdgeInsets.only(bottom: SandikSpace.xs),
                   child: Text(
                     '${r.ad} ← ${a.basliklar[a.roller[r]!]}',
                     style: context.t.bodySmall?.copyWith(color: c.text90),

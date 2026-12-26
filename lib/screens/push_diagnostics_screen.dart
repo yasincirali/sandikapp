@@ -649,7 +649,7 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
   Widget _hataGorunumu() {
     final yetkisiz = _error!.contains('42501') || _error!.contains('Yetkisiz');
     return Padding(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(SandikSpace.md),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -663,7 +663,7 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(color: context.c.text90, fontSize: 15),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: SandikSpace.smd),
           SelectableText(
             _error!,
             textAlign: TextAlign.center,
@@ -694,7 +694,7 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
                       color: t.renk,
                       fontWeight: FontWeight.w700,
                       fontSize: 15)),
-              const SizedBox(height: 6),
+              const SizedBox(height: SandikSpace.sm),
               Text(t.detay,
                   style: TextStyle(
                       color: context.c.text58, fontSize: 13, height: 1.4)),
@@ -716,17 +716,17 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
                 Text('Bazı bölümler okunamadı',
                     style: TextStyle(
                         color: context.c.loss,
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
+                const SizedBox(height: SandikSpace.sm),
                 SelectableText(_kismiHatalar.join('\n\n'),
                     style: TextStyle(
-                        color: context.c.text58, fontSize: 10.5, height: 1.4)),
+                        color: context.c.text58, fontSize: 11, height: 1.4)),
               ],
             ),
           ),
         ],
-        const SizedBox(height: 20),
+        const SizedBox(height: SandikSpace.md),
         // `son_calisma` / `son_durum` 0064'te eklendi. Alan YOKSA (migration
         // henüz koşmamışsa) satır eski biçimde basılır — ekran, sunucunun
         // geride kalmasından dolayı boş görünmemeli.
@@ -852,7 +852,7 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
                 child: const Text('Prova (dry-run)'),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: SandikSpace.smd),
             Expanded(
               child: SandikAsyncButton.kompakt(
                 style: FilledButton.styleFrom(
@@ -863,7 +863,7 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           'Prova yan etki bırakmaz. "Gerçek push" bildirimi cihazına '
           'gönderir — birkaç saniye sonra yenileyip 3. bölüme bakın.',
@@ -962,7 +962,7 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
 
   Widget _bolum(String baslik, String? bosMesaj, List<String> satirlar) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: SandikSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -980,13 +980,13 @@ class _PushDiagnosticsScreenState extends State<PushDiagnosticsScreen> {
                   ? Text(bosMesaj,
                       style: TextStyle(
                           color: context.c.text36,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontStyle: FontStyle.italic))
                   : SelectableText(
                       satirlar.join('\n'),
                       style: TextStyle(
                           color: context.c.text58,
-                          fontSize: 11.5,
+                          fontSize: 13,
                           height: 1.5,
                           fontFamily: 'monospace'),
                     ),

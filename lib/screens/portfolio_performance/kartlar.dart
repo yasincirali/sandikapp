@@ -959,8 +959,8 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
                               context, context.t.titleSmall)),
                   SandikSpace.xs,
                   SandikSpace.xs)
-              : const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.md2,
-                  SandikSpace.md, SandikSpace.md2),
+              : const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd,
+                  SandikSpace.md, SandikSpace.smd),
           decoration:
               tekAkis ? null : context.surfaceCard(radius: SandikRadius.lg),
           child: Column(
@@ -1056,10 +1056,10 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
               ),
               SizedBox(
                   height: !tekAkis
-                      ? SandikSpace.sm2
+                      ? SandikSpace.smd
                       : math.max(
                           0,
-                          SandikSpace.sm2 -
+                          SandikSpace.smd -
                               SandikPaylasDugmesi.satirPayi(
                                   context, context.t.titleSmall))),
               // Kahraman: tutar en büyük tipografi. Yüzde rozeti YALNIZCA akış
@@ -1152,7 +1152,7 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
               // Hiç temettüsü olmayan kullanıcıda satır hiç yok, o da
               // dönemden bağımsız.
               if (defterdeTemettuVar) ...[
-                const SizedBox(height: SandikSpace.sm2),
+                const SizedBox(height: SandikSpace.smd),
                 _DegisimKalemi(
                   etiket: context.l10n.dividendPocketRow,
                   deger: temettu.abs() > 0.5
@@ -1176,7 +1176,7 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
               else if (!_simulate) ...[
                 const SizedBox(height: SandikSpace.smd),
                 Container(height: 1, color: context.c.hairline),
-                const SizedBox(height: SandikSpace.sm2),
+                const SizedBox(height: SandikSpace.smd),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1202,7 +1202,7 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
                       ),
                   ],
                 ),
-                const SizedBox(height: SandikSpace.sm2),
+                const SizedBox(height: SandikSpace.smd),
                 // Birikim değişimi (alımlar dahil) — eski manşet. Yüzde YOK:
                 // yatırılan parayı da sayan bir yüzde getiri diye okunuyordu
                 // ("+%934" 5Y, müşteri testi 2026-10-01).
@@ -1242,7 +1242,7 @@ extension _PerformansKartlar on _PortfolioPerformanceScreenState {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
                 SandikSkeleton(width: 140, height: 12),
-                SizedBox(height: SandikSpace.xs2),
+                SizedBox(height: SandikSpace.sm),
                 SandikSkeleton(width: 80, height: 10),
                 SizedBox(height: SandikSpace.smd),
                 SandikSkeleton(width: 200, height: 30),
@@ -1499,7 +1499,7 @@ class _DegisimKalemi extends StatelessWidget {
 
 /// Yüzde rozeti — yön ikonu renge ek bir sinyal taşır, renk körlüğünde de
 /// okunur. Kahraman satırında (akış yokken) ve piyasa kaleminde aynı rozet.
-const _kapaliRozetDolgusu = EdgeInsets.symmetric(horizontal: 7, vertical: 2);
+const _kapaliRozetDolgusu = EdgeInsets.symmetric(horizontal: SandikSpace.sm, vertical: SandikSpace.xs);
 
 TextStyle? _kapaliRozetStili(BuildContext context) =>
     context.t.labelSmall?.copyWith(
@@ -1614,7 +1614,7 @@ class _YuzdeRozeti extends StatelessWidget {
               size: 12,
               color: renk,
             ),
-            const SizedBox(width: 3),
+            const SizedBox(width: SandikSpace.xs),
             // İşaretli (emülatör doğrulaması 2026-09-30): ok ikonunun ekran
             // okuyucu etiketi yok, "−₺… | %0,03" okunuyordu; tutarla aynı
             // yön dili.

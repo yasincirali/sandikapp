@@ -49,7 +49,7 @@ class DisclaimerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (kisa) return _kisaBicim(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
       decoration: BoxDecoration(
         color: context.c.overlay,
         borderRadius: BorderRadius.circular(SandikRadius.md),

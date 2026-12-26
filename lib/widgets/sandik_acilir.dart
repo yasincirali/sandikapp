@@ -170,7 +170,7 @@ class _SandikKatliNotlarState extends State<SandikKatliNotlar> {
                   SandikAcilirOk(
                     acik: _acik,
                     child: Icon(Icons.expand_more_rounded,
-                        color: context.c.text36, size: SandikSpace.lgs),
+                        color: context.c.text36, size: SandikOlcu.ikon),
                   ),
                 ],
               ),

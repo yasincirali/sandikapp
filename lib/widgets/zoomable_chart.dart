@@ -1859,7 +1859,7 @@ class _ZoomableChartState extends State<ZoomableChart>
                         padding: const EdgeInsets.all(SandikSpace.sm),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 6),
+                              horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
                           decoration: BoxDecoration(
                             color: context.c.golge.withValues(alpha: 0.45),
                             borderRadius:
@@ -1979,12 +1979,12 @@ class _CrosshairOverlay extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: SandikSpace.xs),
                         Text(
                           pill!.$2,
                           style: TextStyle(
                             color: context.c.text58,
-                            fontSize: 10,
+                            fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
                           maxLines: 1,
@@ -2016,7 +2016,7 @@ class _CrosshairOverlay extends StatelessWidget {
                                       context.isLight
                                           ? context.c.surface2
                                           : context.c.background),
-                                  fontSize: 10,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 maxLines: 1,

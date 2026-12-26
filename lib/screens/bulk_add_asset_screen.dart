@@ -481,7 +481,7 @@ class _BulkAddAssetScreenState extends ConsumerState<BulkAddAssetScreen> {
     // ekrana sığmıyor, taşma şeridi çıkıyordu (2026-10-19 önizlemesi).
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xxl, vertical: 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -502,7 +502,7 @@ class _BulkAddAssetScreenState extends ConsumerState<BulkAddAssetScreen> {
             Text(context.l10n.cartEmpty,
                 style: context.t.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w700, color: context.c.text90)),
-            const SizedBox(height: 6),
+            const SizedBox(height: SandikSpace.sm),
             Text(
               context.l10n.cartEmptyBody,
               textAlign: TextAlign.center,
@@ -520,7 +520,7 @@ class _BulkAddAssetScreenState extends ConsumerState<BulkAddAssetScreen> {
               icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
               onPressed: _ekranGoruntusundenEkle,
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
               ),
               child: Text(context.l10n.importScreenshotAdd),
             ),
@@ -617,7 +617,7 @@ class _BulkAddAssetScreenState extends ConsumerState<BulkAddAssetScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: SandikSpace.smd),
             ConstrainedBox(
               constraints: const BoxConstraints(
                   minWidth: double.infinity, minHeight: 52),
@@ -746,7 +746,7 @@ class _BulkItemTile extends StatelessWidget {
       haptic: SandikHaptic.none,
       onTap: onEdit,
       child: SandikCard(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
         child: Row(
           children: [
             Container(
@@ -768,22 +768,24 @@ class _BulkItemTile extends StatelessWidget {
                     item.name.isEmpty ? item.type.labelOf(context.l10n) : item.name,
                     style: context.t.bodyLarge?.copyWith(
                         color: context.c.text90, fontWeight: FontWeight.w600),
-                    maxLines: 1,
+                    // Büyük yazıda ad kesilmez, alt satıra iner: benzer
+                    // adlı iki fon "Marmara …" diye ayırt edilemiyordu.
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(subtitle,
                       style: context.t.titleSmall?.copyWith(
                           color:
                               item.satis ? context.c.loss : context.c.text58),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis),
                   // Ekran görüntüsünden gelen, maliyeti okunamayan satır
                   // (2026-10-19). Ayrı satır: büyük yazıda ilk satır
                   // kırpılınca bu uyarı kaybolmasın. Anlam metinde, renk
                   // yalnız vurgu.
                   if (item.maliyetSonra) ...[
-                    const SizedBox(height: 2),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       context.l10n.cartCostLater,
                       style: context.t.titleSmall

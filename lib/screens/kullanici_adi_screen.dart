@@ -158,7 +158,7 @@ class _KullaniciAdiScreenState extends ConsumerState<KullaniciAdiScreen> {
             context.l10n.kullaniciAdiEtiket,
             suffixIcon: _denetim.soruluyor
                 ? const Padding(
-                    padding: EdgeInsets.all(SandikSpace.md2),
+                    padding: EdgeInsets.all(SandikSpace.smd),
                     child: CustomLoadingIndicator(size: 16),
                   )
                 : null,
@@ -254,7 +254,7 @@ class _KullaniciAdiScreenState extends ConsumerState<KullaniciAdiScreen> {
             children: [
               if (durumIkon != null) ...[
                 Padding(
-                  padding: const EdgeInsets.only(top: SandikSpace.xxs),
+                  padding: const EdgeInsets.only(top: SandikSpace.xs),
                   child: Icon(durumIkon, size: 14, color: durumRengi),
                 ),
                 const SizedBox(width: SandikSpace.xs),

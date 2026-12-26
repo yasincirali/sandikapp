@@ -249,7 +249,7 @@ class _YasalAdimListesiState extends State<YasalAdimListesi> {
             style: context.t.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w600, color: context.c.text90),
           ),
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Text(
             a.guncellenenler.contains(YasalBelge.kosullar)
                 ? l.yasalAdimKosulGuncelAciklama

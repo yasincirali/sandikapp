@@ -169,7 +169,7 @@ class GelismelerBolumu extends StatelessWidget {
                   Text('${gunAy.format(g.tarih)} · ${g.kod}',
                       style: t.bodySmall?.copyWith(
                           color: c.text58, fontWeight: FontWeight.w600)),
-                  const SizedBox(height: SandikSpace.xxs),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(gelismeCumlesi(l10n, g),
                       style: t.bodyMedium?.copyWith(color: c.text90)),
                 ],
@@ -244,7 +244,7 @@ class AyinHaberiSatiri extends StatelessWidget {
         Text(l10n.anzAylikHaberEtiket(gunAy.format(haber.tarih)),
             style: t.bodySmall
                 ?.copyWith(color: c.text58, fontWeight: FontWeight.w600)),
-        const SizedBox(height: SandikSpace.xxs),
+        const SizedBox(height: SandikSpace.xs),
         Text(haber.metin, style: t.bodyMedium?.copyWith(color: c.text90)),
         Align(
           alignment: AlignmentDirectional.centerStart,

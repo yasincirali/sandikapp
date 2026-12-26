@@ -103,7 +103,7 @@ class DonemSecici extends StatelessWidget {
         textScaler: olcek,
       )..layout();
       // + iki yandan 10pt: segmentin kendi nefes payı.
-      return ((tp.width + 2 * SandikSpace.sm2) * 100).round();
+      return ((tp.width + 2 * SandikSpace.smd) * 100).round();
     }
 
     assert(sonEk == null || getiriler == null);

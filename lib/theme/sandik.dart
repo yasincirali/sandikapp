@@ -152,7 +152,7 @@ class _SandikSheetKabugu extends StatelessWidget {
         children: [
           if (tutamac)
             const Padding(
-              padding: EdgeInsets.only(top: SandikSpace.sm2),
+              padding: EdgeInsets.only(top: SandikSpace.smd),
               child: Center(child: SandikTutamac._kabuk()),
             ),
           if (baslik != null)
@@ -239,7 +239,7 @@ class SandikSheetBasligi extends StatelessWidget {
           ),
         ),
         if (alt != null) ...[
-          const SizedBox(height: SandikSpace.xxs),
+          const SizedBox(height: SandikSpace.xs),
           Text(
             alt,
             maxLines: 1,
@@ -505,12 +505,26 @@ TextStyle sandikFont({
 abstract final class SandikTouch {
   static const double min = 44;
   static const Size minSize = Size(min, min);
+
+  /// Tam genişlik ana eylem düğmesinin EN AZ boyu (şartname 2026-12-26).
+  /// Eskiden 44/46/48/52/54/56 altı ayrı boy vardı. Yazı büyüyünce düğme
+  /// de büyür; bu sayı sabit yükseklik olarak yazılmaz.
+  static const double anaDugme = 52;
 }
 
 abstract final class SandikRadius {
+  // Şartname 2026-12-26: köşe öğenin TÜRÜNE bağlıdır. Eskiden 8/14/20.
+  /// Etiket, küçük kutu.
   static const double sm = 8;
-  static const double md = 14;
-  static const double lg = 20;
+
+  /// Düğme, giriş alanı, satır kutusu.
+  static const double md = 12;
+
+  /// Kart, diyalog.
+  static const double lg = 16;
+
+  /// Alttan açılan sayfa.
+  static const double sayfa = 24;
 
   static BorderRadius get smAll => BorderRadius.circular(sm);
   static BorderRadius get mdAll => BorderRadius.circular(md);
@@ -518,65 +532,76 @@ abstract final class SandikRadius {
 
   /// Bottom sheet üst köşeleri.
   static const BorderRadius sheetTop =
-      BorderRadius.vertical(top: Radius.circular(lg));
+      BorderRadius.vertical(top: Radius.circular(sayfa));
 }
 
-/// Boşluk ölçeği — 2pt adımlı.
+/// Boşluk ölçeği — TEK ölçek, yedi basamak: 4 · 8 · 12 · 16 · 24 · 32 · 48.
 ///
-/// **Neden 8'lik ızgara değil:** bu sınıf başta 4/8/16/24/32/48 olarak
-/// tanımlandı ve "8'lik ızgara" olduğu yazıyordu. Kod ölçüldüğünde
-/// (2026-08-10, 878 boşluk kullanımı) gerçeğin farklı olduğu görüldü:
+/// Tasarım şartnamesi (yasin 2026-12-26: "farklı aralık ölçeklerini bir
+/// arada kullanmayın"). Yedisi de Material, Fluent, Carbon ve Atlassian'ın
+/// ölçeklerinde ortak; HIG sabit ölçek vermez.
 ///
-/// | değer | kullanım | ölçekte miydi? |
-/// |---|---|---|
-/// | 12 | 125 | ❌ |
-/// | 8  | 125 | ✅ |
-/// | 10 | 83  | ❌ |
-/// | 16 | 81  | ✅ |
-/// | 14 | 81  | ❌ |
-/// | 6  | 80  | ❌ |
+/// Geçmiş: 2026-08-10'da ölçek koda uydurulmuş, 2 pt adımla on iki basamağa
+/// çıkmıştı (6, 10, 14, 20 dahil). Aynı iş bir ekranda 10, ötekinde 12,
+/// üçüncüsünde 14 boşlukla duruyordu. 2026-12-26'da ara basamaklar kalktı:
+/// 2→4, 6→8, 10→12 (öğe ARASI büyür), 14→12, 20→16 (kart İÇİ daralır);
+/// ekranın toplam boyu yaklaşık aynı kaldı.
 ///
-/// Kullanımın **%63'ü ölçek dışıydı** ve bu rastgelelik değildi — 12, 10,
-/// 14, 6 tek başına 369 kullanım. Yani pratikte 2pt adımlı bir ölçek
-/// zaten vardı; resmî ölçek onu karşılamıyordu.
+/// | değer | iş |
+/// |---|---|
+/// | 4 | simge ile yazısı, ad ile alt satırı |
+/// | 8 | aynı grubun satırları |
+/// | 12 | komşu düğmeler, küçük kartın içi |
+/// | 16 | ekran kenarı, kartın içi, kartlar arası |
+/// | 24 / 32 | bölümler arası |
+/// | 48 | boş ekran ve karşılama |
 ///
-/// İki seçenek vardı: 555 kullanımı ölçeğe zorlamak (görsel yerleşimi
-/// bozar, riski yüksek, faydası tartışmalı) ya da ölçeği gerçeğe uydurmak.
-/// İkincisi seçildi: ara adımlar eklenince token kapsamı **%37 → %84**
-/// çıkıyor ve tek bir piksel bile kımıldamıyor.
-///
-/// Yeni kod bu ölçeğin dışına çıkmamalı; `spacing_scale_test.dart` yeni
-/// ölçek-dışı değerlerin sayısının artmasını engeller.
+/// Boşluk OLMAYAN ölçüler (nokta çapı, ikon boyu, çizgi kalınlığı)
+/// [SandikOlcu]'dadır. Yeni kod ölçeğin dışına çıkmaz
+/// (`spacing_scale_test`: ölçek dışı sayı 0).
 abstract final class SandikSpace {
-  static const double xxs = 2;
   static const double xs = 4;
-  static const double xs2 = 6;
   static const double sm = 8;
-  static const double sm2 = 10;
   static const double smd = 12;
-  static const double md2 = 14;
   static const double md = 16;
-  static const double lgs = 20;
   static const double lg = 24;
   static const double xl = 32;
   static const double xxl = 48;
 
-  /// Ekran kenar boşluğu — TEK değer, her ekranda aynı.
+  /// Ekran kenar boşluğu — TEK değer, her ekranda aynı: 16.
   ///
-  /// 2026-09-15'te iki adımda indi: 24/16 → 16/12 ("yan boşlukları da
-  /// inceltelim, ekranı daha verimli kullanalım"), sonra 12 sabit ("yan
-  /// dolgu tüm uygulama genelinde düşürülmeli, her ekranda aynı olmalı").
-  /// 360pt'lik bir telefonda iki yandan 24'er pt içeriğe kalan genişliğin
-  /// %13'ünü yiyordu; grafik ve tablo gibi genişliğe aç yüzeylerde bu
-  /// doğrudan okunabilirlik kaybı.
+  /// Geçmiş: 2026-09-15'te 24/16 → 12 inmişti ("yan dolgu tüm uygulama
+  /// genelinde düşürülmeli, her ekranda aynı olmalı"). 2026-12-26 tasarım
+  /// şartnamesiyle 16 oldu (yasin "Sandık'tan başla"; HIG hizalama,
+  /// Atlassian mobil kenar): üst çubuk başlığı Material'ın 16'sında
+  /// başlıyordu, içerik 12'de; her sayfada 4 pt kaymış duruyordu. Başlık
+  /// ile içerik artık aynı çizgide.
   ///
-  /// Dar cihaz dalı kaldırıldı: değer zaten dar cihaz değerine indi ve
-  /// "her ekranda aynı" isteği genişliğe göre değişen bir kenarla çelişir.
-  /// Ekran kenarı BU fonksiyondan gelir; ekranlara `20`/`16` gibi sabit
-  /// yazmak kenarların ekrandan ekrana kaymasının sebebiydi (2026-09-15
-  /// taramasında 19 kaydırılabilir gövde 16/20/24 arasında dağılmıştı).
-  /// `context` parametresi API kararlılığı için duruyor.
-  static double screenH(BuildContext context) => smd;
+  /// "Her ekranda aynı" kuralı sürer: değer genişliğe göre dallanmaz,
+  /// ekranlara sabit sayı yazılmaz. Tablette içerik `SandikIcerikSutunu`
+  /// ile ortalanır. `context` parametresi API kararlılığı için duruyor.
+  static double screenH(BuildContext context) => md;
+}
+
+/// Küçük parça ölçüleri — boşluk DEĞİL: çizilen şeyin kendi boyu.
+///
+/// Eskiden `SandikSpace.lgs` hem kart içi hem ikon boyu için yazılıyordu;
+/// boşluk ölçeği değişince ikonlar da küçülürdü. Ayrı durmaları bu yüzden.
+abstract final class SandikOlcu {
+  /// Kalın çizgi / ince çubuk köşesi.
+  static const double cizgi = 2;
+
+  /// Sayfa ve durum noktası, ince ilerleme çubuğu.
+  static const double nokta = 6;
+
+  /// Renk karesi, seri noktası.
+  static const double rozet = 10;
+
+  /// Metin satırına eşlik eden küçük ikon.
+  static const double ikonKucuk = 14;
+
+  /// Satır ve kart ikonu.
+  static const double ikon = 20;
 }
 
 /// Marka hareket dili — süre ve eğri birlikte seçilir, ayrı ayrı değil.
@@ -1098,12 +1123,12 @@ class _SandikTappableState extends State<SandikTappable>
 extension SandikTypography on BuildContext {
   /// Merkezi metin ölçeği. Tanım: `main.dart` → `buildTheme()`.
   ///
-  /// Marka eşlemesi (mevcut kullanıma göre kalibre edildi):
-  /// - `headlineLarge` 24 / `headlineMedium` 20 / `headlineSmall` 18 — başlık
-  /// - `titleLarge` 16 / `titleMedium` 14 / `titleSmall` 12 — kart başlığı
-  /// - `bodyLarge` 15 / `bodyMedium` 13 / `bodySmall` 11 — gövde
-  /// - `labelLarge` 11 / `labelMedium` 10 / `labelSmall` 9 — etiket (letterSpacing'li)
-  /// - `displaySmall` 32 / `displayMedium` 40 — büyük para tutarları (gold)
+  /// Yedi rol (HIG iOS "Large" tablosu; şartname 2026-12-26):
+  /// - `displaySmall` 34 — büyük para tutarları (gold)
+  /// - `headlineLarge` 28 / `headlineMedium` 22 / `headlineSmall` 17 — başlık
+  /// - `titleLarge` 17 / `titleMedium` 15 / `titleSmall` 13 — kart başlığı
+  /// - `bodyLarge` 17 / `bodyMedium` 15 / `bodySmall` 13 — gövde
+  /// - `labelLarge` 13 / `labelMedium` 11 / `labelSmall` 11 — etiket
   ///
   /// Sistem **"Kalın Metin"** (iOS Settings → Erişilebilirlik → Ekran ve
   /// Metin Boyutu → Kalın Metin) ayarı açıksa tüm ağırlıklar bir kademe
@@ -1165,7 +1190,7 @@ extension SandikBoldText on TextTheme {
 /// Para tutarları ve yüzdeler listede alt alta geldiğinde rakamlar aynı
 /// genişlikte olmalı; aksi halde kolonlar oynak görünür.
 extension SandikNumericText on TextTheme {
-  /// Liste satırı tutarı (13pt, w600) — [FontFeature.tabularFigures] ile.
+  /// Liste satırı tutarı (15pt, w600) — [FontFeature.tabularFigures] ile.
   /// 2026-11-11: w700 → w600 (ağırlık tavanı, yasin 2026-11-05; unslop).
   /// Yarış/Zirve sahneleri istisna olduğu için orada açık w700 yazılı; ana
   /// sayfa toplam kartı (`PortfolioSummaryWidget`) ağırlığı zaten açık verir.
@@ -1174,14 +1199,14 @@ extension SandikNumericText on TextTheme {
         fontFeatures: const [FontFeature.tabularFigures()],
       );
 
-  /// Kart içi tutar (16pt, w600; unslop 5 Kas 2026: ağırlık tavanı w600,
+  /// Kart içi tutar (17pt, w600; unslop 5 Kas 2026: ağırlık tavanı w600,
   /// hiyerarşi boyuttan gelir).
   TextStyle get numMedium => (titleLarge ?? const TextStyle()).copyWith(
         fontWeight: FontWeight.w600,
         fontFeatures: const [FontFeature.tabularFigures()],
       );
 
-  /// Hero/özet tutarı (24pt, w600).
+  /// Hero/özet tutarı (28pt, w600).
   TextStyle get numLarge => (headlineLarge ?? const TextStyle()).copyWith(
         fontWeight: FontWeight.w600,
         fontFeatures: const [FontFeature.tabularFigures()],
@@ -1663,8 +1688,8 @@ extension SandikSurfaces on BuildContext {
       hintText: hint,
       labelText: labelText,
       errorText: errorText,
-      hintStyle: TextStyle(color: p.text36, fontSize: 14),
-      labelStyle: TextStyle(color: p.text36, fontSize: 14),
+      hintStyle: TextStyle(color: p.text36, fontSize: 17),
+      labelStyle: TextStyle(color: p.text36, fontSize: 17),
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
     ).applyDefaults(sandikGirisTemasi(p, Theme.of(this).brightness));
@@ -1716,9 +1741,9 @@ InputDecorationTheme sandikGirisTemasi(SandikPalette p, Brightness b) {
     focusedBorder: cerceve(p.amberFill, 1.5),
     errorBorder: cerceve(p.loss, 1.2),
     focusedErrorBorder: cerceve(p.loss, 1.5),
-    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-    labelStyle: sandikFont(color: p.text58, fontSize: 14),
-    hintStyle: sandikFont(color: p.text36, fontSize: 14),
+    contentPadding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
+    labelStyle: sandikFont(color: p.text58, fontSize: 17),
+    hintStyle: sandikFont(color: p.text36, fontSize: 17),
   );
 }
 
@@ -1947,7 +1972,7 @@ class SandikLogoutButton extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.logout_rounded,
-                            color: color, size: SandikSpace.lgs),
+                            color: color, size: SandikOlcu.ikon),
                         const SizedBox(width: SandikSpace.sm),
                         Flexible(
                           child: Text(
@@ -2010,7 +2035,7 @@ class SandikCard extends StatelessWidget {
   /// zemine gömülü bloklarda kapatılabilir.
   final bool bordered;
 
-  /// Varsayılan [SandikRadius.md] — kullanımın çoğunluğu bu.
+  /// Varsayılan [SandikRadius.lg]: kartın köşesi (şartname 2026-12-26).
   final double? radius;
 
   /// Tema gölgesi (`context.c.cardShadow`). Dark'ta liste boştur (yükseklik
@@ -2033,7 +2058,7 @@ class SandikCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: elevated ? context.c.surface2 : context.c.surface1,
-        borderRadius: BorderRadius.circular(radius ?? SandikRadius.md),
+        borderRadius: BorderRadius.circular(radius ?? SandikRadius.lg),
         border: bordered ? Border.all(color: context.c.hairline) : null,
         boxShadow: shadowed ? context.c.cardShadow : null,
       ),
@@ -2075,7 +2100,7 @@ class SandikTutamac extends StatelessWidget {
       height: 4,
       decoration: BoxDecoration(
         color: context.c.text36,
-        borderRadius: BorderRadius.circular(SandikSpace.xxs),
+        borderRadius: BorderRadius.circular(SandikOlcu.cizgi),
       ),
     );
   }
@@ -2105,7 +2130,7 @@ class SandikIkonKutusu extends StatelessWidget {
         color: r.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(SandikRadius.md),
       ),
-      child: Icon(icon, color: r, size: SandikSpace.lgs),
+      child: Icon(icon, color: r, size: SandikOlcu.ikon),
     );
   }
 }
@@ -2174,7 +2199,7 @@ class SandikSectionHeader extends StatelessWidget {
           const SizedBox(width: SandikSpace.sm),
           Container(
             padding: const EdgeInsets.symmetric(
-                horizontal: 7, vertical: SandikSpace.xxs),
+                horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
             decoration: BoxDecoration(
               color: context.c.amberFill.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(SandikRadius.sm),

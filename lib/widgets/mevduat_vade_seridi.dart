@@ -106,7 +106,7 @@ class MevduatVadeSeridi extends ConsumerWidget {
                   WidgetSpan(
                     alignment: PlaceholderAlignment.middle,
                     child: Padding(
-                      padding: const EdgeInsets.only(right: SandikSpace.xs2),
+                      padding: const EdgeInsets.only(right: SandikSpace.sm),
                       child:
                           // İkon `onSurface`: ham çelik mavisi açık temada
                           // 2,2:1 (açık tema denetimi 2026-10-08).

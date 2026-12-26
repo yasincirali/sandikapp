@@ -165,8 +165,8 @@ class _KarsilamaScreenState extends ConsumerState<KarsilamaScreen> {
                         duration: SandikMotion.stateOf(context),
                         curve: SandikMotion.enter,
                         margin: const EdgeInsets.symmetric(
-                            horizontal: SandikSpace.xxs),
-                        width: i == _aktif ? SandikSpace.lgs : SandikSpace.sm,
+                            horizontal: SandikSpace.xs),
+                        width: i == _aktif ? SandikOlcu.ikon : SandikSpace.sm,
                         height: SandikSpace.sm,
                         decoration: BoxDecoration(
                           color: i == _aktif
@@ -181,7 +181,7 @@ class _KarsilamaScreenState extends ConsumerState<KarsilamaScreen> {
             ),
             const SizedBox(height: SandikSpace.lg),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.lg),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -192,7 +192,7 @@ class _KarsilamaScreenState extends ConsumerState<KarsilamaScreen> {
                     style: FilledButton.styleFrom(
                       backgroundColor: context.c.amberFill,
                       foregroundColor: context.c.onAmber,
-                      minimumSize: const Size.fromHeight(52),
+                      minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
                       shape: RoundedRectangleBorder(
                           borderRadius: SandikRadius.mdAll),
                     ),
@@ -210,12 +210,12 @@ class _KarsilamaScreenState extends ConsumerState<KarsilamaScreen> {
                     ),
                   ),
                   if (demoVar) ...[
-                    const SizedBox(height: SandikSpace.sm2),
+                    const SizedBox(height: SandikSpace.smd),
                     OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         foregroundColor: context.c.amberText,
                         side: BorderSide(color: context.c.hairline),
-                        minimumSize: const Size.fromHeight(52),
+                        minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
                         shape: RoundedRectangleBorder(
                             borderRadius: SandikRadius.mdAll),
                       ),
@@ -255,7 +255,7 @@ class _SayfaGovdesi extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, kisit) => SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.lg),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: kisit.maxHeight),
           child: Column(
@@ -289,7 +289,7 @@ class _SayfaGovdesi extends StatelessWidget {
                   height: 1.45,
                 ),
               ),
-              const SizedBox(height: SandikSpace.lgs),
+              const SizedBox(height: SandikSpace.md),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: SandikSpace.sm,
@@ -299,7 +299,7 @@ class _SayfaGovdesi extends StatelessWidget {
                     SandikCard(
                       padding: const EdgeInsets.symmetric(
                           horizontal: SandikSpace.smd,
-                          vertical: SandikSpace.xs2),
+                          vertical: SandikSpace.sm),
                       radius: SandikRadius.lg,
                       child: Text(
                         e,

@@ -116,7 +116,7 @@ class _BildirimSatiriState extends State<BildirimSatiri> {
             ),
             const SizedBox(width: SandikSpace.sm),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: SandikSpace.xs),
               // Rozet nötr: tür METİNLE söylenir, renk simge dairesinde.
               decoration: BoxDecoration(
                 color: context.c.overlay,
@@ -161,7 +161,7 @@ class _BildirimSatiriState extends State<BildirimSatiri> {
               child: zaman == null
                   ? const SizedBox.shrink()
                   : Padding(
-                      padding: const EdgeInsets.only(top: SandikSpace.xxs),
+                      padding: const EdgeInsets.only(top: SandikSpace.xs),
                       child: Text(
                         zaman,
                         style: context.t.labelSmall?.copyWith(
@@ -207,7 +207,7 @@ class _BildirimSatiriState extends State<BildirimSatiri> {
         // Uzun satırda %3 küçülme metni titretir; açılır satır büyük yüzey.
         scale: 0.98,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+          padding: const EdgeInsets.fromLTRB(SandikSpace.smd, 12, 8, 12),
           // Zemin ve çerçeve NÖTR, renk yalnız simge dairesinde (Ar-Ge 2 Kas
           // 08:45 tasarım 2, müşteri YAP): zemin, çerçeve, daire ve rozet
           // aynı renkteydi; üç kart yeşil/sarı/kırmızı levha gibi duruyordu.

@@ -172,7 +172,7 @@ class ReviewPromptSheet extends StatelessWidget {
             style: FilledButton.styleFrom(
               backgroundColor: c.amberFill,
               foregroundColor: c.onAmber,
-              padding: const EdgeInsets.symmetric(vertical: SandikSpace.md2),
+              padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
             ),
             onPressed: () => Navigator.of(context).pop(_Secim.degerlendir),
             child: Text(l10n.reviewPromptYes),

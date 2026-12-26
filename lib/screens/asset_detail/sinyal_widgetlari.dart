@@ -161,7 +161,7 @@ class _AssetSignalCardState extends ConsumerState<AssetSignalCard> {
             child: Row(
               children: [
                 const CustomLoadingIndicator(size: 13),
-                const SizedBox(width: 10),
+                const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: Text(context.l10n.signalCalculating,
                       maxLines: 1,
@@ -272,7 +272,7 @@ class _AssetSignalCardState extends ConsumerState<AssetSignalCard> {
                 Expanded(
                   child: Padding(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
                     child: child,
                   ),
                 ),
@@ -363,7 +363,7 @@ class _AssetSignalCardState extends ConsumerState<AssetSignalCard> {
             ),
             child: Icon(ikon, color: renk, size: 18),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: SandikSpace.smd),
           // Metin bloğu esner; sağdaki zaman etiketi sabit kalır. Uzun
           // varlık adlarında satır taşmasın diye Expanded şart.
           Expanded(
@@ -381,7 +381,7 @@ class _AssetSignalCardState extends ConsumerState<AssetSignalCard> {
                 // fazla w600); renk yönü taşır, metin de yazılı.
                 Wrap(
                   spacing: SandikSpace.sm,
-                  runSpacing: 2,
+                  runSpacing: SandikSpace.xs,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text.rich(
@@ -405,7 +405,7 @@ class _AssetSignalCardState extends ConsumerState<AssetSignalCard> {
                   ],
                 ),
                 if (kayitSatiri != null) ...[
-                  const SizedBox(height: 2),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(
                     kayitSatiri,
                     maxLines: 1,
@@ -580,7 +580,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
             child: Row(
               children: [
                 const CustomLoadingIndicator(size: 14),
-                const SizedBox(width: 10),
+                const SizedBox(width: SandikSpace.smd),
                 // Expanded + ellipsis: dar ekranda (320pt) satır taşmasın.
                 Expanded(
                   child: Text(context.l10n.indicatorsCalculating,
@@ -680,7 +680,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.refresh_rounded, size: 16, color: p.amberText),
-                    const SizedBox(width: SandikSpace.xs2),
+                    const SizedBox(width: SandikSpace.sm),
                     Flexible(
                       child: Text(
                         'Tekrar dene',
@@ -727,7 +727,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
         child: Row(
           children: [
             Icon(Icons.tune_rounded, color: context.c.text58, size: 18),
-            const SizedBox(width: 10),
+            const SizedBox(width: SandikSpace.smd),
             Expanded(
               child: Text(
                 context.l10n.noIndicatorsSelected,
@@ -821,7 +821,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
 
         // ── Özet sinyal kartı ────────────────────────────────────────────────
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(SandikSpace.md),
           decoration: BoxDecoration(
             color: signalColor.withValues(alpha: isNeutral ? 0.04 : 0.08),
             borderRadius: BorderRadius.circular(SandikRadius.lg),
@@ -857,7 +857,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                         color: signalColor,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: SandikSpace.xs),
                     Text(
                       context.l10n.buySellNeutralCounts(summary.buyCount, summary.sellCount,
                           summary.toplam - summary.buyCount - summary.sellCount),
@@ -902,7 +902,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
               return Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: SandikSpace.smd),
                     child: Row(
                       children: [
                         // Renkli gösterge çubuğu
@@ -926,7 +926,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                                   color: context.c.text90,
                                 ),
                               ),
-                              const SizedBox(height: 2),
+                              const SizedBox(height: SandikSpace.xs),
                               Text(
                                 ind.description,
                                 style: context.t.bodySmall
@@ -943,7 +943,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                                 minWidth: SandikTouch.min,
                                 minHeight: SandikTouch.min),
                             icon: Icon(Icons.add_alert_outlined,
-                                size: SandikSpace.lgs,
+                                size: SandikOlcu.ikon,
                                 color: context.c.text58),
                             onPressed: () {
                               SandikHaptic.selection.perform();
@@ -958,7 +958,7 @@ class _TechnicalSignalPanelState extends ConsumerState<TechnicalSignalPanel> {
                           const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
+                              horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
                           decoration: BoxDecoration(
                             color: c.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(SandikRadius.sm),

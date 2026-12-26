@@ -571,7 +571,7 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
                           // değil. Sıralama simgesiyle aynı ton.
                           child: Icon(Icons.compare_arrows_rounded,
                               semanticLabel: context.l10n.compare,
-                              color: context.c.text58, size: SandikSpace.lgs),
+                              color: context.c.text58, size: SandikOlcu.ikon),
                         ),
                       ),
                     ),
@@ -1094,7 +1094,7 @@ class _BodyTabs extends StatelessWidget {
             ),
           ),
           if (rozetler[i] != null) ...[
-            const SizedBox(width: 6),
+            const SizedBox(width: SandikSpace.sm),
             _SayiRozeti(sayi: rozetler[i]!),
           ],
         ],
@@ -1113,7 +1113,7 @@ class _SayiRozeti extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.sm, vertical: 1),
         decoration: BoxDecoration(
           color: context.c.amberFill.withValues(alpha: 0.20),
           borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1848,7 +1848,7 @@ class _LejantSatiri extends StatelessWidget {
                         style: etiketStili,
                       ),
                     ),
-                    const SizedBox(width: SandikSpace.xs2),
+                    const SizedBox(width: SandikSpace.sm),
                     // Yüzde dar hücrede (320pt × 3.0) kendisi de sığmayabilir:
                     // taşmak yerine küçülür; etiket sıfıra kadar kısalır.
                     ConstrainedBox(
@@ -1858,7 +1858,7 @@ class _LejantSatiri extends StatelessWidget {
                             k.maxWidth -
                                 SandikSpace.smd -
                                 SandikSpace.sm -
-                                SandikSpace.xs2),
+                                SandikSpace.sm),
                       ),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -2162,7 +2162,7 @@ class _AssetTypeDonutState extends State<_AssetTypeDonut> {
                                   color: centerColor,
                                 ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: SandikSpace.xs),
                         ],
                         FittedBox(
                           fit: BoxFit.scaleDown,
@@ -2178,7 +2178,7 @@ class _AssetTypeDonutState extends State<_AssetTypeDonut> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: SandikSpace.xs),
                         Text(
                           centerLabel,
                           style: context.t.titleSmall?.copyWith(
@@ -2202,11 +2202,11 @@ class _AssetTypeDonutState extends State<_AssetTypeDonut> {
             textAlign: TextAlign.center,
           ),
         ],
-        const SizedBox(height: 28),
+        const SizedBox(height: SandikSpace.lg),
         // Kategori legend
         Wrap(
-          spacing: 20,
-          runSpacing: 10,
+          spacing: SandikSpace.md,
+          runSpacing: SandikSpace.smd,
           alignment: WrapAlignment.center,
           children: sorted.asMap().entries.map((e) {
             final isTouched = e.key == _touchedIndex;
@@ -2239,7 +2239,7 @@ class _AssetTypeDonutState extends State<_AssetTypeDonut> {
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: SandikSpace.sm),
                     // Etiket ESNEK + kısaltılabilir olmalı. `Wrap` çipi
                     // alt satıra indirir ama TEK çip satıra sığmıyorsa
                     // çaresizdir: büyük metin ayarında "Hisse Senedi
@@ -2685,7 +2685,7 @@ Widget _rowAction(
         child: Container(
           color: background,
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: SandikSpace.sm),
           child: Semantics(
             label: semanticLabel,
             excludeSemantics: semanticLabel != null,
@@ -2811,7 +2811,7 @@ class _AssetLeadingIcon extends StatelessWidget {
         color: grup.color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(SandikRadius.sm),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xxs),
+      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
       child: Center(
         // Üç harfli rozet (ASE, BTC) 28pt'ye ancak sığar; yazı büyütülünce
         // kırpılmasın diye küçülür (bir harfli $ etkilenmez).
@@ -2881,7 +2881,7 @@ class _GainLossLine extends StatelessWidget {
       fontWeight: FontWeight.w600,
       color: color,
     );
-    if (!olcekle) return Text(label, style: stil);
+    if (!olcekle) return Text(_ikiSatir(label), style: stil);
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerRight,
@@ -2889,6 +2889,10 @@ class _GainLossLine extends StatelessWidget {
     );
   }
 }
+
+/// Büyük yazıda tutar ve yüzde kendi satırında durur; tek satırda "+" satır
+/// sonunda kalıp "%8,47" alta düşüyordu.
+String _ikiSatir(String metin) => metin.replaceFirst(' · ', '\n');
 
 /// Kartlar ne söylesin: Toplam (maliyete göre kâr/zarar) | Bugün (günün
 /// hareketi). Mod seçimi = kayan segment (tasarım dili §seçiciler); seçim
@@ -2911,7 +2915,7 @@ class _ToplamBugunSecici extends StatelessWidget {
       secili: bugun ? 1 : 0,
       onSec: (i) => onSec(i == 1),
       yukseklik: 28,
-      icBosluk: SandikSpace.xxs,
+      icBosluk: SandikOlcu.cizgi,
       metinStili: context.t.bodySmall,
       semantik: (i) => l10n.pfModeA11y(etiketler[i]),
       oge: (_, i, __) => Text(
@@ -3020,7 +3024,7 @@ class _BugunSatiri extends StatelessWidget {
     }
     final stil =
         context.t.numSmall.copyWith(fontWeight: FontWeight.w600, color: renk);
-    if (!olcekle) return Text(metin, style: stil);
+    if (!olcekle) return Text(_ikiSatir(metin), style: stil);
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerRight,
@@ -3190,7 +3194,7 @@ class _AssetCardState extends State<_AssetCard>
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _AssetLeadingIcon(asset: a),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: SandikSpace.smd),
 
                       // ── Başlık bloğu — esnek, kalan tüm alanı alır ──────────
                       Expanded(
@@ -3228,7 +3232,7 @@ class _AssetCardState extends State<_AssetCard>
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: SandikSpace.xs),
                             Text(
                               _satirAltMetni(context, a, pState,
                                   gizli: widget.baz.gizli),
@@ -3272,7 +3276,7 @@ class _AssetCardState extends State<_AssetCard>
                               const SizedBox(height: SandikSpace.xs),
                               tutarMetni,
                               if (karZarar != null) ...[
-                                const SizedBox(height: SandikSpace.xxs),
+                                const SizedBox(height: SandikSpace.xs),
                                 karZarar,
                               ],
                             ],
@@ -3545,13 +3549,13 @@ class _VeriEksigiEtiketi extends ConsumerWidget {
     final stil = context.t.bodySmall
         ?.copyWith(color: context.c.amberText, fontWeight: FontWeight.w600);
     return Padding(
-      padding: const EdgeInsets.only(top: SandikSpace.xxs),
+      padding: const EdgeInsets.only(top: SandikSpace.xs),
       child: Text.rich(
         TextSpan(children: [
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Padding(
-              padding: const EdgeInsets.only(right: SandikSpace.xxs),
+              padding: const EdgeInsets.only(right: SandikSpace.xs),
               child: Icon(Icons.info_outline_rounded,
                   size: 14, color: context.c.amberText),
             ),
@@ -3576,7 +3580,7 @@ class _FonFiyatGunuSatiri extends StatelessWidget {
     final gun = fonFiyatGunuKisa(context, fonFiyatGunu(ticker));
     if (gun == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: SandikSpace.xxs),
+      padding: const EdgeInsets.only(top: SandikSpace.xs),
       child: Text(
         gun,
         key: const ValueKey('portfoyFonFiyatGunu'),
@@ -3747,7 +3751,7 @@ class _AssetDetailsPanel extends StatelessWidget {
     );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, SandikSpace.smd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -3767,7 +3771,7 @@ class _AssetDetailsPanel extends StatelessWidget {
           if (rep.type == AssetType.mevduat) ...[
             MevduatVadeSeridi(
                 temsilci: rep, pay: position.totalQuantity, baz: baz),
-            const SizedBox(height: 14),
+            const SizedBox(height: SandikSpace.smd),
           ] else if (SparklineService.supports(rep)) ...[
             LayoutBuilder(
               builder: (context, c) => AssetSparkline(
@@ -3777,12 +3781,12 @@ class _AssetDetailsPanel extends StatelessWidget {
                 height: 48,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: SandikSpace.sm),
             Text(
               context.l10n.lastMonth,
               style: context.t.bodySmall?.copyWith(color: context.c.text36),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: SandikSpace.smd),
           ],
           // Tam ad — satırda yalnızca kod (THYAO) gösterilen varlıklar için.
           // Kırpma yok: burada yer var, isim tam okunmalı.
@@ -3911,7 +3915,7 @@ class _AssetDetailsPanel extends StatelessWidget {
           ),
           ],
           if (position.lots.length > 1) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: SandikSpace.smd),
             Text(
               context.l10n.lotSummary(buyLots.length, position.lots.where((l) => l.isSell).length),
               style: context.t.bodySmall?.copyWith(
@@ -3969,13 +3973,13 @@ class _NotlarBolumu extends ConsumerWidget {
               onTap: () =>
                   showIslemNotuSheet(context, ref, asset: n.islem, not: n.not),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs2),
+                padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Hareket satırındaki not işaretiyle aynı ikon.
                     Padding(
-                      padding: const EdgeInsets.only(top: 2),
+                      padding: const EdgeInsets.only(top: SandikSpace.xs),
                       child: Icon(Icons.notes_rounded,
                           size: 14, color: context.c.text36),
                     ),
@@ -3991,7 +3995,7 @@ class _NotlarBolumu extends ConsumerWidget {
                             style: context.t.bodyMedium?.copyWith(
                                 color: context.c.text90, height: 1.35),
                           ),
-                          const SizedBox(height: SandikSpace.xxs),
+                          const SizedBox(height: SandikSpace.xs),
                           // Hangi işleme ait: çok lot'lu pozisyonda "hangi
                           // alışın notu" sorusunun cevabı.
                           Text(

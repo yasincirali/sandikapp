@@ -267,7 +267,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                     ? context.l10n.eurobondCleanPrice
                     : context.l10n.purchasePrice)),
             if (!_s.isEurobond) ...[
-              const SizedBox(width: 6),
+              const SizedBox(width: SandikSpace.sm),
               Flexible(
                 child: Text(context.l10n.optional,
                     style:
@@ -316,7 +316,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
       child: !goster
           ? null
           : Padding(
-              padding: const EdgeInsets.only(top: SandikSpace.xs2),
+              padding: const EdgeInsets.only(top: SandikSpace.sm),
               child: Text(
                 context.l10n.fiyatBosIpucu,
                 key: const ValueKey('fiyat-bos-ipucu'),
@@ -371,7 +371,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                 child: _fieldLabel(altin
                     ? context.l10n.commissionGold
                     : context.l10n.commission)),
-            const SizedBox(width: 6),
+            const SizedBox(width: SandikSpace.sm),
             Flexible(
               child: Text(context.l10n.optional,
                   style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -400,7 +400,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                     color: context.c.text58, fontWeight: FontWeight.w600)),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           altin ? context.l10n.commissionNoteGold : context.l10n.commissionNote,
           style: context.t.bodySmall?.copyWith(color: context.c.text36),
@@ -525,27 +525,38 @@ extension _TutarAlanlari on _AddAssetScreenState {
         : l.totalCostTlEquivalent(fmtTRY(toplam * tlKuru, digits: 2),
             _currency, fmtNum(tlKuru, digits: 4));
 
-    return Semantics(
+    // Büyük yazıda çubuk formu örtmesin (320 pt × 2.0'da ekranın üçte birini
+    // tutuyordu): döküm satırı düşer (adet ve fiyat hemen üstteki alanlarda)
+    // ve toplamın yazısı 1,5 katta durur. Ekran okuyucu hepsini okur.
+    final buyukYazi = MediaQuery.textScalerOf(context).scale(10) > 14;
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: Semantics(
       container: true,
       excludeSemantics: true,
       label: [l.totalCostUpper, tutar, ayrinti, if (tl != null) tl].join(', '),
       child: Padding(
         key: const ValueKey('alt-cubuk-toplam'),
         padding: const EdgeInsets.only(bottom: SandikSpace.sm),
-        child: Wrap(
+        // Tam en: açıklama solda, tutar sağda dursun (sarmalayan
+        // `_Beliren` eni içeriğe göre daraltıp ikisini ortalıyordu).
+        child: SizedBox(
+          width: double.infinity,
+          child: Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.end,
           spacing: SandikSpace.sm,
-          runSpacing: SandikSpace.xxs,
+          runSpacing: SandikSpace.xs,
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(l.totalCostUpper, style: _etiketStili),
-                Text(ayrinti,
-                    style: context.t.bodySmall
-                        ?.copyWith(color: context.c.text58)),
+                if (!buyukYazi)
+                  Text(ayrinti,
+                      style: context.t.bodySmall
+                          ?.copyWith(color: context.c.text58)),
               ],
             ),
             Column(
@@ -580,8 +591,9 @@ extension _TutarAlanlari on _AddAssetScreenState {
             ),
           ],
         ),
+        ),
       ),
-    );
+    ));
   }
 
   /// Alt çubuk toplamındaki TL satırının kuru; TRY'de ya da kur bilinmiyorken
@@ -622,11 +634,11 @@ extension _TutarAlanlari on _AddAssetScreenState {
     final userPrice = _parse(_price.text);
     // Kullanıcı fiyat yazmışsa preview gerekmez.
     if (userPrice != null && userPrice > 0) {
-      return const SizedBox(height: 6);
+      return const SizedBox(height: SandikSpace.sm);
     }
     final ticker = _resolveTickerForPreview();
     if (ticker == null || ticker.isEmpty) {
-      return const SizedBox(height: 6);
+      return const SizedBox(height: SandikSpace.sm);
     }
 
     final now = DateTime.now();
@@ -709,7 +721,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: 12),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -744,7 +756,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: SandikSpace.xs),
                   Text(
                     subtitle,
                     style: context.t.bodySmall?.copyWith(
@@ -777,7 +789,7 @@ extension _TutarAlanlari on _AddAssetScreenState {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _fieldLabel(context.l10n.transactionDate),
-        const SizedBox(height: SandikSpace.xs2),
+        const SizedBox(height: SandikSpace.sm),
         TarihCipleri(
           secili: _addedDate,
           onSecildi: (gun) {

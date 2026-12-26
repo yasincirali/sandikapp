@@ -181,7 +181,7 @@ class _DonemSatiri extends StatelessWidget {
               fmtPctIsaretli(sira.getiri), fmtPctIsaretli(sira.ortanca)),
           style: context.t.bodySmall?.copyWith(color: context.c.text58),
         ),
-        const SizedBox(height: SandikSpace.xxs),
+        const SizedBox(height: SandikSpace.xs),
         Text(
           farkMetni,
           style: context.t.bodySmall
@@ -216,7 +216,7 @@ class FonKarnesiSatiri extends ConsumerWidget {
     final d = karne.ozetDonemi;
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.only(top: SandikSpace.sm2),
+      padding: const EdgeInsets.only(top: SandikSpace.smd),
       child: Text(
         l10n.fundReportPanelLine(
             _adet(d.kiyasSayisi), '${d.sira}', donemAdi(l10n, d.donem)),

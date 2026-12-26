@@ -729,8 +729,8 @@ class _AllTransactionsScreenState extends ConsumerState<AllTransactionsScreen>
           color: context.c.background,
           child: Padding(
             padding: EdgeInsets.only(
-                left: hp + SandikSpace.xxs,
-                right: hp + SandikSpace.xxs,
+                left: hp + SandikSpace.xs,
+                right: hp + SandikSpace.xs,
                 bottom: SandikSpace.sm),
             child: SandikSectionHeader(
               title: baslik,
@@ -1218,7 +1218,7 @@ class _AllTransactionsScreenState extends ConsumerState<AllTransactionsScreen>
                                   SliverToBoxAdapter(
                                     child: Padding(
                                       padding:
-                                          const EdgeInsets.symmetric(vertical: 20),
+                                          const EdgeInsets.symmetric(vertical: SandikSpace.md),
                                       child: Center(
                                         child: Text(
                                           context.l10n.loadingEllipsis,
@@ -1369,7 +1369,7 @@ class _AllTransactionsScreenState extends ConsumerState<AllTransactionsScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.tune_rounded, size: 16, color: renk),
-            const SizedBox(width: SandikSpace.xs2),
+            const SizedBox(width: SandikSpace.sm),
             Text(
               context.l10n.filterButton,
               style: context.t.titleSmall?.copyWith(
@@ -1378,10 +1378,10 @@ class _AllTransactionsScreenState extends ConsumerState<AllTransactionsScreen>
               ),
             ),
             if (secili) ...[
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Container(
                 constraints: const BoxConstraints(
-                    minWidth: SandikSpace.lgs - SandikSpace.xxs),
+                    minWidth: SandikOlcu.ikon - SandikOlcu.cizgi),
                 padding:
                     const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
                 decoration: BoxDecoration(
@@ -1639,8 +1639,9 @@ class _FiltreSayfasiState extends State<_FiltreSayfasi> {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.c.hairline)),
           ),
-          child: SizedBox(
-            height: SandikTouch.min + SandikSpace.sm2,
+          child: ConstrainedBox(
+            constraints:
+                const BoxConstraints(minHeight: SandikTouch.anaDugme),
             child: FilledButton(
               onPressed: n == 0 ? null : () => Navigator.pop(context, _taslak),
               style: FilledButton.styleFrom(
@@ -1735,7 +1736,7 @@ class _SecimKutusu extends StatelessWidget {
           curve: SandikMotion.enter,
           constraints: const BoxConstraints(minHeight: SandikTouch.min),
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.sm, vertical: SandikSpace.sm2),
+              horizontal: SandikSpace.sm, vertical: SandikSpace.smd),
           alignment: Alignment.center,
           decoration: context.chip(
               selected: secili, accent: renk, radius: SandikRadius.md),
@@ -1744,7 +1745,7 @@ class _SecimKutusu extends StatelessWidget {
             children: [
               if (ikon != null) ...[
                 Icon(ikon, size: 16, color: secili ? renk : context.c.text36),
-                const SizedBox(width: SandikSpace.xs2),
+                const SizedBox(width: SandikSpace.sm),
               ],
               Flexible(
                 child: Text(

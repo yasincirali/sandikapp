@@ -151,7 +151,7 @@ class WatchlistChartLegend extends StatelessWidget {
 
     return Wrap(
       spacing: 12,
-      runSpacing: 6,
+      runSpacing: SandikSpace.sm,
       children: [
         for (final e in entries)
           _LegendChip(
@@ -208,7 +208,7 @@ class _LegendChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(2),
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: SandikSpace.sm),
         Text(
           label,
           style: context.t.bodySmall?.copyWith(

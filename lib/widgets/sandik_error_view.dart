@@ -291,7 +291,7 @@ class _SandikErrorViewState extends State<SandikErrorView> {
               style: context.t.titleMedium?.copyWith(color: context.c.text58),
             ),
             if (widget.onRetry != null) ...[
-              const SizedBox(height: 20),
+              const SizedBox(height: SandikSpace.md),
               // SandikTappable sarmalı: her basılabilir eleman basıldığını
               // hissettirmeli. Tekrar deneme bir yeniden-yükleme eylemi,
               // seçim değil — bu yüzden medium ton.

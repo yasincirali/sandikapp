@@ -64,8 +64,7 @@ class HesapSilmeNedeniSheet extends StatelessWidget {
     final l = context.l10n;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-            SandikSpace.lg, SandikSpace.sm2, SandikSpace.lg, SandikSpace.lg),
+        padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd, SandikSpace.md, SandikSpace.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,7 +72,7 @@ class HesapSilmeNedeniSheet extends StatelessWidget {
             Row(
               children: [
                 Icon(Icons.check_circle_outline_rounded,
-                    color: c.gain, size: SandikSpace.lgs),
+                    color: c.gain, size: SandikOlcu.ikon),
                 const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: Text(l.accountDeletedTitle,
@@ -100,7 +99,7 @@ class HesapSilmeNedeniSheet extends StatelessWidget {
                 },
                 child: Text(_etiket(context, n)),
               ),
-              const SizedBox(height: SandikSpace.xs2),
+              const SizedBox(height: SandikSpace.sm),
             ],
             const SizedBox(height: SandikSpace.xs),
             TextButton(

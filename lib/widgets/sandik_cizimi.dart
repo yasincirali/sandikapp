@@ -160,7 +160,7 @@ class _SandikCizimiState extends State<SandikCizimi>
                   color: govde,
                   borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(SandikSpace.xs),
-                      bottom: Radius.circular(SandikSpace.md2)),
+                      bottom: Radius.circular(SandikOlcu.ikonKucuk)),
                 ),
                 child: Stack(
                   children: [
@@ -186,7 +186,7 @@ class _SandikCizimiState extends State<SandikCizimi>
                         decoration: BoxDecoration(
                           color: serit,
                           borderRadius:
-                              BorderRadius.circular(SandikSpace.xs2 + 1),
+                              BorderRadius.circular(SandikOlcu.nokta + 1),
                         ),
                         child: Container(
                           width: 6,
@@ -194,7 +194,7 @@ class _SandikCizimiState extends State<SandikCizimi>
                           decoration: BoxDecoration(
                             color: govde,
                             borderRadius:
-                                BorderRadius.circular(SandikSpace.xxs + 1),
+                                BorderRadius.circular(SandikOlcu.cizgi + 1),
                           ),
                         ),
                       ),
@@ -216,7 +216,7 @@ class _SandikCizimiState extends State<SandikCizimi>
                   decoration: BoxDecoration(
                     color: kapak,
                     borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(SandikSpace.md2),
+                        top: Radius.circular(SandikOlcu.ikonKucuk),
                         bottom: Radius.circular(SandikSpace.xs)),
                   ),
                   child: Stack(

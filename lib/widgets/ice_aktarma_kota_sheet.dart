@@ -42,7 +42,8 @@ class IceAktarmaKotaSheet extends StatelessWidget {
     final t = context.t;
     return SafeArea(
       top: false,
-      child: Padding(
+      // Büyük yazıda ya da kısa ekranda düğmeler sheet'e sığmayabilir: kayar.
+      child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context),
             SandikSpace.md, SandikSpace.screenH(context), SandikSpace.lg),
         child: Column(
@@ -68,7 +69,7 @@ class IceAktarmaKotaSheet extends StatelessWidget {
             const SizedBox(height: SandikSpace.lg),
             FilledButton(
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(SandikTouch.min),
+                minimumSize: const Size.fromHeight(SandikTouch.anaDugme),
                 backgroundColor: c.amberFill,
                 foregroundColor: c.onAmber,
               ),
@@ -80,7 +81,7 @@ class IceAktarmaKotaSheet extends StatelessWidget {
               const SizedBox(height: SandikSpace.xs),
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(SandikTouch.min)),
+                    minimumSize: const Size.fromHeight(SandikTouch.anaDugme)),
                 onPressed: () =>
                     Navigator.of(context).pop(IceAktarmaKotaSecimi.siganlar),
                 child: Text(l.iktKotaSiganlar(sigan)),

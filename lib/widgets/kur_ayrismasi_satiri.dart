@@ -114,7 +114,7 @@ class KurAyrismasiSatiri extends ConsumerWidget {
                 ),
               ),
               Icon(Icons.chevron_right_rounded,
-                  size: SandikSpace.lgs, color: c.text58),
+                  size: SandikOlcu.ikon, color: c.text58),
             ],
           ),
         ),
@@ -250,8 +250,7 @@ class KurAyrismasiSayfasi extends StatelessWidget {
     // küçük ekranda ve büyük yazı boyutunda (Dynamic Type ×2) sheet'in
     // azami yüksekliğini aşıyordu; kesilmek yerine kayar.
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-          SandikSpace.lg, 0, SandikSpace.lg, SandikSpace.lg),
+      padding: const EdgeInsets.fromLTRB(SandikSpace.md, 0, SandikSpace.md, SandikSpace.lg),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

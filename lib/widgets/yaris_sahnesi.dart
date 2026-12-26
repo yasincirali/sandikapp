@@ -328,7 +328,7 @@ class _CanliBaslikState extends State<_CanliBaslik>
             },
           ),
         ),
-        const SizedBox(width: SandikSpace.xs2),
+        const SizedBox(width: SandikSpace.sm),
         Flexible(
           child: Text(
             metin,
@@ -543,7 +543,7 @@ class _Madalya extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cap = SandikSpace.xl + SandikSpace.xxs;
+    const cap = SandikSpace.xl + SandikOlcu.cizgi;
     final metin = Text(
       '$sira',
       style: context.t.numSmall.copyWith(
@@ -645,10 +645,10 @@ class _KursuState extends State<_Kursu> with SingleTickerProviderStateMixin {
     final ustBlok = SandikSpace.md +
         SandikSpace.xs +
         SandikSpace.xxl +
-        SandikSpace.xs2 +
+        SandikSpace.sm +
         s.scale(20) +
         s.scale(20) +
-        SandikSpace.xs2;
+        SandikSpace.sm;
     final yukseklik = ustBlok + _basamak[1]!;
     return LayoutBuilder(builder: (context, c) {
       final sutun = c.maxWidth / 3;
@@ -735,7 +735,7 @@ class _KursuSutunu extends StatelessWidget {
         ),
         const SizedBox(height: SandikSpace.xs),
         _Avatar(k: k, cap: SandikSpace.xxl, parla: lider),
-        const SizedBox(height: SandikSpace.xs2),
+        const SizedBox(height: SandikSpace.sm),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: SandikSpace.xs),
           child: Text(
@@ -766,9 +766,9 @@ class _KursuSutunu extends StatelessWidget {
       duration: hareket,
       curve: SandikMotion.move,
       height: basamak,
-      margin: const EdgeInsets.symmetric(horizontal: SandikSpace.xs2),
+      margin: const EdgeInsets.symmetric(horizontal: SandikSpace.sm),
       alignment: Alignment.topCenter,
-      padding: const EdgeInsets.only(top: SandikSpace.xs2),
+      padding: const EdgeInsets.only(top: SandikSpace.sm),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(SandikRadius.md),
@@ -802,7 +802,7 @@ class _KursuSutunu extends StatelessWidget {
               offset: Offset(0, (1 - e) * basamak),
               child: Opacity(opacity: e.clamp(0.0, 1.0), child: ust),
             ),
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
             Transform(
               alignment: Alignment.bottomCenter,
               transform: Matrix4.diagonal3Values(1, math.max(0.02, e), 1),
@@ -832,7 +832,7 @@ class _CanliListe extends StatelessWidget {
     // tahmin edilmez, gerçek metin ölçülerinden hesaplanır. Tahmin 1.0
     // ölçekte bile 4pt kısa kalıyordu (ad + "Lidere …" satırı).
     final satirH = _CanliSatir.yukseklik(context);
-    const ara = SandikSpace.sm2;
+    const ara = SandikSpace.smd;
 
     final verili = k.where((x) => x.roi != null).map((x) => x.roi!).toList();
     final liderRoi = verili.isEmpty ? null : verili.first;
@@ -945,23 +945,27 @@ class _CanliSatir extends StatefulWidget {
   final double? liderRoi;
   final double? maxAbs;
 
-  static const _madalya = SandikSpace.xl + SandikSpace.xxs;
+  static const _madalya = SandikSpace.xl + SandikOlcu.cizgi;
 
   /// Satırın sabit yüksekliği: dolgu + kenar + üst satır (madalya, ad +
   /// fark cümlesi ya da getiri — hangisi uzunsa) + fark çubuğu.
   static double yukseklik(BuildContext context) {
     final t = context.t;
-    final ad =
-        _metinH(context, t.titleMedium?.copyWith(fontWeight: FontWeight.w700));
+    // Ad satırında etiket ("SEN", "LİDER") de durur; dolgusuyla addan uzun
+    // olabilir.
+    final ad = math.max(
+      _metinH(context, t.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+      _metinH(context, t.labelSmall) + SandikSpace.xs * 2,
+    );
     final teaser = _metinH(context, t.labelMedium);
     final sayi = _metinH(context, t.numMedium);
     final ust = math.max(
       _madalya,
-      math.max(ad + SandikSpace.xxs + teaser, sayi),
+      math.max(ad + SandikSpace.xs + teaser, sayi),
     );
     return (SandikSpace.smd * 2 + 2) +
         ust +
-        SandikSpace.sm2 +
+        SandikSpace.smd +
         SandikSpace.xs +
         1;
   }
@@ -1045,7 +1049,7 @@ class _CanliSatirState extends State<_CanliSatir>
       curve: SandikMotion.enter,
       clipBehavior: Clip.antiAlias,
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.md2, vertical: SandikSpace.smd),
+          horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -1115,7 +1119,7 @@ class _CanliSatirState extends State<_CanliSatir>
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     if (k.ben) ...[
-                                      const SizedBox(width: SandikSpace.xs2),
+                                      const SizedBox(width: SandikSpace.sm),
                                       _Etiket(
                                         metin: l.raceYouTag,
                                         zemin: context.c.overlay,
@@ -1123,7 +1127,7 @@ class _CanliSatirState extends State<_CanliSatir>
                                       ),
                                     ],
                                     if (lider) ...[
-                                      const SizedBox(width: SandikSpace.xs2),
+                                      const SizedBox(width: SandikSpace.sm),
                                       _Etiket(
                                         metin: l.leaderUpper,
                                         zemin: gold.withValues(alpha: 0.18),
@@ -1162,7 +1166,7 @@ class _CanliSatirState extends State<_CanliSatir>
                           ],
                         ),
                         if (teaser != null) ...[
-                          const SizedBox(height: SandikSpace.xxs),
+                          const SizedBox(height: SandikSpace.xs),
                           Text(
                             teaser,
                             maxLines: 1,
@@ -1203,7 +1207,7 @@ class _CanliSatirState extends State<_CanliSatir>
                   ),
                 ],
               ),
-              const SizedBox(height: SandikSpace.sm2),
+              const SizedBox(height: SandikSpace.smd),
               ClipRRect(
                 borderRadius: BorderRadius.circular(SandikRadius.sm),
                 child: Container(
@@ -1270,7 +1274,7 @@ class _Etiket extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.xs2, vertical: SandikSpace.xxs),
+            horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
         decoration: BoxDecoration(
           color: zemin,
           borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -1300,7 +1304,7 @@ class _SiraCipi extends StatelessWidget {
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: SandikSpace.xs2, vertical: SandikSpace.xxs),
+            horizontal: SandikSpace.sm, vertical: SandikSpace.xs),
         decoration: BoxDecoration(
           color: renk.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(SandikRadius.sm),

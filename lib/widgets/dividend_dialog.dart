@@ -203,7 +203,7 @@ class _DividendDialogState extends ConsumerState<_DividendDialog> {
             kod, dateFmt.format(o.hakTarihi)),
         style: stil?.copyWith(fontWeight: FontWeight.w600),
       ),
-      const SizedBox(height: SandikSpace.xs2),
+      const SizedBox(height: SandikSpace.sm),
       Text(
         context.l10n.dividendSuggestionGross(
           fmtNumFlex(o.lot),
@@ -228,7 +228,7 @@ class _DividendDialogState extends ConsumerState<_DividendDialog> {
     final baslik = Row(
       children: [
         Icon(Icons.savings_outlined, color: context.c.gain, size: 22),
-        const SizedBox(width: 10),
+        const SizedBox(width: SandikSpace.smd),
         Expanded(
           child: Text(context.l10n.addDividend,
               style: context.t.titleMedium?.copyWith(
@@ -245,7 +245,7 @@ class _DividendDialogState extends ConsumerState<_DividendDialog> {
           style: context.t.bodySmall?.copyWith(color: context.c.text58),
         ),
         if (widget.oneri != null) ..._oneriSatirlari(widget.oneri!, dateFmt),
-        const SizedBox(height: 14),
+        const SizedBox(height: SandikSpace.smd),
         TextField(
           controller: _amount,
           autofocus: true,
@@ -285,7 +285,7 @@ class _DividendDialogState extends ConsumerState<_DividendDialog> {
           ),
         ),
         if (widget.oneri != null) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: SandikSpace.sm),
           // Tutarın ne olduğunu SÖYLE: net öneri mi (varsayılan oranla),
           // yoksa boş alan + brüt dayanak mı. Kullanıcı düzeltmeden
           // kaydederse bile neyi onayladığını bilir.
@@ -310,13 +310,13 @@ class _DividendDialogState extends ConsumerState<_DividendDialog> {
             style: context.t.bodySmall?.copyWith(color: context.c.amberText),
           ),
         ],
-        const SizedBox(height: 6),
+        const SizedBox(height: SandikSpace.sm),
         Text(
           context.l10n.dividendNote,
           style: context.t.bodySmall?.copyWith(color: context.c.text36),
         ),
         if (_error != null) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: SandikSpace.smd),
           Text(_error!,
               style: context.t.bodySmall?.copyWith(color: context.c.danger)),
         ],

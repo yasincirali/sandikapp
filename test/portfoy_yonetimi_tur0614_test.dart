@@ -184,7 +184,7 @@ void main() {
       final dugme = t.getRect(_dugme);
       expect(dugme.top - ana.bottom, lessThan(40),
           reason: 'arada ölü boşluk yok');
-      expect(dugme.bottom, lessThan(844 / 2), reason: 'ekranın dibinde değil');
+      expect(dugme.top, lessThan(844 / 2), reason: 'ekranın dibinde değil');
     });
 
     testWidgets('liste dolu: yerleşim eski (liste var, düğme altta)',

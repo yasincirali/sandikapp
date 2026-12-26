@@ -67,7 +67,7 @@ class SandikAsyncButton extends StatefulWidget {
     required this.child,
     this.style,
     this.expand = true,
-    this.height = 52,
+    this.height = SandikTouch.anaDugme,
     this.haptic = SandikHaptic.medium,
     this.tur = SandikAsyncTur.dolu,
     this.icon,
@@ -130,7 +130,11 @@ class SandikAsyncButton extends StatefulWidget {
   /// true ise satırın tamamını kaplar (form altı ana eylem).
   final bool expand;
 
-  /// `null` → içerikten (kompakt).
+  /// EN AZ yükseklik; `null` → içerikten (kompakt).
+  ///
+  /// 2026-12-26'ya kadar sabit yükseklikti (`SizedBox`): yazı ~1,3 katını
+  /// geçince etiketin altı kesiliyordu ("Varlığı güncelle" ×2'de yarım
+  /// görünüyordu). Düğme artık yazıyla büyür; 1× ölçekte boy aynı kalır.
   final double? height;
 
   @override
@@ -266,10 +270,16 @@ class _SandikAsyncButtonState extends State<SandikAsyncButton>
         ),
       ],
     );
+    // Kompakt düğme temanın ana düğme boyunu (52) almaz; dokunma alanı
+    // tabanda (44) kalır. Çağıranın yazdığı `minimumSize` kazanır.
+    ButtonStyle? stil(ButtonStyle? s) => widget.height != null
+        ? s
+        : (s ?? const ButtonStyle()).merge(const ButtonStyle(
+            minimumSize: WidgetStatePropertyAll(SandikTouch.minSize)));
     final Widget dugme = switch (widget.tur) {
       SandikAsyncTur.dolu => FilledButton(
           onPressed: basinca,
-          style: widget.style ??
+          style: stil(widget.style ??
               FilledButton.styleFrom(
                 backgroundColor: context.c.amberFill,
                 foregroundColor: context.c.onAmber,
@@ -280,16 +290,21 @@ class _SandikAsyncButtonState extends State<SandikAsyncButton>
                 shape: RoundedRectangleBorder(
                   borderRadius: SandikRadius.mdAll,
                 ),
-              ),
+              )),
           child: icerik,
         ),
       SandikAsyncTur.cerceve =>
-        OutlinedButton(onPressed: basinca, style: widget.style, child: icerik),
+        OutlinedButton(
+            onPressed: basinca, style: stil(widget.style), child: icerik),
       SandikAsyncTur.metin =>
-        TextButton(onPressed: basinca, style: widget.style, child: icerik),
+        TextButton(
+            onPressed: basinca, style: stil(widget.style), child: icerik),
     };
     final h = widget.height;
-    final kutulu = h == null ? dugme : SizedBox(height: h, child: dugme);
+    final kutulu = h == null
+        ? dugme
+        : ConstrainedBox(
+            constraints: BoxConstraints(minHeight: h), child: dugme);
     return widget.expand
         ? SizedBox(width: double.infinity, child: kutulu)
         : kutulu;

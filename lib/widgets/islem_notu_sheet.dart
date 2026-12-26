@@ -257,7 +257,7 @@ class _IslemNotuSheetState extends State<IslemNotuSheet> {
     return Padding(
       padding: EdgeInsets.fromLTRB(
         SandikSpace.screenH(context),
-        SandikSpace.sm2,
+        SandikSpace.smd,
         SandikSpace.screenH(context),
         MediaQuery.of(context).viewInsets.bottom + SandikSpace.lg,
       ),
@@ -342,7 +342,7 @@ class _IslemNotuSheetState extends State<IslemNotuSheet> {
             child: Row(
               children: [
                 Icon(Icons.replay_rounded,
-                    size: SandikSpace.lgs, color: context.c.amberText),
+                    size: SandikOlcu.ikon, color: context.c.amberText),
                 const SizedBox(width: SandikSpace.smd),
                 Expanded(
                   child: Text(
@@ -353,7 +353,7 @@ class _IslemNotuSheetState extends State<IslemNotuSheet> {
                   ),
                 ),
                 Icon(Icons.chevron_right_rounded,
-                    size: SandikSpace.lgs, color: context.c.text36),
+                    size: SandikOlcu.ikon, color: context.c.text36),
               ],
             ),
           ),

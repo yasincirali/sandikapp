@@ -1527,8 +1527,8 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
       padding: EdgeInsets.only(
           left: SandikSpace.smd,
           right: geriAl == null ? SandikSpace.smd : SandikSpace.xs,
-          top: geriAl == null ? SandikSpace.xs2 : 0,
-          bottom: geriAl == null ? SandikSpace.xs2 : 0),
+          top: geriAl == null ? SandikSpace.sm : 0,
+          bottom: geriAl == null ? SandikSpace.sm : 0),
       decoration: BoxDecoration(
         color: c.text90,
         borderRadius: BorderRadius.circular(SandikRadius.lg),
@@ -2013,7 +2013,7 @@ class _GrafikBoyaci extends CustomPainter {
       final y = o.y(v);
       canvas.drawLine(Offset(0, y), Offset(pw, y), ince);
       final t = _metin(fiyatMetni(v));
-      t.paint(canvas, Offset(pw + SandikSpace.xs2, y - t.height / 2));
+      t.paint(canvas, Offset(pw + SandikOlcu.nokta, y - t.height / 2));
     }
 
     // Zaman ekseni etiketleri — ~90pt aralıkla, mum sınırına oturur.
@@ -2323,7 +2323,7 @@ class _GrafikBoyaci extends CustomPainter {
             Rect.fromLTWH(x, y - h / 2, size.width - x, h),
             const Radius.circular(SandikSpace.xs)),
         Paint()..color = zemin);
-    t.paint(canvas, Offset(x + SandikSpace.xs2 - 1, y - t.height / 2));
+    t.paint(canvas, Offset(x + SandikOlcu.nokta - 1, y - t.height / 2));
   }
 
   void _cizim(Canvas canvas, GrafikCizimi c, Size alan, bool vurgulu) {

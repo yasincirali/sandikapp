@@ -86,11 +86,11 @@ class _GunIciVeriYokNotu extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: SandikSpace.xxs),
+            padding: const EdgeInsets.only(top: SandikSpace.xs),
             child: Icon(Icons.schedule_rounded,
                 size: 13, color: context.c.text58),
           ),
-          const SizedBox(width: SandikSpace.xs2),
+          const SizedBox(width: SandikSpace.sm),
           Expanded(
             child: Text(
               context.l10n.intradayMissingShort(adlar),

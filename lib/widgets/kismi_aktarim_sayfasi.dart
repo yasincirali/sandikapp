@@ -337,7 +337,7 @@ class _AkisOnizleme extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: context.t.labelMedium?.copyWith(
                         color: c.text58, fontWeight: FontWeight.w600)),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(miktar,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

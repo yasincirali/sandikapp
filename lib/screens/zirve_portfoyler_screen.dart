@@ -744,7 +744,7 @@ class _Hucre extends StatelessWidget {
                       : Border.all(color: context.c.text58, width: 1.5),
                 ),
               ),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Text(
                 etiket,
                 style: context.t.labelLarge?.copyWith(
@@ -754,7 +754,7 @@ class _Hucre extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
           if (d == null)
             Text(
               '—',
@@ -1061,7 +1061,7 @@ class _BenzerlikRozeti extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(Icons.join_inner_rounded,
-                      size: SandikSpace.lgs, color: context.c.amberText),
+                      size: SandikOlcu.ikon, color: context.c.amberText),
                   const SizedBox(width: SandikSpace.sm),
                   Expanded(
                     child: Text.rich(
@@ -1271,7 +1271,7 @@ class _KatilimDurumu extends StatelessWidget {
                 const SizedBox(height: SandikSpace.sm),
                 for (final s in sartlar)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: SandikSpace.xs2),
+                    padding: const EdgeInsets.only(bottom: SandikSpace.sm),
                     child: MergeSemantics(
                       child: Semantics(
                         label: s.tamam ? 'Tamam' : 'Bekleniyor',
@@ -1308,7 +1308,7 @@ class _KatilimDurumu extends StatelessWidget {
                       ),
                     ),
                   ),
-                const SizedBox(height: SandikSpace.xs2),
+                const SizedBox(height: SandikSpace.sm),
                 Text(
                   ZirveKiyas.girisCumlesi(d, simdi: simdi),
                   style: context.t.labelMedium?.copyWith(
@@ -1335,7 +1335,7 @@ class _Iskelet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SandikSkeleton(height: 16),
-        SizedBox(height: SandikSpace.xs2),
+        SizedBox(height: SandikSpace.sm),
         SandikSkeleton(width: 220, height: 16),
         SizedBox(height: SandikSpace.smd),
         SandikSkeleton(height: 72, radius: SandikRadius.md),
@@ -1409,8 +1409,7 @@ class _PortfoyAyrintisi extends StatelessWidget {
 
     return SingleChildScrollView(
       controller: kaydirma,
-      padding: EdgeInsets.fromLTRB(SandikSpace.lg, SandikSpace.sm,
-          SandikSpace.lg, SandikSpace.lg),
+      padding: EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.sm, SandikSpace.md, SandikSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -1639,7 +1638,7 @@ class _OrtakVarliklar extends StatelessWidget {
           _satir(context,
               ad: o.tur == 'fon' ? o.kod : ZirveKiyas.varlikAdi(o.kod),
               sayi: 'onda ${ZirveKiyas.pay(o.pay)}'),
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
         ],
         const SizedBox(height: SandikSpace.xs),
         Text(
@@ -1697,7 +1696,7 @@ class _OrtakVarliklar extends StatelessWidget {
                 ad: o.tur == 'fon' ? o.kod : ZirveKiyas.varlikAdi(o.kod),
                 sayi: 'sende ${ZirveKiyas.pay(o.sen)} · '
                     'onda ${ZirveKiyas.pay(o.zirve)}'),
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
           ],
         ],
         if (ondaOlmayan.isNotEmpty) ..._ondaOlmayanBolumu(context),

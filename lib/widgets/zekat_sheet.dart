@@ -64,7 +64,7 @@ class ZekatProfilSatiri extends StatelessWidget {
                 ),
               ),
               Icon(Icons.chevron_right_rounded,
-                  color: c.text58, size: SandikSpace.lgs),
+                  color: c.text58, size: SandikOlcu.ikon),
             ],
           ),
         ),
@@ -274,7 +274,7 @@ class _TutarSatiri extends StatelessWidget {
     final alt = this.alt;
     return MergeSemantics(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: SandikSpace.xs2),
+        padding: const EdgeInsets.symmetric(vertical: SandikSpace.sm),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

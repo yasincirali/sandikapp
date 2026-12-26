@@ -60,11 +60,11 @@ class YorumNotuSayfasi extends StatelessWidget {
                 Text(ust.toUpperCase(),
                     style: t.labelSmall?.copyWith(
                         color: c.text58, fontWeight: FontWeight.w600)),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(baslik,
                     style: t.titleLarge
                         ?.copyWith(fontWeight: FontWeight.w700, color: c.text90)),
-                const SizedBox(height: SandikSpace.xxs),
+                const SizedBox(height: SandikSpace.xs),
                 Text(l.flowRange(gunAy.format(y.baslangic), gunAy.format(y.bitis)),
                     style: t.bodySmall?.copyWith(color: c.text58)),
                 if (notu.manset case final m?) ...[
@@ -130,7 +130,7 @@ class YorumNotuSayfasi extends StatelessWidget {
                         child: Text(l.pyzPdfPaylas),
                       ),
                     ),
-                    const SizedBox(height: SandikSpace.xs2),
+                    const SizedBox(height: SandikSpace.sm),
                     Text(l.pyzNotAlt,
                         textAlign: TextAlign.center,
                         style: t.labelSmall?.copyWith(color: c.text36)),

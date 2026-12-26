@@ -63,7 +63,7 @@ class VeriKalitesiSeridi extends ConsumerWidget {
             children: [
               // Renk tek başına anlam taşımaz: ikon + cümle de "eksik" der.
               Icon(Icons.info_outline_rounded,
-                  color: c.amberText, size: SandikSpace.lgs),
+                  color: c.amberText, size: SandikOlcu.ikon),
               const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Padding(
@@ -161,7 +161,7 @@ Future<bool?> showFiyatGelmiyorSayfasi(BuildContext context, VeriEksigi eksik) {
       return Padding(
         padding: EdgeInsets.fromLTRB(
           SandikSpace.screenH(ctx),
-          SandikSpace.sm2,
+          SandikSpace.smd,
           SandikSpace.screenH(ctx),
           SandikSpace.lg,
         ),
@@ -180,7 +180,7 @@ Future<bool?> showFiyatGelmiyorSayfasi(BuildContext context, VeriEksigi eksik) {
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(SandikTouch.min)),
+                  minimumSize: const Size.fromHeight(SandikTouch.anaDugme)),
               child: Text(l.gotIt),
             ),
           ],
@@ -259,7 +259,7 @@ class _ElleFiyatSayfasiState extends ConsumerState<ElleFiyatSayfasi> {
     return Padding(
       padding: EdgeInsets.fromLTRB(
         SandikSpace.screenH(context),
-        SandikSpace.sm2,
+        SandikSpace.smd,
         SandikSpace.screenH(context),
         MediaQuery.of(context).viewInsets.bottom + SandikSpace.lg,
       ),

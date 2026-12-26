@@ -167,7 +167,7 @@ class SandikFiltreCipi extends StatelessWidget {
         : pasif
             ? c.text36
             : c.text90;
-    const yuva = 16.0 + SandikSpace.xs2;
+    const yuva = 16.0 + SandikSpace.sm;
     final yazi = Flexible(
       child: Text(
         ad,
@@ -183,7 +183,7 @@ class SandikFiltreCipi extends StatelessWidget {
           ? [
               Icon(basIkon,
                   size: 16, color: secili ? renk : (ikonRengi ?? c.text58)),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               yazi,
             ]
           : [

@@ -120,7 +120,7 @@ void main() {
 
   testWidgets('alan ve satırlar ekran kenarından screenH içeride', (t) async {
     await kur(t);
-    const hp = SandikSpace.smd; // screenH
+    const hp = SandikSpace.md; // screenH
     final alan = t.getRect(find.byType(SandikAramaAlani));
     expect(alan.left, hp);
     expect(alan.right, 390 - hp);

@@ -516,7 +516,7 @@ class _HesapSekmesi extends StatelessWidget {
                     foregroundColor: c.onAmber,
                     minimumSize: SandikTouch.minSize,
                     padding:
-                        const EdgeInsets.symmetric(vertical: SandikSpace.md2),
+                        const EdgeInsets.symmetric(vertical: SandikSpace.smd),
                   ),
                   onPressed: onHesapOlustur,
                   child: Text(l10n.demoCreateAccount),
@@ -578,11 +578,11 @@ class _KayitSayfasi extends StatelessWidget {
           Center(
             child: const SandikTutamac(),
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           Row(
             children: [
               Icon(Icons.lock_outline_rounded, size: 22, color: c.amberText),
-              const SizedBox(width: SandikSpace.sm2),
+              const SizedBox(width: SandikSpace.smd),
               Expanded(
                 child: Text(
                   premium
@@ -612,7 +612,7 @@ class _KayitSayfasi extends StatelessWidget {
               backgroundColor: c.amberFill,
               foregroundColor: c.onAmber,
               minimumSize: SandikTouch.minSize,
-              padding: const EdgeInsets.symmetric(vertical: SandikSpace.md2),
+              padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
             ),
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(l10n.demoCreateAccount),

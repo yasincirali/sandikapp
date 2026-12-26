@@ -213,7 +213,7 @@ class BesFormuState extends ConsumerState<BesFormu> implements SozlesmeFormu {
             dogrula: (v) =>
                 (v ?? '').trim().isEmpty ? l10n.pensionErrorCompany : null,
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeTarihi(
             etiket: l10n.pensionEntryDate,
             tarih: _giris,
@@ -222,7 +222,7 @@ class BesFormuState extends ConsumerState<BesFormu> implements SozlesmeFormu {
             degisti: (d) => setState(() => _giris = d),
           ),
           SozlesmeNotu(l10n.pensionEntryDateHint),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeEtiketi(l10n.pensionPrincipal),
           SozlesmeAlani(
             controller: _anaPara,
@@ -232,7 +232,7 @@ class BesFormuState extends ConsumerState<BesFormu> implements SozlesmeFormu {
             dogrula: (v) => _pozitif(v, l10n.pensionErrorPrincipal),
           ),
           SozlesmeNotu(l10n.pensionPrincipalHint),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeEtiketi(l10n.pensionGain, ek: l10n.optional),
           SozlesmeAlani(
             controller: _getiri,
@@ -295,7 +295,7 @@ class BesFormuState extends ConsumerState<BesFormu> implements SozlesmeFormu {
             child: Container(
               constraints: const BoxConstraints(minHeight: SandikTouch.min),
               padding: const EdgeInsets.symmetric(
-                  horizontal: SandikSpace.md2, vertical: SandikSpace.smd),
+                  horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
               decoration: BoxDecoration(
                 color: context.c.surface1,
                 borderRadius: SandikRadius.mdAll,
@@ -305,7 +305,7 @@ class BesFormuState extends ConsumerState<BesFormu> implements SozlesmeFormu {
                 children: [
                   Icon(Icons.account_balance_outlined,
                       size: 16, color: context.c.text58),
-                  const SizedBox(width: SandikSpace.sm2),
+                  const SizedBox(width: SandikSpace.smd),
                   Expanded(
                     child: Text(
                       _dkFonu == null

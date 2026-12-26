@@ -303,7 +303,7 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
           ),
         if (_araniyor)
           Padding(
-            padding: const EdgeInsets.only(top: SandikSpace.xs2),
+            padding: const EdgeInsets.only(top: SandikSpace.sm),
             child: Text(l.searchingEllipsis,
                 textAlign: TextAlign.center,
                 style: context.t.bodySmall?.copyWith(color: c.text36)),
@@ -375,7 +375,7 @@ class _SaatliVarlikSeciciState extends ConsumerState<SaatliVarlikSecici> {
                   ? Row(mainAxisSize: MainAxisSize.min, children: [
                       Icon(Icons.notifications_none_rounded,
                           size: 14, color: c.text58),
-                      const SizedBox(width: SandikSpace.xxs),
+                      const SizedBox(width: SandikSpace.xs),
                       Text(l.saatliSaatSayisi(saat),
                           style:
                               context.t.labelSmall?.copyWith(color: c.text58)),
@@ -716,7 +716,7 @@ class _SaatSecimSayfasiState extends ConsumerState<SaatSecimSayfasi> {
     return Row(
       children: [
         VarlikRozeti(type: k.type, ticker: k.ticker),
-        const SizedBox(width: SandikSpace.sm2),
+        const SizedBox(width: SandikSpace.smd),
         Expanded(
           child: SandikSheetBasligi(
             widget.ad,
@@ -840,7 +840,7 @@ class _SaatCipi extends StatelessWidget {
                     color: c.text90,
                     fontFeatures: const [FontFeature.tabularFigures()]),
               ),
-              const SizedBox(width: SandikSpace.xs2),
+              const SizedBox(width: SandikSpace.sm),
               Icon(Icons.close_rounded, size: 16, color: c.text58),
             ],
           ),
@@ -917,7 +917,7 @@ class SaatliBildirimBolumu extends ConsumerWidget {
         ),
         SandikCard(
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.md2, vertical: SandikSpace.xs),
+              horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -964,7 +964,7 @@ class _BosSatir extends StatelessWidget {
               children: [
                 ExcludeSemantics(
                   child: Icon(Icons.schedule_rounded,
-                      size: SandikSpace.lgs, color: c.amberText),
+                      size: SandikOlcu.ikon, color: c.amberText),
                 ),
                 const SizedBox(width: SandikSpace.smd),
                 Expanded(
@@ -1028,7 +1028,7 @@ class _SaatliSatir extends StatelessWidget {
                 ),
                 ExcludeSemantics(
                   child: Icon(Icons.chevron_right_rounded,
-                      size: SandikSpace.lgs, color: c.text36),
+                      size: SandikOlcu.ikon, color: c.text36),
                 ),
               ],
             ),

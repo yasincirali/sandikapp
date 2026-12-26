@@ -149,7 +149,7 @@ class _SeviyeAnketiState extends ConsumerState<SeviyeAnketi> {
             ),
           ),
           if (i < secenekler.length - 1)
-            const SizedBox(height: SandikSpace.xs2),
+            const SizedBox(height: SandikSpace.sm),
         ],
       ],
     );
@@ -165,8 +165,7 @@ Future<void> seviyeAnketiniAc(BuildContext context) {
     shape: const RoundedRectangleBorder(borderRadius: SandikRadius.sheetTop),
     builder: (ctx) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-            SandikSpace.lg, SandikSpace.lg, SandikSpace.lg, SandikSpace.md),
+        padding: const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.lg, SandikSpace.md, SandikSpace.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

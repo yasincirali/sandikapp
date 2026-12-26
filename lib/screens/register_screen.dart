@@ -484,15 +484,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             // onları atlıyordu (add_asset_screen aynı tuzak; klavye denetimi
             // 2026-10-08).
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.md, vertical: 16),
             child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 4),
               Text(
                 context.l10n.registerWelcome,
-                style: context.t.headlineLarge?.copyWith(
-                  fontSize: 22,
+                style: context.t.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: context.c.gold,
                 ),
@@ -532,7 +531,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ? _ePostaHatasi()
                         : null,
                     prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                       child: Icon(Icons.email_outlined,
                           color: context.c.text36, size: 20),
                     )),
@@ -540,7 +539,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               ),
               // Yazım önerisi (gmial → gmail); ortak bileşen, karar notu orada.
               EPostaOneriSatiri(controller: _emailCtrl),
-              const SizedBox(height: 14),
+              const SizedBox(height: SandikSpace.smd),
 
               // Şifre
               TextFormField(
@@ -562,13 +561,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ? null
                         : AuthService.validatePassword(_passCtrl.text),
                     prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                       child: Icon(Icons.lock_outline_rounded,
                           color: context.c.text36, size: 20),
                     ),
                     suffixIcon: CupertinoButton(
                       minimumSize: SandikTouch.minSize,
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd),
                       onPressed: () => setState(() => _obscure = !_obscure),
                       child: Icon(
                         _obscure
@@ -593,7 +592,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   sifre: _passCtrl.text,
                   eksikleriVurgula: _gonderimDenendi,
                 ),
-              const SizedBox(height: 28),
+              const SizedBox(height: SandikSpace.lg),
 
               // ── Yasal adımlar: uyarı → Açık Rıza → kutu ──────────────
               _adimListesi(context),
@@ -643,7 +642,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: SandikSpace.smd),
               // Sosyal girişte OTP adımı yok; e-posta sağlayıcıdan doğrulanmış
               // gelir. Yasal onay kapısı AuthGate'te — bu yolda da sorulur.
               CupertinoButton(
@@ -696,7 +695,7 @@ class _SifreKurallariListesi extends StatelessWidget {
               size: 14,
               color: renk,
             ),
-            const SizedBox(width: SandikSpace.xs2),
+            const SizedBox(width: SandikSpace.sm),
             Expanded(
               child: Text(
                 metin,

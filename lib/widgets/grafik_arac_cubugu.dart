@@ -124,7 +124,7 @@ class _GrafikAracCubuguState extends ConsumerState<GrafikAracCubugu> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           ma20,
-          if (log != null) ...[const SizedBox(width: 6), log],
+          if (log != null) ...[const SizedBox(width: SandikSpace.sm), log],
         ],
       );
     }
@@ -222,7 +222,7 @@ class _GrafikAracCubuguState extends ConsumerState<GrafikAracCubugu> {
         if (buyukYazi)
           Wrap(
             alignment: WrapAlignment.spaceBetween,
-            spacing: 6,
+            spacing: SandikSpace.sm,
             children: [if (menu != null) menu, dugme],
           )
         else
@@ -250,7 +250,7 @@ class _GrafikAracCubuguState extends ConsumerState<GrafikAracCubugu> {
                     // (HIG, 2026-10-10) zaten aralık bırakıyor.
                     Wrap(
                       alignment: WrapAlignment.end,
-                      spacing: 6,
+                      spacing: SandikSpace.sm,
                       children: cipler,
                     ),
                     if (mumAcik && kapanistan)
@@ -307,7 +307,7 @@ class GostergelerDugmesi extends StatelessWidget {
           child: SandikTappable(
             onTap: onTap,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
               decoration: BoxDecoration(
                 color: context.c.overlay,
                 borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -342,7 +342,7 @@ class GostergelerDugmesi extends StatelessWidget {
                       ),
                     ),
                   ],
-                  const SizedBox(width: SandikSpace.xxs),
+                  const SizedBox(width: SandikSpace.xs),
                   AnimatedRotation(
                     turns: acik ? 0.5 : 0,
                     duration: SandikMotion.stateOf(context),
@@ -474,7 +474,7 @@ class MumAraligiMenusu extends StatelessWidget {
               widthFactor: 1,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
                 decoration: BoxDecoration(
                   color: context.c.overlay,
                   borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -498,7 +498,7 @@ class MumAraligiMenusu extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: SandikSpace.xxs),
+                    const SizedBox(width: SandikSpace.xs),
                     Icon(Icons.expand_more_rounded,
                         size: 14, color: context.c.text58),
                   ],
@@ -586,7 +586,7 @@ class GrafikCipi extends StatelessWidget {
         child: AnimatedContainer(
           duration: SandikMotion.stateOf(context),
           curve: SandikMotion.enter,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
           decoration: BoxDecoration(
             color: active
                 ? context.c.amberFill.withValues(alpha: 0.18)

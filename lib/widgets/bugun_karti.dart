@@ -116,7 +116,7 @@ class BugunKarti extends ConsumerStatefulWidget {
   const BugunKarti({
     super.key,
     required this.state,
-    this.padding = const EdgeInsets.fromLTRB(20, 12, 20, 0),
+    this.padding = const EdgeInsets.fromLTRB(SandikSpace.md, SandikSpace.smd, SandikSpace.md, 0),
     this.kisisel = true,
     this.etiket,
     this.hedefKapsami = '',
@@ -628,19 +628,19 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
                   SandikSkeleton(width: 56, height: 10),
                 ],
               ),
-              const SizedBox(height: SandikSpace.md2),
+              const SizedBox(height: SandikSpace.smd),
               const Row(
                 children: [
                   Flexible(child: SandikSkeleton(width: 150, height: 28)),
-                  SizedBox(width: SandikSpace.sm2),
+                  SizedBox(width: SandikSpace.smd),
                   Flexible(child: SandikSkeleton(width: 72, height: 24)),
                 ],
               ),
               if (egri) ...const [
-                SizedBox(height: SandikSpace.sm2),
+                SizedBox(height: SandikSpace.smd),
                 SandikSkeleton(height: _egriYuksekligi),
               ],
-              const SizedBox(height: SandikSpace.sm2),
+              const SizedBox(height: SandikSpace.smd),
               // Dönem segmenti (44 pt) + not/bağlantı satırı (44 pt).
               const SizedBox(
                 height: SandikTouch.min,
@@ -654,11 +654,11 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
                 ),
               ),
               if (alimGucu) ...const [
-                SizedBox(height: SandikSpace.md2),
+                SizedBox(height: SandikSpace.smd),
                 SandikSkeleton(height: 112),
               ],
               if (hedef) ...const [
-                SizedBox(height: SandikSpace.md2),
+                SizedBox(height: SandikSpace.smd),
                 SandikSkeleton(height: 56),
               ],
             ],
@@ -928,10 +928,10 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
         // Paylaş kutusu satırı uzattı: alttaki boşluk aynı payı düşer.
         SizedBox(
             height: paylas == null
-                ? SandikSpace.md2
+                ? SandikSpace.smd
                 : math.max(
                     0,
-                    SandikSpace.md2 -
+                    SandikSpace.smd -
                         SandikPaylasDugmesi.satirPayi(
                             context, _KiyasBaslik.durumStili(context)))),
         _HukumSatiri(
@@ -956,7 +956,7 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
           // kayıyordu (TestFlight bulgusu 2026-10-10, "grafik geç çiziliyor").
           // Eski fiyatla eğri ÇİZİLMEZ — kural `_seriYukle` notunda.
           // İskelet → eğri çapraz solar (2026-10-14).
-          const SizedBox(height: SandikSpace.sm2),
+          const SizedBox(height: SandikSpace.smd),
           SandikYuklemeGecisi(
             yukleniyor: !seriCiz,
             iskelet: const SandikSkeleton(height: _egriYuksekligi),
@@ -969,7 +969,7 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
             ),
           ),
         ],
-        const SizedBox(height: SandikSpace.sm2),
+        const SizedBox(height: SandikSpace.smd),
         _DonemSegmenti(
           secili: _donem,
           onSec: _donemSec,
@@ -994,7 +994,7 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
           ),
         ],
         if (reel != null) ...[
-          const SizedBox(height: SandikSpace.md2),
+          const SizedBox(height: SandikSpace.smd),
           _AlimGucuKutusu(
             reel: reel,
             pencereMetni: _pencereMetni(reel),
@@ -1117,7 +1117,7 @@ class _BugunKartiState extends ConsumerState<BugunKarti> {
     }
     return [
       // Belirlenmemişte bağlantı en az önemli satır: üstü dar (Ar-Ge 21 Kas).
-      SizedBox(height: s.belirlenmedi ? SandikSpace.xs : SandikSpace.md2),
+      SizedBox(height: s.belirlenmedi ? SandikSpace.xs : SandikSpace.smd),
       _hedefKutusu(s, gizli),
     ];
   }
@@ -1425,7 +1425,7 @@ class _KiyasBaslik extends StatelessWidget {
             // nabız (opaklık), kapalıyken sabit gri. Nabız yalnız
             // renk/opaklık; konum oynamaz (günde onlarca kez görülen yüzey).
             _CanliNokta(acik: acik, tazelik: tazelik),
-            const SizedBox(width: SandikSpace.xs2),
+            const SizedBox(width: SandikSpace.sm),
             SizedBox(
               width: durumW,
               child: SiganMetin(durum,
@@ -1532,8 +1532,8 @@ class _CanliNoktaState extends State<_CanliNokta>
       opacity: Tween<double>(begin: 0.45, end: 1)
           .animate(CurvedAnimation(parent: _c, curve: SandikMotion.move)),
       child: Container(
-        width: SandikSpace.xs2,
-        height: SandikSpace.xs2,
+        width: SandikOlcu.nokta,
+        height: SandikOlcu.nokta,
         decoration: BoxDecoration(shape: BoxShape.circle, color: renk),
       ),
     );
@@ -1646,7 +1646,7 @@ class _HukumSatiri extends StatelessWidget {
             ),
           ),
           if (tutar != null) ...[
-            const SizedBox(width: SandikSpace.sm2),
+            const SizedBox(width: SandikSpace.smd),
             // Rozet de kalan yere sığar: 280pt ve büyük yazı ölçeğinde
             // KÜÇÜLÜR, taşmaz (uç durum testi, 2026-10-09).
             Flexible(
@@ -1691,7 +1691,7 @@ class _DeltaRozeti extends StatelessWidget {
       duration: SandikMotion.stateOf(context),
       curve: SandikMotion.move,
       padding: const EdgeInsets.symmetric(
-          horizontal: SandikSpace.sm2, vertical: SandikSpace.xs2),
+          horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
       decoration: BoxDecoration(
         color: zemin,
         borderRadius: BorderRadius.circular(SandikRadius.sm),
@@ -2140,7 +2140,7 @@ class _OynayanCipi extends StatelessWidget {
       builder: (context, t, child) => Opacity(
         opacity: t,
         child: Transform.translate(
-          offset: Offset(0, (1 - t) * SandikSpace.xs2),
+          offset: Offset(0, (1 - t) * SandikOlcu.nokta),
           child: child,
         ),
       ),
@@ -2152,7 +2152,7 @@ class _OynayanCipi extends StatelessWidget {
             child: Container(
           constraints: const BoxConstraints(minHeight: SandikTouch.min),
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.sm2, vertical: SandikSpace.sm),
+              horizontal: SandikSpace.smd, vertical: SandikSpace.sm),
           decoration: BoxDecoration(
             color: c.surface2,
             borderRadius: BorderRadius.circular(SandikRadius.md),
@@ -2265,7 +2265,7 @@ class _AlimGucuKutusu extends StatelessWidget {
     final oran = (yuz / 100).clamp(0.0, 1.0);
 
     final govde = Padding(
-      padding: const EdgeInsets.all(SandikSpace.md2),
+      padding: const EdgeInsets.all(SandikSpace.smd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -2276,7 +2276,7 @@ class _AlimGucuKutusu extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: SandikSpace.xs2),
+          const SizedBox(height: SandikSpace.sm),
           Text.rich(
             TextSpan(
               style: context.t.titleMedium?.copyWith(
@@ -2297,14 +2297,14 @@ class _AlimGucuKutusu extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: SandikSpace.sm2),
+          const SizedBox(height: SandikSpace.smd),
           Row(
             children: [
               Expanded(
                 flex: 3,
                 child: _DoluCubuk(oran: oran, renk: renk),
               ),
-              const SizedBox(width: SandikSpace.sm2),
+              const SizedBox(width: SandikSpace.smd),
               // Hüküm rozeti kalan payına sığar, sığmazsa küçülür (taşmaz).
               Flexible(
                 flex: 2,
@@ -2406,7 +2406,7 @@ class _DoluCubuk extends StatelessWidget {
               right: 0,
               top: 0,
               bottom: 0,
-              child: Container(width: SandikSpace.xxs, color: c.text36),
+              child: Container(width: SandikOlcu.cizgi, color: c.text36),
             ),
           ],
         ),
@@ -2451,11 +2451,11 @@ class _HedefBaglantisi extends StatelessWidget {
                   children: [
                     Icon(Icons.flag_outlined, size: 18, color: c.text58),
                     const SizedBox(width: SandikSpace.sm),
-                    // Dar ekran / büyük yazı: önce "Hedefin yok" kısalır,
-                    // eylem okunur kalır.
+                    // Dar ekran / büyük yazı: iki parça da alt satıra iner,
+                    // kesilmez (eskiden "Hedefin …" kalıyordu).
                     Flexible(
                       child: Text(l10n.todayGoalNone,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: context.t.labelLarge
                               ?.copyWith(color: c.text58)),
@@ -2538,11 +2538,11 @@ class _EylemKutusu extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 56),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                  horizontal: SandikSpace.smd, vertical: SandikSpace.sm2),
+                  horizontal: SandikSpace.smd, vertical: SandikSpace.smd),
               child: Row(
                 children: [
                   Icon(ikon, size: 20, color: c.amberText),
-                  const SizedBox(width: SandikSpace.sm2),
+                  const SizedBox(width: SandikSpace.smd),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -2574,7 +2574,7 @@ class _EylemKutusu extends StatelessWidget {
                         if (oran != null)
                           Padding(
                             padding:
-                                const EdgeInsets.only(top: SandikSpace.xs2),
+                                const EdgeInsets.only(top: SandikSpace.sm),
                             child: ClipRRect(
                               borderRadius:
                                   BorderRadius.circular(SandikRadius.sm),

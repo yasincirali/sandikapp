@@ -160,7 +160,7 @@ class _YeniliklerSheetState extends State<YeniliklerSheet> {
             style: FilledButton.styleFrom(
               backgroundColor: c.amberFill,
               foregroundColor: c.onAmber,
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: SandikSpace.smd),
             ),
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Anladım'),
@@ -223,7 +223,7 @@ class _YenilikSatiri extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: SandikSpace.xs),
               Text(
                 yenilik.aciklama,
                 style: context.t.bodyMedium?.copyWith(color: c.text58),

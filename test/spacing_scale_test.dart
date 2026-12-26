@@ -4,23 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Boşluk ölçeği denetimi — **cırcır (ratchet)** testi.
 ///
-/// Denetimde (2026-08-10) 878 boşluk kullanımı sayıldı ve %63'ü
-/// `SandikSpace` ölçeğinin dışındaydı. Ama bu rastgelelik değildi: 12, 10,
-/// 14, 6 değerleri tek başına 369 kullanımdı — yani fiilen 2pt adımlı bir
-/// ölçek vardı, resmî ölçek (4pt adım) onu karşılamıyordu.
-///
-/// Ölçek gerçeğe uyduruldu (ara adımlar eklendi). Bu test **mevcut
-/// durumu dondurur**: yeni ölçek-dışı değer eklenemez, ama var olan
-/// kullanımları toplu değiştirmeye de zorlamaz.
-///
-/// Neden toplu değişim yapılmadı: 555 çağrı yerini ölçeğe zorlamak görsel
-/// yerleşimi piksel piksel kaydırır. Riski yüksek, faydası tartışmalı.
-/// Ölçeği veriye uydurmak aynı tutarlılığı sıfır görsel değişiklikle verir.
+/// Tek ölçek: 4 · 8 · 12 · 16 · 24 · 32 · 48 (tasarım şartnamesi, yasin
+/// 2026-12-26). 2026-08-10'da ölçek koda uydurulmuş, 2 pt adımla on iki
+/// basamağa çıkmıştı; aynı iş ekrandan ekrana 10/12/14 boşlukla duruyordu.
+/// Ara basamaklar (2, 6, 10, 14, 20) kalktı, ölçek dışı sayı kalmadı.
 ///
 /// **Eşik düşerse azalt.** Bu sayı yalnızca aşağı gitmeli.
 void main() {
   // Ölçek: SandikSpace'teki tüm değerler.
-  const scale = <int>{2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 48};
+  const scale = <int>{4, 8, 12, 16, 24, 32, 48};
 
   /// Tema tanımının kendisi ham sayı kullanmak zorunda.
   /// PDF yazıcıları kâğıt çizer, ekran ölçeği orada geçersiz (2026-10-30).
@@ -32,7 +24,9 @@ void main() {
   List<({String file, int line, int value})> collect() {
     final out = <({String file, int line, int value})>[];
     final patterns = <RegExp>[
-      RegExp(r'SizedBox\(\s*(?:height|width):\s*(\d+)(?:\.0)?\s*[,)]'),
+      // Çocuksuz SizedBox boşluktur; çocuklu olan bir boyuttur (44'lük
+      // dokunma alanı, 22'lik ikon kutusu), ölçek onu bağlamaz.
+      RegExp(r'SizedBox\(\s*(?:height|width):\s*(\d+)(?:\.0)?\s*,?\s*\)'),
       RegExp(r'EdgeInsets\.all\(\s*(\d+)(?:\.0)?\s*\)'),
     ];
 
@@ -64,7 +58,9 @@ void main() {
     // turunda yeni ölçek dışı boşluk eklenmedi) → 36.
     // 2026-11-26: Ayarlar'ın bölüm araları tek değere (SandikSpace.xl)
     // indi, yedi ham 28 kalktı (Ar-Ge 26 Kas 02:03 #5) → 29.
-    const esik = 29;
+    // 2026-12-26: ara basamaklar kalktı; kalan ikisi boşluk değil (saç teli
+    // çizgi, bir yorum satırı) → 2.
+    const esik = 2;
 
     final offenders = collect();
 
@@ -73,15 +69,15 @@ void main() {
       lessThanOrEqualTo(esik),
       reason: 'Ölçek dışı boşluk sayısı $esik idi, şimdi '
           '${offenders.length}. Yeni boşluklar `SandikSpace` içinden '
-          'seçilmeli (2/4/6/8/10/12/14/16/20/24/32/48).\n'
+          'seçilmeli (4/8/12/16/24/32/48).\n'
           '${offenders.take(15).map((o) => "${o.file}:${o.line} — ${o.value}").join("\n")}',
     );
   });
 
-  test('ölçek 2pt adımlı ve tutarlı', () {
+  test('ölçek 4pt adımlı ve tutarlı', () {
     final sorted = scale.toList()..sort();
     for (final v in sorted) {
-      expect(v % 2, 0, reason: '$v tek sayı — ölçek 2pt adımlı olmalı.');
+      expect(v % 4, 0, reason: '$v: ölçek 4pt adımlı olmalı.');
     }
     // Ölçeğin kendisi kaynakta gerçekten tanımlı mı?
     final src = File('lib/theme/sandik.dart').readAsStringSync();

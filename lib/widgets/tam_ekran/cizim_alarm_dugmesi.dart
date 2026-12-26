@@ -426,13 +426,13 @@ class CizimAlarmAdlari extends ConsumerWidget {
       }
       yazilar.add(Positioned(
         right: alan.width - uc.dx + SandikSpace.xs,
-        bottom: alan.height - uc.dy + SandikSpace.xxs,
+        bottom: alan.height - uc.dy + SandikOlcu.cizgi,
         // Zemin (e2e 2026-10-29): mumların üstünde ad okunmuyordu. Grafik
         // zemininden yarı saydam hap; çizgi rengi yazıda kalır.
         child: Container(
           constraints: BoxConstraints(maxWidth: alan.width / 2),
           padding: const EdgeInsets.symmetric(
-              horizontal: SandikSpace.xs, vertical: SandikSpace.xxs),
+              horizontal: SandikSpace.xs, vertical: SandikSpace.xs),
           decoration: BoxDecoration(
             color: zemin.withValues(alpha: 0.85),
             borderRadius: SandikRadius.smAll,

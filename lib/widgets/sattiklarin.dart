@@ -73,7 +73,7 @@ class SattiklarinSatiri extends ConsumerWidget {
                   ),
                   Icon(
                     Icons.chevron_right_rounded,
-                    size: SandikSpace.lgs,
+                    size: SandikOlcu.ikon,
                     color: c.text58,
                   ),
                 ],
@@ -224,7 +224,7 @@ class _SattiklarinOzetSatiri extends StatelessWidget {
               ),
             ),
           if (toplam.bilinmeyen > 0) ...[
-            if (tutar != null) const SizedBox(height: SandikSpace.xxs),
+            if (tutar != null) const SizedBox(height: SandikSpace.xs),
             Text(
               l.sattiklarinDipnot(toplam.bilinmeyen),
               key: const ValueKey('sattiklarin_dipnot'),
@@ -297,7 +297,7 @@ class _SattiginSatir extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: SandikSpace.xxs),
+        const SizedBox(height: SandikSpace.xs),
         Text(sure, style: context.t.bodySmall?.copyWith(color: c.text58)),
       ],
     );
@@ -342,7 +342,7 @@ class _SattiginSatir extends StatelessWidget {
                 const SizedBox(width: SandikSpace.xs),
                 Icon(
                   Icons.chevron_right_rounded,
-                  size: SandikSpace.lgs,
+                  size: SandikOlcu.ikon,
                   color: c.text58,
                 ),
               ],

@@ -287,7 +287,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
             dogrula: (v) =>
                 (v ?? '').trim().isEmpty ? l10n.depositErrorBank : null,
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           Row(
             children: [
               Expanded(
@@ -315,7 +315,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
               ),
             ],
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeEtiketi(l10n.depositPrincipal),
           SozlesmeAlani(
             controller: _anapara,
@@ -324,7 +324,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
             sayi: true,
             dogrula: (v) => _pozitif(v, l10n.depositErrorPrincipal),
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -364,7 +364,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
           ),
           if (_faizNotu(l10n) case final not?) SozlesmeNotu(not),
           if (!_vadesiz) ...[
-            const SizedBox(height: SandikSpace.lgs),
+            const SizedBox(height: SandikSpace.md),
             SozlesmeEtiketi(l10n.depositTerm),
             Wrap(
               spacing: SandikSpace.sm,
@@ -409,7 +409,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
               ),
             ],
           ],
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeTarihi(
             etiket: l10n.depositStart,
             tarih: _baslangic,
@@ -418,7 +418,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
               _stopajOner();
             }),
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeEtiketi(l10n.depositWithholding),
           SozlesmeAlani(
             controller: _stopaj,
@@ -440,7 +440,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
           SozlesmeNotu(_stopajElle
               ? l10n.depositWithholdingManual
               : l10n.depositWithholdingHint),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           SozlesmeEtiketi(l10n.depositNote),
           SozlesmeAlani(
             controller: _not,
@@ -448,7 +448,7 @@ class MevduatFormuState extends ConsumerState<MevduatFormu>
             enFazlaSatir: 3,
             enFazlaKarakter: 300,
           ),
-          const SizedBox(height: SandikSpace.lgs),
+          const SizedBox(height: SandikSpace.md),
           _Ozet(
             anapara: parseTrNumber(_anapara.text),
             faiz: parseTrNumber(_faiz.text),

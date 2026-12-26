@@ -135,8 +135,8 @@ class _SeciciState extends State<_Secici> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(SandikSpace.lgs,
-                  SandikSpace.lgs, SandikSpace.lgs, SandikSpace.smd),
+              padding: const EdgeInsets.fromLTRB(SandikSpace.md,
+                  SandikSpace.md, SandikSpace.md, SandikSpace.smd),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -225,7 +225,7 @@ class _SeciciState extends State<_Secici> {
           child: Container(
             constraints: const BoxConstraints(minHeight: SandikTouch.min),
             padding: const EdgeInsets.symmetric(
-                horizontal: SandikSpace.lgs, vertical: SandikSpace.sm2),
+                horizontal: SandikSpace.md, vertical: SandikSpace.smd),
             child: Row(
               children: [
                 SizedBox(
