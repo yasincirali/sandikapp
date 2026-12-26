@@ -182,7 +182,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 56),
+                    const SizedBox(height: SandikSpace.xxl),
 
                     // Logo + wordmark
                     Center(
