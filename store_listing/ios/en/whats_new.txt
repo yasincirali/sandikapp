@@ -1,8 +1,6 @@
-This version brings updates to indicators and alerts.
+This version makes every screen easier to read.
 
-• Alerts from your indicators: set alerts on RSI, MACD or your own Pine code. Use the bell on an asset page or the ƒx on the chart.
-• You can also set an alert on an asset that is not in your portfolio or watchlist.
-• Scheduled notifications remember the time you pick; a deleted notification or alert comes back with Undo.
-• The goal page shows the saved end date, and a deleted goal comes back with Undo.
-• The monthly report PDF is fixed and its button moved to the end of the page.
-• Resetting your password signs you in right away; if the code did not arrive, you can resend it.
+• Text is larger, and spacing and button sizes now match on every screen.
+• If you use larger text, buttons grow with it and their labels are no longer cut off.
+• In rows that scroll sideways, the selected option is fully visible when the screen opens, and the glitch at the right edge is fixed.
+• In the sample portfolio, tapping Premium now asks you to create an account first. Premium is tied to your account, so it stays with you if you change phones.

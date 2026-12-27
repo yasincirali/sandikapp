@@ -1,8 +1,6 @@
-Bu sürümde göstergelerinle ve alarmlarınla ilgili yenilikler var.
+Bu sürümde bütün ekranlar daha rahat okunuyor.
 
-• Göstergelerinden bildirim al: RSI, MACD gibi göstergelerle ya da kendi Pine kodunla bildirim kur. Varlığın sayfasındaki zilden ya da grafikteki ƒx'ten.
-• Portföyünde ya da takip listende olmayan varlığa da alarm kurabilirsin.
-• Saatli bildirimde seçtiğin saat kaydedilir; silinen bildirim ve alarm Geri al ile döner.
-• Hedef sayfasında kayıtlı bitiş günü görünür, silinen hedef Geri al ile döner.
-• Aylık rapor PDF'i düzeldi, düğmesi sayfanın sonuna taşındı.
-• Şifre sıfırlayınca doğrudan giriş yapmış olursun; kod gelmediyse yeniden gönderebilirsin.
+• Yazılar büyüdü; boşluklar ve düğme boyları her ekranda aynı oldu.
+• Büyük yazı kullanıyorsan düğmeler de yazıyla birlikte büyür, yazıları kesilmez.
+• Yana kayan seçenek satırlarında seçili olan, ekran açılınca tam görünür; sağ kenardaki bozuk görünüm düzeldi.
+• Örnek portföyde Premium'a dokununca önce hesap oluşturursun. Premium hesabına bağlanır, telefon değiştirsen de seninle gelir.
