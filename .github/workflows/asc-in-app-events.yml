@@ -43,13 +43,7 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
           ANAHTAR: ${{ inputs.surum_oku }}
-        run: python tool/asc_surum_oku.py --gorsel --anahtar "$ANAHTAR" --cikti cikti
-      - uses: actions/upload-artifact@v4
-        if: ${{ inputs.surum_oku != '' }}
-        with:
-          name: surum-okuma
-          path: cikti
-          retention-days: 3
+        run: python tool/asc_surum_oku.py --gorsel --anahtar "$ANAHTAR"
       # Görseller commit'li DEĞİL (.gitignore store_listing/ios/**/*.png);
       # kaynak 3B sahneden her koşuda üretilir ki JSON ile görsel adları hep
       # eşleşsin (2026-10-19: 2B Pillow çizimi → Three.js sahnesi).

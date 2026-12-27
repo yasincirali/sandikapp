@@ -6,14 +6,16 @@ doldurulsun. `asc_durum` lane'i yalnız durumları yazar; burada metinler,
 görseller, inceleme bilgisi, abonelikler ve açık gönderimler de okunur.
 
 Repo ve iş günlükleri HERKESE AÇIK: inceleme iletişim bilgisi günlüğe
-basılmaz. Tüm okuma `--anahtar` ile verilen açık anahtarla şifrelenip dosyaya
-yazılır; günlüğe yalnız sayılar düşer. Demo hesabın şifresi hiç alınmaz,
+basılmaz. Tüm okuma `--anahtar` ile verilen açık anahtarla şifrelenip günlüğe
+`ASC>` satırları olarak yazılır (yapıt deposu bulut oturumuna kapalı); açık
+yalnız sayılar düşer. Demo hesabın şifresi hiç alınmaz,
 yalnız "dolu mu" bilgisi tutulur.
 
-    python tool/asc_surum_oku.py --anahtar <base64 PEM> --cikti cikti/
+    python tool/asc_surum_oku.py --anahtar <base64 PEM> [--gorsel]
 """
 import argparse
 import base64
+import gzip
 import importlib.util
 import json
 import os
@@ -101,16 +103,18 @@ def oku(o):
         c["bilgiler"].append(k)
 
     c["surumler"] = []
-    detay = 0
+    ilk = True
     for v in o.liste(f"/apps/{aid}/appStoreVersions", limit=20, **{"filter[platform]": "IOS"}):
         a = v["attributes"]
         k = {"id": v["id"], **a}
         durum = a.get("appStoreState")
         b = o.al(f"/appStoreVersions/{v['id']}/build")
         k["build"] = (((b or {}).get("data") or {}).get("attributes") or {}).get("version")
-        # Ayrıntı yalnız yayındaki ve henüz yayınlanmamış sürümler için.
-        if durum not in ("REPLACED_WITH_NEW_VERSION", "REMOVED_FROM_SALE") or detay == 0:
-            detay += 1
+        # Ayrıntı: hazırlanan/incelenen sürümler ve en yeni yayınlanmış olan.
+        # (ASC eski sürümleri de READY_FOR_SALE döndürüyor; liste en yeni önce.)
+        yayinda = durum in ("READY_FOR_SALE", "REPLACED_WITH_NEW_VERSION", "REMOVED_FROM_SALE")
+        if not yayinda or ilk:
+            ilk = ilk and not yayinda
             k["diller"] = [dil_oku(o, l, True) for l in
                            o.liste(f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations")]
             r = o.attr(f"/appStoreVersions/{v['id']}/appStoreReviewDetail")
@@ -163,27 +167,26 @@ def oku(o):
     return c
 
 
-def gorselleri_indir(c, klasor):
-    """Yayındaki (herkese açık) mağaza görsellerini küçük boyda indirir."""
-    n = 0
+def gorselleri_indir(c):
+    """Her dilin en büyük iPhone setini küçük boyda indirir (saf okuma)."""
+    g = {}
     for v in c["surumler"]:
         for d in v.get("diller", []):
-            for tur, liste in d.get("gorseller", {}).items():
-                for i, g in enumerate(liste, 1):
-                    ia = g.get("imageAsset") or {}
-                    u = ia.get("templateUrl")
-                    if not u:
-                        continue
-                    w = 460
-                    h = round(w * ia["height"] / ia["width"])
-                    r = requests.get(u.replace("{w}", str(w)).replace("{h}", str(h)).replace("{f}", "jpg"),
-                                     timeout=30)
-                    if r.ok:
-                        with open(os.path.join(klasor, f"{v['versionString']}_{d['locale']}_{tur}_{i:02d}.jpg"),
-                                  "wb") as f:
-                            f.write(r.content)
-                        n += 1
-    return n
+            turler = sorted(t for t in d.get("gorseller", {}) if t.startswith("APP_IPHONE"))
+            if not turler:
+                continue
+            tur = "APP_IPHONE_67" if "APP_IPHONE_67" in turler else turler[-1]
+            for i, x in enumerate(d["gorseller"][tur], 1):
+                ia = x.get("imageAsset") or {}
+                if not ia.get("templateUrl"):
+                    continue
+                w = 380
+                h = round(w * ia["height"] / ia["width"])
+                r = requests.get(ia["templateUrl"].replace("{w}", str(w)).replace("{h}", str(h))
+                                 .replace("{f}", "jpg"), timeout=30)
+                if r.ok:
+                    g[f"{v['versionString']}_{d['locale']}_{tur}_{i:02d}.jpg"] = base64.b64encode(r.content).decode()
+    return g
 
 
 def sifrele(veri, anahtar_b64):
@@ -200,18 +203,16 @@ def sifrele(veri, anahtar_b64):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--anahtar", required=True)
-    ap.add_argument("--cikti", required=True)
     ap.add_argument("--gorsel", action="store_true")
     a = ap.parse_args()
-    os.makedirs(a.cikti, exist_ok=True)
     c = oku(Okuyucu())
-    with open(os.path.join(a.cikti, "okuma.sifreli.json"), "w", encoding="utf-8") as f:
-        f.write(sifrele(json.dumps(c, ensure_ascii=False).encode(), a.anahtar))
     for v in c["surumler"][:4]:
         print(f"Sürüm {v['versionString']}: {v.get('appStoreState')} build={v['build']}")
     print(f"build {len(c['buildler'])}, gönderim {len(c['gonderimler'])}, okuma hatası {len(c['okuma_hatalari'])}")
-    if a.gorsel:
-        print(f"indirilen görsel: {gorselleri_indir(c, a.cikti)}")
+    c["resimler"] = gorselleri_indir(c) if a.gorsel else {}
+    s = sifrele(gzip.compress(json.dumps(c, ensure_ascii=False).encode()), a.anahtar)
+    for i in range(0, len(s), 8000):
+        print("ASC>" + s[i:i + 8000])
 
 
 if __name__ == "__main__":
