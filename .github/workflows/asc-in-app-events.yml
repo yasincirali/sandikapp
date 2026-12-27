@@ -18,6 +18,10 @@ on:
         description: "Görselleri yenilenecek etkinliğin referansı (ör. enflasyon-gunu-2026-12; boş = yalnız eksikler)"
         type: string
         default: ""
+      surum_oku:
+        description: "Sürüm sayfasını oku (salt okuma): çıktıyı şifreleyecek açık anahtar, base64 PEM. Doluysa etkinliklere dokunulmaz."
+        type: string
+        default: ""
 
 jobs:
   etkinlikler:
@@ -31,19 +35,37 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyjwt cryptography requests
+      # Sürüm sayfası (yasin 2026-12-27). Günlük herkese açık; okuma şifreli çıkar.
+      - name: Sürüm sayfasını oku
+        if: ${{ inputs.surum_oku != '' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          ANAHTAR: ${{ inputs.surum_oku }}
+        run: python tool/asc_surum_oku.py --gorsel --anahtar "$ANAHTAR" --cikti cikti
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.surum_oku != '' }}
+        with:
+          name: surum-okuma
+          path: cikti
+          retention-days: 3
       # Görseller commit'li DEĞİL (.gitignore store_listing/ios/**/*.png);
       # kaynak 3B sahneden her koşuda üretilir ki JSON ile görsel adları hep
       # eşleşsin (2026-10-19: 2B Pillow çizimi → Three.js sahnesi).
       - uses: actions/setup-node@v4
+        if: ${{ inputs.surum_oku == '' }}
         with:
           node-version: "22"
       - name: Görselleri üret (Three.js + başsız Chromium)
+        if: ${{ inputs.surum_oku == '' }}
         working-directory: store_listing/in_app_events_uretici
         run: |
           npm install --no-audit --no-fund
           npx -y playwright@1.56.0 install chromium
           node cek.mjs
       - name: Etkinlikleri kur
+        if: ${{ inputs.surum_oku == '' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
