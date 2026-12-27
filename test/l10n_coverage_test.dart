@@ -90,7 +90,7 @@ void main() {
     'lib/widgets/asset_sparkline.dart': 0,
     'lib/widgets/disclaimer_widget.dart': 0,
     'lib/widgets/grafik_tipi_secici.dart': 0,
-    'lib/widgets/h_scroll_with_fade.dart': 0,
+    'lib/widgets/kayan_satir.dart': 0,
     'lib/widgets/kiyas_karti.dart': 0,
     'lib/widgets/milestone_sheet.dart': 0,
     'lib/widgets/ilk_varlik_vitrini.dart': 0,

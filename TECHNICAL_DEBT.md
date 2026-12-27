@@ -1455,7 +1455,7 @@ bir sonrakini görünür kıldı. Hepsi workflow yazıldığından beri oradayd�
    `_test.dart`, cihazın görünmemesi, `-d` eksikliği) ölçülerek elendi.
    Komut tek satıra indirildi.
 2. **Tür çipi: bekleme + kaydırma.** Ekran açılır açılmaz `tap`
-   çağrılıyordu; çipler `HScrollWithFade` içinde ve "Diğer" son sırada.
+   çağrılıyordu; çipler `HScrollWithFade` (bugün `KayanSatir`) içinde ve "Diğer" son sırada.
    `_bekle` + `ensureVisible`.
 3. **Tanıtım turu katmanı.** `OnboardingTourHost` Navigator'ı sarıyor
    (kasıtlı) ve tur açıkken dokunmaları yutuyor.

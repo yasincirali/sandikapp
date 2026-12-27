@@ -32,6 +32,7 @@ import 'tarih_cipleri.dart';
 import 'tur_filtre_cipleri.dart' show SandikFiltreCipi;
 import '../l10n/l10n.dart';
 import '../services/ozellik_olcumu.dart';
+import 'kayan_satir.dart';
 
 /// Bir varlığa hızlıca miktar EKLE veya ÇIKAR — form açmadan.
 ///
@@ -1543,29 +1544,24 @@ class _QuickAdjustDialogState extends State<_QuickAdjustDialog> {
     // seçili (amber dolgu + onay işareti; yalnız renkle anlam yok). Kilitli
     // Premium çipi baştaki kilit ikonuyla okunur, hiç seçili olmaz.
     final alan = (_tutarKipinde ? _tutarCtrl : _qtyCtrl).text;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (final chip in chips)
-            Padding(
-              padding: const EdgeInsets.only(right: SandikSpace.sm),
-              child: SandikFiltreCipi(
-                ad: chip.etiket,
-                semantik: chip.ses,
-                secili: !chip.kilit && alan == chip.deger,
-                ikon: chip.kilit ? Icons.lock_outline_rounded : null,
-                onTap: chip.kilit
-                    ? _anaparamPaywall
-                    : () => setState(() {
-                          (_tutarKipinde ? _tutarCtrl : _qtyCtrl).text =
-                              chip.deger;
-                          _error = null;
-                        }),
-              ),
-            ),
-        ],
-      ),
+    bool seciliMi(_HizliCip chip) => !chip.kilit && alan == chip.deger;
+    return KayanSatir(
+      secili: chips.indexWhere(seciliMi),
+      children: [
+        for (final chip in chips)
+          SandikFiltreCipi(
+            ad: chip.etiket,
+            semantik: chip.ses,
+            secili: seciliMi(chip),
+            ikon: chip.kilit ? Icons.lock_outline_rounded : null,
+            onTap: chip.kilit
+                ? _anaparamPaywall
+                : () => setState(() {
+                      (_tutarKipinde ? _tutarCtrl : _qtyCtrl).text = chip.deger;
+                      _error = null;
+                    }),
+          ),
+      ],
     );
   }
 }

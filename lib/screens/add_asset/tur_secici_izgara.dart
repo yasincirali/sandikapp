@@ -15,6 +15,7 @@ import '../../services/remote_config_service.dart';
 import '../../services/symbol_search_service.dart';
 import '../../theme/sandik.dart';
 import '../../utils/tr_format.dart';
+import '../../widgets/kayan_satir.dart';
 
 /// Varlık Ekle'nin tür seçicisi — "B · Gruplu ızgara + arama" (bayrak
 /// `tur_secici_izgara`, 2026-10-08; yasin: "göz alıcı ama işlevsel, sayfayı
@@ -380,17 +381,8 @@ class _TurSeciciIzgaraState extends ConsumerState<TurSeciciIzgara> {
           ),
         ),
         const SizedBox(height: SandikSpace.sm),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
-          child: Row(
-            children: [
-              for (final (i, a) in widget.tekrarAl.indexed) ...[
-                if (i > 0) const SizedBox(width: SandikSpace.sm),
-                _tekrarAlCipi(a),
-              ],
-            ],
-          ),
+        KayanSatir(
+          children: [for (final a in widget.tekrarAl) _tekrarAlCipi(a)],
         ),
       ],
     );

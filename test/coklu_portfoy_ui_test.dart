@@ -208,6 +208,11 @@ void main() {
       expect(find.textContaining('SISE'), findsWidgets);
       expect(find.textContaining('ASELS'), findsWidgets);
 
+      // Seçilen çip tamamen görünsün diye satır kaydı (`KayanSatir`); test
+      // yazı tipinde (kare harf) "Ana" soldan çıkıyor, kullanıcı gibi geri
+      // kaydır.
+      await t.ensureVisible(find.byKey(const ValueKey('portfoy-cip-ana')));
+      await t.pump();
       await t.tap(find.byKey(const ValueKey('portfoy-cip-ana')));
       await t.pump();
       await t.pump(const Duration(milliseconds: 300));

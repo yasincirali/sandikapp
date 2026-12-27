@@ -29,6 +29,7 @@ import '../widgets/tur_filtre_cipleri.dart';
 import '../widgets/sandik_async_button.dart';
 import 'varlik_sayfasi.dart';
 import '../l10n/l10n.dart';
+import '../widgets/kayan_satir.dart';
 
 // Satır ve fiyat yardımcıları `widgets/arama_satiri.dart`'a taşındı
 // (2026-11-26, saatli bildirim seçicisi de aynı satırı çizer); eski
@@ -389,12 +390,11 @@ class _AddWatchlistScreenState extends ConsumerState<AddWatchlistScreen> {
       );
 
   Widget _turCipleri(BuildContext context, List<AssetType> turler) {
-    final hp = SandikSpace.screenH(context);
-    return SizedBox(
-      height: SandikTouch.min,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: hp),
+    return Padding(
+      padding:
+          EdgeInsets.symmetric(horizontal: SandikSpace.screenH(context)),
+      child: KayanSatir(
+        secili: _tur == null ? 0 : turler.indexOf(_tur!) + 1,
         children: [
           _TurCipi(
             metin: context.l10n.allTypes,
@@ -525,10 +525,7 @@ class _TurCipi extends StatelessWidget {
   Widget build(BuildContext context) {
     // `goz_alici` (seçici denetimi 2026-10-12): uygulamanın tek süzme çipi.
     if (RemoteConfigService.instance.gozAlici) {
-      return Padding(
-        padding: const EdgeInsets.only(right: SandikSpace.sm),
-        child: SandikFiltreCipi(ad: metin, secili: secili, onTap: onTap),
-      );
+      return SandikFiltreCipi(ad: metin, secili: secili, onTap: onTap);
     }
     // "Seçili" bilgisi etiketle AYNI düğümde (HIG, 2026-10-12): dışta ayrı
     // bir `Semantics(selected:)` VoiceOver'a iki düğüm okutuyordu.
@@ -538,10 +535,12 @@ class _TurCipi extends StatelessWidget {
       semanticLabel: metin,
       child: Container(
         constraints: const BoxConstraints(minHeight: SandikTouch.min),
-        padding: const EdgeInsets.only(right: SandikSpace.sm),
-        alignment: Alignment.center,
-        child: ExcludeSemantics(
-            child: _CipGovdesi(metin: metin, secili: secili)),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: ExcludeSemantics(
+              child: _CipGovdesi(metin: metin, secili: secili)),
+        ),
       ),
     );
   }

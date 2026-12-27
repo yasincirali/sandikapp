@@ -20,7 +20,7 @@ import '../widgets/sandik_app_bar.dart';
 import '../utils/tr_format.dart';
 import '../widgets/ortak_secici.dart';
 import '../widgets/portfoy_secici.dart';
-import '../widgets/h_scroll_with_fade.dart';
+import '../widgets/kayan_satir.dart';
 import '../widgets/transaction_row.dart';
 import '../widgets/tur_filtre_cipleri.dart';
 import '../services/contribution_history_service.dart';
@@ -1020,48 +1020,47 @@ class _AllTransactionsScreenState extends ConsumerState<AllTransactionsScreen>
           Padding(
             padding: EdgeInsets.fromLTRB(SandikSpace.screenH(context),
                 SandikSpace.smd, SandikSpace.screenH(context), 0),
-            child: HScrollWithFade(
-              child: Row(
-                children: [
-                  _filtreCipi(),
-                  if (_range != _DateRange.all) ...[
-                    const SizedBox(width: SandikSpace.sm),
-                    _EtkinCip(
-                      etiket: _donemEtiketi(context, _range, _customRange),
-                      renk: context.c.amberText,
-                      onKaldir: () => setState(() {
-                        _range = _DateRange.all;
-                        _customRange = null;
-                        _resetPaging();
-                      }),
-                    ),
-                  ],
-                  if (_typeFilter != null) ...[
-                    const SizedBox(width: SandikSpace.sm),
-                    _EtkinCip(
-                      etiket: _typeFilter!.labelOf(context.l10n),
-                      renk: _typeFilter!.color,
-                      onKaldir: () => setState(() {
-                        _typeFilter = null;
-                        _resetPaging();
-                      }),
-                    ),
-                  ],
-                  // "Silinenler" HER ZAMAN durur (kullanıcı bildirimi
-                  // 2026-09-29: "silinenler filtresi silinmiş gibi"). Eskiden
-                  // silinmiş kayıt yokken gizleniyordu: filtre bir hesapta var,
-                  // ötekinde yok görünüyor, özellik kaybolmuş sanılıyordu.
-                  // Kayıt yoksa sayı yazılmaz; açınca boş durum anlatır.
-                  //
-                  // Yeri satırın SONU: etkin dönem/tür çipleri [Filtrele]'nin
-                  // parçası, onun yanında kalır. Filtre yokken bu çip zaten
-                  // [Filtrele]'nin hemen yanına düşer (istenen yer); filtre
-                  // varken araya girip etkin çipleri kaydırmanın arkasına
-                  // itmez (ölçüldü: 390pt'de "Son 7 gün" görünmez oluyordu).
-                  const SizedBox(width: SandikSpace.sm),
-                  _silinenCipi(silinenSayisi),
-                ],
-              ),
+            child: KayanSatir(
+              // "Silinenler" açıkken satırın sonunda; seçiliyse görünsün.
+              secili: _silinenler
+                  ? 1 +
+                      (_range != _DateRange.all ? 1 : 0) +
+                      (_typeFilter != null ? 1 : 0)
+                  : null,
+              children: [
+                _filtreCipi(),
+                if (_range != _DateRange.all)
+                  _EtkinCip(
+                    etiket: _donemEtiketi(context, _range, _customRange),
+                    renk: context.c.amberText,
+                    onKaldir: () => setState(() {
+                      _range = _DateRange.all;
+                      _customRange = null;
+                      _resetPaging();
+                    }),
+                  ),
+                if (_typeFilter != null)
+                  _EtkinCip(
+                    etiket: _typeFilter!.labelOf(context.l10n),
+                    renk: _typeFilter!.color,
+                    onKaldir: () => setState(() {
+                      _typeFilter = null;
+                      _resetPaging();
+                    }),
+                  ),
+                // "Silinenler" HER ZAMAN durur (kullanıcı bildirimi
+                // 2026-09-29: "silinenler filtresi silinmiş gibi"). Eskiden
+                // silinmiş kayıt yokken gizleniyordu: filtre bir hesapta var,
+                // ötekinde yok görünüyor, özellik kaybolmuş sanılıyordu.
+                // Kayıt yoksa sayı yazılmaz; açınca boş durum anlatır.
+                //
+                // Yeri satırın SONU: etkin dönem/tür çipleri [Filtrele]'nin
+                // parçası, onun yanında kalır. Filtre yokken bu çip zaten
+                // [Filtrele]'nin hemen yanına düşer (istenen yer); filtre
+                // varken araya girip etkin çipleri kaydırmanın arkasına
+                // itmez (ölçüldü: 390pt'de "Son 7 gün" görünmez oluyordu).
+                _silinenCipi(silinenSayisi),
+              ],
             ),
           ),
 

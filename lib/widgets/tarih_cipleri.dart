@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../services/bugun_service.dart';
-import '../theme/sandik.dart';
 import '../utils/tr_format.dart';
 import 'tur_filtre_cipleri.dart' show SandikFiltreCipi;
+import 'kayan_satir.dart';
 
 /// Hızlı tarih çipinin türü.
 enum HizliTarihTuru { bugun, dun, sonIsGunu }
@@ -129,22 +129,19 @@ class TarihCipleri extends StatelessWidget {
         ),
     ];
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (final (i, cip) in cipler.indexed) ...[
-            if (i > 0) const SizedBox(width: SandikSpace.sm),
-            // Yatay kaydırmada genişlik sınırsız; çipin içindeki `Flexible`
-            // sınır ister (alarm hızlı çipleriyle aynı tavan).
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 240),
-              child: cip,
-            ),
-          ],
-        ],
-      ),
+    return KayanSatir(
+      secili: hizlidan
+          ? secenekler.indexWhere((s) => s.gun == secilenGun)
+          : (takvim == null ? null : cipler.length - 1),
+      children: [
+        for (final cip in cipler)
+          // Yatay kaydırmada genişlik sınırsız; çipin içindeki `Flexible`
+          // sınır ister (alarm hızlı çipleriyle aynı tavan).
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 240),
+            child: cip,
+          ),
+      ],
     );
   }
 }

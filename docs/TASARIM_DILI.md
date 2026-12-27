@@ -147,6 +147,7 @@ perdesi, CSV "Okunuyor…" aşaması, toplu eklemede "n/N kaydediliyor".
 | Mod değiştiren 2–5 seçenekli seçici (ekranın ne gösterdiği değişir) | `SandikSegment` (ikonlu Ayarlar seçicileri dahil; Material `TabBar`/`ChoiceChip`/elle yazılmış amber hücre yok) |
 | Listenin sırasını seçtiren düğme + alt sayfa (ekranın ne gösterdiği değişmez, yalnız sırası) | `SandikSiralamaDugmesi` — `.ikon` (üst çubuk 44 pt kutu, varsayılan dışı seçimde amber; Portföy) / `.etiketli` (ikon + seçili sıranın adı; takip listesi). Sayfayı kendisi açar; seçili satır amber + onay işareti; aynı satır değişiklik yapmaz; ekran kendi sıralama sayfasını yazmaz |
 | Liste süzen çip ("Tümü" var) | `SandikFiltreCipi` — tam yuvarlak, 44 pt, seçiliyken amber dolgu + onay işareti |
+| Yana kayan tek satır (çip, rozet) | `KayanSatir` — kenar içeriği soldurur, üstünü boyamaz (zemin rengi verilmez); gizli içerik varken sağda ok; `secili:` verilen çip açılışta ve seçim değişince tamamen görünür; satır içerik kenarında (16) başlar ve biter. Ekran `scrollDirection: Axis.horizontal` yazmaz (2026-12-27) |
 | Çoklu aç/kapa çip | `GrafikCipi` (çerçeve + onay işareti) |
 | Varlık türü süzgeci (sade çipler; elde olan önde, olmayan sonda pasif) | `TurFiltreCipleri` (Performans › Filtre; bayrak `goz_alici`) |
 | Açma/kapama | `Switch.adaptive` (açık track `amberText`) |
@@ -217,6 +218,7 @@ karede atlamaz (2026-10-20). Gezinti oku
 | Boşluk ölçeği | `spacing_scale_test` |
 | Eğrisiz animasyon yok, ters yuvada `exit` | `animasyon_denetimi_test`, `design_token_leak_test` |
 | Hareketi azalt kapsamı | `reduce_motion_coverage_test` |
+| Yana kayan satır tek yol, kenarda blok yok, seçili görünür | `kayan_satir_test` |
 | 44 pt hedef | `touch_target_size_test` (kaynak), `hig_ortak_bilesen_test` (çizilmiş bileşen) |
 | Ortak bileşenlerde etiket, kontrast, yazı ×2; etiketsiz `IconButton` yok | `hig_ortak_bilesen_test` |
 | Çift dokunma koruması | `navigasyon_korumasi_test` |
