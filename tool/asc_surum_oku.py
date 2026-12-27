@@ -168,19 +168,15 @@ def oku(o):
 
 
 def gorselleri_indir(c):
-    """Her dilin en büyük iPhone setini küçük boyda indirir (saf okuma)."""
+    """Bütün ekran görüntülerini küçük boyda indirir (saf okuma)."""
     g = {}
-    for v in c["surumler"]:
+    for v in c["surumler"][:1]:
         for d in v.get("diller", []):
-            turler = sorted(t for t in d.get("gorseller", {}) if t.startswith("APP_IPHONE"))
-            if not turler:
-                continue
-            tur = "APP_IPHONE_67" if "APP_IPHONE_67" in turler else turler[-1]
-            for i, x in enumerate(d["gorseller"][tur], 1):
+            for tur, i, x in [(t, i, x) for t, l in d.get("gorseller", {}).items() for i, x in enumerate(l, 1)]:
                 ia = x.get("imageAsset") or {}
                 if not ia.get("templateUrl"):
                     continue
-                w = 380
+                w = 300
                 h = round(w * ia["height"] / ia["width"])
                 r = requests.get(ia["templateUrl"].replace("{w}", str(w)).replace("{h}", str(h))
                                  .replace("{f}", "jpg"), timeout=30)
