@@ -8,6 +8,7 @@ import 'package:portfoy_takip/models/user_model.dart';
 import 'package:portfoy_takip/providers/auth_provider.dart';
 import 'package:portfoy_takip/theme/sandik.dart';
 import 'package:portfoy_takip/widgets/alarm_kur_sheet.dart';
+import 'package:portfoy_takip/widgets/kayan_satir.dart';
 import 'package:portfoy_takip/widgets/tur_filtre_cipleri.dart';
 
 import 'helpers/kaynak.dart';
@@ -173,8 +174,8 @@ void main() {
     expect(t.takeException(), isNull);
     final satir = find.byKey(const ValueKey('alarmHizliCipler'));
     expect(satir, findsOneWidget);
-    expect(t.widget<SingleChildScrollView>(satir).scrollDirection,
-        Axis.horizontal);
+    expect(t.widget(satir), isA<KayanSatir>(),
+        reason: 'ortak yatay satır (2026-12-27)');
     final xler = <double>[];
     double? ust;
     for (final m in _sira) {

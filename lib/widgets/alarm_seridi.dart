@@ -13,6 +13,7 @@ import '../utils/tr_format.dart';
 import 'alarm_kur_sheet.dart';
 import '../l10n/l10n.dart';
 import 'sandik_skeleton.dart';
+import 'kayan_satir.dart';
 
 /// Varlık ekranındaki alarm şeridi — bu sembolün KURULU alarmları.
 ///
@@ -79,116 +80,103 @@ class AlarmSeridi extends ConsumerWidget {
       child: Semantics(
         container: true,
         label: context.l10n.nActiveAlarmsAll(aktif),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final a in alarmlar) ...[
-                if (a != alarmlar.first)
-                  const SizedBox(width: SandikSpace.sm),
-                _AlarmCipi(
-                  alarm: a,
-                  // Tetiklenmiş alarm dokununca yeniden kurulur; aktif alarm
-                  // dokununca silme sorulur. İki durumun tek dokunuşu vardır,
-                  // ikinci bir ikon şeridi sıkıştırırdı.
-                  // Tekrarlı alarm (0171) hiç "sönmüş" olmaz: çalmış olsa da
-                  // kendiliğinden nöbete döner, dokunuş silme sorar.
-                  onTap: () async {
-                    if (a.sondu) {
-                      // Fiyat eşiğin ötesindeyse eşik ön dolu sayfa;
-                      // değilse yeniden kur + onay (`alarmiYenidenKur`).
-                      await alarmiYenidenKur(context, ref, a,
-                          aday: AlarmAdayi(sembol, ad, guncelFiyat));
-                      return;
-                    }
-                    final ok = await showSandikConfirm(
-                      context: context,
-                      title: context.l10n.deleteAlertTitle,
-                      message: a.isAbove
-                          ? context.l10n.deleteAlertAbove(
-                              fmtTRYFiyat(a.targetPrice))
-                          : context.l10n.deleteAlertBelow(
-                              fmtTRYFiyat(a.targetPrice)),
-                      confirmLabel: 'Sil',
-                      destructive: true,
-                    );
-                    if (ok) await n.delete(a.id);
-                  },
-                ),
-              ],
-              // Yüzde alarmı: her biri bir çip. Dokununca silme sorulur;
-              // "yeniden kur" dalı yok, ertesi gün kendiliğinden nöbette.
-              for (final y in yuzdeler) ...[
-                if (alarmlar.isNotEmpty || y != yuzdeler.first)
-                  const SizedBox(width: SandikSpace.sm),
-                _YuzdeCipi(
-                  alarm: y,
-                  onTap: () async {
-                    final etiket =
-                        yuzdeAlarmEtiketi(context.l10n, y.esikPct, y.yon);
-                    final ok = await showSandikConfirm(
-                      context: context,
-                      title: context.l10n.deleteAlertTitle,
-                      message: context.l10n.yuzdeAlarmSilSoru(etiket),
-                      confirmLabel: 'Sil',
-                      destructive: true,
-                    );
-                    if (!ok) return;
-                    try {
-                      await ref
-                          .read(yuzdeAlarmlariProvider.notifier)
-                          .delete(y.id);
-                    } catch (e) {
-                      if (context.mounted) showAppError(context, e);
-                    }
-                  },
-                ),
-              ],
-              if (seviyeSayisi > 0) ...[
-                if (alarmlar.isNotEmpty || yuzdeler.isNotEmpty)
-                  const SizedBox(width: SandikSpace.sm),
-                _Cip(
-                  key: const ValueKey('alarmSeridiSeviyeOzeti'),
-                  onTap: () => pushGuarded(
-                    context,
-                    adaptiveRoute<void>(
-                      settings: const RouteSettings(name: 'price_alerts'),
-                      builder: (_) => PriceAlertsScreen(sembol: sembol),
-                    ),
-                  ),
-                  renk: c.text58,
-                  zemin: c.text58.withValues(alpha: 0.08),
-                  semanticLabel:
-                      context.l10n.seviyeAlarmOzetCipiEtiket(seviyeSayisi),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.show_chart_rounded,
-                          size: 16, color: c.text90),
-                      const SizedBox(width: SandikSpace.xs),
-                      Text(
-                        context.l10n.seviyeAlarmOzetCipi(seviyeSayisi),
-                        style: context.t.labelLarge?.copyWith(
-                            color: c.text90, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-              const SizedBox(width: SandikSpace.sm),
-              // "+" — yalnızca ikon: metin app bar'daki zilin tooltip'inde
-              // zaten var, burada tekrar edilse şerit yine ikinci bir "Alarm
-              // kur" butonuna dönerdi.
-              _Cip(
-                onTap: () => alarmKurAkisi(context, ref,
-                    sabit: AlarmAdayi(sembol, ad, guncelFiyat, yil52: yil52)),
-                renk: c.amberText,
-                zemin: c.amberFill.withValues(alpha: 0.12),
-                semanticLabel: context.l10n.setPriceAlert,
-                child: Icon(Icons.add_rounded, size: 18, color: c.amberText),
+        child: KayanSatir(
+          children: [
+            for (final a in alarmlar)
+              _AlarmCipi(
+                alarm: a,
+                // Tetiklenmiş alarm dokununca yeniden kurulur; aktif alarm
+                // dokununca silme sorulur. İki durumun tek dokunuşu vardır,
+                // ikinci bir ikon şeridi sıkıştırırdı.
+                // Tekrarlı alarm (0171) hiç "sönmüş" olmaz: çalmış olsa da
+                // kendiliğinden nöbete döner, dokunuş silme sorar.
+                onTap: () async {
+                  if (a.sondu) {
+                    // Fiyat eşiğin ötesindeyse eşik ön dolu sayfa;
+                    // değilse yeniden kur + onay (`alarmiYenidenKur`).
+                    await alarmiYenidenKur(context, ref, a,
+                        aday: AlarmAdayi(sembol, ad, guncelFiyat));
+                    return;
+                  }
+                  final ok = await showSandikConfirm(
+                    context: context,
+                    title: context.l10n.deleteAlertTitle,
+                    message: a.isAbove
+                        ? context.l10n.deleteAlertAbove(
+                            fmtTRYFiyat(a.targetPrice))
+                        : context.l10n.deleteAlertBelow(
+                            fmtTRYFiyat(a.targetPrice)),
+                    confirmLabel: 'Sil',
+                    destructive: true,
+                  );
+                  if (ok) await n.delete(a.id);
+                },
               ),
-            ],
-          ),
+            // Yüzde alarmı: her biri bir çip. Dokununca silme sorulur;
+            // "yeniden kur" dalı yok, ertesi gün kendiliğinden nöbette.
+            for (final y in yuzdeler)
+              _YuzdeCipi(
+                alarm: y,
+                onTap: () async {
+                  final etiket =
+                      yuzdeAlarmEtiketi(context.l10n, y.esikPct, y.yon);
+                  final ok = await showSandikConfirm(
+                    context: context,
+                    title: context.l10n.deleteAlertTitle,
+                    message: context.l10n.yuzdeAlarmSilSoru(etiket),
+                    confirmLabel: 'Sil',
+                    destructive: true,
+                  );
+                  if (!ok) return;
+                  try {
+                    await ref
+                        .read(yuzdeAlarmlariProvider.notifier)
+                        .delete(y.id);
+                  } catch (e) {
+                    if (context.mounted) showAppError(context, e);
+                  }
+                },
+              ),
+            if (seviyeSayisi > 0)
+              _Cip(
+                key: const ValueKey('alarmSeridiSeviyeOzeti'),
+                onTap: () => pushGuarded(
+                  context,
+                  adaptiveRoute<void>(
+                    settings: const RouteSettings(name: 'price_alerts'),
+                    builder: (_) => PriceAlertsScreen(sembol: sembol),
+                  ),
+                ),
+                renk: c.text58,
+                zemin: c.text58.withValues(alpha: 0.08),
+                semanticLabel:
+                    context.l10n.seviyeAlarmOzetCipiEtiket(seviyeSayisi),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.show_chart_rounded,
+                        size: 16, color: c.text90),
+                    const SizedBox(width: SandikSpace.xs),
+                    Text(
+                      context.l10n.seviyeAlarmOzetCipi(seviyeSayisi),
+                      style: context.t.labelLarge?.copyWith(
+                          color: c.text90, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
+            // "+" — yalnızca ikon: metin app bar'daki zilin tooltip'inde
+            // zaten var, burada tekrar edilse şerit yine ikinci bir "Alarm
+            // kur" butonuna dönerdi.
+            _Cip(
+              onTap: () => alarmKurAkisi(context, ref,
+                  sabit: AlarmAdayi(sembol, ad, guncelFiyat, yil52: yil52)),
+              renk: c.amberText,
+              zemin: c.amberFill.withValues(alpha: 0.12),
+              semanticLabel: context.l10n.setPriceAlert,
+              child: Icon(Icons.add_rounded, size: 18, color: c.amberText),
+            ),
+          ],
         ),
       ),
     );

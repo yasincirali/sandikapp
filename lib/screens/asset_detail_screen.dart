@@ -143,6 +143,7 @@ import '../services/mum_verisi.dart';
 import '../services/mum_yukleyici.dart';
 import '../utils/maliyet_kesisimi.dart';
 import '../services/ozellik_olcumu.dart';
+import '../widgets/kayan_satir.dart';
 
 part 'asset_detail/eylemler.dart';
 part 'asset_detail/sinyal_widgetlari.dart';

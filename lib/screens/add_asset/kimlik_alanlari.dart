@@ -355,23 +355,19 @@ extension _KimlikAlanlari on _AddAssetScreenState {
     return Row(
       children: [
         Expanded(
-          // Düz kaydırma, `HScrollWithFade` DEĞİL: onun ok rozeti dar
-          // satırda yarım görünen çipin üstüne biniyordu (önce/sonra
-          // görüntüsü 2026-10-31). Kenarda kesilen çip kaydırmayı zaten
-          // söylüyor.
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final g in cipler) ...[
-                  _goldChip(g, g == secili, hata: hata && secili == null),
-                  const SizedBox(width: SandikSpace.sm),
-                ],
-              ],
-            ),
+          // Ortak satır (2026-12-27): ok rozeti kalktığı için (2026-10-31'de
+          // yarım çipin üstüne bindiğinden burada kullanılmıyordu) bu satır
+          // da aynı bileşende. Kesilen çip "Tümü"nün dibinde bıçak gibi
+          // bitmez, solar.
+          child: KayanSatir(
+            secili: secili == null ? null : cipler.indexOf(secili),
+            children: [
+              for (final g in cipler)
+                _goldChip(g, g == secili, hata: hata && secili == null),
+            ],
           ),
         ),
-        const SizedBox(width: SandikSpace.xs),
+        const SizedBox(width: SandikSpace.sm),
         _tumAltinlarCipi(hata: hata && secili == null),
       ],
     );

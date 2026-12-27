@@ -41,6 +41,7 @@ import '../widgets/tam_ekran/cizim_alarm_dugmesi.dart';
 import '../widgets/tam_ekran/grafik_olcegi.dart';
 import '../widgets/tam_ekran/grafik_paylasimi.dart';
 import 'ozel_gosterge_screen.dart' show showOzelGostergeSayfasi;
+import '../widgets/kayan_satir.dart';
 
 /// Yatay tam ekran grafik — telefonu yan çevirince açılır.
 ///
@@ -1217,8 +1218,9 @@ class TamEkranGrafikEkraniState extends ConsumerState<TamEkranGrafikEkrani> {
                   ?.copyWith(fontWeight: FontWeight.w700, color: c.text90)),
           const SizedBox(width: SandikSpace.sm),
           Expanded(
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+            child: KayanSatir(
+              secili: _araliklar.indexOf(_aralik),
+              aralik: SandikSpace.xs,
               children: [
                 for (final ar in _araliklar)
                   Semantics(

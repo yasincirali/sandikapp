@@ -345,67 +345,60 @@ class _CompareStrip extends StatelessWidget {
     // Sabit 32pt yükseklik kalktı (HIG denetimi 2026-10-10): dokunma alanı
     // 32'de kalıyor, büyük yazıda rozet metni kesiliyordu. Satır artık
     // içeriğinin boyunda (en az 44pt), yatay kaydırma aynen duruyor.
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      physics: const ClampingScrollPhysics(),
-      child: Row(
-        children: [
-          // Ana varlık rozeti — renk = context.c.amberText
+    return KayanSatir(
+      children: [
+        // Ana varlık rozeti — renk = context.c.amberText
+        _LegendBadge(
+          color: context.c.amberText,
+          label: primaryTicker,
+        ),
+        if (compare != null)
           _LegendBadge(
-            color: context.c.amberText,
-            label: primaryTicker,
+            color: _kCompareColor,
+            label: compare!.ticker,
+            onRemove: onClearPressed,
           ),
-          const SizedBox(width: 8),
-          if (compare != null) ...[
-            _LegendBadge(
-              color: _kCompareColor,
-              label: compare!.ticker,
-              onRemove: onClearPressed,
-            ),
-            const SizedBox(width: 8),
-          ],
-          _GenisDokunma(
-            onTap: onAddPressed,
-            child: Material(
-              color: Colors.transparent,
-              child: SandikTappable(
-                onTap: onAddPressed,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(SandikRadius.md),
-                    border: Border.all(
-                      color: context.c.overlay,
-                      style: BorderStyle.solid,
-                    ),
+        _GenisDokunma(
+          onTap: onAddPressed,
+          child: Material(
+            color: Colors.transparent,
+            child: SandikTappable(
+              onTap: onAddPressed,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: SandikSpace.smd, vertical: SandikSpace.xs),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(SandikRadius.md),
+                  border: Border.all(
+                    color: context.c.overlay,
+                    style: BorderStyle.solid,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        compare == null
-                            ? Icons.add_rounded
-                            : Icons.swap_horiz_rounded,
-                        size: 14,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      compare == null
+                          ? Icons.add_rounded
+                          : Icons.swap_horiz_rounded,
+                      size: 14,
+                      color: context.c.text58,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      compare == null ? 'Karşılaştır' : 'Değiştir',
+                      style: context.t.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
                         color: context.c.text58,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        compare == null ? 'Karşılaştır' : 'Değiştir',
-                        style: context.t.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: context.c.text58,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

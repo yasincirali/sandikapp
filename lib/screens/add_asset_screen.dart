@@ -39,7 +39,7 @@ import '../services/crash_reporter.dart';
 import '../utils/friendly_error.dart';
 import '../utils/sandik_snack.dart';
 import '../utils/tr_format.dart';
-import '../widgets/h_scroll_with_fade.dart';
+import '../widgets/kayan_satir.dart';
 import '../widgets/sandik_segment.dart';
 import '../widgets/tarih_cipleri.dart';
 import '../widgets/tur_filtre_cipleri.dart' show SandikFiltreCipi;

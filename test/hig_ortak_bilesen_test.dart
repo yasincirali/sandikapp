@@ -15,6 +15,7 @@ import 'package:portfoy_takip/models/asset_type.dart';
 import 'package:portfoy_takip/models/bes_sozlesme_pozisyonu.dart';
 import 'package:portfoy_takip/models/position.dart';
 import 'package:portfoy_takip/widgets/degisim_parlamasi.dart';
+import 'package:portfoy_takip/widgets/kayan_satir.dart';
 import 'package:portfoy_takip/widgets/sandik_adimlayici.dart';
 import 'package:portfoy_takip/widgets/disclaimer_widget.dart';
 import 'package:portfoy_takip/widgets/eposta_oneri_satiri.dart';
@@ -240,6 +241,14 @@ void main() {
                       secili: false,
                       onTap: () {},
                       ikon: Icons.show_chart_rounded),
+                ]),
+                const SizedBox(height: SandikSpace.md),
+                // Yana kayan çip satırı (2026-12-27): seçili çip sonda.
+                KayanSatir(secili: 5, children: [
+                  for (final (i, ad) in const [
+                    '1 lot', '5 lot', '10 lot', '50 lot', '100 lot', '1000 lot'
+                  ].indexed)
+                    SandikFiltreCipi(ad: ad, secili: i == 5, onTap: () {}),
                 ]),
                 const SizedBox(height: SandikSpace.md),
                 // Tam sayı ayarı (sinyal ayarları + koşul alarmı, 2026-11-30).

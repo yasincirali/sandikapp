@@ -15,6 +15,7 @@ import '../theme/sandik.dart';
 import '../utils/friendly_error.dart';
 import 'sandik_async_button.dart';
 import 'sinir_uyarisi.dart';
+import 'kayan_satir.dart';
 
 /// Portföy seçici şeridi — "Ben" kapsamının ALTINDA (Portföy ve Performans).
 ///
@@ -60,7 +61,7 @@ class PortfoySecici extends ConsumerWidget {
       onDegisti?.call();
     }
 
-    final cipler = <Widget>[
+    final cipler = <PortfoyCipi>[
       PortfoyCipi(
         key: const ValueKey('portfoy-cip-tumu'),
         // Tek portföyde "Tümü" ile "Ana" aynı şeydir; kullanıcıya tek, gerçek
@@ -113,16 +114,9 @@ class PortfoySecici extends ConsumerWidget {
       child: Semantics(
         container: true,
         label: l.portfoySeciciEtiketi,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (var i = 0; i < cipler.length; i++) ...[
-                if (i > 0) const SizedBox(width: SandikSpace.sm),
-                cipler[i],
-              ],
-            ],
-          ),
+        child: KayanSatir(
+          secili: cipler.indexWhere((cip) => cip.secili),
+          children: cipler,
         ),
       ),
     );
@@ -389,7 +383,7 @@ class PortfoyFormSecici extends ConsumerWidget {
     final liste = ref.watch(portfoylerProvider).valueOrNull ?? const [];
     if (liste.isEmpty) return const SizedBox.shrink();
     final l = context.l10n;
-    final cipler = <Widget>[
+    final cipler = <PortfoyCipi>[
       PortfoyCipi(
         key: const ValueKey('form-portfoy-ana'),
         etiket: ref.watch(anaPortfoyAdiProvider) ?? l.portfoyAna,
@@ -414,16 +408,9 @@ class PortfoyFormSecici extends ConsumerWidget {
             style: context.t.labelLarge?.copyWith(color: context.c.text58),
           ),
           const SizedBox(height: SandikSpace.sm),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (var i = 0; i < cipler.length; i++) ...[
-                  if (i > 0) const SizedBox(width: SandikSpace.sm),
-                  cipler[i],
-                ],
-              ],
-            ),
+          KayanSatir(
+            secili: cipler.indexWhere((cip) => cip.secili),
+            children: cipler,
           ),
         ],
       ),

@@ -87,24 +87,19 @@ extension _SeciciAlanlari on _AddAssetScreenState {
   // daralır, "1000" sığar. Ekran okuyucu birimi yine duyar.
   Widget _quantityPresetsRow(ColorScheme cs) {
     final presets = _quantityPresets;
-    return HScrollWithFade(
-      fadeColor: context.c.background,
-      child: Row(
-        children: [
-          for (final v in presets)
-            Padding(
-              padding: const EdgeInsets.only(right: SandikSpace.sm),
-              child: SandikFiltreCipi(
-                key: ValueKey('miktar-cipi-$v'),
-                ad: v,
-                semantik: context.l10n
-                    .quantitySemantics('$v $_quantitySuffix'.trim()),
-                secili: _quantity.text == v,
-                onTap: () => _quantity.text = v,
-              ),
-            ),
-        ],
-      ),
+    return KayanSatir(
+      secili: presets.indexOf(_quantity.text),
+      children: [
+        for (final v in presets)
+          SandikFiltreCipi(
+            key: ValueKey('miktar-cipi-$v'),
+            ad: v,
+            semantik:
+                context.l10n.quantitySemantics('$v $_quantitySuffix'.trim()),
+            secili: _quantity.text == v,
+            onTap: () => _quantity.text = v,
+          ),
+      ],
     );
   }
 

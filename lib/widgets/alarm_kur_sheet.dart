@@ -43,6 +43,7 @@ import '../utils/friendly_error.dart';
 import '../utils/sandik_snack.dart';
 import '../utils/tr_format.dart';
 import '../l10n/l10n.dart';
+import 'kayan_satir.dart';
 
 /// Alarm kurulabilecek bir sembol: fiyat kaynağının kodu + kullanıcı adı +
 /// bilinen güncel fiyat (0 = bilinmiyor).
@@ -881,36 +882,34 @@ class _AlarmKurSheetState extends State<AlarmKurSheet> {
       maliyet(-10),
       yil52(1),
       yil52(-1),
-    ].whereType<({String ad, String semantik, int yon, double hedef})>();
-    return SingleChildScrollView(
+    ]
+        .whereType<({String ad, String semantik, int yon, double hedef})>()
+        .toList();
+    bool seciliMi(double hedef) =>
+        yazilan != null && fmtTRYFiyat(yazilan) == fmtTRYFiyat(hedef);
+    return KayanSatir(
       key: const ValueKey('alarmHizliCipler'),
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (final (i, cip) in cipler.indexed) ...[
-            if (i > 0) const SizedBox(width: SandikSpace.sm),
-            // Yatay kaydırmada genişlik sınırsız; ortak çipin içindeki
-            // `Flexible` sınır ister. Çip yazısı kısa, tavan yalnız güvenlik.
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 240),
-              child: SandikFiltreCipi(
-                ad: cip.ad,
-                semantik: cip.semantik,
-                secili: yazilan != null &&
-                    fmtTRYFiyat(yazilan) == fmtTRYFiyat(cip.hedef),
-                ikon: switch (cip.yon) {
-                  > 0 => Icons.arrow_upward_rounded,
-                  < 0 => Icons.arrow_downward_rounded,
-                  _ => null,
-                },
-                ikonRengi: cip.yon > 0 ? c.gain : c.loss,
-                onTap: () => _hedefYaz(cip.hedef),
-              ),
+      secili: cipler.indexWhere((cip) => seciliMi(cip.hedef)),
+      children: [
+        for (final cip in cipler)
+          // Yatay kaydırmada genişlik sınırsız; ortak çipin içindeki
+          // `Flexible` sınır ister. Çip yazısı kısa, tavan yalnız güvenlik.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 240),
+            child: SandikFiltreCipi(
+              ad: cip.ad,
+              semantik: cip.semantik,
+              secili: seciliMi(cip.hedef),
+              ikon: switch (cip.yon) {
+                > 0 => Icons.arrow_upward_rounded,
+                < 0 => Icons.arrow_downward_rounded,
+                _ => null,
+              },
+              ikonRengi: cip.yon > 0 ? c.gain : c.loss,
+              onTap: () => _hedefYaz(cip.hedef),
             ),
-          ],
-        ],
-      ),
+          ),
+      ],
     );
   }
 
