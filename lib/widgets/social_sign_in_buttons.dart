@@ -28,11 +28,19 @@ class SocialSignInButtons extends ConsumerStatefulWidget {
   /// e-postayla" der; alttayken eski düzen (ayırıcı üstte, "veya").
   final bool ustte;
 
+  /// Oturum açıldıktan sonra çağrılır; vazgeçme ve hatada çağrılmaz.
+  ///
+  /// AuthGate yalnız KÖK rotayı (`home:`) değiştirir. Blok kökün üstüne
+  /// itilmiş bir ekrandaysa (kayıt formu) o ekranı kapatmak çağıranın işi;
+  /// yoksa oturum açılır ama form ekranda kalır (2026-12-29).
+  final VoidCallback? onGirisBasarili;
+
   const SocialSignInButtons({
     super.key,
     this.platformOverride,
     this.googleConfiguredOverride,
     this.ustte = false,
+    this.onGirisBasarili,
   });
 
   @override
@@ -62,8 +70,14 @@ class _SocialSignInButtonsState extends ConsumerState<SocialSignInButtons> {
     }
     if (!mounted) return;
     final st = ref.read(authProvider);
-    if (st.hasError) showAppError(context, st.error);
-    // Başarıda AuthGate (lib/main.dart) yönlendirir — burada push yok.
+    if (st.hasError) {
+      showAppError(context, st.error);
+      return;
+    }
+    // Başarıda AuthGate (lib/main.dart) kökü değiştirir — burada push yok.
+    // Kökün üstündeki ekranı çağıran kapatır ([onGirisBasarili]). Vazgeçme
+    // state'i eski hâline (kullanıcı yok) döndürür, form açık kalır.
+    if (st.valueOrNull != null) widget.onGirisBasarili?.call();
   }
 
   @override

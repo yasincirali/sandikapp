@@ -508,7 +508,17 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               // gelen 16) Apple/Google en üstte: şifre, e-posta kodu ve
               // kullanıcı adı adımı yok, yasal onay kapısı girişten sonra
               // AuthGate'te sorulur.
-              const SocialSignInButtons(ustte: true),
+              //
+              // Bu ekran kökün ÜSTÜNE itilir (karşılama, giriş, demo). AuthGate
+              // yalnız kökü değiştirdiği için Apple/Google girişi başarılı
+              // olunca form ekranda kalıyor, kişi girişin olmadığını sanıp
+              // e-postayla ikinci hesap açabiliyordu (2026-12-29). E-posta
+              // yolu aynı dönüşü kod ekranında yapar.
+              SocialSignInButtons(
+                ustte: true,
+                onGirisBasarili: () =>
+                    Navigator.of(context).popUntil((r) => r.isFirst),
+              ),
 
               // E-posta
               TextFormField(

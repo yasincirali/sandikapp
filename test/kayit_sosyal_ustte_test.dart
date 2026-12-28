@@ -10,7 +10,7 @@ void main() {
   final demo = File('lib/demo/demo_kabugu.dart').readAsStringSync();
 
   test('kayıt ekranında sosyal düğmeler ilk form alanından önce', () {
-    final sosyal = kayit.indexOf('SocialSignInButtons(ustte: true)');
+    final sosyal = kayit.indexOf('SocialSignInButtons(');
     final ad = kayit.indexOf('controller: _emailCtrl');
     expect(sosyal, greaterThan(0));
     expect(sosyal, lessThan(ad));
