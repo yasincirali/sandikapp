@@ -23,9 +23,14 @@ on:
         type: string
         default: ""
       surum_hazirla:
-        description: "Sürüm sayfasını hazırla: 'sürüm build' (ör. 1.1.12 1785274770). 'uygula' işaretsizse kuru. İncelemeye göndermez."
+        description: "Sürüm sayfasını hazırla: 'sürüm build' (ör. 1.1.12 1785274770). Ne yapılacağını surum_islem seçer."
         type: string
         default: ""
+      surum_islem:
+        description: "surum_hazirla doluyken: hazirla, metin (mağaza metinlerini gir) ya da gonder (incelemeye gönder). 'uygula' işaretsizse kuru."
+        type: choice
+        options: [hazirla, metin, gonder]
+        default: hazirla
 
 jobs:
   etkinlikler:
@@ -56,14 +61,20 @@ jobs:
           ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
           SURUM: ${{ inputs.surum_hazirla }}
           UYGULA: ${{ inputs.uygula }}
+          ISLEM: ${{ inputs.surum_islem }}
         run: |
           python -m unittest tool/asc_surum_test.py
           read -r no build <<< "$SURUM"
-          if [ "$UYGULA" = "true" ]; then
-            python tool/asc_surum_hazirla.py "$no" "$build" --uygula
-          else
-            python tool/asc_surum_hazirla.py "$no" "$build"
-          fi
+          ek=()
+          case "$ISLEM" in
+            hazirla) if [ "$UYGULA" = "true" ]; then ek=(--uygula); fi
+                     python tool/asc_surum_hazirla.py "$no" "$build" "${ek[@]}" ;;
+            metin)   if [ "$UYGULA" = "true" ]; then ek=(--uygula); fi
+                     python tool/asc_surum_metin.py "$no" "${ek[@]}" ;;
+            gonder)  if [ "$UYGULA" = "true" ]; then ek=(--gonder); fi
+                     python tool/asc_surum_gonder.py "$no" "$build" "${ek[@]}" ;;
+            *) exit 1 ;;
+          esac
       # Görseller commit'li DEĞİL (.gitignore store_listing/ios/**/*.png);
       # kaynak 3B sahneden her koşuda üretilir ki JSON ile görsel adları hep
       # eşleşsin (2026-10-19: 2B Pillow çizimi → Three.js sahnesi).

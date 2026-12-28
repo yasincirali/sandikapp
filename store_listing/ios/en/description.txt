@@ -1,5 +1,6 @@
 Gold, dollars, funds and stocks in one place.
 See the jeweller's buy-sell spread, whether you beat inflation, and your real profit.
+Browse a sample portfolio without an account. Free for up to 10 assets.
 
 Most trackers subtract the purchase price from today's price and call it "profit". sandık adds commissions to your cost and dividends to your gains. The number you see is the number in your pocket.
 
@@ -39,10 +40,11 @@ NOTIFICATIONS & WIDGETS
 Sign in with Apple, Face ID lock, hide your balance with one tap. Delete your account and all data at any time. KVKK and GDPR compliant.
 
 PREMIUM (optional subscription)
+• AI commentary: what happened in your portfolio last week and last month, in plain words
 • Unlimited assets, watchlist, alerts, partners and portfolios
 • Monthly and annual reports as PDF and Excel: realised profit, net dividends, withholding tax, fees; dividend forecast
 • Fund X-Ray and itemised fee breakdown
-• 8 technical indicators, unlimited signal alerts, your own indicator (Pine)
+• 8 technical indicators, hourly signal alerts, your own indicator (Pine)
 • 8-week money flow, 20-day volume radar, full weekly note
 • Joining Zirve and the top portfolio's allocation
 The free tier covers portfolio tracking; Premium is monthly or yearly, yearly with a 7-day free trial. Price is shown on the purchase screen.
@@ -51,3 +53,6 @@ Open your sandık and see what you earned.
 
 ---
 sandık does not provide investment advice. Data is for information only; consult a professional before making investment decisions.
+
+Privacy: https://yasincirali.github.io/sandikapp/privacy-en/
+Terms of Use: https://yasincirali.github.io/sandikapp/terms-en/

@@ -45,7 +45,7 @@ PREMİUM (isteğe bağlı abonelik)
 • Temettü tahmini: önümüzdeki 12 ay, ay ay
 • Hacim radarı 20 gün, fonlarda para akışı 8 hafta, kriptoda saat saat alıcı baskısı, haftalık notun tamamı
 • Fon X-Ray ve kalem kalem masraf dökümü
-• 8 teknik gösterge, sınırsız sinyal bildirimi, kendi göstergen (Pine)
+• 8 teknik gösterge, saatlik sinyal bildirimi, kendi göstergen (Pine)
 • Zirve'ye yeni katılım ve ilk portföyün dağılımı
 Ücretsiz katman portföy takibi için yeterlidir; Premium aylık ya da yıllık, yıllıkta 7 gün ücretsiz deneme. Fiyat satın alma ekranında yazar.
 
@@ -55,3 +55,6 @@ Uygulamayı ararken "sandik" veya "sandık" — ikisi de bizi bulur.
 
 ---
 sandık yatırım tavsiyesi vermez. Gösterilen veriler bilgi amaçlıdır; yatırım kararlarınızda profesyonel danışmanlık alınız.
+
+Gizlilik: https://yasincirali.github.io/sandikapp/privacy/
+Kullanım Koşulları: https://yasincirali.github.io/sandikapp/terms/

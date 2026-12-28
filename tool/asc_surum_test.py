@@ -12,6 +12,7 @@ def _yukle(ad):
 
 
 h, o = _yukle("asc_surum_hazirla"), _yukle("asc_surum_oku")
+g, m = _yukle("asc_surum_gonder"), _yukle("asc_surum_metin")
 
 
 def _v(no, durum):
@@ -40,6 +41,20 @@ class SurumTest(unittest.TestCase):
         self.assertNotIn("gizli1", str(r))
         self.assertNotIn("+90", str(r))
         self.assertTrue(r["demoAccountPassword_dolu"])
+
+    def test_gonderim_engelleri(self):
+        sur = {"appStoreState": "PREPARE_FOR_SUBMISSION", "releaseType": "AFTER_APPROVAL"}
+        dil = [{"locale": "tr", "description": "a", "keywords": "k", "supportUrl": "u", "whatsNew": "n"}]
+        yas = {"sharedLocation": False, "datingAndRelationships": False}
+        self.assertEqual(g.engeller(sur, "7", "7", yas, [], dil), [])
+        self.assertEqual(len(g.engeller(sur, "7", "7", {}, [], dil)), 2)
+        self.assertEqual(len(g.engeller({**sur, "releaseType": "MANUAL"}, "6", "7", yas, ["IN_REVIEW"], dil)), 3)
+        self.assertEqual(g.engeller(sur, "7", "7", yas, [], [{**dil[0], "whatsNew": None}]), ["tr whatsNew boş"])
+
+    def test_metinler_sinirda_ve_baglantilar_yerinde(self):
+        x = m.metinler()
+        self.assertTrue(x["tr"]["surum"]["description"].endswith("/terms/"))
+        self.assertTrue(x["en-US"]["surum"]["description"].endswith("/terms-en/"))
 
 
 if __name__ == "__main__":
