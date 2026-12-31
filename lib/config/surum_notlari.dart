@@ -105,6 +105,31 @@ class SurumNotu {
 /// bu yana çıkanlar"ı bu listeden baştan itibaren toplar.
 const List<SurumNotu> surumNotlari = [
   SurumNotu(
+    surum: '1.1.13',
+    tarih: 'Aralık 2026',
+    // Yama (2026-12-30): TestFlight hattı 29 Ara'da sürümü 1.1.13'e çekti
+    // (d39d21b, CI atlanarak); not yokken surum_notu_test her PR'da kırmızı.
+    // Kapsam 1.1.12 notundan sonra main'e girip kullanıcının gördükleri.
+    // Dışarıda: kayıt formu düzeltmesi (#488; yeni kurulumda not gösterilmez).
+    baslik: 'Daha okunaklı ekranlar',
+    yenilikler: [
+      // #486
+      Yenilik(
+        baslik: 'Yazılar ve düğmeler büyüdü',
+        aciklama: 'En küçük yazılar büyüdü, boşluklar her ekranda aynı oldu. '
+            'Yazı boyutunu büyüttüğünde düğmelerin yazısı artık kesilmez.',
+        ikon: YenilikIkonu.ayar,
+      ),
+      // #487
+      Yenilik(
+        baslik: 'Seçili seçenek hep görünür',
+        aciklama: 'Yana kayan seçenek satırlarında seçtiğin seçenek ekran '
+            'açılınca tam görünür.',
+        ikon: YenilikIkonu.liste,
+      ),
+    ],
+  ),
+  SurumNotu(
     surum: '1.1.12',
     tarih: 'Aralık 2026',
     // Yama (2026-12-11): pubspec CI'da 1.1.12'ye çıktı; kapsam #477 ve

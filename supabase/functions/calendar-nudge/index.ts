@@ -47,6 +47,13 @@ import { collapseTokens, ekHesap, ekHesapSatirlari, TokenRow } from '../_shared/
 // Testler bu modülden okuyor; kaynağı `_shared/push_tokens.ts`.
 export { collapseTokens };
 import { sessizKullanicilar } from '../_shared/quiet_hours.ts';
+import {
+  AnlikGoruntu,
+  OZET_LOT_SUTUNLARI,
+  ozetCikarMi,
+  OzetLotu,
+  yilBasiUtc,
+} from '../_shared/yil_ozeti_kosulu.ts';
 
 const corsHeaders = {
   // Tarayıcı çağrısı yok — cron/pg_net sunucudan sunucuya (2026-09 L4);
@@ -251,10 +258,11 @@ async function premiumKullanicilar(admin: SupabaseClient, now: Date): Promise<Se
   return out;
 }
 
-/// Push'un gideceği token'lar: portföyünde kayıt olan kullanıcılarınki.
+/// Push'un gideceği token'lar: özeti Profil'de ÇIKACAK kullanıcılarınki.
 ///
-/// Boş portföyde özet "anlamlı" değildir (`RecapData.isMeaningful`) ve
-/// afiş hiç çıkmaz; ona "özetin hazır" demek boş bir dokunuş üretir.
+/// Özet "anlamlı" değilse (`RecapData.isMeaningful`) afiş hiç çizilmez; ona
+/// "özetin hazır" demek boş bir dokunuş üretir. 26 Aralık 2026'ya kadar ölçüt
+/// "portföyünde satır var" idi ve verisi az olan kullanıcıyı geçiriyordu.
 export function yilSonuHedefleri<T extends { user_id: string }>(
   tokenlar: T[],
   kayitliKullanicilar: Set<string>,
@@ -262,22 +270,63 @@ export function yilSonuHedefleri<T extends { user_id: string }>(
   return tokenlar.filter((t) => kayitliKullanicilar.has(t.user_id));
 }
 
-/// Aktif kaydı olan kullanıcılar — sayfalı (PostgREST `max_rows` 1000;
-/// sayfasız okuma kullanıcıları sessizce düşürür, leaderboard-snapshot notu).
-async function kayitliKullanicilar(admin: SupabaseClient): Promise<Set<string>> {
+/// Özeti çıkacak kullanıcılar ([ozetCikarMi]) — sayfalı (PostgREST `max_rows`
+/// 1000; sayfasız okuma kullanıcıları sessizce düşürür, leaderboard-snapshot
+/// notu). Okunamazsa hata: eksik veriyle karar vermek ya boş dokunuş üretir
+/// ya da özeti olan kullanıcıyı atlar.
+async function ozetiCikanlar(
+  admin: SupabaseClient,
+  yil: number,
+  adaylar: string[],
+): Promise<Set<string>> {
   const SAYFA = 1000;
+  const GRUP = 100;
+  const tekil = [...new Set(adaylar)];
   const out = new Set<string>();
-  for (let bas = 0;; bas += SAYFA) {
-    const { data, error } = await admin
-      .from('assets')
-      .select('id, user_id')
-      .is('deleted_at', null)
-      .order('id')
-      .range(bas, bas + SAYFA - 1);
-    if (error) throw new Error(`Varliklar alinamadi: ${error.message}`);
-    const satirlar = (data ?? []) as Array<{ user_id: string }>;
-    for (const r of satirlar) out.add(r.user_id);
-    if (satirlar.length < SAYFA) break;
+  for (let g = 0; g < tekil.length; g += GRUP) {
+    const grup = tekil.slice(g, g + GRUP);
+    const lotlar = new Map<string, OzetLotu[]>();
+    const goruntuler = new Map<string, AnlikGoruntu[]>();
+    for (let bas = 0;; bas += SAYFA) {
+      const { data, error } = await admin
+        .from('assets')
+        .select(OZET_LOT_SUTUNLARI)
+        .in('user_id', grup)
+        .is('deleted_at', null)
+        .order('id')
+        .range(bas, bas + SAYFA - 1);
+      if (error) throw new Error(`Varliklar alinamadi: ${error.message}`);
+      const satirlar = (data ?? []) as unknown as OzetLotu[];
+      for (const r of satirlar) {
+        const l = lotlar.get(r.user_id);
+        if (l) l.push(r);
+        else lotlar.set(r.user_id, [r]);
+      }
+      if (satirlar.length < SAYFA) break;
+    }
+    for (let bas = 0;; bas += SAYFA) {
+      const { data, error } = await admin
+        .from('snapshots')
+        .select('id, user_id, ts, data')
+        .in('user_id', grup)
+        .gte('ts', yilBasiUtc(yil))
+        .order('id')
+        .range(bas, bas + SAYFA - 1);
+      if (error) throw new Error(`Anlik goruntuler alinamadi: ${error.message}`);
+      const satirlar = (data ?? []) as Array<AnlikGoruntu & { user_id: string }>;
+      for (const r of satirlar) {
+        const l = goruntuler.get(r.user_id);
+        if (l) l.push(r);
+        else goruntuler.set(r.user_id, [r]);
+      }
+      if (satirlar.length < SAYFA) break;
+    }
+    for (const u of grup) {
+      // Portföyü boş olana gitmez (eski kural): geçmiş günleri özeti
+      // doldursa da anlatacak bir portföyü kalmamıştır.
+      const l = lotlar.get(u);
+      if (l && ozetCikarMi(goruntuler.get(u) ?? [], l)) out.add(u);
+    }
   }
   return out;
 }
@@ -320,10 +369,13 @@ async function yilSonuAni(p: {
   const { data: tokenRows } = await admin
     .from('user_push_tokens')
     .select('token, user_id, device_id, platform, updated_at');
+  // 0137: cihazın pasif hesaplarının satırları da (başlıkta hesap adı).
+  const tokenlar = collapseTokens(
+    [...((tokenRows ?? []) as TokenRow[]), ...await ekHesapSatirlari(admin)],
+  );
   const hedefler = yilSonuHedefleri(
-    // 0137: cihazın pasif hesaplarının satırları da (başlıkta hesap adı).
-    collapseTokens([...((tokenRows ?? []) as TokenRow[]), ...await ekHesapSatirlari(admin)]),
-    await kayitliKullanicilar(admin),
+    tokenlar,
+    await ozetiCikanlar(admin, yil, tokenlar.map((t) => t.user_id)),
   );
   if (hedefler.length === 0) {
     return jsonResponse({ ok: true, reason: 'Hedef yok.', sent: 0 });
@@ -338,6 +390,7 @@ async function yilSonuAni(p: {
       dry_run: true,
       occasion: defterAni,
       would_send: hedefler.length,
+      kisi: new Set(hedefler.map((t) => t.user_id)).size,
       premium: hedefler.filter((t) => premiumlar.has(t.user_id)).length,
       title: mesajFor(hedefler[0].user_id).title,
     });

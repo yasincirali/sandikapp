@@ -13,7 +13,8 @@ o merakı karşılıyor, üretmiyor.
 
 26 Aralık 20:00 TR'de `trigger_calendar_nudge_yil_sonu()` aynı fonksiyonu
 `{"occasion":"year_end_recap"}` gövdesiyle çağırır: "<yıl> sandık Özetin
-hazır". Yalnız portföyünde kaydı olan kullanıcılara, TR tarihi
+hazır". Yalnız özeti Profil'de çıkacak kullanıcılara (`_shared/yil_ozeti_kosulu.ts`,
+istemcideki `RecapData.isMeaningful` ile aynı kural), TR tarihi
 `RecapService.isYearlyWindow` penceresindeyken (26 Aralık – 10 Ocak) gider;
 `calendar_nudge_log(occasion='year_end_recap', period='<yıl>-12-01')` ikinci
 gönderimi önler. Push'a dokunmak Profil sekmesini (özet afişi) açar. Gövdesiz
@@ -28,7 +29,7 @@ hazır", ücretsize "<yıl> özetin hazır" + "yıllık rapor Premium'da" (denem
 vaadi yok). Defter satırı `year_end_report` (26 Aralık'tan ayrı); push
 verisindeki occasion `year_end_recap` kalır ki eski build'ler de Profil'e gitsin.
 Deneme: `{"occasion":"year_end_report","dry_run":true}` pencere içinde
-`would_send` ve `premium` sayısını döner.
+`would_send` (cihaz), `kisi` ve `premium` sayısını döner.
 
 ## Mevduat vadesi doldu (0174)
 
